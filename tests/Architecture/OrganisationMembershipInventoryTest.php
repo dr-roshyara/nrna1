@@ -20,7 +20,9 @@ use PHPUnit\Framework\TestCase;
  * silently.** Detection rules are static and textual (stated per rule).
  *
  * Known limits (stated, not tested): a handler named only in a string; operational SQL outside the repository; a
- * migration that drops or bypasses the triggers; a non-routed binding. "R first" (S-5 obtains R before it records the
+ * migration that drops or bypasses the triggers; a non-routed binding; files outside the scanned roots (`app/`,
+ * `database/`, `routes/`, `scripts/` — not `config/`, `bootstrap/`, `bin/`, `resources/` or the repository root;
+ * none names either table today; K-4a.2b, K42R-8). "R first" (S-5 obtains R before it records the
  * membership) is not provable by inventory: it rests on S-5's tests (ImportRowExecutorTest, ImportRecoveryPostgresTest).
  */
 final class OrganisationMembershipInventoryTest extends TestCase

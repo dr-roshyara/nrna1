@@ -33,8 +33,9 @@ abstract class MembersOfScopeAsAtContract extends TestCase
     protected const CLOSED_THROUGH = 1_764_590_400_000_500;
 
     /**
-     * Arrange the scope's root so that its local date at self::TAU is self::D and Membership states, at that τ, exactly
-     * $people: person reference (32 lower-case hex) => null (no membership) or the three lists of [from, ?to].
+     * Arrange the scope's root so that its local date at self::TAU is self::D, Membership's knowledge boundary for the
+     * answer is exactly self::CLOSED_THROUGH, and Membership states, at that τ, exactly $people: person reference
+     * (32 lower-case hex) => null (no membership) or the three lists of [from, ?to].
      * Return the query for the root at self::TAU.
      *
      * @param array<string, array{coverage: list<array{string, ?string}>, inForce: list<array{string, ?string}>, suspended: list<array{string, ?string}>}|null> $people
@@ -43,8 +44,10 @@ abstract class MembersOfScopeAsAtContract extends TestCase
     abstract protected function rootAnswering(array $people): \Closure;
 
     /**
-     * Arrange the root so that the query is refused for this reason (every refusal except UnitNotSupported, which is
-     * K-4a's interim limit, not part of the contract). Return the query for the root at self::TAU.
+     * Arrange the root so that the query is refused for $reason, one of `contractRefusals()`. Return the query for the
+     * root at a τ of the implementer's choosing for which that refusal arises (calendar-before-calendar needs a τ
+     * before the organisation's calendar). For BoundaryNotClosed, arrange a knowledge boundary that EXISTS and lies
+     * below τ: the refusal must carry it.
      *
      * @return \Closure(): MembersOfScopeAnswer
      */
@@ -122,14 +125,40 @@ abstract class MembersOfScopeAsAtContract extends TestCase
         $this->assertSame(self::D, $answer->localDate());
     }
 
-    /** @return iterable<string, array{MembersOfScopeRefusal}> */
+    /**
+     * The refusals S4 must preserve: Membership's (the knowledge boundary, the source of truth, the organisation) and the
+     * calendar's. NOT part of the contract (K-4a.2b, review K42R-1): UnitNotSupported (K-4a's interim root limit) and
+     * PersonStoreUnavailable (it exists because K-4a takes its keys from Organisation's person records, Q-1 (a); S4 may
+     * derive keys otherwise). K-4a's own test covers both.
+     *
+     * @return iterable<string, array{MembersOfScopeRefusal}>
+     */
     public static function contractRefusals(): iterable
     {
         foreach (MembersOfScopeRefusal::cases() as $r) {
-            if ($r !== MembersOfScopeRefusal::UnitNotSupported) {
+            if (!in_array($r, [MembersOfScopeRefusal::UnitNotSupported, MembersOfScopeRefusal::PersonStoreUnavailable], true)) {
                 yield $r->value => [$r];
             }
         }
+    }
+
+    public function test_contract_a_boundary_refusal_carries_the_boundary_reached(): void
+    {
+        $answer = ($this->rootRefusing(MembersOfScopeRefusal::BoundaryNotClosed))();
+
+        $this->assertSame(MembersOfScopeRefusal::BoundaryNotClosed, $answer->refusal());
+        $this->assertIsInt($answer->closedThroughMicros(), 'the boundary reached travels with the refusal (plan §5 step 6)');
+        $this->assertLessThan(self::TAU, $answer->closedThroughMicros());
+    }
+
+    public function test_contract_coverage_in_several_spans_counts_only_where_a_span_contains_d(): void
+    {
+        $answer = ($this->rootAnswering([
+            self::ref('a') => self::covered([['2020-01-01', '2025-11-01'], ['2025-11-20', null]]),   // d in the second span
+            self::ref('b') => self::covered([['2020-01-01', '2025-11-01'], ['2025-12-05', null]]),   // d in the gap
+        ]))();
+
+        $this->assertSame([self::ref('a')], self::refs($answer->members()), 'a gap in coverage is not membership');
     }
 
     #[DataProvider('contractRefusals')]

@@ -42,6 +42,13 @@ use Tests\Unit\Contexts\Membership\Application\Organisational\Support\FakeAuthor
  * τ is PINNED: Membership's ledger clock is scripted (epoch microseconds from 2026-11-24T08:00Z), so the dates never
  * drift with the real day (review P445-18). Two τ: 2026-11-24T12:00Z (d = 2026-11-24) and 2026-11-25T12:00Z (d =
  * 2026-11-25), the day Bea's membership ends. Synthetic data only.
+ *
+ * Test fixtures, stated (K-4a.2b, review K42R-5): instance-bound are the SCRIPTED `LedgerClockReader`, the production
+ * `PostgresServedOrganisationRepository` on `platform_central` (A registered as operational, the M-1 and S-6e
+ * precedent) and the test's `OrganisationConnectionFactory`; Membership's End and Suspend handlers are built with
+ * `FakeAuthority` (a unit-test double: the authority check is not exercised here; Membership PG precedent). The query,
+ * the adapter, C2, the routed repositories, the registry check and the calendar are the production classes.
+ * Ada carries two of the plan's expectations at once (in force AND suspended on d; K42R-4).
  */
 final class MembersOfScopeAsAtPostgresTest extends AttestationReadsPostgresTestCase
 {

@@ -16,10 +16,12 @@ cb4d4656ff4c8262676b845cb01f5e541422c8493063320a4c331b005f56279c  ./faults/query
 1debf2022c0a6e1ba0ae88c3a3a84327459cd4408db8b22a0dd93a66848e5d68  ./faults/query/Q3-tau-per-chunk/fault.diff.txt
 fdd34a96ed67e5dc85c58fcb907eb439676246689137218bb124432dc9465ff0  ./faults/query/Q3-tau-per-chunk/red.txt
 fa5125de61c89e2bd2ee7fc56db3d2f70b8bcbb0351331b1077a32d263529bd4  ./faults/query/Q4-largest-boundary/fault.diff.txt
+b81d17de363c6df374170fb9c15378360667788de136e5dbbfecb9705c8505c8  ./faults/query/Q4-largest-boundary/red-after-k4a2b.txt
 90361c601123cdf38742e467a7e9edee16f2a133a01f7a00134796de21c7f182  ./faults/query/Q4-largest-boundary/red.txt
 73ee99765742e80e0c50b96867988dc2a82ca3547d59d55d458e942906833c85  ./faults/query/Q5-refused-chunk-skipped/fault.diff.txt
 eb61c1551d3abd46aff63e334ac7f4d1d1c1253eb53f8b63e6b6fd6d47c488c0  ./faults/query/Q5-refused-chunk-skipped/red.txt
 d65967066818935fcf3a74ae381db6ed999bdc976518679bae91ef0304b7d089  ./faults/query/Q6-store-down-is-empty/fault.diff.txt
+47c244df08a0fb90d7891ede0ab86d0a158a509ec548013d67bc1d10de55fb6b  ./faults/query/Q6-store-down-is-empty/red-after-k4a2b.txt
 cde7a447dd962bda3f22970410d6abf8e2bb7a04466fdd1ed7d73dd05e69d67a  ./faults/query/Q6-store-down-is-empty/red.txt
 a95c60905e3784540f44e71289c1d408d9d3fcbb78a74a7259974a4c68e14089  ./faults/query/query-before-after.sha256
 dd5b9d4486592e54085afcf7a80134fc4c40c0eec79f9db04a468c6e4ec25aac  ./green/invk-first-run.txt
@@ -29,7 +31,7 @@ bfdc56effa4b857e3f27435b2987f03efea5bf71a80bacb8a57357fba018fe86  ./green/pg-end
 0c3ca7d5d5f24e0b7687e402c357ae1c0274866affc0b41a3d5a19e4d4b208a9  ./green/pg-first-run-setup-errors/run.txt
 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  ./green/pg-first-run-setup-errors/suite.exit
 b1e4acb108b8f491222bc0342f3a0ea84b3236795e5a6a50ef57cbc5394f4227  ./green/pg-first-run-setup-errors/suite.txt
-f58e1358c3cdf010fccef5a5a4ba4b6e602066ae4e5566d28048e6ff5bca8a64  ./README.md
+a2a8cae011f9e5ac824bc351efd8eb414c2a2542b1dc42e819b4ba6144d8676a  ./README.md
 1bc52d7b6be464ebde9eac40aae7bc591d63eae27a91eca991629a69f23fa73a  ./red/unit-query.txt
 e72a257a4312764d735cd21555b5762c8e0190ba69c7385305e75a185528be3b  ./regression/arch-failing.txt
 d90453bdd4b7ac0a493113eab03d2070b0fe256b151c2d2ef364d2df24b056c9  ./regression/arch.txt

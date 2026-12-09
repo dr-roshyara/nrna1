@@ -120,6 +120,35 @@ final class MembersOfScopeAsAtTest extends MembersOfScopeAsAtContract
         $this->assertSame([], $this->coverage->calls, 'Membership is not asked');
     }
 
+    /** K-4a's own (moved out of the S4 contract in K-4a.2b, K42R-1): the keys come from Organisation's person records. */
+    public function test_k4a2_an_unavailable_person_store_is_refused_never_an_empty_audience(): void
+    {
+        $answer = ($this->rootRefusing(MembersOfScopeRefusal::PersonStoreUnavailable))();
+
+        $this->assertSame(MembersOfScopeRefusal::PersonStoreUnavailable, $answer->refusal());
+        $this->assertSame([], $this->coverage->calls, 'Membership is not asked without the keys');
+        $this->expectException(\LogicException::class);
+        $answer->members();
+    }
+
+    /** K42R-8: only PersonStoreUnavailable becomes a refusal; anything else the person store throws propagates. */
+    public function test_k4a2_any_other_person_store_failure_propagates(): void
+    {
+        $failure = new \RuntimeException('the person store failed otherwise');
+        $query = new MembersOfScopeAsAt(
+            new OrganisationCalendarQuery($this->zones, new InMemoryEstablishedExistenceRepository(), new FixedOffsetZoneRules(), new IncrementingClock(0)),
+            new ThrowingPersonRecords($failure),
+            $this->coverage,
+        );
+
+        try {
+            $query->membersOf($this->org, RootUnitIdentity::rootUnitId($this->org), self::TAU);
+            $this->fail('a failure became an answer');
+        } catch (\RuntimeException $e) {
+            $this->assertSame($failure, $e);
+        }
+    }
+
     public function test_k4a2_the_refusals_have_the_plans_closed_vocabulary(): void
     {
         $this->assertSame(['unit-not-supported', 'calendar-not-established', 'calendar-before-calendar', 'calendar-unavailable',
@@ -230,6 +259,26 @@ final class MembersOfScopeAsAtTest extends MembersOfScopeAsAtContract
             $this->assertSame($failure, $e);
         }
     }
+}
+
+/** K-4a.2b test double (K42R-8): a person store whose listing fails with something other than PersonStoreUnavailable. */
+final class ThrowingPersonRecords implements \App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository
+{
+    public function __construct(private readonly \Throwable $failure)
+    {
+    }
+
+    public function referencesCarried(TenantId $organisation): array
+    {
+        throw $this->failure;
+    }
+
+    public function find(TenantId $o, PersonEntry $e): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord { throw new \LogicException('not used'); }
+    public function findByRecordingKey(TenantId $o, RecordingKey $k): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord { throw new \LogicException('not used'); }
+    public function findByImportOrigin(TenantId $o, \App\Contexts\Organisation\Domain\People\ImportOrigin $i): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord { throw new \LogicException('not used'); }
+    public function findByMemberNumber(TenantId $o, \App\Contexts\Organisation\Domain\People\MemberNumber $n): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord { throw new \LogicException('not used'); }
+    public function findByReference(TenantId $o, IssuedPersonRef $r): ?PersonRecord { throw new \LogicException('not used'); }
+    public function save(PersonRecord $record, ?int $expectedVersion): void { throw new \LogicException('not used'); }
 }
 
 /** K-4a.2 test double: Organisation's coverage port, answering from scripted states; records every call (refs, τ). */

@@ -92,7 +92,7 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 
 # Part 2 (K-4a.2): `MembersOfScopeAsAt` — the audience itself
 
-**Status:** slice **K-4a.2**, implemented test-first on branch `organisation/pbdigit445-k4a2` (worktree `../nrna1-pbdigit445-k4a2`, base `7362e9470`) under the Principal's GO (D-542; two published types added to the path list). **Awaiting the independent review and the Principal's decision; not merged.** · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`.
+**Status:** slice **K-4a.2**, implemented test-first on branch `organisation/pbdigit445-k4a2` (worktree `../nrna1-pbdigit445-k4a2`, base `7362e9470`) under the Principal's GO (D-542; two published types added to the path list). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a2-independent-review.md`); fix-up K-4a.2b (tests and docs; K42R-1 … K42R-9); **K-4a.2 accepted for development and test (D-543); not merged.** · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`.
 
 ## Purpose
 The one authoritative audience for Newsletter R1 and the root Forum: **"who are this organisation's members on the organisation-local date of τ, and what is their standing?"** K-4a answers it for the **root** (D-354's interim form); S4 will answer it for every unit.
@@ -142,7 +142,7 @@ On the routed organisation's own database (S-5 import + Membership's real End an
 - **A change to any set fails the test and is a stop condition for K-4** (plan §9): re-examined, never re-pinned silently. **Known limits:** a handler named only in a string; operational SQL; a migration that drops the triggers; a non-routed binding. "R first" rests on S-5's tests.
 
 ## The S4 succession contract
-`MembersOfScopeAsAtContract` (abstract) states what S4's `MembersOfScopeAsAt` must preserve for the root: membership = coverage contains d (lapsed and suspended in; ended, future and no-membership out; the end day out); raw intervals; d and closedThrough in the answer; an empty scope is a complete empty answer; **every refusal except `unit-not-supported` is never an empty list**. It fixes *who* is a member, not the order. K-4a's `MembersOfScopeAsAtTest` extends it; S4-f must extend it too (PBDIGIT-403).
+`MembersOfScopeAsAtContract` (abstract) states what S4's `MembersOfScopeAsAt` must preserve for the root: membership = coverage contains d (lapsed and suspended in; ended, future and no-membership out; the end day out; a gap between spans out); raw intervals; d and closedThrough in the answer; an empty scope is a complete empty answer; **Membership's and the calendar's refusals are never an empty list**, and boundary-not-closed carries the boundary reached. **Not in the contract (K-4a.2b, K42R-1):** `unit-not-supported` (K-4a's root limit) and `person-store-unavailable` (it exists because K-4a's keys come from Organisation's person records) — K-4a's own test covers both. It fixes *who* is a member, not the order; **`members()` documents that order is not part of the contract** (K42R-7). K-4a's `MembersOfScopeAsAtTest` extends it; S4-f must extend it too (PBDIGIT-403).
 
 ## Testing
 ```bash
@@ -152,7 +152,7 @@ php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/
 MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
   bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Published/MembersOfScopeAsAtPostgresTest.php
 ```
-- The PostgreSQL test registers the organisation as operational in Platform's central registry, so Membership's **real** source-of-truth check passes (no stub).
+- The PostgreSQL test registers the organisation as operational in Platform's central registry, so Membership's **real** source-of-truth check passes. **Fixtures, stated (K42R-5):** a scripted ledger clock, the registry and connection factory instance-bound, and `FakeAuthority` for Membership's End and Suspend (the authority check is not exercised here). Ada carries two expectations at once (in force and suspended; K42R-4).
 - **Planted faults** (evidence): six on the query (in force instead of coverage; the end day included; τ per chunk; the largest boundary; a refused chunk skipped; a store failure read as empty) and six on INV-K (a new holder-table file, person-record file, creating path, handler caller, removing method, dropped trigger) — each caught by its named test.
 
 ## Pitfalls

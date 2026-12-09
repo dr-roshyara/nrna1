@@ -1,0 +1,18 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...................F.....                                         25 / 25 (100%)
+
+Time: 00:02.096, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_more_than_one_chunk_pages_at_the_same_tau_and_keeps_the_smallest_boundary
+the smallest closedThrough of the chunks
+Failed asserting that 1764590400000030 is identical to 1764590400000010.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:207
+
+FAILURES!
+Tests: 25, Assertions: 57, Failures: 1.

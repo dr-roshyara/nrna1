@@ -53,7 +53,12 @@ final readonly class MembersOfScopeAnswer
         return $this->closedThroughMicros;
     }
 
-    /** @return list<MemberOfScope> */
+    /**
+     * The members. **Order is not part of the contract** (K-4a.2b, K42R-7): K-4a happens to return them in ascending
+     * person reference, but a consumer must not rely on any order (S4 may order otherwise).
+     *
+     * @return list<MemberOfScope>
+     */
     public function members(): array
     {
         if ($this->refusal !== null) {
