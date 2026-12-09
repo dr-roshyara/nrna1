@@ -37,7 +37,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 ACCEPTED for development and test (D-531); merge not authorised**
+## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 COMPLETE: accepted (D-531), merged locally (D-532), verified (evidence 58); no push**
+- **D-532:** read-only pre-merge assessment (READY WITH CONDITIONS), then the GO.
+  - Merge `b27fb50c8`: 3 conflicts resolved as authorised; 220 files; no other session's file.
+  - Verified on a temporary worktree at the merge: unit 731; Architecture 72 identical (`BoundedContextMapCompletenessTest` passes); Organisation PG 249/1120; full suite 815/15 identical, no errors.
+- **D-531 limits stay in force** (evidence 57 §D/§E): PBDIGIT-444 gate; synthetic data only; no actor authorisation; pooling premise; …
+- **Next:**
+  - the Principal clarifies whether a further merge is meant (`election-flow-updated` → `main` is 6,350 commits; push is 1,862 ahead): a separate decision, read-only readiness first;
+  - the GO, or not, to plan the next stage, **in-force members** (→ Newsletter R1 → root Forum).
+- **Next free decision:** D-533.
+
+## 📍 UPDATE (2026-12-09, Session A): **S-5 ACCEPTED for development and test (D-531); merge not authorised**
 - **D-530:** Step 9, review only. The independent review: ACCEPT WITH CONDITIONS (`12fb5fc29`).
   - It reproduced Organisation PG 249/1120 and Architecture.
   - It demonstrated PBDIGIT-444 (an e-mail in the chain).
