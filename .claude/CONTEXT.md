@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-09, EKS session, EKS-118): **G-3 PAUSED; slice 2 accepted as a diagnostic foundation; value pilot designed, NOT authorised** (CURRENT for this lane)
+
+- G-3 decision record §11. EKS has not demonstrated material contribution to PublicDigit; bottleneck = PKS package coverage of the task's own decisions.
+- Decision pack and reviews in `docs/eks/evaluation/20261209-0651-*`.
+- **Next (Principal only):** run the one-task pilot (provisional: S-5 Step 9, Organisation; then authorise task-bounded PKS curation) or park EKS. No EKS implementation either way. Session A unaffected. Not pushed.
+
 ## 📍 UPDATE (2026-12-09, EKS session, EKS-118 G-3): **ADR EKS-ADR-G3-01 ACCEPTED; slices 1 (`109b39491`) and 2 implemented; STOP for the Principal's review before slice 3** (CURRENT for this lane)
 
 - Accepted ADR: `docs/eks/evaluation/20261209-0023-eks-118-g3-adr-eks-adr-g3-01-accepted.md`; decisions and GO: G-3 decision record §10.
