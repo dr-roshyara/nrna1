@@ -3301,4 +3301,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-534 | **The Principal's decision on the Rev 1 review** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-in-force-members-plan-rev1-review.md`, `5919b880f`: REVISE, text only). Session A writes **Rev 2 (text only)** answering P445-1 … P445-19:<br>• the two guard changes become explicit Principal questions (D-495 pattern);<br>• the full INV-K inventory (creation and preservation);<br>• Q-7 withdrawn; "covered" defined;<br>• `Application/Published/` placement; the refusal list; the S4 succession contract;<br>• the full path list reclassified.<br>**Then an independent short check; then the Principal decides the questions and approves.** Planning only; no implementation. | the Principal, 2026-12-09 (AskUserQuestion: "Write Rev 2, then short check"); recorded by Session A |
 
-**Next free: D-535.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.332 Decision D-535 (in-force members plan: Rev 2.1, then a brief re-check)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-535 | **The Principal's decision on the Rev 2 short check** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-in-force-members-plan-rev2-short-check.md`, `65fb0abdc`: NOT VERIFIED; the approach holds). Session A writes **Rev 2.1 (text only)**:<br>• Q-C recommends **filtering by the organisation-local date of τ** (accepted M-TDD-01 rev 4, D-210), with a calendar refusal and a pinned τ in tests;<br>• **every** port implementer found by grep;<br>• the full preservation search (MEM-12 :187);<br>• C2's real refusals mapped; other exceptions propagate;<br>• placement per the area convention;<br>• Q-A's shortfall against the least-privilege decision (MEM-12 :198) made an explicit choice.<br>**Then the briefest independent re-check, then the Principal's decisions.** Planning only. | the Principal, 2026-12-09 (AskUserQuestion: "Rev 2.1, then brief re-check"); recorded by Session A |
+
+**Next free: D-536.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
