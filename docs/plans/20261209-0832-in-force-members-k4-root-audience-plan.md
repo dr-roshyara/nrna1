@@ -248,7 +248,8 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - [x] **K-4a.1: the Principal's GO (D-539)**, with four port-owned types added to §8
 - [x] **K-4a.1 implemented test-first** on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`): the port and its four types, the adapter, `referencesCarried` in all 7 implementers, the binding, the guard edits Q-A (b) and Q-B, the Q-3 listing; guide 14 part 1; evidence `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`
 - [x] K-4a.1 review ACCEPT WITH CONDITIONS; fix-up K-4a.1b; **K-4a.1 ACCEPTED for development and test (D-540); not merged**
-- [ ] the merge GO; then K-4a.2 → K-4a.3, each with its own GO
+- [x] K-4a.1 merged locally into `election-flow-updated` (D-541, fast-forward to `e66666c76`)
+- [ ] K-4a.2 → K-4a.3, each with its own GO
 
 ## 12. Next actions
 1. ~~The Principal: the GO for M-1~~ (given 2026-12-09). M-1 accepted (D-537). Merged locally (D-538). **Now, the Principal:** the GO, or not, for **K-4a.1** (R2). The §12 edit is recorded (review M1R-9).
