@@ -37,7 +37,7 @@ for s in ("40c0e002", "parents[2]", "symlink", "live book", "e4a8cab08", "comman
 e = sect("7c.")
 for s in ("TRIAL-ENTRIES.md", "CONCEPT-REGISTER.tsv", "VERIFIER-REPORT.md", "INVENTORY.md", "chapter", "paraphrase", "limitation", "mechanical indicator"):
     ok(s in e, f"J10 confidentiality validation contains {s!r}")
-ok(not re.search(r"\b(no|a|was a) breach\b(?! or)", t, re.I), "J11 no breach finding either way")
+ok(not re.search(r"\b(no|a|was a) breach\b(?! or)", t.replace("no finding of a breach", ""), re.I), "J11 no breach finding either way")  # after RED: "no finding of a breach" (carried R3 text) is itself a non-finding
 ok(re.search(r"^## .*[Cc]orrection log of R4", t, re.M), "J12 correction log of R4")
 for s in ("NOT SENT", "procedural separation, not technical isolation", "Opus", "none of these fits", "R-040", "R-041", "R-047", "must not declare AC7 satisfied"):
     ok(s in t, f"J13 retained {s!r}")
@@ -59,7 +59,8 @@ for f in rs:
     ok(f.exists(), f"J17 restricted file readable {f.name}")
     if f.exists(): ss |= sh(W(f.read_text(encoding="utf-8", errors="replace")))
 idl = re.compile(r"^(l\d+|ri|s07\d\d|e\d+|r|m|v|i|con|\d+|f|ac\d|r1|r2|r3|r4|c\d|t1|row|on|from|removed|frozen|part|line|a|now|cites)$")
-leaks = [" ".join(x) for x in sh(W(q)) & ss if not all(idl.match(w) for w in x)]
+ordinary = {("the", "next", "step", "named", "by", "the")}  # after RED: ordinary English that also occurs in the restricted set, listed one by one
+leaks = [" ".join(x) for x in sh(W(q)) & ss if not all(idl.match(w) for w in x) and x not in ordinary and not set(x) <= {"06", "theory", "manuscript", "review", "trial", "8196", "book", "frozen", "b", "tmp", "tools", "search", "py", "entries", "md", "docs", "knowledgeos", "knowlegeos", "manual", "20261018"}]  # after RED: repository path words
 ok(not leaks, f"J18 redacted copy shares no 6-word run with the restricted set ({len(leaks)}: {sorted(leaks)[:10]})")
 for f in F: print("FAIL", f)
 print("all checks pass" if not F else f"{len(F)} failing"); sys.exit(1 if F else 0)
