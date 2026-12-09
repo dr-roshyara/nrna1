@@ -69,3 +69,17 @@ Widening that mandate would be methodology work outside this exception. Options:
 - The investigator reports evidence and findings only. **The Principal decides** whether any finding needs correction, redesign, an architecture decision or no action.
 - The Phase 0 report returns to the Principal before any later phase is considered.
 - Session A and MEM-12 are unaffected.
+
+## 7. Amendment (2026-12-09, before start): the "EKS builds PKS" lineage added to the seed list
+
+Prompted by a Principal Reviewer proposal (relayed the same day) that EKS's role is to enable AI agents to discover, construct, assess and evolve PKS. The EKS session found that this role is **already recorded and piloted**, so Phase 0 must register that lineage rather than treat the role as new. Added to the §3 seed list, each to be verified:
+
+- **R-102** (accepted 2026-11-30): "EKS … supports the development, maintenance, assessment and governed improvement of Product Knowledge Systems (PKS)"; product-development evidence "may propose improvements … subject to the applicable governance and approval process".
+- **DEC-1 FR-11 / SR-2**: "Create and grow a product's knowledge as the product is developed (empty at start…)". Source: `docs/eks/architecture/brainstorming/20261127-1800-eks-pks-knowledgeos-requirements-and-ddd-validation.md:102`; its status as a working requirement is to be verified.
+- **EKS-99 Q1**, who supplies and maintains PKS knowledge and how EKS supports it. Its decision documents are under `docs/eks/architecture/brainstorming/20261201-0645-eks-99-q1-…`. An index and file status conflict is already noted in `.claude/CONTEXT.md` (index "RETURN FOR REVISION", file "GROUP A DECIDED"); report it as a conflict.
+- **The CAP-03 Organisation curation pilot** (EKS-118; `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md`; R-103), with its recorded outcomes cited, not re-assessed:
+  - the Membership package needed curation revisions 3.1–3.6;
+  - the EKS-127 reverse coverage test found 0 of 12;
+  - the package lags the decisions the code cites (D-499).
+
+The proposal's new formulation of EKS and its "construction" and "improvement" capability split are **not** adopted as requirements. They are recorded here only as the proposal's content, which Phase 0 may list as **proposed** if it finds no governing record.
