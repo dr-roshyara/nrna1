@@ -31,7 +31,7 @@ bfdc56effa4b857e3f27435b2987f03efea5bf71a80bacb8a57357fba018fe86  ./green/pg-end
 0c3ca7d5d5f24e0b7687e402c357ae1c0274866affc0b41a3d5a19e4d4b208a9  ./green/pg-first-run-setup-errors/run.txt
 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  ./green/pg-first-run-setup-errors/suite.exit
 b1e4acb108b8f491222bc0342f3a0ea84b3236795e5a6a50ef57cbc5394f4227  ./green/pg-first-run-setup-errors/suite.txt
-a2a8cae011f9e5ac824bc351efd8eb414c2a2542b1dc42e819b4ba6144d8676a  ./README.md
+3ea28fa6380a0ebdfbc0fb8bacc4153d64c667cc85666f22fd956e5da1b362c4  ./README.md
 1bc52d7b6be464ebde9eac40aae7bc591d63eae27a91eca991629a69f23fa73a  ./red/unit-query.txt
 e72a257a4312764d735cd21555b5762c8e0190ba69c7385305e75a185528be3b  ./regression/arch-failing.txt
 d90453bdd4b7ac0a493113eab03d2070b0fe256b151c2d2ef364d2df24b056c9  ./regression/arch.txt
@@ -41,6 +41,11 @@ e18cb47c86595556911270b0005e6659e7a21683bba2c2d2e29f1c23f655c632  ./regression/c
 8ffaa7df025e28999880584e17ec313ff1481e1a3612c91dd9d1389d26ca2a21  ./regression/committed-org-pg/run.txt
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./regression/committed-org-pg/suite.exit
 a7d5c331b10891589e91e06b124250d55a59434af9ea1d7f352b97d160113573  ./regression/committed-org-pg/suite.txt
+4760aa448cbb059c27f55f1806e6ec5b91d6981d83b04586a2c7fae658d844ec  ./regression/fixup-arch.txt
+7a2b6344d87f35f3d6fff06f6eba03f51ab332279fcbfc1606fb0e60c305daff  ./regression/fixup-org-pg/run.txt
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./regression/fixup-org-pg/suite.exit
+1cb5455b45f132a8757fc3aab3013a45235511f9be995f11bfec7dbbd3910035  ./regression/fixup-org-pg/suite.txt
+6792e2900d5b77addd9ddab6c15b2cbb604e8400a25e738a7e261ed6f3d52327  ./regression/fixup-unit-org.txt
 1063e62a4465c26006989e1099e0d74a0f5210a981e51a7eacae3eca20b6412a  ./regression/fullpg-failing.txt
 c852c3c71e4a37cbb4bbd9f9794bfeac12da9ef21d3f80b290166a271734feff  ./regression/unit-mem.txt
 cdbd046ab97c9a328fda6549543fe05f90294c601a33b77019b0452de9775fa1  ./regression/unit-org.txt
