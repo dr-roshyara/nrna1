@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Authority** | the Principal, 2026-12-09, in the EKS session: "commission Phase 0 only, as you recommend"; by selecting options: "Phase 0 only (Recommended)" (freeze exception), "EKS-129, G-3 record (Recommended)", "Record as input (Recommended)". Decision: G-3 decision record §14. The Principal Reviewer's assessment of the narrowed approach (relayed the same day) concurs. |
-| **Status** | **COMMISSIONED, not started.** The investigator is to be designated by the Principal. |
+| **Status** | **ON HOLD** (the Principal, 2026-12-09, EKS-130 Q-3; G-3 §15) while EKS-130 runs. Commissioned, not started. |
 | **Methodology freeze** | **Exception for this Phase 0 only.** The Principal treats EKS-127 and EKS-128 as a genuine deficiency (an operational and evidence concern, not a proven architecture defect) sufficient to justify this records-only baseline. The freeze otherwise stands; any later phase needs a new ruling. |
 | **Source proposal** | `docs/eks/evaluation/20261209-1345-eks-129-acbfa-principal-reviewer-proposal.md` (proposal, not a record; the EKS session's review corrections apply). |
 | **Placement** | `docs/eks/evaluation/` under the narrow G-3 Q-7 interim ruling; does not resolve ADR:OQ-2. |

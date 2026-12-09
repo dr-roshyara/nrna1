@@ -1,6 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-09, EKS session, EKS-129): **ACBFA-01 Phase 0 (baseline register) commissioned under a narrow freeze exception** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-09, EKS session, EKS-130): **plan "developer guide after each story" APPROVED; R-105 (`pks/developer_guide/`); Phase 0 on hold** (CURRENT for this lane)
+
+- Plan `docs/plans/20261209-1405-eks-130-story-developer-guide-capability-plan.md`; G-3 decision record §15; ruling R-105. Narrow freeze/G-3 exception for S1–S3 only.
+- **Next (Principal):** GO for S1 (PKS conventions). Then S2 (engine, test-first), S3 (blind pilot on S-5 Steps 6–8 against guide 13). Session A unaffected. Not pushed.
+
+## 📍 UPDATE (2026-12-09, EKS session, EKS-129): **ACBFA-01 Phase 0 (baseline register) commissioned under a narrow freeze exception** *(ON HOLD, superseded above)*
 
 - G-3 decision record §14. Commission `docs/eks/evaluation/20261209-1404-eks-129-acbfa-phase0-commission.md`; source proposal recorded as input. EKS-128 finding 1 amended (test against R-101/R-102, not the slogan).
 - **Next (Principal):** designate the Phase 0 investigator; assess the EKS-128 report. No later ACBFA phase authorised. Session A unaffected. Not pushed.

@@ -169,3 +169,13 @@ Given in the EKS session by the Principal: "commission Phase 0 only, as you reco
 4. **D4: EKS-128 correction.** The EKS-128 review position finding 1 is amended: its categorical "role statement and implementation disagree" is withdrawn in favour of a test against R-101 and R-102.
 5. **Unchanged:** G-3 paused; T4 a hypothesis (reused as the EKS fitness test if later authorised); EKS-128 report awaits the Principal's assessment; Session A and MEM-12 unaffected; placement as §12 item 6 (ADR:OQ-2 PENDING).
 6. **Addendum (same day): Phase 0 seed list amended before start** (commission §7). A Principal Reviewer proposal restated EKS's role as enabling AI to construct and evolve PKS. The EKS session found this already accepted as R-102 and piloted (DEC-1 FR-11/SR-2, EKS-99 Q1, CAP-03 / EKS-118, outcomes in EKS-127). It added that lineage to the register rather than adopting a new formulation. No new requirement, no redesign, freeze exception unchanged.
+
+## 15. EKS-130: plan "developer guide after each story" approved; narrow exception; Phase 0 on hold (2026-12-09)
+Given in the EKS session by the Principal: "approve the plan, yes to all four recommendations". Plan: `docs/plans/20261209-1405-eks-130-story-developer-guide-capability-plan.md`.
+
+1. **D1: EP-01 approval** of the EKS-130 plan. Each slice (S1 PKS conventions, S2 engine, S3 pilot) still needs its own GO; none given yet.
+2. **D2 (Q-1): narrow exception** to the methodology freeze and to the G-3 pause, for EKS-130 S1–S3 only. G-3 otherwise stays paused.
+3. **D3 (Q-2): ARB ruling R-105** extends R-101 by `pks/developer_guide/` (`conventions.yaml`, `README.md`). Guides stay in `developer_guide/`.
+4. **D4 (Q-3): EKS-129 Phase 0 ON HOLD** while EKS-130 runs.
+5. **D5 (Q-4): pilot story** S-5 Steps 6–8, guide 13 as the baseline; measures fixed in plan §7 before S3.
+6. **Unchanged:** the Definition-of-Done rule, the Stop hook and Session A's way of working; EKS-128 report awaits the Principal's assessment; MEM-12 needs its own GO; placement as §12 item 6.
