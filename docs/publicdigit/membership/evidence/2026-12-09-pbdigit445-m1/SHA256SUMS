@@ -51,8 +51,7 @@ e1f60c42750a0dd9be2215fa841ba49e69bc377e70a2665f9e4cbdb223803aca  ./faults/f5-m1
 0e9535858134fae6270fc0eb5b19f89130f8fafef932206569e7fcd4bdc4ff60  ./green/routing-m1t8-t4-t5/run.txt
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./green/routing-m1t8-t4-t5/suite.exit
 93e88e83e3345631316cf698db662a0ff241d5146348cd3ba0987902330cf3b8  ./green/routing-m1t8-t4-t5/suite.txt
-8c2cc9d0c1460bd89b47926898278251164f5f2f3f3bb138849fdf1642d3906d  ./isolation/main-status-after.txt
-8c2cc9d0c1460bd89b47926898278251164f5f2f3f3bb138849fdf1642d3906d  ./isolation/main-status-before.txt
+fef924a8d2f02f6b34670da4111e1250fc8f867fc27f62e538a4208a579752f3  ./isolation/main-status-summary.md
 e72a257a4312764d735cd21555b5762c8e0190ba69c7385305e75a185528be3b  ./post/architecture-failing.txt
 7b3e4137db76248027fffe65100595b9146537fa4db02e9a4a772952cd524980  ./post/architecture.txt
 1063e62a4465c26006989e1099e0d74a0f5210a981e51a7eacae3eca20b6412a  ./post/fullpg-failing.txt
@@ -61,4 +60,4 @@ e9bb2ee8ff5ffd3cdb83018de35c15331d930f2bf59d2ed1caf29233c6b95c0d  ./post/fullpg/
 8aac909df221142f311e6b199b37154b4ea984469ea6f38a75bf8b4abf0b9b1b  ./post/fullpg/suite.txt
 5c6c7a7e0cfaeb2b1b3c205409c584875c11a2c2b8e22ea97c88d36e2f291cc7  ./post/unit-membership-failing.txt
 a6efd5bbc474969999895bdfcb4ebc57f559c10d2f81545cec1ca70748873be0  ./post/unit-membership.txt
-e855b38e4ac3bef47964b91ac5fb372458b6db32a4497aa94b192cb726f5eae2  ./README.md
+fc4f0713d2bd8416b08e0f72172f9d7fa52d9a1babb267233c1498c9c443a05a  ./README.md

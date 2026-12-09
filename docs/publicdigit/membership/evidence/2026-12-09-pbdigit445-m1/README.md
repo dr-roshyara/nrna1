@@ -6,12 +6,12 @@
 - **Synthetic data only.** No `.env` was read. PostgreSQL only through `scripts/testing/membership-pg.sh` (image `postgres:15@sha256:7da5d534…a822`; throwaway podman cluster on 127.0.0.1; bootstrap identity gate `membership_pg_isolated`).
 
 ## Redaction
-Absolute local paths in the run outputs were replaced by `<m1-worktree>`, `<fault-worktree:fN-…>` and `<scratch>` (the B0 evidence carries none). The harness's own `SHA256SUMS` in each run folder (`baseline/fullpg`, `post/fullpg`, `green/…`, `faults/*/red`, `faults/*/green-after`) were computed **before** that redaction, so a re-check of those files fails where a path was replaced. `SHA256SUMS` at the root of this folder covers every file as committed.
+Absolute local paths in the run outputs were replaced by `<m1-worktree>`, `<fault-worktree:fN-…>` and `<scratch>` (the B0 evidence carries none). The harness's own `SHA256SUMS` in each run folder (`baseline/fullpg`, `post/fullpg`, `green/…`, `faults/*/red`, `faults/*/green-after`) were computed **before** that redaction, so a re-check of those files fails where a path was replaced. `SHA256SUMS` at the root of this folder covers every committed file **except itself and the inner harness `SHA256SUMS` files** (corrected in M-1b, review M1R-8; the first version said "every file").
 
 ## 1. Isolation (`isolation/`)
 | Check | Result |
 |---|---|
-| Main tree `git status --porcelain` before (83 entries, all other sessions') vs after | **byte-identical** (`cmp`); `main-status-before.txt` = `main-status-after.txt` |
+| Main tree `git status --porcelain` before (83 entries, all other sessions') vs after | **byte-identical** (`cmp`); same SHA-256 and count, `isolation/main-status-summary.md`. The full listings were committed in `5871233a4` and removed in M-1b because they name other sessions' files (review M1R-10); they remain in that commit's history, which is local and unpushed |
 | Main tree HEAD before / after | `d1726a8da` / `d1726a8da` |
 | Branch and worktree | `membership/pbdigit445-m1-tests` at `d1726a8da` when created; worktree `../nrna1-pbdigit445-m1` |
 
@@ -41,13 +41,19 @@ Each fault ran in its **own** temporary detached worktree: `d1726a8da` plus the 
 | **f2 B0 T-4** | `RoutedMemberRepository::findByHolder` opens A's database when not routed to A (guarded for A; MEM-12 M23R-1) | 1 test, **1 failure, 0 errors**, at **`:653`**, message "`1c8f…` (B) states its own member", `0` vs `1`; the A iteration passed (9 assertions) | yes |
 | **f3 M1-T6** | the organisation check in `CoverageKnownAt::answer` removed | 1 test, **1 failure, 0 errors**, at **`:660`**, `SourceNotLedger` instead of `CrossOrganisation`, in the A iteration after `:651`–`:656` passed (7 assertions) | yes |
 | **f4 B0 T-5** | `RegistryRoutedLedgerSource::isLedger` catches the registry error and returns `false` | 1 test, **1 failure, 0 errors**, at **`:692`** "answered while the registry could not be read" | yes |
-| **f5 M1-T8** | `findByHolder` also runs `UPDATE org_membership_facts SET recorded_at = recorded_at + 1 µs` (non-idempotent) | 1 test, **1 failure, 0 errors**, at **`:786`**, "`0b9e…` (A): org_membership_facts unchanged (count and digest)"; count 1 = 1, digest differs; 33 assertions passed before it | yes |
+| **f5 M1-T8** | `findByHolder` also runs `UPDATE org_membership_facts SET recorded_at = recorded_at + 1 µs` (non-idempotent) | 1 test, **1 failure, 0 errors**, at **`:786`**, "`0b9e…` (A): org_membership_facts unchanged (count and digest)"; count 1 = 1, digest differs; 33 assertions counted, including the failing one (M1R-7) | yes |
 
 **After each restore:** SHA-256 equal to before; `git status -- app` empty; GREEN (f1 7 tests; f2, f3 1 test / 12 assertions; f4 1 / 4; f5 1 / 76).
 
 **M1-T6 is independent of B0 T-4:** different files, separate worktrees; under f3 the routing assertions `:651`–`:656` pass and only `:660` fails; under f2 the B iteration fails at `:653` before `:660` is reached.
 
 **Deviation (disclosed):** the GREEN run "before" each fault was taken once, in the M-1 worktree (`green/`), whose code and tests are byte-identical to the fault worktrees, rather than separately in each fault worktree before the edit. Each fault has its own GREEN after restore.
+
+## 3a. Review and fix-up M-1b
+- **Independent review:** ACCEPT WITH CONDITIONS, `docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-m1-independent-review.md` (M1R-1 MEDIUM; M1R-2 … M1R-10 LOW).
+- **The Principal (D-537):** docs fix-up M-1b, then close. M-1b changes no test, so every result above stays valid.
+- **M1R-1:** the comment inside `faults/f5-m1t8/fault.diff.txt` ("non-idempotent, so the setup's own call cannot hide it") is **wrong**: the setup's `findByHolder` runs before any fact row exists. Non-idempotence is a robustness choice only. The diff is kept unchanged as evidence; guide 48 is corrected. No idempotent fault was run.
+- **M1R-3 … M1R-6:** named limits of M1-T8 (guide 48, "Known limits"), for K-4a.2 or a later test slice.
 
 ## 4. Other problems
 - `/tmp` is a 16 GB tmpfs without reflink; the fourth fault worktree did not fit. f4 and f5 ran in worktrees under the parent directory (`../nrna1-m1-f4-b0t5`, `../nrna1-m1-f5-m1t8`) instead. A command to remove the `/tmp` worktrees was denied; they are left for the Principal (they hold no change: every fault file was restored).

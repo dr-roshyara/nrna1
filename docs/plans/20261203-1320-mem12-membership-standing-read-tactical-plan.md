@@ -396,10 +396,10 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Rev 2.4 (this): M23R-1, M23R-2, option A (§24)
 - [x] The Principal: G-M1T6 (A), MP:35 and approval (D-491)
 - [ ] The Principal: §14 and approval
-- [x] M-1: S-5 completed (D-531, D-532); story PBDIGIT-445 (D-536); **the Principal's GO (2026-12-09)**; implemented test-first on branch `membership/pbdigit445-m1-tests`: M1-T4, M1-T8, and the planted faults against B0 T-4 (`:653`), M1-T6 (`:660`), B0 T-5 (`:692`) and M1-T8 (`:786`), each RED at its named assertion and restored with equal SHA-256; evidence `docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`; guide 48. **Awaiting the independent review and the Principal's acceptance**
+- [x] M-1: S-5 completed (D-531, D-532); story PBDIGIT-445 (D-536); **the Principal's GO (2026-12-09)**; implemented test-first on branch `membership/pbdigit445-m1-tests`: M1-T4, M1-T8, and the planted faults against B0 T-4 (`:653`), M1-T6 (`:660`), B0 T-5 (`:692`) and M1-T8 (`:786`), each RED at its named assertion and restored with equal SHA-256; evidence `docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`; guide 48. Review ACCEPT WITH CONDITIONS; docs fix-up M-1b; **M-1 ACCEPTED for development and test with named limits (D-537); not merged**
 
 ## 19. Next actions
-1. **No further review of Rev 2.4** (D-491). M-1 starts only after S-5 Steps 5–9 are completed and accepted, under a new story and its own go; its RED run verifies the planted-fault mechanics (S-6); the report is saved, not committed.
+1. **No further review of Rev 2.4** (D-491). M-1 starts only after S-5 Steps 5–9 are completed and accepted, under a new story and its own go; its RED run verifies the planted-fault mechanics (S-6); the report is saved, not committed. **Superseded by events (2026-12-09, review M1R-9):** M-1 ran under PBDIGIT-445 and the Principal's GO; its RED/GREEN outputs were committed as evidence (`docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`), as the agreed M-1 manifest required. **M-1 accepted for development and test with named limits (D-537).**
 2. **The Principal:** decides §14 and approves, or returns the plan.
 
 ## 20. Traceability
