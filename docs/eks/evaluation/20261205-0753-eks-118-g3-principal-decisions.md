@@ -90,3 +90,42 @@ Given in the EKS session: the Principal Reviewer's review of the EKS value decis
 3. **Finding:** EKS has **not demonstrated material contribution** to PublicDigit development (decision pack `docs/eks/evaluation/20261209-0651-eks-118-eks-value-decision-pack.md`); the immediate bottleneck is PKS package coverage of the task's own decisions.
 4. **Pilot: design approved in principle, not authorised.** Provisional candidate: **S-5 Step 9 (Organisation)**, subject to verification of Session A's state and a separate PublicDigit GO. If it is no longer the next eligible task: stop and return to the Principal; no substitution. The pilot never delays or alters Session A's authorised sequence.
 5. **PKS curation not authorised.** The draft commission in the recorded review applies only after the Principal explicitly selects the pilot task and authorises curation, with its sources and write boundary.
+
+## 12. EKS-127: the reverse knowledge-coverage test accepted as corrected; EKS-85 briefing suspended for Session A (2026-12-09)
+Given in the EKS session by the Principal: "Confirm EKS-124; accept and record; drop EKS briefing for Session A". After the curator reported that EKS-124 was already allocated (an uncommitted backlog item of another session, 2026-12-08) and that placement returns PENDING (ADR:OQ-2): "Use EKS-127; treat as G-3 record (Q-7 interim location); decision = G-3 record §12; apply." The Principal Reviewer's texts are at `docs/eks/evaluation/20261209-0754-eks-127-principal-reviewer-texts.md`.
+
+**Sources, unchanged:** curator forensic report `docs/eks/evaluation/20261209-0754-eks-127-agent-path-forensic-report.md`; curator reverse test `docs/eks/evaluation/20261209-0754-eks-127-reverse-coverage-test-report.md` (superseded in part); independent review `docs/eks/evaluation/20261209-0754-eks-127-independent-review.md` (fresh Claude subagent launched by the curator: same model family, not institutional; Step 9 not covered).
+
+1. **D1:** the investigation's ID is **EKS-127**.
+2. **D2: findings accepted as corrected by the independent review.**
+   - **0 of 12 reproduced:** none of the 12 decisions cited by the S-5 Steps 6–8 plan (`4c57542c0`) is in the Organisation package at the briefing commit `b4e6c73de` (briefing `ff4529f0…`).
+   - **Causes overlap and are not summed:** the code-citation selection rule excluded 6/12; 7/12 postdate the package pin `ad643b0d2`; branch topology contributed 6/12.
+   - **The decision register held all 12.** The package format is not the limit.
+   - **Plan text versus records:** the task's governing records held the decision-level knowledge, but plan Rev 1 misapplied or omitted some of it. It took two review rounds: 5 MAJOR findings (`baed6b702`, P678-1…5) and 1 more (`0bfcd0784`, C678-1).
+   - **Delivered but not applied:** D-103, D-418 and D-374 were in the briefing and on point, but the plan did not apply them. Their counterfactual effect is unknown.
+   - **Relevance:**
+     - B∩A = 10 critical + 1 by reference;
+     - B-only relevant = 7 (3 on point, 4 supporting);
+     - unrelated = 13;
+     - D-288 marginal;
+     - gaps G-3 and G-4 relevant.
+   - **Migration exclusion:** it comes from D-491 and D-454 → D-288, not D-512.
+   - **Missing from both sources:** only code and harness facts, and PBDIGIT-444. No missing decision knowledge was found. These are distinct from decision knowledge.
+   - **H5 narrowed:** the briefing's content was not observed to be used, and no outcome is traceable to it. This is not a general "no value" finding.
+   - **The demonstrated protection was independent plan review, not EKS.**
+3. **D3: the EKS-85 briefing (step 1) is suspended for PublicDigit Session A only** (`.claude/CLAUDE.md`, EKS-85 item 5).
+   - **What Session A records instead:** `Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)`.
+   - **Unchanged and mandatory:** independent review of every plan before implementation; every GO; test-first; slice reviews; acceptance; scope, production and deployment limits; Session A's sequence.
+   - **Scope:** other sessions, contexts and future pilots are unaffected.
+4. **D4: dispositions.**
+   - **T1, T2:** not pursued.
+   - **T3:** accepted for disciplined Session A work, conditional on independent plan review.
+   - **T4:** research hypothesis only, with no design or implementation authority. It may be reconsidered only after a blind retrospective replay of at least 3 completed tasks, preferably in more than one context. The replay must show at least one catch that independent review missed or caught later, with false positives measured and duplication of review excluded.
+   - **Not authorised:** `eks:ack`.
+   - **G-3:** stays paused.
+   - **EKS itself:** not abandoned. Its tool, packages and architecture stay.
+5. **Open, not resolved by this acceptance:**
+   - Step 9 coverage;
+   - briefing `--path` targets that do not exist at the pinned tree;
+   - Organisation package drift (code cites D-499, which the package lacks);
+   - the "D-474 clarification 3" citation does not resolve.

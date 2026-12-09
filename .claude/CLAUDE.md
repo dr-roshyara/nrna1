@@ -17,6 +17,7 @@ If you cannot yet name the paths, narrow the scope until you can. Never invent p
 2. Record `Engineering briefing: <briefing_id> (<outcome>; scope: <arguments used>)` and state how its decisions, gaps and conflicts shape the plan. An item's authority is what its source states; *critical* is not authority. Read the source of every critical item you rely on. Copy the briefing's **EKS contribution record** (or the refusal's) into the plan and into the handover report to the human, unedited; report any EKS hook reminder you received (EKS-117; Principal exception to the methodology freeze, 2026-11-30).
 3. Exit 1 is a refusal: record its id, report the reason, and **do not invent architectural answers** for that scope; ask, or consult the governing record. Exit 2/3 is an error, not a briefing: record a skip with the error.
 4. Otherwise (no briefing obtained, or not a product change): `Engineering briefing: skipped — <reason>`.
+5. **PublicDigit Session A only** (charter: `.claude/CONTEXT-publicdigit.md`): step 1 is **suspended** (Principal, 2026-12-09; EKS-127; G-3 decision record §12). Record `Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)`. **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice-review, acceptance, scope and production gate. Other sessions are unaffected.
 
 A recorded briefing shows that it was prepared, not that it was read or applied. How-to: `developer_guide/eks_briefing/04_agent_integration.md`.
 
