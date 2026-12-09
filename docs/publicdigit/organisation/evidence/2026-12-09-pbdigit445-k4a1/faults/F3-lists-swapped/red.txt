@@ -1,0 +1,28 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F...........                                                     13 / 13 (100%)
+
+Time: 00:00.059, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_a_complete_answer_maps_every_item_raw_and_in_the_order_asked
+coverage raw, exactly as C2 states it
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => Array &1 [
+         0 => '2024-10-04',
+-        1 => null,
++        1 => '2025-10-04',
+     ],
+ ]
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:143
+
+FAILURES!
+Tests: 13, Assertions: 28, Failures: 1.

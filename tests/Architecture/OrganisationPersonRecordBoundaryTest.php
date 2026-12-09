@@ -98,7 +98,9 @@ final class OrganisationPersonRecordBoundaryTest extends TestCase
         $methods = array_map(static fn (\ReflectionMethod $m): string => $m->getName(), (new \ReflectionClass(PersonRecordRepository::class))->getMethods());
         sort($methods);
 
-        $this->assertSame(['find', 'findByImportOrigin', 'findByMemberNumber', 'findByRecordingKey', 'findByReference', 'save'], $methods);
+        // PBDIGIT-445 K-4a.1 (D-536 Q-B): `referencesCarried` lists the R a record carries; it finds no one by name or
+        // contact, so it is not a matching mechanism under D-75 / D-392 (10). The regex below still applies to it.
+        $this->assertSame(['find', 'findByImportOrigin', 'findByMemberNumber', 'findByRecordingKey', 'findByReference', 'referencesCarried', 'save'], $methods);
         foreach ($methods as $method) {
             $this->assertDoesNotMatchRegularExpression('/name|contact|email/i', $method);
         }

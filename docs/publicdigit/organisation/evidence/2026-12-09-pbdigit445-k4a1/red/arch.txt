@@ -1,0 +1,38 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FF.....F.                                                           9 / 9 (100%)
+
+Time: 00:00.049, Memory: 14.00 MB
+
+There were 3 failures:
+
+1) Tests\Architecture\OrganisationAudienceAdapterTest::test_the_allowlisted_adapter_exists_so_the_ban_is_never_vacuous
+Failed asserting that file "<k4a1-worktree>/app/Contexts/Organisation/Infrastructure/Audience/MembershipCoverageAdapter.php" exists.
+
+<k4a1-worktree>/tests/Architecture/OrganisationAudienceAdapterTest.php:28
+
+2) Tests\Architecture\OrganisationAudienceAdapterTest::test_the_coverage_adapter_names_no_membership_table
+the adapter was read
+Failed asserting that two strings are not identical.
+
+<k4a1-worktree>/tests/Architecture/OrganisationAudienceAdapterTest.php:35
+
+3) Tests\Architecture\OrganisationPersonRecordBoundaryTest::test_no_port_finds_a_person_by_name_or_contact_d75_d392
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     2 => 'findByMemberNumber',
+     3 => 'findByRecordingKey',
+     4 => 'findByReference',
+-    5 => 'referencesCarried',
+-    6 => 'save',
++    5 => 'save',
+ ]
+
+<k4a1-worktree>/tests/Architecture/OrganisationPersonRecordBoundaryTest.php:103
+
+FAILURES!
+Tests: 9, Assertions: 197, Failures: 3, Warnings: 1.

@@ -1701,6 +1701,11 @@ final class ExecThrowingPeople implements \App\Contexts\Organisation\Application
         return $this->inner->findByReference($organisation, $ref);
     }
 
+    public function referencesCarried(TenantId $organisation): array
+    {
+        return $this->inner->referencesCarried($organisation);
+    }
+
     public function save(\App\Contexts\Organisation\Domain\People\PersonRecord $record, ?int $expectedVersion): void
     {
         $this->inner->save($record, $expectedVersion);

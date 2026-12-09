@@ -1,0 +1,85 @@
+# 14. K-4a: the organisation's members on a given day (interim root audience). Part 1: the read boundary to Membership (K-4a.1)
+
+**Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). **Awaiting the independent review and the Principal's decision; not merged.** Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
+
+## Purpose
+Newsletter R1 and the root Forum need one authoritative answer: **who are this organisation's members on a given day?** Organisation answers it (K-4, D-354's interim root form), but **standing belongs to Membership** (D-103). So Organisation must read Membership — and only through Membership's published C2 `CoverageKnownAt` (D-210).
+
+K-4a.1 builds that read boundary and nothing above it:
+1. **Organisation's own port** `MembershipCoveragePort`, answering in **Organisation's own types**;
+2. **one adapter** onto C2 — the only Organisation file that imports Membership types;
+3. **the keys**: `PersonRecordRepository::referencesCarried`, every person reference R Organisation's records carry;
+4. **the guards** that keep it that way.
+
+**No production caller exists yet.** The first caller is K-4a.2's `MembersOfScopeAsAt`.
+
+## Where it fits
+| Layer | Element | Role |
+|---|---|---|
+| Application (port) | `Organisation\Application\Audience\Ports\MembershipCoveragePort` | what Organisation needs: coverage per R at τ, ≤ `MAX_REFS` (1 000) per call |
+| Application (port types, D-539) | `MembershipCoverageReading`, `MembershipCoverageItem`, `CoverageSpan`, `MembershipCoverageRefusal` | Organisation-owned answer: complete or refused; raw `[from, to)` spans |
+| Application (port) | `People\Ports\PersonRecordRepository::referencesCarried` | the keys: every R, ascending |
+| Infrastructure | `Infrastructure\Audience\MembershipCoverageAdapter` | C2 → Organisation types; the only importer of Membership's 7 published types (Q-3) |
+| Infrastructure | `PostgresPersonRecordRepository`, `RoutedPersonRecordRepository` | `referencesCarried` on the routed organisation's own database |
+| Infrastructure | `OrganisationServiceProvider` | `MembershipCoveragePort` → `MembershipCoverageAdapter` (a binding only) |
+| Guards | `MembershipLedgerIsolationTest` (allowlist), `OrganisationAudienceAdapterTest` (new), `OrganisationPersonRecordBoundaryTest` (pinned methods), `baselines/published-language.json` | D-536 Q-A (b), Q-B, Q-3 |
+
+## Design decisions
+- **The port speaks Organisation, not Membership (D-539).** Membership's C2 types may be imported only by the allowlisted adapter file (`MembershipLedgerIsolationTest`), so the port returns its own types. Precedent: `Application/Calendar/Ports/` holds its own value types (`VersionedTimeZone`, `CalendarAct`). The plan's §8 originally listed no such types; D-539 added them.
+- **Raw intervals (plan §5, Q-8).** Coverage, in force and suspended are kept apart and passed exactly as C2 states them. Organisation neither merges nor interprets them; K-4 decides no right (K-7 is the consumer's).
+- **The Instant translation is the identity.** Both `Organisation\Domain\Calendar\Instant` and `Membership\Domain\Organisational\Instant` are epoch microseconds; the adapter imports Membership's as `MembershipInstant`.
+- **Refusals one to one.** `BoundaryNotClosed` (keeps `closedThrough`), `SourceNotLedger`, `CrossOrganisation` (also when no routed organisation is current). **A refusal is never "no members"**: `items()` on a refused reading throws.
+- **Propagation.** Everything C2 throws — routing, the ledger's closing step, the database, more than `MAX_REFS` keys — propagates unconverted. The adapter adds one fail-closed check: an answer whose items do not match the references asked, position by position, throws `\UnexpectedValueException` (never a partial audience).
+- **`referencesCarried` is a listing, not a lookup (D-536 Q-B; D-75, D-392 (10)).** It takes no name, contact or number; the pinned method list now includes it, and the name regex still applies.
+
+## How it works
+```php
+// Organisation\Infrastructure\Audience\MembershipCoverageAdapter
+$answer = $this->coverage->byPersonRefs(
+    $organisation,
+    array_map(static fn (IssuedPersonRef $ref): PersonRef => PersonRef::fromString($ref->value()), $refs),
+    MembershipInstant::of($tau->epochMicros()),            // identity
+);
+return $answer->isComplete() ? self::complete($answer, $refs) : self::refused($answer);
+```
+```php
+// PostgresPersonRecordRepository::referencesCarried
+SELECT person_ref FROM org_person_records
+ WHERE organisation_id = ? AND person_ref IS NOT NULL ORDER BY person_ref COLLATE "C"
+```
+R is unique per organisation (`org_person_records_ref_unique`) and well-formed by the schema's CHECK (`org_person_records_person_ref_shape`); a value that still did not read would be `PersonStoreUnavailable` (fail closed, as the other reads).
+
+## What the answer means (pinned by the adapter test)
+A member admitted effective 2024-10-04 with a term to 2025-10-04, suspended 2025-01-12 … 2025-02-01:
+- **coverage** `[2024-10-04, open)` — the term's end does **not** end coverage: afterwards the member is *lapsed*, which lies inside coverage (M-TDD-01 :205);
+- **in force** `[2024-10-04, 2025-10-04)`;
+- **suspended** `[2025-01-12, 2025-02-01)`.
+K-4a.2 will count a person as a member of the scope when **coverage** contains the organisation-local date of τ (Q-C), so lapsed and suspended members are included and ended members are not.
+
+## How to use / extend
+- **K-4a.2** calls `referencesCarried`, pages the refs in chunks of ≤ `MembershipCoveragePort::MAX_REFS` at **one** τ, and maps refusals into `MembersOfScopeRefusal`.
+- **Never** import a Membership type anywhere else in Organisation: `MembershipLedgerIsolationTest` fails. **Never** name an `org_membership*` table in the adapter: `OrganisationAudienceAdapterTest` fails.
+- **PBDIGIT-398** will replace the whole-file allowlist with a per-file, per-symbol allowance.
+
+## Testing
+```bash
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php \
+  tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php          # 13 tests, the REAL C2 over Membership's doubles
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php \
+  tests/Architecture/OrganisationAudienceAdapterTest.php tests/Architecture/OrganisationPersonRecordBoundaryTest.php \
+  tests/Architecture/MembershipLedgerIsolationTest.php tests/Architecture/ArchitectureRatchetTest.php
+# PostgreSQL: only through the isolated harness (Organisation's directory is named explicitly)
+MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
+  bash scripts/testing/membership-pg.sh --filter test_k4a1 tests/Feature/Contexts/Organisation/People/PostgresPeopleWiringTest.php
+```
+- **The adapter test runs the real C2**, so "raw, exactly as C2 states it" is compared against C2's own answer, plus pinned values.
+- **Planted faults** (scratch copies, never committed): a swapped refusal, a dropped `closedThrough`, swapped coverage and in-force lists, and τ off by one microsecond — each fails exactly one named test (evidence).
+- **The guards are not vacuous:** before the allowlist and the listing, `MembershipLedgerIsolationTest` and the A-3 ratchet both failed on the new adapter, and A-3 named exactly the seven Q-3 types.
+
+## Pitfalls
+- **Coverage ≠ in force.** Do not filter the audience by in-force intervals: that would drop lapsed members, against M-TDD-01 :205.
+- **One τ per audience.** Paging with different τ values gives an inconsistent audience; K-4a.2 must reuse one τ.
+- **`CrossOrganisation` also means "not inside a routed operation".** A caller outside routing gets a refusal, not an empty list.
+- **Known limits carried from M-1** (M1R-3 … M1R-6) are Membership-side test gaps; K-4a.1 does not resolve them.
+
+**Traceability:** PBDIGIT-445 · plan Rev 2.2 §5, §6 (Q-1, Q-3, Q-A (b), Q-B), §7 K-4a.1, §8 (amended by D-539) · D-536, D-539, D-210, D-103, D-75, D-392 (10), D-354 · M-TDD-01 rev 4 :49, :147, :205 · MEM-12 :198.

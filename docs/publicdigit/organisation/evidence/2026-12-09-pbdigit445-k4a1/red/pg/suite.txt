@@ -1,0 +1,49 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <k4a1-worktree>/phpunit.membership-pg.xml
+
+EEEE                                                                4 / 4 (100%)
+
+Time: 00:26.617, Memory: 24.00 MB
+
+There were 4 errors:
+
+1) Tests\Feature\Contexts\Organisation\People\PostgresPeopleWiringTest::test_k4a1_references_carried_lists_every_r_of_the_routed_organisation_ascending
+Error: Call to undefined method App\Contexts\Organisation\Infrastructure\People\RoutedPersonRecordRepository::referencesCarried()
+
+<k4a1-worktree>/tests/Feature/Contexts/Organisation/People/PostgresPeopleWiringTest.php:177
+
+2) Tests\Feature\Contexts\Organisation\People\PostgresPeopleWiringTest::test_k4a1_references_carried_of_an_organisation_without_records_is_empty
+Error: Call to undefined method App\Contexts\Organisation\Infrastructure\People\RoutedPersonRecordRepository::referencesCarried()
+
+<k4a1-worktree>/tests/Feature/Contexts/Organisation/People/PostgresPeopleWiringTest.php:189
+
+3) Tests\Feature\Contexts\Organisation\People\PostgresPeopleWiringTest::test_k4a1_references_carried_answers_only_for_the_routed_organisation
+Error: Call to undefined method App\Contexts\Organisation\Infrastructure\People\RoutedPersonRecordRepository::referencesCarried()
+
+<k4a1-worktree>/tests/Feature/Contexts/Organisation/People/PostgresPeopleWiringTest.php:198
+
+4) Tests\Feature\Contexts\Organisation\People\PostgresPeopleWiringTest::test_k4a1_the_membership_coverage_port_is_bound_to_its_single_adapter
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Contexts\Organisation\Application\Audience\Ports\MembershipCoveragePort] does not exist.
+
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<k4a1-worktree>/tests/Feature/Contexts/Organisation/People/PostgresPeopleWiringTest.php:207
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Application\Audience\Ports\MembershipCoveragePort" does not exist
+
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<k4a1-worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<k4a1-worktree>/tests/Feature/Contexts/Organisation/People/PostgresPeopleWiringTest.php:207
+
+ERRORS!
+Tests: 4, Assertions: 0, Errors: 4, Deprecations: 1.

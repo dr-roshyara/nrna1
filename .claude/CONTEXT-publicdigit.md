@@ -37,7 +37,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **GO for K-4a.1 (D-539); D-538 corrected**
+## 📍 UPDATE (2026-12-09, latest, Session A): **K-4a.1 implemented (test-first) on branch `organisation/pbdigit445-k4a1`; awaiting review; not merged**
+- The port `MembershipCoveragePort` and its four Organisation-owned types (D-539); the adapter onto C2 (the only importer of the 7 Q-3 types); `referencesCarried` in all 7 implementers; the binding; the guards (allowlist + table-name ban; pinned methods; published-language listing).
+- Tests: adapter 13 (the real C2), guards, PostgreSQL 4; four planted faults on the adapter each caught; regression with no new failures beyond the known pre-existing set. Guide 14 part 1.
+- **Next:** the independent review, then the Principal's decision; merging and K-4a.2 each need their own GO. Next free decision: D-540.
+
+## 📍 UPDATE (2026-12-09, Session A): **GO for K-4a.1 (D-539); D-538 corrected**
 - Post-merge read-only preflight done; D-538 corrected (the DEVELOPMENT-STATUS change was the Stop hook's AUTO-STATUS block; the test-presence.jsonl append disclosed, its preservation inferred only).
 - **D-539:** GO for K-4a.1 (R2), with four port-owned types added to the plan's §8 (`Application/Audience/Ports/`). Dedicated worktree; test-first; stop on any integrity failure. Next free decision: D-540.
 

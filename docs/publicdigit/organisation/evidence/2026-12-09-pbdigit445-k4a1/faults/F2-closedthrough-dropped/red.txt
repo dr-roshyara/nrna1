@@ -1,0 +1,18 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..F..........                                                     13 / 13 (100%)
+
+Time: 00:00.056, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_tau_is_translated_as_the_identity_at_the_boundary
+the boundary refusal carries closedThrough
+Failed asserting that null is identical to 5000.
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:160
+
+FAILURES!
+Tests: 13, Assertions: 34, Failures: 1.

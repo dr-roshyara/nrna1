@@ -86,6 +86,11 @@ final class PostgresImplementationReviewFollowUpTest extends PeoplePostgresTestC
                 return $this->inner->findByReference($o, $r);
             }
 
+            public function referencesCarried(TenantId $o): array
+            {
+                return $this->inner->referencesCarried($o);
+            }
+
             public function save(PersonRecord $record, ?int $expectedVersion): void
             {
                 if (!$this->fired) {

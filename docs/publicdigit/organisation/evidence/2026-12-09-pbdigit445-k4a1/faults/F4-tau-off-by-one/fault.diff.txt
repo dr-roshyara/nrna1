@@ -1,0 +1,4 @@
+46c46
+<             MembershipInstant::of($tau->epochMicros()),
+---
+>             MembershipInstant::of($tau->epochMicros() - 1),

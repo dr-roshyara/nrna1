@@ -51,6 +51,11 @@ final class RoutedPersonRecordRepository implements PersonRecordRepository
         return $this->on($organisation)->findByReference($organisation, $ref);
     }
 
+    public function referencesCarried(TenantId $organisation): array
+    {
+        return $this->on($organisation)->referencesCarried($organisation);
+    }
+
     public function save(PersonRecord $record, ?int $expectedVersion): void
     {
         $this->on($record->organisation())->save($record, $expectedVersion);

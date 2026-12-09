@@ -124,6 +124,11 @@ final class PostgresPeopleWiringTest extends PeoplePostgresTestCase
                 return $this->inner->findByReference($o, $r);
             }
 
+            public function referencesCarried(TenantId $o): array
+            {
+                return $this->inner->referencesCarried($o);
+            }
+
             public function save(PersonRecord $record, ?int $expectedVersion): void
             {
                 if (!$this->fired) {
@@ -159,5 +164,51 @@ final class PostgresPeopleWiringTest extends PeoplePostgresTestCase
 
         self::assertSame([ContactStatus::Contact, 'person@example.test'], [$a->status, $a->address]);
         self::assertSame(ContactStatus::UnknownPerson, $query->contactFor(self::org(self::A), str_repeat('0', 32))->status);
+    }
+
+    /**
+     * PBDIGIT-445 K-4a.1 (plan Rev 2.2 §5 step 3; D-536 Q-1 (a), Q-B): `referencesCarried` lists every R the routed
+     * organisation's person records carry, in ascending order, once each; a record without R is not listed. It is a
+     * listing, not a lookup: it takes no name, contact or number. (A malformed stored R cannot exist: the schema's
+     * `org_person_records_person_ref_shape` CHECK; a value that still did not read would be PersonStoreUnavailable.)
+     */
+    public function test_k4a1_references_carried_lists_every_r_of_the_routed_organisation_ascending(): void
+    {
+        $first = $this->record('key-1', '007', 'row-1')->personRef;
+        $second = $this->record('key-2', '008', 'row-2')->personRef;
+        $this->db(self::A)->insert("INSERT INTO org_person_records (organisation_id, entry, recording_key, version) VALUES (?, 'person:no-ref', 'key-no-ref', 1)", [self::A]);
+        $this->app->forgetScopedInstances();
+
+        $refs = array_map(static fn (IssuedPersonRef $r): string => $r->value(), $this->app->make(PersonRecordRepository::class)->referencesCarried(self::org(self::A)));
+
+        $expected = [$first, $second];
+        sort($expected);
+        self::assertSame($expected, $refs, 'every R, ascending, once each; the record without R is not listed');
+        self::assertSame(3, (int) $this->db(self::A)->selectOne('SELECT count(*) AS n FROM org_person_records')->n, 'three records, two carrying R');
+    }
+
+    public function test_k4a1_references_carried_of_an_organisation_without_records_is_empty(): void
+    {
+        $this->app->forgetScopedInstances();
+
+        self::assertSame([], $this->app->make(PersonRecordRepository::class)->referencesCarried(self::org(self::A)));
+    }
+
+    public function test_k4a1_references_carried_answers_only_for_the_routed_organisation(): void
+    {
+        $this->record('key-1', '007', 'row-1');
+        $this->route(self::B);
+        $this->app->forgetScopedInstances();
+
+        self::assertSame([], $this->app->make(PersonRecordRepository::class)->referencesCarried(self::org(self::B)), "B's own database holds no record");
+        $this->expectException(NotTheRoutedOrganisation::class);
+        $this->app->make(PersonRecordRepository::class)->referencesCarried(self::org(self::A));
+    }
+
+    /** PBDIGIT-445 K-4a.1: Organisation's coverage port is bound to its ONE adapter (a binding only; no production caller yet). */
+    public function test_k4a1_the_membership_coverage_port_is_bound_to_its_single_adapter(): void
+    {
+        self::assertInstanceOf(\App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter::class,
+            $this->app->make(\App\Contexts\Organisation\Application\Audience\Ports\MembershipCoveragePort::class));
     }
 }

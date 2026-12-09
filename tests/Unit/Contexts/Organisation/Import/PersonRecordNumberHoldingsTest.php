@@ -228,6 +228,11 @@ final class FakePersonRecords implements PersonRecordRepository
         throw new \LogicException('not used by the holdings');
     }
 
+    public function referencesCarried(TenantId $organisation): array
+    {
+        throw new \LogicException('not used by the holdings');
+    }
+
     public function save(PersonRecord $record, ?int $expectedVersion): void
     {
         throw new \LogicException('not used by the holdings');

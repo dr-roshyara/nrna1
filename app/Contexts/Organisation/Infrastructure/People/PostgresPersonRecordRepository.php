@@ -69,6 +69,24 @@ final class PostgresPersonRecordRepository implements PersonRecordRepository
         return $this->one($organisation, ' AND p.person_ref = ?', [$ref->value()])?->record;
     }
 
+    /** PBDIGIT-445 K-4a.1: every R carried, ascending (unique per organisation by `org_person_records_ref_unique`). */
+    public function referencesCarried(TenantId $organisation): array
+    {
+        try {
+            $rows = $this->db->select(
+                'SELECT person_ref FROM org_person_records WHERE organisation_id = ? AND person_ref IS NOT NULL ORDER BY person_ref COLLATE "C"',
+                [$organisation->value()],
+            );
+        } catch (QueryException|\PDOException $e) {
+            throw new PersonStoreUnavailable('The person store cannot be read.', 0, $e);
+        }
+        try {
+            return array_map(static fn (object $row): IssuedPersonRef => IssuedPersonRef::fromString($row->person_ref), $rows);
+        } catch (InvalidPersonValue $e) {
+            throw new PersonStoreUnavailable('A stored person reference does not read (fail closed; never repaired).', 0, $e);
+        }
+    }
+
     public function save(PersonRecord $record, ?int $expectedVersion): void
     {
         $org = $record->organisation()->value();

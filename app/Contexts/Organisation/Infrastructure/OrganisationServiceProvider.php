@@ -38,6 +38,8 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
 use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRowStore;
 use App\Contexts\Organisation\Application\Import\Ports\AttestedMembershipRecorder;
 use App\Contexts\Organisation\Infrastructure\Import\MembershipAttestedMembershipRecorder;
+use App\Contexts\Organisation\Application\Audience\Ports\MembershipCoveragePort;
+use App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -68,6 +70,9 @@ use Illuminate\Support\ServiceProvider;
  *   store. A binding only; no production caller (D-455).
  * - **S-5 Step 5, slice 5.2 (D-494):** the recorder → `MembershipAttestedMembershipRecorder`, over Membership's
  *   PUBLISHED S-4 (whose handler autowires from Membership's own bindings). A binding only; no production caller (D-455).
+ * - **PBDIGIT-445 K-4a.1 (D-536, D-539):** the membership-coverage port → `MembershipCoverageAdapter`, over Membership's
+ *   PUBLISHED C2 `CoverageKnownAt` (which autowires from Membership's own routed bindings). A binding only; its first
+ *   caller is K-4a.2's `MembersOfScopeAsAt`.
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -92,5 +97,7 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(AttestationReads::class, GovernanceAttestationReads::class);
         $this->app->bind(ImportRowStore::class, RoutedImportRowStore::class);
         $this->app->bind(AttestedMembershipRecorder::class, MembershipAttestedMembershipRecorder::class);
+
+        $this->app->bind(MembershipCoveragePort::class, MembershipCoverageAdapter::class);
     }
 }

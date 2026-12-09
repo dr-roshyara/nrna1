@@ -1,0 +1,96 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEEE                                                     13 / 13 (100%)
+
+Time: 00:00.156, Memory: 14.00 MB
+
+There were 13 errors:
+
+1) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_the_adapter_is_organisations_membership_coverage_port
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:126
+
+2) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_a_complete_answer_maps_every_item_raw_and_in_the_order_asked
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:131
+
+3) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_tau_is_translated_as_the_identity_at_the_boundary
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:153
+
+4) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_knowledge_before_the_facts_is_the_empty_item
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:163
+
+5) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_cross_organisation_maps_one_to_one
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:172
+
+6) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_no_working_organisation_is_cross_organisation
+Error: Class "App\Contexts\Organisation\Application\Audience\Ports\MembershipCoverageRefusal" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:182
+
+7) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_source_not_ledger_maps_one_to_one
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:189
+
+8) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_a_boundary_never_closed_is_refused_without_closed_through
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:199
+
+9) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_every_c2_refusal_has_exactly_one_organisation_refusal
+Error: Class "App\Contexts\Organisation\Application\Audience\Ports\MembershipCoverageRefusal" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:209
+
+10) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_a_refused_reading_never_reads_as_no_members
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:224
+
+11) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_no_references_is_a_complete_empty_reading
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:233
+
+12) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_more_than_the_maximum_is_c2s_caller_error_propagated
+Error: Class "App\Contexts\Organisation\Application\Audience\Ports\MembershipCoveragePort" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:241
+
+13) Tests\Unit\Contexts\Organisation\Audience\MembershipCoverageAdapterTest::test_k4a1_what_c2_throws_propagates_unconverted
+Error: Class "App\Contexts\Organisation\Infrastructure\Audience\MembershipCoverageAdapter" not found
+
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:103
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:109
+<k4a1-worktree>/tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php:254
+
+ERRORS!
+Tests: 13, Assertions: 1, Errors: 13.

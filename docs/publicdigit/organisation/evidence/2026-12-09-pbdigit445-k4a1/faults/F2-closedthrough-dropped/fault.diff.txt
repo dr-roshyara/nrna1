@@ -1,0 +1,4 @@
+85c85
+<             CoverageKnownAtRefusal::BoundaryNotClosed => MembershipCoverageReading::refused(MembershipCoverageRefusal::BoundaryNotClosed, $answer->closedThroughMicros()),
+---
+>             CoverageKnownAtRefusal::BoundaryNotClosed => MembershipCoverageReading::refused(MembershipCoverageRefusal::BoundaryNotClosed),

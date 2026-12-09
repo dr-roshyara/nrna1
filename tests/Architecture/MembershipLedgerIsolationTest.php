@@ -39,6 +39,11 @@ final class MembershipLedgerIsolationTest extends TestCase
         // published types (S5G-1), not Election eligibility; A-3 still limits it to the published language. Replaced by
         // PBDIGIT-398's per-file, per-symbol allowance when that is built.
         'app/Contexts/Organisation/Infrastructure/Import/MembershipAttestedMembershipRecorder.php',
+        // PBDIGIT-445 K-4a.1 (D-536 Q-A (b), D-539): Organisation's coverage adapter, the Organisation → Membership READ
+        // path through C2's published types (Q-3). The whole file is exempt here; OrganisationAudienceAdapterTest still
+        // bans any org_membership* table in it, and A-3 limits it to the published language (MEM-12 :198). Replaced by
+        // PBDIGIT-398's per-file, per-symbol allowance when that is built.
+        'app/Contexts/Organisation/Infrastructure/Audience/MembershipCoverageAdapter.php',
     ];
     private const FORBIDDEN = [
         'App\\Contexts\\Membership\\Domain\\Organisational',

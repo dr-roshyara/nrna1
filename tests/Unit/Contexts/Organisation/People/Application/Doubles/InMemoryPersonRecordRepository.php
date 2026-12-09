@@ -70,6 +70,22 @@ final class InMemoryPersonRecordRepository implements PersonRecordRepository
         return $this->first($organisation, static fn (PersonRecord $r): bool => $r->personRef()?->equals($ref) === true)?->record;
     }
 
+    /** PBDIGIT-445 K-4a.1: every R this organisation's records carry, ascending (as the PostgreSQL store orders them). */
+    public function referencesCarried(TenantId $organisation): array
+    {
+        $this->guard();
+        $refs = [];
+        foreach ($this->rows as $key => $row) {
+            $ref = $row['record']->personRef();
+            if ($ref !== null && str_starts_with($key, $organisation->value() . '|')) {
+                $refs[$ref->value()] = $ref;
+            }
+        }
+        ksort($refs, SORT_STRING);
+
+        return array_values($refs);
+    }
+
     public function save(PersonRecord $record, ?int $expectedVersion): void
     {
         if ($this->beforeSave !== null) {

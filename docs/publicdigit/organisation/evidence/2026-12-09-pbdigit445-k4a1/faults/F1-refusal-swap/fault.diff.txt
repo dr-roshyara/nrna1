@@ -1,0 +1,4 @@
+86c86
+<             CoverageKnownAtRefusal::SourceNotLedger => MembershipCoverageReading::refused(MembershipCoverageRefusal::SourceNotLedger),
+---
+>             CoverageKnownAtRefusal::SourceNotLedger => MembershipCoverageReading::refused(MembershipCoverageRefusal::CrossOrganisation),

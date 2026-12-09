@@ -1,0 +1,4 @@
+73c73
+<         return new MembershipCoverageItem($ref, self::spans($item->coverage), self::spans($item->inForce), self::spans($item->suspended));
+---
+>         return new MembershipCoverageItem($ref, self::spans($item->inForce), self::spans($item->coverage), self::spans($item->suspended));

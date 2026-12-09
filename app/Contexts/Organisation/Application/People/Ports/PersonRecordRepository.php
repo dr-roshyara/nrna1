@@ -47,6 +47,16 @@ interface PersonRecordRepository
     /** The record that carries this issued reference (for the published contact read). @throws PersonStoreUnavailable */
     public function findByReference(TenantId $organisation, IssuedPersonRef $ref): ?PersonRecord;
 
+    /**
+     * PBDIGIT-445 K-4a.1 (D-536 Q-1 (a), Q-B): every R this organisation's records carry, ascending, once each; a record
+     * without R is not listed. The keys K-4 asks Membership about (INV-K). A listing, not a lookup: it finds no one by
+     * name, contact or number, so it is not a matching mechanism (D-75, D-392 (10)).
+     *
+     * @return list<IssuedPersonRef>
+     * @throws PersonStoreUnavailable
+     */
+    public function referencesCarried(TenantId $organisation): array;
+
     /** @throws PersonRecordConflict|PersonStoreUnavailable|PersonRecordIntegrityFailure */
     public function save(PersonRecord $record, ?int $expectedVersion): void;
 }
