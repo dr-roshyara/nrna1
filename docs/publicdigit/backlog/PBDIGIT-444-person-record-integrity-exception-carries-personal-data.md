@@ -24,3 +24,22 @@
 ## Not in scope
 - S-5 Steps 6–8: their personal-data claim is narrowed to what is proven (D-520).
 - No change to the S-3 code is authorised by this item.
+
+## Update 2026-12-09: demonstrated at S-5 Step 9, and the scope extended (D-530 review S9-1, S9-2; evidence 57)
+- **Demonstrated** by the Step 9 reviewer's probe, in the isolated harness on the real path. Source and output are in S-5 evidence 57 (`57-step9-conditions/pbdigit444-probe-*`); Session A did not re-run it.
+  - **Staging:** a test-only Identity override returning an R that is already held.
+  - **Chain:** `PersonRecordIntegrityFailure → UniqueConstraintViolationException → PDOException`.
+  - **Personal data:** the chain contains the person's **e-mail** (not the name), through the UPDATE path in `ReferenceCompletion`.
+  - The run ends `failed / unexpected-exception`, and the original chain is rethrown out of `ExecuteAttestedImportHandler::handle`.
+- **The same mechanism, found by reading (S9-2; not run):**
+  - `RecordPersonHandler.php:78`: an unexplained `PersonRecordConflict` re-thrown; the INSERT path carries name and e-mail.
+  - **S-5's own** `PostgresImportStore::save`: a database error during the row INSERTs (e.g. a lost connection) is wrapped in `ImportStoreUnavailable` or `ImportStoreIntegrityFailure` with the `QueryException` as previous. It is reachable by any database failure during submission.
+- **The exposure boundary today:**
+  - no `app/`, `routes/` or `config/` caller (D-455);
+  - S-5 logs nothing;
+  - the report stores enum strings only;
+  - no column stores exception text.
+
+  The current controls **constrain** the exposure; they do not **prevent** it. **Not a breach** (synthetic data, no entry point).
+- **Gate (an S-5 acceptance limit):** no production entry point, logger or exception reporter may be attached to S-5 or S-3 before this item is resolved.
+- **Still not authorised:** any code change. The questions above are unchanged and now also cover `PostgresImportStore::save`.
