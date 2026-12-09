@@ -6,6 +6,8 @@
 - **Report:** saved below in substance. Session A added only this header and the note at the end of §6.
 - **The Principal decides.**
 
+Engineering briefing: skipped — read-only review (D-530), not a product change. The reviewer ran no EKS tool. The EKS briefings recorded in the S-5 plans (`d3463541…` refused; `6aec3cbf…` from the non-authoritative Membership pilot; `ff4529f0…` Organisation) were read only, and no conclusion rests on them (the reviewer's addendum, answering the Principal's question "are you getting help from eks?").
+
 ## 1. Executive decision
 **ACCEPT WITH CONDITIONS.** The conditions are about records and evidence. No verified defect in S-5's own code blocks acceptance **for development and test (D-455 scope)**. Production readiness is separate: real data needs the retention/erasure decision, PBDIGIT-444, and an authorisation design for any entry point. The reviewer's full-suite run did not finish before handback.
 
