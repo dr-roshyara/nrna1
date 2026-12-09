@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **M-1 ACCEPTED for development and test (D-537), on branch `membership/pbdigit445-m1-tests`; not merged**
+## 📍 UPDATE (2026-12-09, latest, Session A): **M-1 merged locally into `election-flow-updated` (D-538); verified; no push**
+- Guarded fast-forward `d1726a8da` → `78418c0c0`; other sessions' uncommitted work preserved (83 entries identical; the two shared files' diffs kept). Verification: unit, Architecture, Organisation unit and the full harness show no new failures beyond the known pre-existing set.
+- **Next, the Principal:** the GO, or not, for **K-4a.1** (R2). Optional: removal of the leftover temporary fault worktrees. Next free decision: D-539.
+
+## 📍 UPDATE (2026-12-09, Session A): **M-1 ACCEPTED for development and test (D-537), on branch `membership/pbdigit445-m1-tests`; not merged**
 - Review ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-m1-independent-review.md`); the Principal: docs fix-up M-1b, then close (D-537). Named limits M1R-3 … M1R-6 (M1-T8) for K-4a.2 or later.
 - **Next, the Principal:** a separate GO, or not, for the local merge; the GO, or not, for K-4a.1 (R2). Next free decision: D-538.
 
