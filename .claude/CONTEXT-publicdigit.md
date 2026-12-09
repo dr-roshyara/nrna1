@@ -37,7 +37,19 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 COMPLETE: accepted (D-531), merged locally (D-532), verified (evidence 58); no push**
+## 📍 UPDATE (2026-12-09, latest, Session A): **In-force members: plan APPROVED (D-536), PBDIGIT-445; no slice authorised**
+- **D-533:** GO to plan.
+- **Discovery:** the stage = A-9 = MEM-12 (plan approved, D-491) + K-4 (no plan or code). D-354 asks for an interim root audience before S4.
+- **Plan** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md`:
+  - Rev 1: review REVISE (`5919b880f`);
+  - Rev 2: short check NOT VERIFIED (`65fb0abdc`; Q-C contradicted M-TDD-01);
+  - Rev 2.1: re-check VERIFIED WITH OBSERVATIONS (`3e2a30843`);
+  - Rev 2.2: **APPROVED (D-536), all as recommended.**
+- **Slices:** M-1 (R0) → K-4a.1 (R2) → K-4a.2 (R2) → K-4a.3. Each needs its own GO.
+- **EKS-85 briefing:** suspended for Session A (EKS-127).
+- **Next:** the Principal's GO, or not, for slice M-1. Next free decision: D-537.
+
+## 📍 UPDATE (2026-12-09, Session A): **S-5 COMPLETE: accepted (D-531), merged locally (D-532), verified (evidence 58); no push**
 - **D-532:** read-only pre-merge assessment (READY WITH CONDITIONS), then the GO.
   - Merge `b27fb50c8`: 3 conflicts resolved as authorised; 220 files; no other session's file.
   - Verified on a temporary worktree at the merge: unit 731; Architecture 72 identical (`BoundedContextMapCompletenessTest` passes); Organisation PG 249/1120; full suite 815/15 identical, no errors.
