@@ -67,3 +67,6 @@ e72a257a4312764d735cd21555b5762c8e0190ba69c7385305e75a185528be3b  56-regression-
 3820c816cf1aa779b956fca4044d3b99ca5472b108a8fbb8282b2aab0014b219  57-step9-conditions/fullpg-step9-rerun-summary.txt
 7d60c442af7ca52a18a562566c7da7cb63ecd77e70759bbb5c1f149acb740eca  57-step9-conditions/pbdigit444-probe-suite.txt
 19a18deede80c69b98be768702c5205cf4276797795a6ccbfc6bace0870f345f  57-step9-conditions/pbdigit444-probe-test.php.txt
+fdddd10c0e21f30bc82bbbd692fef4e2aea183daf514579a8f06f0924ba5cee0  58-main-tree-merge-verification.md
+e72a257a4312764d735cd21555b5762c8e0190ba69c7385305e75a185528be3b  58-main-tree-merge-verification/architecture-merge-failing.txt
+1063e62a4465c26006989e1099e0d74a0f5210a981e51a7eacae3eca20b6412a  58-main-tree-merge-verification/fullpg-merge-failing.txt
