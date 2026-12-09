@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **M-1 merged locally into `election-flow-updated` (D-538); verified; no push**
+## 📍 UPDATE (2026-12-09, latest, Session A): **GO for K-4a.1 (D-539); D-538 corrected**
+- Post-merge read-only preflight done; D-538 corrected (the DEVELOPMENT-STATUS change was the Stop hook's AUTO-STATUS block; the test-presence.jsonl append disclosed, its preservation inferred only).
+- **D-539:** GO for K-4a.1 (R2), with four port-owned types added to the plan's §8 (`Application/Audience/Ports/`). Dedicated worktree; test-first; stop on any integrity failure. Next free decision: D-540.
+
+## 📍 UPDATE (2026-12-09, Session A): **M-1 merged locally into `election-flow-updated` (D-538); verified; no push**
 - Guarded fast-forward `d1726a8da` → `78418c0c0`; other sessions' uncommitted work preserved (83 entries identical; the two shared files' diffs kept). Verification: unit, Architecture, Organisation unit and the full harness show no new failures beyond the known pre-existing set.
 - **Next, the Principal:** the GO, or not, for **K-4a.1** (R2). Optional: removal of the leftover temporary fault worktrees. Next free decision: D-539.
 
