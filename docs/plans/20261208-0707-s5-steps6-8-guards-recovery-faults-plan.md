@@ -314,7 +314,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] The independent review of Step 8 and of Steps 6–8 (`93c6c4249`): ACCEPT WITH CONDITIONS / READY WITH CONDITIONS. D-529: fix-up 8.3b (`f756a7732`, evidence 55): the Organisation PG directory 249/1120; the full-suite overclaim corrected; R8-2 data sets; Membership re-baselined. **Step 8 CLOSED (D-529). Steps 6–8 complete.** Limits carried to Step 9: PBDIGIT-444, PBDIGIT-443, the evidence 54 deviations, R5X-6, the two reason spellings, R8-9.
 
 ## L. Next actions
-1. **The Principal:** Steps 6–8 are COMPLETE (Step 8 CLOSED, D-529). Next: the GO, or not, for **S-5 Step 9** (the final independent review of S-5, the Principal's acceptance, then a local merge only with separate authorisation).
+1. Steps 6–8 COMPLETE (D-529). Step 9: the review GO (D-530); the independent review ACCEPT WITH CONDITIONS (`12fb5fc29`); conditions recorded (evidence 57); **S-5 ACCEPTED for development and test with named limits (D-531)**. Next: **the Principal**: a local merge, only with separate authorisation; then main-tree verification.
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.

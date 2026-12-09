@@ -32,7 +32,20 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 Step 8 CLOSED (D-529); Steps 6–8 complete; Step 9 not authorised**
+## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 ACCEPTED for development and test (D-531); merge not authorised**
+- **D-530:** Step 9, review only. The independent review: ACCEPT WITH CONDITIONS (`12fb5fc29`).
+  - It reproduced Organisation PG 249/1120 and Architecture.
+  - It demonstrated PBDIGIT-444 (an e-mail in the chain).
+  - New items: S9-2 … S9-8.
+- **Conditions recorded** (evidence 57, `75f84d1f2`):
+  - the full suite re-run 815/15, identical, no errors (R8-4 totals vary per run);
+  - PBDIGIT-444 updated (`f3cdd39f3`);
+  - guide 13 part 9 (known limits);
+  - the production gates.
+- **D-531:** S-5 ACCEPTED for dev/test with named limits. NOT production-ready.
+- **Next:** the Principal's decision on a local merge of `organisation/s5-thin-import-coordinator` into `election-flow-updated` (separate authorisation; no push), then main-tree verification. Then in-force members → Newsletter R1 → root Forum. Next free decision: D-532.
+
+## 📍 UPDATE (2026-12-09, Session A): **S-5 Step 8 CLOSED (D-529); Steps 6–8 complete; Step 9 not authorised**
 - **Review:** Step 8 ACCEPT WITH CONDITIONS; Steps 6–8 READY WITH CONDITIONS (`93c6c4249`).
 - **D-529, fix-up 8.3b** (`f756a7732`, evidence 55):
   - the whole Organisation PG directory 249/1120 (the full isolated suite has no Organisation directory; my overclaim corrected);
