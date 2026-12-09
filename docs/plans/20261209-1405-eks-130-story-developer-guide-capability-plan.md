@@ -119,7 +119,9 @@ The conventions path depends on Q-2; the classifier is re-run if it changes.
 
 - [x] Plan drafted; risk tier classified
 - [x] Principal approval (EP-01) and answers to Q-1 … Q-4 (2026-12-09)
-- [ ] S1 · [ ] S2 · [ ] S3 · [ ] Principal assessment
+- [x] **S1 done** (GO: the Principal, 2026-12-09, "lets implement this first step as first capability of pks->eks architecture; we test it. If it works correctly then we can remove instructions from other places"). `pks/developer_guide/conventions.yaml` + `README.md`. Validated: parses; the alias map equals the hook's; every alias target folder exists; Organisation step files match the naming pattern. Classifier: R1 (conventions, default: no rule covers `pks/developer_guide/`, a coverage observation; the rules file is not changed here) and R0 (README).
+- [ ] S2 · [ ] S3 · [ ] Principal assessment
+- **Recorded intent, not a decision:** if S3 shows the capability works, the Principal may remove the guide instructions from their other places (CLAUDE.md DoD rule, the hook's alias map, ES-004 checklist) in favour of PKS. A separate decision after S3.
 
 ## 11. Next actions
 

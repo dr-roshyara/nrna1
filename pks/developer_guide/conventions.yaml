@@ -1,0 +1,82 @@
+# PublicDigit (nrna1) developer-guide conventions: PKS-owned product knowledge (ruling R-105).
+# Read by the generic EKS engine through --rules (EKS-130 S2: `guide brief`, `guide check`).
+# EKS ships none of this and names no product (R-101 §3).
+#
+# Sources copied, not invented (2026-12-09):
+#   - the rule: .claude/CLAUDE.md, "Developer Guide — Definition of Done (STANDING RULE)"
+#   - the area mapping: .claude/scripts/dev-guide-reminder.sh (area derivation + alias map); the hook keeps
+#     its own copy until the Principal decides otherwise (EKS-130 plan DD-6, a known temporary duplication)
+#   - heading variants: observed in developer_guide/organisation/12_*, 13_*, membership/08_*, eks_briefing/07_*
+
+version: 1
+
+# Where guides live (R-105 §3: guides stay in developer_guide/).
+guide_root: developer_guide
+
+# Which changed files are "implementation" that a guide must cover. Same scope as the hook.
+production_paths:
+  - "app/**"
+  - "database/migrations/**"
+  - "scripts/**"
+
+# Code path -> guide area. First matching rule wins. {segment} captures one path segment.
+# The derived area is lower-cased, then the alias map is applied.
+area_rules:
+  - pattern: "app/Contexts/{segment}/**"
+  - pattern: "app/{segment}/**"
+  - pattern: "database/migrations/**"
+    area: database
+  - pattern: "scripts/{segment}/**"
+area_case: lower
+area_aliases:
+  shared: audit_system
+  metrics: engineering_observations
+  observations: engineering_observations
+  referencegeography: reference_geography
+
+# File naming inside an area.
+naming:
+  index_file: "00_index.md"
+  step_file_pattern: "^[0-9]{2}_[a-z0-9_]+\\.md$"
+  one_file_per: step
+  index_must_list_step: true
+
+# Required content (Definition of Done item 3). A section is present when a heading starts with one
+# of its accepted headings (case-insensitive). Multi-part guides may repeat sections per part.
+sections:
+  - id: purpose
+    headings: ["Purpose"]
+  - id: where_it_fits
+    headings: ["Where it fits"]
+  - id: key_files
+    headings: ["Key files"]
+  - id: design_decisions
+    headings: ["Design decisions"]
+  - id: how_it_works
+    headings: ["How it works"]
+  - id: how_to_use
+    headings: ["How to use and extend", "How to use", "How to extend"]
+  - id: testing
+    headings: ["Testing"]
+  - id: pitfalls
+    headings: ["Pitfalls"]
+  - id: traceability
+    headings: ["Traceability"]
+    also_bold_line: "**Traceability:**"
+    must_name_story: true
+
+# Grounding (Definition of Done item 2): no invented APIs.
+grounding:
+  cite_only_code_at: head
+  repository_paths_must_exist: true
+
+# Invariants every guide must honour (Definition of Done item 4).
+invariants:
+  - id: anonymity
+    text: "ADR-T11: no voter-to-vote linkage in any example; votes and results carry no user reference."
+  - id: messaging_boundary
+    text: "Honour the messaging and business-boundary rules; examples must not cross bounded contexts except through their published interfaces."
+
+# House voice: match the existing guides of the same area.
+voice:
+  match_existing_area_guides: true

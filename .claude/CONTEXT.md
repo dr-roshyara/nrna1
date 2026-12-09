@@ -3,7 +3,7 @@
 ## 📍 UPDATE (2026-12-09, EKS session, EKS-130): **plan "developer guide after each story" APPROVED; R-105 (`pks/developer_guide/`); Phase 0 on hold** (CURRENT for this lane)
 
 - Plan `docs/plans/20261209-1405-eks-130-story-developer-guide-capability-plan.md`; G-3 decision record §15; ruling R-105. Narrow freeze/G-3 exception for S1–S3 only.
-- **Next (Principal):** GO for S1 (PKS conventions). Then S2 (engine, test-first), S3 (blind pilot on S-5 Steps 6–8 against guide 13). Session A unaffected. Not pushed.
+- **S1 done** (`pks/developer_guide/`). **Next (Principal):** GO for S2 (engine, test-first), S3 (blind pilot on S-5 Steps 6–8 against guide 13). Session A unaffected. Not pushed.
 
 ## 📍 UPDATE (2026-12-09, EKS session, EKS-129): **ACBFA-01 Phase 0 (baseline register) commissioned under a narrow freeze exception** *(ON HOLD, superseded above)*
 
