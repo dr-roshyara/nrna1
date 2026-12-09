@@ -1,6 +1,6 @@
 # In-force members: Organisation's K-4 root audience, plus MEM-12 M-1 (EP-01 plan, Rev 2.2)
 
-- **Status:** **DRAFT Rev 2.2, awaiting the Principal's decisions and approval.** The re-check of Rev 2.1 was VERIFIED WITH OBSERVATIONS (`3e2a30843`). Rev 2.2 applies its one-line wording fixes (O-1, O-2, O-3 and its observations); no direction changes. No implementation is authorised.
+- **Status:** **APPROVED (D-536, 2026-12-09), all answers as recommended.** Story PBDIGIT-445. Each slice needs its own GO. Re-check history: The re-check of Rev 2.1 was VERIFIED WITH OBSERVATIONS (`3e2a30843`). Rev 2.2 applies its one-line wording fixes (O-1, O-2, O-3 and its observations); no direction changes. No implementation is authorised.
 - **Authority:** D-533 (GO to plan), D-534 (Rev 2), D-535 (Rev 2.1).
 - **Owner:** Session A.
 - **Story:** PBDIGIT-445 (proposed; created only on approval).
@@ -241,12 +241,12 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - [x] Rev 2 (`a9eced7b3`); short check NOT VERIFIED (`65fb0abdc`); D-535
 - [x] Rev 2.1 (`c21e9ee83`); re-check VERIFIED WITH OBSERVATIONS (`3e2a30843`)
 - [x] Rev 2.2 (this): the re-check's wording fixes
-- [ ] The Principal: Q-1, Q-2, Q-3, Q-A, Q-B, Q-C, Q-5, Q-6, Q-8, and approval
-- [ ] PBDIGIT-445 created; the records updated
+- [x] The Principal: all §6 answers as recommended; **plan APPROVED (D-536)**
+- [x] PBDIGIT-445 created; the PBDIGIT-403 note; the status records updated
 - [ ] M-1 → K-4a.1 → K-4a.2 → K-4a.3, each with its own GO
 
 ## 12. Next actions
-1. **The Principal** decides §6, and approves or returns the plan.
+1. **The Principal:** the GO, or not, for slice **M-1** (MEM-12's tests only, R0).
 
 ## 13. Traceability
 D-533, D-534, D-535; D-491; D-490; D-354; D-210, D-215 (M-TDD-01 rev 4; the blueprint); D-161, D-168; D-103; D-114, D-344; D-367 (K-7, not K-4); D-368; D-384, D-390, D-442; D-495; D-75, D-392 (10); EKS-127. The MEM-12 plan Rev 2.4. Reviews `5919b880f`, `65fb0abdc`.

@@ -57,3 +57,10 @@ Plan approved → RED → GREEN → guide → independent review → Principal a
 
 ## Traceability
 Register ORG-01 … ORG-07, ORG-09 … ORG-12; audit AG-3, AG-7, AG-8; PBDIGIT-398; Forum resolution package ARB-2, ARB-4, P-6, P-14.
+
+## Note (2026-12-09, D-536): K-4's interim root audience is built first under PBDIGIT-445
+- **What:** K-4a delivers `MembersOfScopeAsAt` for the root unit only (D-354, before S4).
+- **For S4-f:**
+  - S4-f **replaces or extends** it;
+  - it must also extend the contract test `tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php` (precedent D-280);
+  - `BelongingWithAncestorsAsAt` stays with S4 and the Forum.
