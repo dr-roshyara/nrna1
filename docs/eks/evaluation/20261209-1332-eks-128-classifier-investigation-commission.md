@@ -51,3 +51,14 @@ With their independent reviews and the decisions that closed them. The investiga
 ## 6. Boundaries
 
 Session A continues independently and is not consulted or interrupted. MEM-12 needs its own GO from the Principal. G-3 stays paused (§11); T4 stays a hypothesis (§12).
+
+## 7. Amendment (2026-12-09): methodological safeguards and investigator
+
+On the Principal Reviewer's assessment of EKS-128 (relayed by the Principal), applied before the investigator finalised. Sections 1–6 stand, except where this section tightens them.
+
+- **S1 — Historical version integrity.** For each plan's classification point, the commit (or hash) of the classifier engine and of `pks/engineering-path/risk_rules.yaml` then in effect; the calibration cases that existed then; any change up to 2026-12-09. Coverage is judged against the historical set, not today's 74. If a historical version cannot be established, that plan's historical coverage is **unverified**.
+- **S2 — Reviewer coverage, three states.** (a) the reviewer explicitly assessed the tier; (b) reviewed the plan without discussing the tier; (c) the record does not establish it. Only (a) is review evidence about the tier, and it is review acceptance, not proof of correctness. "No recorded challenge" is reported separately from "reviewed and accepted". This replaces the words "or its absence on record" in §4.
+- **S3 — Causal attribution.** Each process effect is **direct**, **corroborating** (citing the competing source), **no traceable contribution** or **inconclusive**.
+- **S4 — Command side effects.** The investigator verifies that the permitted commands leave the working tree unchanged (`git status --porcelain` before and after). If they do not, recorded outputs are used instead.
+- **Terminology:** "the engineering-path classifier", not "an EKS capability" (ownership open under D1, D20).
+- **Investigator (designated by the Principal, 2026-12-09):** an independent Claude subagent launched by the EKS session. It did not design the classifier, its rules or the yardstick, and started without the session's conversation. **Limits:** it applies criteria written by the EKS session; same model family; not an institutional reviewer.

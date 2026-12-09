@@ -1,9 +1,10 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-09, EKS session, EKS-128): **architecture review position adopted; records-only classifier investigation commissioned** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-09, EKS session, EKS-128): **architecture review position adopted; records-only classifier investigation run; report awaits the Principal** (CURRENT for this lane)
 
 - G-3 decision record §13. Records `docs/eks/evaluation/20261209-1332-eks-128-*`. A review position only: nothing in the harness plan approved; D1, D20, HD-17, HD-22 open.
-- **Next:** the Principal designates the investigator for the classifier investigation (status COMMISSIONED, not started). No EKS implementation. Session A unaffected. Not pushed.
+- Investigation run by an independent subagent with safeguards S1–S4 (commission §7); report recorded (`…-eks-128-classifier-investigation-report.md`, §13 item 5): no demonstrated contribution of the tier values on S-5; path-list effects inconclusive.
+- **Next:** the Principal assesses the report. No EKS implementation. Session A unaffected. Not pushed.
 
 ## 📍 UPDATE (2026-12-09, EKS session, EKS-127): **reverse test accepted as corrected; EKS-85 briefing suspended for Session A; G-3 paused; T4 a hypothesis only** *(superseded above for the next step)*
 

@@ -52,7 +52,7 @@ Six components:
 ## 5. Findings carried by this position
 
 1. **The EKS role statement and the EKS implementation disagree.** The intended "EKS tells how, PKS tells what" does not describe the briefing, which selects and carries PKS decisions. Choosing which product decisions apply to a task is a product-owned concern (PKS), with EKS at most supplying the mechanism.
-2. **The only EKS capability in Session A's loop today is the classifier**, and the EKS value evaluation (G-3 §11, EKS-127) assessed the briefing only. This motivates the classifier investigation (commission: `docs/eks/evaluation/20261209-1332-eks-128-classifier-investigation-commission.md`).
+2. **The engineering-path classifier is the only capability currently under evaluation as an EKS contribution to Session A's working loop** (wording amended 2026-12-09 on the Principal Reviewer's assessment: calling it an established EKS capability would presuppose the ownership question left open under D1 and D20), and the EKS value evaluation (G-3 §11, EKS-127) assessed the briefing only. This motivates the classifier investigation (commission: `docs/eks/evaluation/20261209-1332-eks-128-classifier-investigation-commission.md`).
 3. **Documentation drift (not fixed here):** `pks/engineering-path/README.md` states 67 calibration cases; the file holds 74. A later documentation fix; out of scope for EKS-128.
 
 ## 6. Traceability
