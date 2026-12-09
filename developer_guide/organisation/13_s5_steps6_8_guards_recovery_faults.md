@@ -271,7 +271,7 @@ Close Step 8:
 - plant every parent §8 fault that had no planting record, and Step 7's own faults;
 - write one mapped reason through the real results CHECK on PostgreSQL (R82-6);
 - run the regression across five contexts;
-- map the parent §6.6 and §8 to their proofs (the Step 9 readiness matrix, evidence 54).
+- map the parent §6.6 and §8 to their proofs (the Step 9 readiness matrix, evidence 54; **read it only together with evidence 55, which corrects it; reading order in evidence 56**).
 
 No production file changed.
 
@@ -301,4 +301,4 @@ No production file changed.
 See evidence 53 §C–§E for every command, count and hash.
 
 ## Traceability (part 8)
-Plan Rev 2.1 §C.3 items 4–7; D-526 (3) (R82-6); D-527; D-528; D-529 (8.3b); evidence 53, 54, 55; PBDIGIT-433.
+Plan Rev 2.1 §C.3 items 4–7; D-526 (3) (R82-6); D-527; D-528; D-529 (8.3b); evidence 53, 54, 55, 56; PBDIGIT-433.
