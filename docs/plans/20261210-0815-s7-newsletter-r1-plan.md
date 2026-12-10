@@ -1,155 +1,177 @@
-# S-7 Newsletter R1: the first Communication capability (EP-01 plan, Rev 1)
+# S-7 Newsletter R1: the first Communication capability (EP-01 plan, Rev 2)
 
-- **Status:** **PROPOSED, Rev 1 — for independent review, then the Principal.** Planning only (D-547). **No implementation is authorised**; each slice needs its own GO.
-- **Authority:** D-547 (the Principal's GO for planning and read-only discovery, 2026-12-10, after D-546 closed PBDIGIT-445).
-- **Owner:** Session A. **Story (proposed):** PBDIGIT-446, a child of the epic PBDIGIT-406 ("Newsletter S6", the same work under its older name; the tracker calls it S-7).
-- **Baseline:** `election-flow-updated` at `2bf52e659`.
+- **Status:** **PROPOSED, Rev 2 — for a short independent re-check, then the Principal.** Planning only (D-547). **No implementation is authorised**; each slice needs its own GO.
+- **Authority:** D-547 (GO for planning and read-only discovery, 2026-12-10). Rev 1 (`ad19350e1`) was reviewed: **REVISE** (`docs/publicdigit/architecture/reviews/2026-12-10-s7-newsletter-r1-plan-rev1-review.md`); the Principal chose "Rev 2, then short re-check".
+- **Owner:** Session A. **Story (proposed):** PBDIGIT-446 (Q-11), a child of the epic PBDIGIT-406 ("Newsletter S6" = the tracker's S-7).
+- **Baseline:** `election-flow-updated` at `ad19350e1`.
 
 Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)
 
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
-| 1 | 2026-12-10 | First draft from two read-only discovery passes, spot-checked against the files |
+| 1 | 2026-12-10 | First draft (`ad19350e1`). Review: **REVISE** (1 blocker, 4 major; text only) |
+| 2 | 2026-12-10 | Answers S7P-1 … S7P-16 (§17): **Q-12** (K-5/K-7 cannot be called with Governance Domain types, D-408 → a Governance prerequisite story, with D-368 F5/F6, before C-2); **Q-13** (how a series exists in R1); Q-1 recommends a Communication-owned database-clock adapter (D-418, D-209); the send steps re-ordered; M-TDD-01's delivery states adopted; Q-4 framed as an ARB-level decision; operational prerequisites; tenant-isolation tests; a wider guard; **Q-14** (S-7's own no-entry-point constraint); the repeat-send meaning; citation fixes; full-path reclassification |
 
 ## 1. Business capability
-**An organisation's designated newsletter editor sends an issue of a root-level newsletter series to the organisation's members in good standing; every recipient is derived from authoritative standing at one moment; every delivery is traced; a failure is never reported as success.** (Master plan A-11, `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`:37; D-351 (3); D-367.)
+**An organisation's designated newsletter editor sends an issue of a root-level newsletter series to the organisation's members in good standing; every recipient is derived from authoritative standing at one moment; every delivery is traced; a failure is never reported as success** (master plan A-11, `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`:37; D-351 (3); D-367).
 
-R1 scope is fixed by **D-351 (3)**: series and issues at the **root unit**; audience = members in good standing (D-161, D-168, D-213 (1)); **opt-out per series** (D-151); sender = the designated editor (D-58); recipient list frozen at sending; delivery records. **R2** (lower units, the D-213 (2) named capacities) is out.
+**R1 scope (D-351 (3)):** series and issues at the **root unit**; audience = members in good standing (D-161, D-168, D-213 (1)); **opt-out per series** (D-151); sender = the designated editor (D-58); recipient list frozen at sending; delivery records. **R2** (lower units; the D-213 (2) named capacities) is out.
 
-**The proof is against the synthetic pilot; no real sending is authorised** (D-489 (3), (4); D-491; D-353: production sending stays blocked until counsel's answer is recorded and the Principal authorises sending).
+**Synthetic pilot only; no real sending** (D-489 (3), (4); D-491; D-353: production sending stays blocked until counsel's answer is recorded and the Principal authorises it).
 
 ## 2. Background: what exists (verified)
-**Communication does not exist.** No `app/Contexts/Communication/`; no entry in `docs/knowledge/schema/bounded-contexts.yaml`; `developer_guide/architecture/02_four_context_map_and_build_order.md`:23 "Newsletter (Communication) | none yet". The new Newsletter is a **new build**, never an extension of the legacy one (:39; PBDIGIT-406 :3).
+**Communication does not exist.** No `app/Contexts/Communication/`; not in `docs/knowledge/schema/bounded-contexts.yaml` (`BoundedContextMapCompletenessTest` will require the entry in the same slice as the folder); `developer_guide/architecture/02_four_context_map_and_build_order.md`:23 "Newsletter (Communication) | none yet"; the new Newsletter is a **new build** (:39; PBDIGIT-406 :3).
 
-**The legacy newsletter is not reusable and stays frozen:**
-- `app/Services/NewsletterService.php`:113–404 reads `members`, `users`, `election_memberships` directly, sends to `users.email` (the login address), keeps opt-out on `members`/`users`, and FK `newsletter_recipients.member_id` → `members`;
-- authorisation is the org-admin role, not the editor office (`OrganisationNewsletterController.php`:432–455);
-- sending is frozen by default (`config/newsletter.php`:20; D-310, D-312, PBDIGIT-390); feature work frozen (D-331).
-All of this contradicts D-210 / CR-02:37 and D-354. **S-7 touches none of it**, and its routes, tables and jobs stay distinct (the `organisations.membership.newsletters.*` route names and `/newsletters` path are taken, `routes/organisations.php`:165–178).
+**The legacy newsletter is not reused and stays frozen:** `app/Services/NewsletterService.php`:113–404 reads `members`, `users`, `election_memberships`, sends to `users.email` (the login address) and keeps opt-out on `members`/`users`; `app/Http/Controllers/Membership/OrganisationNewsletterController.php`:432–455 authorises by the admin role; sending frozen by default (`config/newsletter.php`:20; D-310, D-312, PBDIGIT-390); feature work frozen (D-331). S-7 touches none of it; its routes and tables stay distinct (`routes/organisations.php`:165–178 names are taken).
 
-**What S-7 builds on (all development and test only):**
-| Need | Published contract | Owner | Status |
+**The published reads S-7 needs:**
+| Need | Contract (verified) | Owner | Callable by Communication today? |
 |---|---|---|---|
-| Who is a member at τ | `Organisation\Application\Published\MembersOfScopeAsAt::membersOf(TenantId, string $unitId, int $tauMicros): MembersOfScopeAnswer` (root only; raw coverage, in-force, suspended; refusals) | Organisation (K-4a; D-543, D-546) | merged |
-| Which members may receive newsletters | `Governance\Application\Organisational\ParticipationRuleAsAt::forOrganisation(TenantId, Day $day): ParticipationRuleAnswer` (`toReceiveNewsletters`; default `InForceAndNotSuspended`, "platform default (D-161)"); **takes a `Day`, answers "as known now"** (D-357, D-367) | Governance (K-7; D-347, D-368) | accepted; **D-368's F5 (an explicit refusal verdict) and F6 (the `InForceUnrestricted` vocabulary) are due "before the first consumer"** |
-| May this person send this series now | `Governance\…\FunctionalOfficeAuthorityCheck::check(TenantId, PersonRef $actor, FunctionalAct::sendNewsletter($seriesRef, $unit), Day): AuthorityAnswer` (office `newsletter-editor`) | Governance (K-5; D-362) | accepted; no caller |
-| Where to send | `Organisation\Application\Published\PersonContactQuery::contactFor(TenantId, string $personRef): ContactAnswer` (`contact` \| `no-contact` \| `unknown-person` \| `unavailable`; address only) | Organisation (S-3; D-354, D-446) | merged; **PBDIGIT-444 open** |
-| The organisation's calendar | `OrganisationCalendarQuery::localDateAt` / `today()` | Organisation (PL-13; D-454) | merged |
+| Members at τ | `Organisation\Application\Published\MembersOfScopeAsAt::membersOf(TenantId, string $unitId, int $tauMicros): MembersOfScopeAnswer` | Organisation (K-4a; D-543, D-546) | **yes** (Application `Published` types; listable) |
+| The organisation-local date of τ | `OrganisationCalendarQuery::localDateAt(TenantId, int $epochMicros): LocalDateAnswer` (D-369, D-371, D-374; "now" is the database clock, D-418) | Organisation (PL-13) | **yes** |
+| Where to send | `PersonContactQuery::contactFor(TenantId, string $personRef): ContactAnswer` (`contact`\|`no-contact`\|`unknown-person`\|`unavailable`) | Organisation (S-3; D-354, D-446) | **yes**; PBDIGIT-444 open on the S-3 store |
+| Who may receive newsletters | `Governance\…\ParticipationRuleAsAt::forOrganisation(TenantId, Day $day)`; default `toReceiveNewsletters` = `in-force-and-not-suspended` (D-161) | Governance (K-7; D-347, D-368) | **no**: `Day` is a Governance **Domain** type (S7P-1); **D-368 F5/F6** due before the first consumer |
+| May this editor send this series | `FunctionalOfficeAuthorityCheck::check(TenantId, PersonRef, FunctionalAct::sendNewsletter(string, UnitRef), Day)` | Governance (K-5; D-362) | **no**: `PersonRef`, `UnitRef`, `Day` are Governance Domain types (S7P-1) |
 
-**None of these types is listed in `tests/Architecture/baselines/published-language.json`** (only `RootUnitIdentity`, `AuthorityAnswer`, `AuthorityVerdict`, `GovernanceDays` are). D-408: the first importing context lists the answer types it uses.
+**D-408: "No Governance Domain type is ever listed"** in `published-language.json`. Precedent for the way out: `AttestedMembershipAuthorityCheck::check(TenantId, string …, int $day)` — a Governance Application entry taking primitives (`app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php`:58).
 
-**Guards today:** nothing enforces "Communication never reads Membership": PBDIGIT-398 (the Communication/Deliberation guard) is not built; `MembershipLedgerIsolationTest` does not ban `App\Models\Member` or the legacy `members` table.
+**Guards today:** nothing enforces "Communication never reads Membership": PBDIGIT-398 is unbuilt; `MembershipLedgerIsolationTest` does not ban `App\Models\Member` or `members`.
 
 ## 3. Strategic DDD: the five answers
 | Question | Answer |
 |---|---|
-| Owner of the capability | **Communication** (new context): series, issues, the send snapshot, delivery records, opt-outs (D-57 … D-60, D-151, D-213, M-TDD-01 §7) |
-| Other contexts affected | **Organisation** (K-4 audience; contact read), **Governance** (K-5 editor authority; K-7 participation rule), **Membership** — never read (D-210, CR-02:37, M-TDD-01:77) |
-| Published-language interaction | **Yes**: Communication consumes the four published reads above; it publishes nothing in R1 |
+| Owner | **Communication** (new): series, issues, the send snapshot, delivery records, opt-outs (D-57 … D-60, D-151, D-213; M-TDD-01 §7) |
+| Other contexts | **Organisation** (K-4, the calendar, the contact read); **Governance** (K-5, K-7; plus the prerequisite story, Q-12); **Membership** — never read (D-210, CR-02:37, M-TDD-01:77) |
+| Published language | **Yes**: Communication consumes published reads; publishes nothing in R1 |
 | Ownership change | **No** |
-| Context-map change | **Yes, additive**: Communication enters the code and `bounded-contexts.yaml` (it is already in the ratified map) |
+| Context map | **Additive**: Communication enters the code and `bounded-contexts.yaml` |
 
-**The conceptual flow (ownership, not new services):** Membership (facts, standing) → C2 → **Organisation K-4** (members and their intervals at τ) → **Communication** (applies K-7 and the series' opt-outs; snapshots; delivers) → outbound mail port → adapter. K-4 is a factual read, **not** an authorisation; K-7 is Governance's rule, **applied** by Communication; Communication keeps **no member list** beyond the issue's frozen snapshot (PBDIGIT-406 :11) and **no master copy of contacts** (D-354).
+**Flow (ownership, not services):** Membership → C2 → **Organisation K-4** (members and intervals at τ) → **Communication** (applies Governance's K-7 rule and the series' opt-outs; snapshots; delivers) → outbound mail port → adapter. K-4 is a factual read, not an authorisation. Communication keeps **no member list** beyond an issue's frozen snapshot (PBDIGIT-406 :11) and **no master copy of contacts** (D-354).
 
 ## 4. Tactical design (proposed)
 **Domain (`app/Contexts/Communication/Domain/Newsletter/`), pure PHP:**
-- `Series` (root unit, `seriesRef` equal to the Governance designation's series reference, D-361): holds the per-series opt-outs (person reference only).
-- `Issue` (series, subject, plain-text body per the frontend proposal Q-3 — **an open decision**, §6 Q-9): states draft → sending → sent; **sent once**.
-- `SendSnapshot` (frozen at send): τ, d, the K-4 answer basis (closedThrough), the K-7 answer it acted on (rule source, label, `toReceiveNewsletters`), the editor's `AuthorityAnswer`, and the recipients = `{personRef, inclusion basis}` — **no address**.
-- `Delivery` per (issue, personRef): pending → accepted \| excluded(reason) \| failed(retryable); the idempotency key = (issueId, personRef) (M-TDD-01 §7; PBDIGIT-406 S6-d).
+- `Series` (root unit; `seriesRef` = the series named in the editor's Governance designation, D-361; Q-13); holds per-series opt-outs (personRef only).
+- `Issue` (series; subject; **plain-text** body, Q-9): draft → sent; **sent once**. **Repeat semantics (S7P-13):** a repeated send *command* with the same idempotency key returns the existing send; a different send of an already sent issue is refused.
+- `SendSnapshot` (frozen at send): τ, d, K-4's basis (closedThrough), the K-7 answer acted on (source, label, rule), the editor's authority answer, recipients `{personRef, inclusion basis}` — **no address**.
+- `Delivery` per (issue, personRef) with **M-TDD-01's states** (:185–187; blueprint :192): `pending` → `handed-to-provider` → `accepted` \| `rejected`; `excluded(reason)`; only non-accepted deliveries are retried; the idempotency key (issueId, personRef) is passed to the mail port (S7P-6).
 
 **Application (`…/Application/Newsletter/`):**
-- `SendIssue` (command, handler): (1) re-check the editor's authority (K-5) at send time; (2) fix **one τ** for the send; (3) K-4 `membersOf(root, τ)`; (4) K-7 `forOrganisation(d)`; (5) apply K-7 to each member's raw intervals at d; (6) minus the series' opt-outs; (7) freeze the snapshot and create one delivery record per recipient — **in one local transaction; no external call inside it**; (8) any refusal from K-4, K-7 or K-5 refuses the send — **never an empty audience**; anything else propagates.
-- `DeliverPending` (worker use case): per pending delivery, read the contact **at delivery** (`contactFor`, T-4): `contact` → send through the mail port, record accepted; `no-contact` / `unknown-person` → excluded with the reason; `unavailable` → stays pending (retry later); a late opt-out → excluded (M-TDD-01 :188). **Only non-accepted deliveries are retried.**
-- Ports (Communication-owned): `MembershipAudience` (adapter → K-4), `ParticipationRule` (→ K-7), `EditorAuthority` (→ K-5), `DeliveryContact` (→ contact read), `SendClock` (→ the organisation's database clock), `MailDelivery` (outbound), `NewsletterStore` (persistence).
+- `CreateSeries`, `DraftIssue` (Q-13): authorised by K-5 for the series and root unit.
+- `SendIssue`, in this order (S7P-5): (1) fix **one τ** from the organisation database clock (Q-1); (2) d = `localDateAt(τ)` (a calendar refusal refuses the send); (3) **K-5** re-check of the editor for (series, root, d) — before any personal data is read; (4) **K-4** `membersOf(root, τ)`, asserting `localDate() = d`; (5) **K-7** for d; (6) apply K-7 to each member's raw intervals at d (Q-3); (7) minus the series' opt-outs; (8) freeze the snapshot and create one `pending` delivery per recipient — **one local transaction; no external call inside it**. Any refusal (calendar, K-5, K-4, K-7) refuses the send — **never an empty audience**; anything else propagates. An empty eligible audience is a **complete** send with zero deliveries.
+- `DeliverPending`: per non-accepted delivery: a late opt-out → `excluded`; read the contact **at delivery** (T-4; Q-4): `contact` → mark `handed-to-provider`, call the mail port with the key, then `accepted` or `rejected`; `no-contact` / `unknown-person` → `excluded(reason)`; `unavailable` → stays `pending`.
+- Ports (Communication-owned): `SendClock`, `OrganisationCalendar` (local date), `MembershipAudience` (K-4), `ParticipationRule` (K-7), `EditorAuthority` (K-5), `DeliveryContact`, `MailDelivery`, `NewsletterStore`.
 
-**Infrastructure (`…/Infrastructure/`):** the five adapters over the published contracts (the only files importing other contexts, each listed exactly; the A-3 ratchet enforces the rest); a routed PostgreSQL store in the organisation's own database (migrations added to `config/organisation_routing.php`'s paths); **a development mail adapter that accepts only `.test` addresses and writes to a file or array** (the `RegistrarCodeDelivery` precedent: `app/Contexts/Platform/Application/Ports/RegistrarCodeDelivery.php`), and **a refusing default binding**; a `CommunicationServiceProvider`. **No HTTP route, controller, command, job or scheduler** in R1's code slices (D-455 "no production entry point"; PBDIGIT-444).
+**Infrastructure:** adapters over the published reads — **the only files importing other contexts**, each with an exact list (A-3); `RoutedSendClock`: `clock_timestamp()` on the routed connection through Platform's listed `RoutedOrganisationConnection` (the D-418 / D-209 precedent: `OrganisationDatabaseClock`, `PostgresLedgerClockReader`, `GovernanceDecisionLogCloser`); a routed PostgreSQL store in the organisation's own database; a development mail adapter (**`.test` addresses only**, file or array; gated by a config flag, the `RegistrarCodeDelivery` precedent, `app/Contexts/Platform/Application/Ports/RegistrarCodeDelivery.php`, `PlatformServiceProvider.php`:131) and a **refusing default**; `CommunicationServiceProvider` registered in `config/app.php`.
+
+**Operational prerequisites (S7P-8):**
+- every Communication use case runs **inside a routed operation** (the four published reads require it: `PersonContactQuery`'s docblock, `OrganisationDatabaseClock` throws `NotTheRoutedOrganisation`, C2 checks the working organisation);
+- the organisation migration joins `config/organisation_routing.php`'s paths, passes `OrganisationMigrationSetTest` (T-10), takes its own number range (`2026_12_…_7001xx`), and gets a **production-lock proof** like `GovernanceFiledDocumentsProductionLockTest` (D-288, PBDIGIT-359);
+- **no HTTP route, controller, command, job or scheduler** in R1 (Q-14); a later worker would be an `OrganisationJob` started by `platform:fan-out` (`developer_guide/platform/07_organisation_queue.md`).
 
 ## 5. Risk tier (EKS-77)
-`npm run engineering-path:classify` on the representative new paths (Domain, Application, ports, the adapter, the migration, the provider, a new guard, `published-language.json`, `bounded-contexts.yaml`, `config/organisation_routing.php`) printed **Risk tier: R2 (plan required)**. **Recommendation:** treat the delivery slice (the mail port and adapter; personal data leaving the system) as **R3-equivalent**: Principal approval before implementation, even though only `.test` addresses are possible — the tier is not lowered for synthetic data.
+`npm run engineering-path:classify` on the full representative list (Domain, Application, ports, an adapter, the clock adapter, the migration, the provider, `config/app.php`, `config/communication.php`, `config/organisation_routing.php`, the new guard, `published-language.json`, `bounded-contexts.yaml`, a Governance published entry) printed **R2**. **Classifier observation (S7P-14):** a context-local migration classifies R1 while `database/migrations/**` classifies R2; **this plan treats the migration as R2.** **Recommendation:** the delivery slice C-3 (personal data leaving the system) as **R3-equivalent** — Principal approval before implementation; the tier is not lowered for synthetic data.
 
-## 6. Decisions for the Principal (open; alternatives grounded in records)
+## 6. Decisions for the Principal
 | # | Question | Grounding | Options | Recommendation |
 |---|---|---|---|---|
-| **Q-1** | **The send's τ** | D-367 (one τ per send; no shared-τ API); M12R-17 (delegated to S-7); CR-01:30 (τ > closedThrough refused, retry later); `CoverageKnownAt`:27 ("callers wanting 'now' use the returned boundary") | (a) τ = the **organisation database clock** at send (Organisation's `OrganisationClock`, the same clock Membership's ledger closes against), via a Communication `SendClock` port; (b) the application server's clock; (c) τ = the boundary K-4 returns from a first probe call | **(a)**: one clock for τ and for the ledger's closing step; (b) risks skew; (c) needs a second K-4 call. Requires **one new Organisation published "now" read** (an additive R2 change) or an adapter on the Organisation port — **to decide** |
-| **Q-2** | **The `Day` for K-5 and K-7** (they take a Governance `Day`, not τ) | D-367; MEM-12 :173 (d is the organisation-local date); K-4 returns d | d = K-4's `localDate()` for this τ, converted to Governance `Day` (`GovernanceDays`, D-438); K-5 and K-7 answer "as known now" (D-367 accepts this while no written rule exists) | **Yes**, and the snapshot stores d and both answers |
-| **Q-3** | **Applying K-7 to K-4's intervals** | M-TDD-01 §7 step 3 (`InForceUnrestricted` from `inForce` and `suspended`); D-161; `ParticipationRule` default `InForceAndNotSuspended`; **D-368 F6** (vocabulary due before the first consumer) | (a) recipient iff d ∈ an in-force interval ∧ d ∉ any suspended interval, for the default rule only; refuse any other rule value; (b) first resolve D-368 F5/F6 in Governance (a separate story) | **(a) plus a recorded decision that it is S-7's reading of F6**; F5 (explicit refusal verdict) to be **confirmed resolved or scheduled before slice C-2** |
-| **Q-4** | **Contact shape** vs T-4 | D-216 (2) T-4 specifies `ResolveDeliveryContact(contactSlot) → {address, contactRecordRef}`; the implemented contract is `contactFor(org, personRef) → {status, address}`; D-216 (5) open | (a) use the implemented `contactFor` at delivery; the snapshot stores personRef only; record the T-4 deviation (no `contactRecordRef`); (b) first widen the Organisation contract | **(a)**: minimal, already published; the deviation recorded |
-| **Q-5** | **The Communication guard** (A-9's consumer clause; PBDIGIT-398's S6-a) | PBDIGIT-398 :16, :23 ("the first test … must be the guard"); PBDIGIT-406 S6-a | (a) S-7's first slice builds the **Communication half** of PBDIGIT-398 (no `App\Contexts\Membership\…`, `App\Models\Member`, `members`, `org_membership_*` in any Communication layer); (b) build all of PBDIGIT-398 first | **(a)**: narrow, testable now; Deliberation's half and the per-symbol allowance stay in PBDIGIT-398 |
-| **Q-6** | **Published-language listing** | D-408; A-3 | list exactly the types Communication's adapters import (K-4: `MembersOfScopeAsAt`, `MembersOfScopeAnswer`, `MemberOfScope`, `ScopeInterval`, `MembersOfScopeRefusal`, `RootUnitIdentity` (listed); contact: `PersonContactQuery`, `ContactAnswer`, `ContactStatus`; K-7: `ParticipationRuleAsAt`, `ParticipationRuleAnswer` and any value types; K-5: `FunctionalOfficeAuthorityCheck`, `FunctionalAct`, `UnitRef`, `PersonRef` (Governance), `Day`) | **Approve the exact list** in slice C-0, each in an adapter file only |
-| **Q-7** | **Series identity and opt-out in R1** | D-351 (3) includes opt-out per series; D-361 (designation = person, series, unit); frontend Q-6 (opt-out without sign-in) open; legacy unsubscribe route not reused | (a) R1 records opt-outs per series by a command (no public link yet); (b) defer opt-out to R2 | **(a)**: D-351 puts it in R1; the public link waits for the frontend decision |
-| **Q-8** | **Development mail adapter** | D-427/D-428 (`.test` addresses, synthetic only); D-489 (no real sending); `RegistrarCodeDelivery` precedent | file/array adapter accepting only `.test`; production binding refuses | **Yes** |
-| **Q-9** | **Body format** | frontend proposal Q-3 (plain text), not a decision | plain text only in R1 | **Plain text**, no templates, attachments or tracking |
-| **Q-10** | **S-6 complete for S-7?** | gate plan :16 "done for the pilot"; tracker :201 and PBDIGIT-419 stale | confirm "done for the pilot" (D-430 … D-437, D-454) | **Confirm**, and correct the stale tracker row in the records slice |
-| **Q-11** | **Story** | the epic PBDIGIT-406 is `BLOCKED_BY_DEPENDENCY` | a new story PBDIGIT-446 under the epic, with the epic's blockers re-stated against this plan | **PBDIGIT-446** |
+| **Q-1** | The send's τ | D-367; M12R-17; D-418 ("now" = the organisation database clock); D-209; CR-01:30 | (a) a **Communication-owned `RoutedSendClock`** (`clock_timestamp()` on the routed connection via the listed `RoutedOrganisationConnection`); (b) the application server's clock — **contradicts D-418**; (c) τ = the boundary K-4 returns from a probe call | **(a)**: the same physical clock as the ledger's closing step and the calendar; **no new Organisation contract** |
+| **Q-2** | The `Day` for K-5/K-7 | D-367; MEM-12 :173; D-438 (`GovernanceDays`) | d = `localDateAt(τ)`, passed as an **integer day** to the primitive Governance entry (Q-12); K-4's `localDate()` asserted equal | **Yes**, once Q-12 provides the entry |
+| **Q-3** | Applying K-7 to K-4's intervals | M-TDD-01 §7 step 3 (:167–168); D-161; D-536 Q-8 (raw intervals); **D-368 (2): F5 and F6 resolved before the first consumer** | Communication applies `in-force-and-not-suspended` = d ∈ an in-force interval ∧ d ∉ any suspended interval; **fail closed** on any other rule value; F5/F6 resolved **by Governance** (Q-12) and **done** before C-2 | **Yes** (S7P-3: a consumer cannot settle a supplier's finding) |
+| **Q-4** | Contact shape vs T-4 — **an amendment of an ARB-accepted design** (D-216 (2); blueprint :156–169, T4-4 :319) | the implemented `contactFor(org, personRef) → {status, address}` has no `contactRecordRef`; S-3 keeps one contact per record and replaces it in place (D-446 Q-S3-7a) | (a) adopt `contactFor` at delivery; the delivery record keeps `(personRef, outcome, reason, attempt time)`, no address and no `contactRecordRef`; **the Principal (ARB level) amends D-216 (2) for R1**; (b) first widen Organisation's contract with a `contactRecordRef` | **(a)**, decided explicitly as an amendment |
+| **Q-5** | The Communication guard (PBDIGIT-398's S6-a half) | PBDIGIT-398 :16, :23; D-354, D-179 (never the login address) | ban in **every** Communication layer: `App\Contexts\Membership\…`, `App\Models\Member`, `members`, `org_membership_*`; **also** `App\Models\User`, `users`, the legacy `newsletter*` tables, `organisation_newsletters`, `App\Services\NewsletterService` (S7P-10); a planted case per pattern | **Yes**, as C-0's first test |
+| **Q-6** | Published-language listing | D-408; A-3 | **only Application `Published` / `PublishedLanguage` types**: K-4 (`MembersOfScopeAsAt`, `MembersOfScopeAnswer`, `MemberOfScope`, `ScopeInterval`, `MembersOfScopeRefusal`), the calendar (`OrganisationCalendarQuery`, `LocalDateAnswer`, `CalendarRefusal`), the contact read (`PersonContactQuery`, `ContactAnswer`, `ContactStatus`), and Q-12's new Governance entries and answers; **never a Domain type** | **Approve this rule**; the exact list fixed in each slice |
+| **Q-7** | Opt-out in R1 | D-351 (3); D-151 | per series, by command; **only the member, by personRef**; re-subscribe allowed; editors see counts only; no public link yet (frontend Q-6) | **Yes** |
+| **Q-8** | Development mail adapter | D-427/D-428 (`.test`); D-489; `RegistrarCodeDelivery` | `.test`-only file/array adapter behind a config flag; refusing default | **Yes** |
+| **Q-9** | Body format | frontend proposal Q-3 (not a decision) | plain text; no templates, attachments, scheduling or tracking | **Yes** |
+| **Q-10** | S-6 complete for S-7 | `docs/plans/20261128-0818-next-minimum-path-step-gate-plan.md`:16 ("done for the pilot"); D-430 … D-437, D-454; tracker :201 and PBDIGIT-419 stale | confirm | **Confirm**; A-10's "sign in" is not exercised by S-7 (S7P-16) |
+| **Q-11** | Story | epic PBDIGIT-406 `BLOCKED_BY_DEPENDENCY` | PBDIGIT-446 (free at `ad19350e1`) | **Reserve PBDIGIT-446** |
+| **Q-12** | **Calling K-5 and K-7 without Governance Domain types** (S7P-1; BLOCKER of Rev 1) | D-408; the `AttestedMembershipAuthorityCheck` precedent; D-368 F5/F6 | (a) **a separate Governance story** (proposed PBDIGIT-447, Governance-owned, R2): Application-layer published entries taking primitives — the newsletter editor check `(TenantId, string $actorRef, string $seriesRef, int $day)` for the root unit, and the participation rule `(TenantId, int $day)` — answering published types; **plus F5 and F6 resolved**; **done before C-2**; (b) the Principal amends D-408 to list `Day`, `UnitRef`, `PersonRef` | **(a)**: keeps D-408; Governance stays the owner |
+| **Q-13** | **How a series exists in R1** (S7P-2; blueprint §5.1 step 1; PBDIGIT-406 S6-b) | D-361 (the designation names person, series, unit); D-60; no Governance series or designation query exists | (a) a series is a **Communication record** created by `CreateSeries`, authorised by **K-5 for that seriesRef and the root unit** — the committee's designation naming the series is the "decision" that makes it exist (R1's reading of step 1); (b) a new Governance published designation query | **(a)**, recorded as R1's reading |
+| **Q-14** | **S-7's own no-entry-point constraint** (S7P-11: D-455 is scoped to S-5; PBDIGIT-444's gate to S-3/S-5) | D-455 Q-S5-2; PBDIGIT-444 :44; D-489 | adopt for S-7: **no HTTP route, controller, command, job, scheduler, logger or exception reporter** until PBDIGIT-444 is resolved and the Principal authorises an entry point | **Adopt** |
 
-## 7. Dependencies: what blocks what
+## 7. Dependencies
 | Item | Blocks planning | Blocks development and test | Blocks production |
 |---|---|---|---|
-| PBDIGIT-398 (guards) | no | **its Communication half**: S-7's first test (Q-5) | yes (the per-symbol allowance) |
-| PBDIGIT-444 (personal data in exceptions) | no | **no production entry point, logger or exception reporter** may be added; S-7 adds none (no route, job, command) | **yes** |
-| PBDIGIT-443 (import report snapshot) | no | no (unrelated) | no direct relation |
-| PBDIGIT-432 (15 order-dependent PG failures) | no | the regression baseline only | no |
-| D-368 F5/F6 (K-7 before its first consumer) | no | **before slice C-2** (Q-3) | yes |
-| Counsel: legal basis, retention (D-158, D-353, D-210 (4); S-3 retention D-446 Q-S3-7b) | no | no (synthetic only) | **yes** |
-| The mail provider's idempotency [EXT] (D-210 (4)) | no | no (development adapter) | **yes** |
+| **Q-12's Governance story (+ D-368 F5/F6)** | no | **C-2 and later** | yes |
+| PBDIGIT-398 (guards) | no | its Communication half = C-0 (Q-5) | yes (per-symbol allowance) |
+| PBDIGIT-444 | no | Q-14 (no entry point, logger, reporter) | **yes** |
+| PBDIGIT-443, PBDIGIT-432 | no | no (PBDIGIT-432: the regression baseline only) | no |
+| Counsel (D-158, D-353, D-210 (4); retention D-446 Q-S3-7b) | no | no | **yes** |
+| The mail provider's idempotency [EXT] (D-210 (4)) | no | no | **yes** |
 
-## 8. Slices (each: its own GO; strict TDD; review; stop)
+## 8. Slices (each its own GO; strict TDD; review; stop)
 | Slice | Content | Tier |
 |---|---|---|
-| **C-0** guard and skeleton | `tests/Architecture/CommunicationBoundaryTest.php` (Q-5) as the **first test**; `bounded-contexts.yaml` entry; the Q-6 listing (empty until adapters exist, or listed with C-2); no production behaviour | R2 |
-| **C-1** domain | `Series`, `Issue`, `SendSnapshot`, `Delivery`, opt-outs; the K-7 application of Q-3 as a pure domain function | R2 |
-| **C-2** send | ports; `SendIssue`; adapters over K-4, K-7, K-5, the clock; the routed store and migrations; unit tests with doubles, PostgreSQL tests of the store | R2 |
-| **C-3** delivery | `DeliverPending`; the contact port and adapter; `MailDelivery` port; the `.test` development adapter; the refusing default | **R2, treated R3-equivalent** (§5) |
-| **C-4** opt-out | per-series opt-out and re-subscribe by command; counts-only read for editors (D-151) | R2 |
-| **C-5** end to end and close-out | PostgreSQL end to end: S-5 import → K-4 → K-7 → K-5 → send → deliveries to `.test` addresses; the A-9 consumer re-proof; five-context regression; guides; records | R1/R2 |
+| **C-0** guard and skeleton | `tests/Architecture/CommunicationBoundaryTest.php` (Q-5) **first**; the `bounded-contexts.yaml` entry; the empty context folder | R2 |
+| **C-1** domain | `Series`, `Issue`, `SendSnapshot`, `Delivery` (M-TDD-01 states), opt-outs; the K-7 predicate as a pure function (Q-3) | R2 |
+| **(G-1)** Governance prerequisite | **not S-7**: Q-12's story (primitive published entries; F5/F6) — its own plan and GO | R2 |
+| **C-2** series, draft, send | `CreateSeries`, `DraftIssue`, `SendIssue`; ports and adapters (clock, calendar, K-4, K-5, K-7); the routed store, migration, set test and production-lock proof; the listing (Q-6). **After G-1** | R2 |
+| **C-3** delivery | `DeliverPending`; contact port and adapter; `MailDelivery`; the `.test` adapter behind its flag; the refusing default | **R2, treated R3-equivalent** |
+| **C-4** opt-out | by the member, per series; re-subscribe; counts-only read | R2 |
+| **C-5** end to end and close-out | PostgreSQL: S-5 import → τ → K-5 → K-4 → K-7 → send → deliveries to `.test`; **two organisations**; A-9's consumer re-proof; five contexts + Communication regression; guides; records. A-10/A-11 proven **in process only**, with no entry point (S7P-16) | R1/R2 |
 
 ## 9. Strict TDD and evidence (binding for every code slice)
-1. One observable behaviour and its acceptance criterion. 2. The failing test **first**; RED for the intended missing behaviour (not the runner or environment). 3. Minimum GREEN. 4. Refactor with no behaviour change. 5. Regression and contract tests. 6. Evidence with provenance: the commit named in every run's record (the K41R-4/K42R-6 lessons), the exact command, counts, failing names against the baseline. 7. Planted faults for every characterisation or guard test.
+1. One observable behaviour and its acceptance criterion. 2. The failing test **first**; RED for the intended missing behaviour. 3. Minimum GREEN. 4. Refactor. 5. Regression and contract tests. 6. Evidence with provenance: the commit named in every run's record, the exact command, counts, failing names against the baseline. 7. Planted faults for every characterisation or guard test.
 
-**The tests S-7 must contain (minimum):** a K-4 refusal refuses the send (never an empty audience); a K-7 refusal likewise; an unauthorised editor is refused; one τ for the whole send (K-4 asked at one τ; d derived once); K-7 applied to intervals at d (in force ∧ not suspended; lapsed and suspended excluded from **receiving** — unlike K-4 membership); opt-outs excluded; an empty eligible audience is a **complete** send with zero deliveries, distinct from a refused send; contact `no-contact`/`unknown-person` excluded with the reason, `unavailable` stays pending; a duplicate send of the same issue refused; a retry delivers only non-accepted records, exactly once per (issue, person); a mail-adapter failure leaves the delivery pending/failed, never accepted; the development adapter refuses a non-`.test` address; the guard (no Membership reference in Communication); no other context's table named in Communication; no address in the snapshot; no personal data in exception messages or logs (PBDIGIT-444's lesson applied to Communication).
+**Minimum tests:** calendar, K-5, K-4 and K-7 refusals each refuse the send (never an empty audience); the editor is checked before the audience is read; one τ and one d for the whole send (K-4's `localDate()` = d); K-7 at d: in force ∧ not suspended (lapsed and suspended **not** recipients, unlike K-4 membership); any other rule value fails closed; opt-outs excluded; an empty eligible audience = a complete send with zero deliveries; the repeat-send semantics (S7P-13); contact `no-contact`/`unknown-person` → excluded with reason; `unavailable` → pending; the delivery states incl. `handed-to-provider` and `rejected`, retried only when not accepted, at most one acceptance per (issue, person); a mail-adapter failure never `accepted`; the `.test` adapter refuses other addresses; the default binding refuses; **tenant isolation (CLAUDE.md Rule 9; S7P-9): two organisations; a send in A reads and writes nothing of B; a cross-organisation call refuses**; the guard with planted cases; no other context's table named in Communication; no address in the snapshot; no personal data in exception messages.
 
-**Doubles** for every port in unit and application tests; **isolated PostgreSQL** (the harness) for the store and the end-to-end test; **never a real recipient**.
+**Doubles** for every port in unit and application tests; the **isolated PostgreSQL harness** for the store and end to end; **never a real recipient**.
 
 ## 10. Acceptance criteria and evidence matrix
 | # | Criterion | Evidence |
 |---|---|---|
-| AC-1 | Communication references no Membership type or table (A-9 consumer clause, static half) | the C-0 guard + planted faults |
-| AC-2 | Recipients derive only from K-4 at one τ, filtered by K-7, minus opt-outs | C-1/C-2 unit tests; C-5 end to end |
-| AC-3 | The editor's authority is re-checked at send and stored | C-2 tests |
+| AC-1 | Communication references no Membership type or table, no login-address source, no legacy newsletter | C-0 guard + planted faults |
+| AC-2 | Recipients derive only from K-4 at one τ, filtered by K-7 at d, minus opt-outs | C-1/C-2 tests; C-5 |
+| AC-3 | The editor's authority is checked at series creation, draft and send, and stored with the send | C-2 tests |
 | AC-4 | Every refusal is a refusal; no empty audience on failure | C-2 tests |
 | AC-5 | The snapshot is frozen and holds no address | C-1/C-2 tests; schema test |
-| AC-6 | Delivery is idempotent per (issue, person); only non-accepted retried; failure never reported as success | C-3 tests; PostgreSQL |
-| AC-7 | No real sending possible; only `.test`; production binding refuses | C-3 tests |
-| AC-8 | No production entry point, logger or exception reporter added | grep evidence + review |
-| AC-9 | End to end on the synthetic pilot, A-9's consumer journey re-proved | C-5 PostgreSQL test |
-| AC-10 | No new failures beyond the known pre-existing set, five contexts + Communication | C-5 regression |
+| AC-6 | Delivery idempotent per (issue, person); M-TDD-01 states; failure never success | C-3 tests; PostgreSQL |
+| AC-7 | No real sending possible; `.test` only; default refuses | C-3 tests |
+| AC-8 | No entry point, logger or exception reporter added (Q-14) | grep evidence + review |
+| AC-9 | Tenant isolation | C-2/C-5 tests |
+| AC-10 | End to end on the synthetic pilot; A-9's consumer journey re-proved; A-10/A-11 in process only | C-5 |
+| AC-11 | No new failures beyond the known pre-existing set | C-5 regression |
 
 ## 11. Stop conditions
-- A published contract or owner is unclear, or a needed answer type cannot be listed without a decision.
-- τ or K-7's application cannot be grounded (Q-1, Q-3 undecided).
-- Any need for another context's tables, repositories, models or infrastructure.
-- Any production entry point, logger, exception reporter, real recipient or real provider.
-- PBDIGIT-398, PBDIGIT-444 or D-368 F5/F6 changes the authority model.
-- Any change to a ratified decision, or to Membership, K-4 or K-7 code (a separate story).
-- Repository integrity, or another session's uncommitted work, at risk.
+A published contract or owner unclear, or a needed type not listable under D-408; τ or K-7's application not grounded; any need for another context's tables, repositories, models or infrastructure; any entry point, logger, reporter, real recipient or real provider; PBDIGIT-398, PBDIGIT-444 or Q-12's story changing the authority model; any change to a ratified decision not decided by the Principal (Q-4 is presented as one); any change to Membership, K-4 or Governance code inside S-7 (Governance changes belong to Q-12's story); repository integrity or another session's work at risk.
 
 ## 12. Out of scope
-Lower units and named capacities (R2); legacy newsletter changes or reuse; HTML, templates, attachments, scheduling, tracking; a public opt-out link and screens (frontend decisions); a real mail provider; production; the root Forum; a generic permission engine; PBDIGIT-443, PBDIGIT-432 work; Deliberation's guard half.
+R2 (lower units, named capacities); the legacy newsletter; HTML, templates, attachments, scheduling, tracking; a public opt-out link and screens; a real provider; production; the root Forum; a generic permission engine; PBDIGIT-443, PBDIGIT-432; Deliberation's guard half; Governance changes (Q-12's own story).
 
-## 13. Independent review checklist
-1. Every cited path, symbol and decision exists and says what the plan says. 2. Ownership: no second Membership authority; Communication consumes only published reads. 3. Q-1 … Q-11 are real choices with honest options. 4. Transaction and side-effect boundaries (no external call in a transaction; idempotency). 5. Privacy: no address stored; no personal data logged; PBDIGIT-444 respected. 6. Slices bounded, each testable, TDD sequence feasible. 7. Risk tier and the R3-equivalent recommendation. 8. Nothing claims A-9 satisfied.
+## 13. Independent re-check checklist
+S7P-1 … S7P-16 answered (§17); Q-12 and Q-13 honest; Q-1 legitimate under A-3 and D-418; the step order feasible; the delivery states match M-TDD-01; Q-4 framed as an amendment; operational prerequisites complete; nothing claims A-9 satisfied.
 
 ## 14. Progress
-- [x] D-547: GO for planning (2026-12-10)
-- [x] Read-only discovery (two passes), spot-checked
-- [x] Rev 1 (this)
-- [ ] Independent review
-- [ ] The Principal: Q-1 … Q-11; approve, revise or return
+- [x] D-547: GO for planning
+- [x] Discovery (two passes), spot-checked
+- [x] Rev 1 (`ad19350e1`); review **REVISE**
+- [x] Rev 2 (this)
+- [ ] Short independent re-check
+- [ ] The Principal: Q-1 … Q-14; approve, revise or return
 
 ## 15. Next actions
-1. An independent read-only review of Rev 1. 2. **The Principal:** the decisions Q-1 … Q-11 and the plan's approval, or a revision. 3. Then, only on a separate GO, slice C-0.
+1. A short independent re-check of Rev 2. 2. **The Principal:** Q-1 … Q-14 and the plan. 3. Then, on separate GOs: C-0; C-1; **the Governance prerequisite story (Q-12)**; C-2 …
 
 ## 16. Traceability
-D-547 · D-546 · D-489 (3)/(4), D-491, D-536 · D-351 (3), D-367, D-357, D-368, D-347, D-168, D-161, D-213, D-151, D-158, D-353, D-354, D-361, D-362, D-408, D-427, D-428, D-438, D-446, D-455, D-210 (4), D-216 T-4, D-310, D-312, D-331 · M-TDD-01 rev 4 §7 · CR-01, CR-02 · MEM-12 Rev 2.4 (M12R-17) · PBDIGIT-406, PBDIGIT-398, PBDIGIT-444, PBDIGIT-443, PBDIGIT-432 · master plan A-9, A-11.
+D-547 · D-546 · D-489 (3)/(4), D-491, D-536 · D-351 (3), D-367, D-357, D-368, D-347, D-168, D-161, D-213, D-151, D-158, D-353, D-354, D-361, D-362, D-369, D-371, D-374, D-408, D-418, D-209, D-427, D-428, D-438, D-446, D-455, D-210 (4), D-216 T-4, D-288, D-310, D-312, D-331, D-60, D-58, D-179 · M-TDD-01 rev 4 §7 · blueprint §5.1 · CR-01, CR-02 · MEM-12 Rev 2.4 (M12R-17) · PBDIGIT-406, PBDIGIT-398, PBDIGIT-444, PBDIGIT-443, PBDIGIT-432, PBDIGIT-359 · master plan A-9, A-10, A-11.
+
+## 17. Traceability of the Rev 1 review (S7P-1 … S7P-16)
+| Id | Disposition in Rev 2 |
+|---|---|
+| S7P-1 (BLOCKER) | Q-12 (Governance prerequisite story, or amend D-408); Q-6 restricted to Application published types; §7, §8 (G-1 before C-2) |
+| S7P-2 | Q-13; `CreateSeries`, `DraftIssue` authorised by K-5 |
+| S7P-3 | Q-3: F5/F6 resolved by Governance and **done** before C-2 (in Q-12's story) |
+| S7P-4 | Q-1: the port-adapter variant dropped; option (a) = Communication's `RoutedSendClock` (D-418, D-209) |
+| S7P-5 | §4 `SendIssue` order: τ → d → K-5 → K-4 (assert d) → K-7 |
+| S7P-6 | §4 `Delivery`: M-TDD-01 states; the key passed to the port |
+| S7P-7 | Q-4 framed as an ARB-level amendment; the delivery record's content stated |
+| S7P-8 | §4 operational prerequisites; C-2, C-3 |
+| S7P-9 | §9, AC-9, C-5: two organisations |
+| S7P-10 | Q-5 widened |
+| S7P-11 | Q-14 (S-7's own constraint) |
+| S7P-12 | citations fixed (PL-13 = D-369/D-371/D-374, D-418; the gate-plan path; the controller path; `in-force-and-not-suspended`) |
+| S7P-13 | §4 repeat semantics |
+| S7P-14 | §5 classifier observation; migration treated R2; full-list reclassification |
+| S7P-15 | Q-7: only the member, by personRef |
+| S7P-16 | Q-10, C-5, AC-10: in process only |
