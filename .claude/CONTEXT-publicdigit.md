@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan Rev 2.1 PROPOSED; awaiting independent re-check**
+## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan Rev 2.2 PROPOSED — ready for the Principal's decisions Q-1 … Q-15**
+- Rev 2.1 re-check ACCEPT WITH CONDITIONS (text-only); Rev 2.2 applies them: Q-15 (retry tightening, ARB-level), prerequisite rows (G-1, O-1 if Q-1 (d), Q-4 and Q-15 before C-3), Q-1 D-418 (3), Q-13 (c), crash window both sides.
+- **Next, the Principal:** Q-1 … Q-15 and plan approval; then C-0 on its own GO. No implementation authorised. Next free decision: D-548.
+
+## 📍 UPDATE (2026-12-10, Session A): **S-7 plan Rev 2.1 PROPOSED; awaiting independent re-check**
 - Rev 2 re-check VERIFIED WITH OBSERVATIONS (S7R2-1 … 6); the Principal's reviewer's Rev 1 review adds no-exactly-once, transactions/concurrency, layer rules, privacy, series lifecycle. Rev 2.1 answers both (§17b); disagreement recorded on Q-1 (the clock: own adapter vs a published Organisation "now", offered as Q-1 (d)).
 - **Next:** re-check of Rev 2.1; then the Principal's decisions Q-1 … Q-14. Next free decision: D-548.
 
