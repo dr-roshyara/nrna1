@@ -50,7 +50,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - Focused review of Rev 2.4: ACCEPT WITH CONDITIONS (C1P24-1 … 7) → **Rev 2.4.1, ready for the Principal's decision** (F7 structural, F9 string callables, F1 (v) eval/include, F8 incl. classes, Q-C1-9 optional denylist, D-19 PersonRef opaque).
 - **The Principal's review of Rev 2.4.1: conditional acceptance** (F8 approved; Q-C1-9 YES) → **Rev 2.4.2** (F10 denylist, F11 callable policy, scope freeze). PBDIGIT-446 capability traceability table added (no step complete; steps 1–3 blocked on G-1/O-1). **G-1 plan (PBDIGIT-447) and O-1 plan (PBDIGIT-448) proposed** — on the critical path to C-2.
 - Reviews: C-1 Rev 2.4.2 REVISE → **Rev 2.4.3** (F10 = exact Domain function allowlist, Appendix A, Q-C1-10); O-1 ACCEPT WITH CONDITIONS → **Rev 1.1**; G-1 REVISE → **Rev 2** (Q-G1-1 back to D-548's shape; Q-G1-4 = R by extending D-433 Q-6; Q-G1-3 designation; Q-G1-6/7 new).
-- **Next:** short checks that the conditions were applied (all three); then the Principal: C-1a GO (+ Q-C1-10, Q-C1-9 extension); Q-O1-1/2; Q-G1-1 … 7. Next free decision: D-551. G-1, O-1 separate. Next free decision: D-551.
+- Check of the three revisions: VERIFIED WITH OBSERVATIONS → **C-1 Rev 2.4.4, O-1 Rev 1.2, G-1 Rev 2.1 — all ready for the Principal's decisions** (G-1c's answer equals K-5's today; Q-G1-3 recommends (a)+(a2)).
+- **Next (the Principal):** C-1a GO (+ Q-C1-10, Q-C1-9 extension); O-1: Q-O1-1/2 + GO; G-1: Q-G1-1 … 7 + GO. Next free decision: D-551. /tmp near quota (cleanup is the Principal's). G-1, O-1 separate. Next free decision: D-551.
 
 ## 📍 UPDATE (2026-12-10, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
 - Answers: Q-1 (d) Organisation `now()` (O-1); Q-13 (b) Governance authority in G-1; Q-15 (a) corrected (`outcome-unknown`); Q-4 and Q-15 amend M-TDD-01 for R1; the rest as recommended.

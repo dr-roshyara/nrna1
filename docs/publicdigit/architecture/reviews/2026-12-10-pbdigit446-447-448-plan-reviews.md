@@ -29,3 +29,18 @@
 - **G1P-8 (major):** malformed input throws, per the precedent.
 - **G1P-9 … 15:** the day contract; the allowlist (`ParticipationRuleAsAt` and its tests); `ParticipationVerdict` and `AuthorityBasisKind` listed; who lists (D-408); names; G-T5 scope; isolation.
 - **Rev 2** applies all of them; the decisions are Q-G1-1 … Q-G1-7.
+
+## Check of commit `90a8cdfda` (C-1 Rev 2.4.3, O-1 Rev 1.1, G-1 Rev 2): all VERIFIED WITH OBSERVATIONS
+- **C-1:**
+  - the 140-function allowlist was verified by probe;
+  - CHK-1 (medium): the F10 (c) conditions were untested;
+  - CHK-2 (medium): `mb_trim` needs PHP 8.4, but the floor is `^8.3`;
+  - CHK-3 … 6: the L6 row, labels, the order of evaluation, hidden-state limits.
+  - → **Rev 2.4.4**, ready for the C-1a GO.
+- **O-1:** CHK-7 … 10, tidy-ups (six types in §4, `?int`, O-AC1, reclassify at the GO) → **Rev 1.2**, ready.
+- **G-1:**
+  - **CHK-11 (major):** G-1c cannot be built "without `isCoveredBy`". K-5's evaluation has no send-specific condition, so G-1c's answer equals K-5's today. The routes are (a1) a behaviour-preserving extraction, or (a2) the same evaluation under a second published name → Q-G1-3 re-posed, recommending (a)+(a2).
+  - CHK-12: the root unit comes from `RootUnitIdentity::rootUnitId`.
+  - CHK-13: the S-7 Q-12 row is cited.
+  - → **Rev 2.1**, ready.
+- **Disk:** the check hit the disk quota of the temporary folder again (`/tmp` 13 GB of 16 GB used); cleanup is the Principal's.

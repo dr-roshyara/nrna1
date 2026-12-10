@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.3
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.4
 
-- **Status:** **PROPOSED, Rev 2.4.3 — for a short focused re-check of the Rev 2.4.3 changes, then the Principal's C-1a GO (with Q-C1-10).** The focused review of Rev 2.4.2: REVISE (C1P242-1 … 10, text-only; Domain-purity gaps, which the scope freeze's exception admits) → applied here (§26). The Principal's acceptance of the architecture and scope (review of Rev 2.4.1), F8's list and Q-C1-9 stand. **This is not an implementation GO.** **Planning only: no test, no production code, no configuration has been changed.** C-1a scope frozen (§14.0).
+- **Status:** **PROPOSED, Rev 2.4.4 — ready for the Principal's C-1a GO (with Q-C1-10 and the Q-C1-9 extension).** The re-check of Rev 2.4.3: VERIFIED WITH OBSERVATIONS (CHK-1 … 6, text-only) → applied here (§27). The focused review of Rev 2.4.2: REVISE (C1P242-1 … 10, text-only; Domain-purity gaps, which the scope freeze's exception admits) → applied here (§26). The Principal's acceptance of the architecture and scope (review of Rev 2.4.1), F8's list and Q-C1-9 stand. **This is not an implementation GO.** **Planning only: no test, no production code, no configuration has been changed.** C-1a scope frozen (§14.0).
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.4.4 | 2026-12-10 | Re-check of Rev 2.4.3 (CHK-1 … 6, §27): F-N24 retargeted to the `gmdate`/`gmmktime` conditions; `mb_trim` removed (PHP 8.4+; the floor is `^8.3`); L6 row; labels; the full order of evaluation; hidden-state limits |
 | 2.4.3 | 2026-12-10 | Focused review of Rev 2.4.2 (REVISE; C1P242-1 … 10; §26): **F10 becomes fail-closed — an exact Domain function allowlist (Q-C1-10)**; date construction closed (`*_from_format`, instance `createFromFormat`, `extends DateTime*`); language constructs refused (shell backtick, `exit`, `echo`, `print`, inline HTML, superglobals); callable references to refused or conditional functions refused; F11 (6) narrowed to class-shaped callables in argument position; the order F1 → F7 → F8 → F10 → F11 → §5.3; limits stated; Q-C1-9 row split |
 | 2.4.2 | 2026-12-10 | The Principal's review of Rev 2.4.1 (conditional acceptance; §25): F8 list approved; **Q-C1-9 accepted — F10, the exact Domain denylist** (clock, sleep, environment, filesystem, process, external side effects; date construction and conditional date functions; named arguments and unpacking fail closed); **F11, the callable policy** (closures, first-class callables, callable arrays and strings); scope freeze; capability traceability moved to PBDIGIT-446 |
 | 2.4.1 | 2026-12-10 | Focused review of Rev 2.4 (C1P24-1 … 7, §24): F7 structural (every non-`Name` call form); literal string callables classified (F9); `eval`/`include` forbidden (F1 (v)); F8 extended to classes and stated as an extension gate, not a purity gate, with an optional clock/I-O/process denylist (Q-C1-9); fixtures in a temporary root with unique names; §8.1, D-1, D-5 restated as ruled, D-19 `PersonRef` opaque; consistency |
@@ -103,7 +104,7 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 
 **Residual limit (stated, not hidden):** a function `N\f` defined only by a file loaded *after* the scan's bootstrap would shadow `\f` at run time without the guard seeing it. F1 forbids such declarations inside Communication; a declaration inside Communication's namespace from outside Communication is outside this guard's reach and is recorded as a limit. **Also (C1P22-7; finding 5):** the loaded extensions are no longer a silent input — F8 admits only the approved list and L5 fails if one is missing.
 
-**Which rule decides (C1P22-2):** after rule 0 and rule 3 (the inventory, e.g. N15's `use function App\Contexts\Membership\f`), **every function or constant name — unqualified, qualified, imported with `use function`/`use const`, or fully qualified — is decided only by F1–F11**, never by §5.3 rules 1, 2, 4, 5 or 6. Class-like names keep §5.3. **Order of evaluation (C1P242-8):** rule 0 → rule 3 (inventory) → F1 → F7 → F8 (extension admission for classes and constants) → F10 (Domain purity: allowlist, dates, refused classes, constructs, callable references) → F11 (callable shapes) → §5.3 for any class part.
+**Which rule decides (C1P22-2):** after rule 0 and rule 3 (the inventory, e.g. N15's `use function App\Contexts\Membership\f`), **every function or constant name — unqualified, qualified, imported with `use function`/`use const`, or fully qualified — is decided only by F1–F11**, never by §5.3 rules 1, 2, 4, 5 or 6. Class-like names keep §5.3. **Order of evaluation (C1P242-8; CHK-5):** rule 0 → rule 3 (inventory) → F1 → F7 → **F2–F6 (resolve each function and constant name to its candidates and origin) and F9 (string callables → function names)** → F8 (extension admission for classes and constants) → F10 (Domain purity: allowlist, dates, refused classes, constructs, callable references) → F11 (callable shapes) → §5.3 for any class part.
 
 ### 5.2 Name resolution (`tests/Architecture/Support/CommunicationDependencyScan.php`, new)
 - Parse every `.php` file under `app/Contexts/Communication` with `ParserFactory::createForNewestSupportedVersion()`; traverse with `NameResolver`. **A parse error is a violation** ("unparseable: <path>"), never a skip (fail closed).
@@ -206,9 +207,9 @@ For each collected name N:
 | F-N19 | Domain: `array_map('curl_init', $xs)`, `usort($a, 'app_helper_from_app_helpers')`, `array_filter($xs, 'random_int')` | violation (F9 → F4/F8) |
 | F-N20 | any layer: `eval('…')`, `include 'x.php'`, `require_once __DIR__ . '/y.php'` | violation (F1 (v), C1P24-2) |
 | F-N21 | Domain: `new \PDO(…)`, `\ReflectionFunction`, `\CurlHandle` as a type | violation (F8 classes, C1P24-3) |
-| F-N22 | Domain, one case per F10 (a) category: `time()`, `usleep(1)`, `getenv('X')`, `exec('ls')`, `file_get_contents('x')`, `mail(…)`, `new \SplFileObject('x')` | violation (F10 (a)) |
+| F-N22 | Domain, one case per refused category — F10 (a) by absence, `SplFileObject` by F10 (d): `time()`, `usleep(1)`, `getenv('X')`, `exec('ls')`, `file_get_contents('x')`, `mail(…)`, `new \SplFileObject('x')` | violation (F10 (a), (d)) |
 | F-N23 | Domain: `new \DateTimeImmutable()`, `new \DateTimeImmutable('now')`, `new \DateTimeImmutable($s)`, `date_create_immutable('+1 day')`, `\DateTimeImmutable::createFromFormat('Y-m-d', $s)` | violation (F10 (b)) |
-| F-N24 | Domain: `date('Y-m-d')` (no timestamp), `mktime(0, 0, 0)`, `strtotime('+1 day')`, `date('Y', null)`, `date(format: 'Y', timestamp: $t)` (named), `date(...$args)` (unpacked) | violation (F10 (c); fail closed on named and unpacked) |
+| F-N24 | Domain, **the F10 (c) conditions on the allowlisted functions (CHK-1):** `gmdate('Y')` (no timestamp), `gmdate('Y', null)` (literal `null`), `gmdate(format: 'Y', timestamp: $t)` (named), `gmdate(...$a)` (unpacked), `gmmktime(0, 0, 0)` (fewer than six) | violation (F10 (c); fail closed) — `date`, `mktime`, `strtotime` are refused by absence (F-N29) |
 | F-N25 | Domain: `array_map('time', $xs)`, `array_map([\PDO::class, 'quote'], $xs)`, `usort($xs, 'App\\Models\\User::compare')`, `array_map(['Vendor\\Pkg\\Helper', 'h'], $xs)` with an existing vendor class, `array_map([$this, $name], $xs)` | violation (F9/F10, F11 (3)(4), F7) |
 | F-N26 | Domain: `fputs($h, 'x')`, `stat('x')`, `syslog(1, 'x')`, `printf('x')`, `getmypid()`, `date_default_timezone_set('UTC')`, `strftime('%Y')`, `shuffle($a)` | violation (F10 (a): not on the allowlist — C1P242-1, -7, -10) |
 | F-N27 | Domain: `` `ls` ``, `exit(1)`, `echo 'x'`, `print 'x'`, inline HTML, `global $x`, `$_SERVER['REQUEST_TIME']`, `$GLOBALS['a']` | violation (F10 (e), C1P242-2) |
@@ -239,8 +240,9 @@ For each collected name N:
 | F-P7 | Domain: `gmdate('c', $t)`, `gmmktime(0, 0, 0, 1, 1, 2026)`, `checkdate(2, 29, 2028)` | allowed (F10 (c) with explicit input) |
 | F-P8 | Domain: `array_map(fn ($x) => $x->id(), $xs)`, `usort($xs, [self::class, 'compare'])`, `array_map([$this, 'normalise'], $xs)`, `array_map(strlen(...), $xs)`, `usort($xs, 'App\\Contexts\\Communication\\Domain\\Newsletter\\Issue::compare')`, and plain data `in_array($x, ['a', 'b'])` | allowed (F11 (1)–(4), (6)) |
 | F-P9 | Domain: `in_array($state, ['draft', 'sent'])`, `$formats = ['Y-m-d', 'H:i']`, `const STATES = ['queued', 'failed']` | allowed (data; F11 (6), C1P242-5) |
-| F-P10 | Domain: `gmdate('Y-m-d', $t)`, `gmmktime(0, 0, 0, 1, 1, 2026)`, `checkdate(2, 29, 2028)`, and a representative sample of Appendix A (`strlen`, `sprintf`, `array_map`, `preg_match`, `json_encode`, `ctype_digit`, `mb_strlen`, `intdiv`) | allowed (F10 (a), (c)) |
+| F-P10 | Domain: a representative sample of Appendix A — `strlen`, `sprintf`, `array_map`, `preg_match`, `json_encode`, `ctype_digit`, `mb_strlen`, `intdiv` | allowed (F10 (a)); the date cases are F-P7 |
 | L5 | every F8-approved extension is loaded in the running PHP | holds; otherwise a clear failure naming the missing extension |
+| L6 | every Appendix A function exists in the running PHP and belongs to an F8-approved extension; **the guard's PHP floor is the project's (`composer.json`: `^8.3`) — Appendix A contains no function newer than 8.3** (CHK-2) | holds; otherwise a clear failure naming the function |
 | L1 | every `CONSUMER_ALLOWLIST` entry is in `published-language.json` | holds (vacuous today; planted fixture proves it fails) |
 | L2 | every inventory class exists in `app/` (the list is grounded) | holds |
 | L3 | every entry under `App\Contexts\<X>\Application\` | holds; a fixture Platform Infrastructure entry fails |
@@ -377,7 +379,7 @@ The capability this story delivers is **the minimum root-level Newsletter R1 jou
 | The allowlist blocks a legitimate future Domain function | an explicit, reviewed addition to Appendix A with an F-P case |
 
 ## 16. Next actions
-1. A short focused re-check of the **Rev 2.4.3 changes**. 2. The Principal's **C-1a GO**, with Q-C1-10 and the confirmation of Session A's date-construction extension (Q-C1-9). 3. C-1a review and acceptance. 4. GO for C-1b.
+1. The Principal's **C-1a GO**, with Q-C1-10 and the confirmation of Session A's date-construction extension (Q-C1-9). 3. C-1a review and acceptance. 4. GO for C-1b.
 
 ## 17. Progress
 - [x] Sources inspected (§1); canonical discovery (§2.3, §2.4); classifier R2 (§9)
@@ -398,7 +400,8 @@ The capability this story delivers is **the minimum root-level Newsletter R1 jou
 - [x] Rev 2.4.2
 - [x] Focused review of the Rev 2.4.2 changes: REVISE (C1P242-1 … 10)
 - [x] Rev 2.4.3
-- [ ] Short focused re-check of the Rev 2.4.3 changes
+- [x] Re-check of the Rev 2.4.3 changes: VERIFIED WITH OBSERVATIONS (CHK-1 … 6)
+- [x] Rev 2.4.4
 - [ ] C-1a GO · implementation · review · acceptance
 - [ ] C-1b GO · implementation · review · acceptance
 
@@ -506,6 +509,8 @@ D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, �
 | C1P242-9 | Q-C1-9 split: the Principal's ruling, and Session A's extension for confirmation |
 | C1P242-10 | `shuffle`, `array_rand`, `str_shuffle` refused by absence; `random` already refused by F8 |
 
+**Stated limit (CHK-6):** some allowlisted functions read hidden process state — locale (`sprintf` with `%f`/`%e`, `SORT_LOCALE_STRING`), mbstring's default encoding (`mb_*` without an encoding argument), `serialize_precision` (`json_encode` of floats); none is a clock, I/O or random function. C-1b's guide requires explicit encodings and flags; the guard does not check arguments.
+
 **Stated limit (C1P242-6):** `gmdate($format, $t)` with an `?int $t` that is `null` at run time reads the clock; the guard cannot see run-time values. C-1b passes non-nullable `int` timestamps (types enforced by PHP), which closes it in practice.
 
 ## Appendix A. The Domain function allowlist (F10 (a); Q-C1-10 (i))
@@ -518,6 +523,15 @@ D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, �
 - **pcre:** `preg_match`, `preg_match_all`, `preg_replace`, `preg_replace_callback`, `preg_split`, `preg_quote`, `preg_last_error`, `preg_last_error_msg`.
 - **json:** `json_encode`, `json_decode`, `json_validate`.
 - **ctype:** `ctype_digit`, `ctype_alnum`, `ctype_alpha`, `ctype_xdigit`, `ctype_lower`, `ctype_upper`, `ctype_space`, `ctype_print`.
-- **mbstring:** `mb_strlen`, `mb_substr`, `mb_strtolower`, `mb_strtoupper`, `mb_str_pad`, `mb_trim`, `mb_check_encoding`, `mb_str_split`, `mb_strpos`.
+- **mbstring:** `mb_strlen`, `mb_substr`, `mb_strtolower`, `mb_strtoupper`, `mb_str_pad`, `mb_check_encoding`, `mb_str_split`, `mb_strpos`.
 - **SPL:** `iterator_to_array`.
 
+## 27. Traceability of the re-check of Rev 2.4.3 (CHK-1 … CHK-6)
+| Id | Rev 2.4.4 |
+|---|---|
+| CHK-1 (medium) | F-N24 tests the (c) conditions on `gmdate`/`gmmktime` |
+| CHK-2 (medium) | `mb_trim` removed; the PHP floor stated in L6 |
+| CHK-3 | L6 row |
+| CHK-4 | F-N22 and F-N24 relabelled; F-P10 no longer repeats F-P7 |
+| CHK-5 | the order names F2–F6 and F9 |
+| CHK-6 | hidden-state limit stated |

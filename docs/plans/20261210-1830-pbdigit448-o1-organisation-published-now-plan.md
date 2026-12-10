@@ -1,6 +1,6 @@
-# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.1
+# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.2
 
-- **Status:** **PROPOSED, Rev 1.1** — the independent review of Rev 1 (ACCEPT WITH CONDITIONS, O1P-1 … 9, text-only) applied (§13); for a check that the conditions were applied, then the Principal's decision. **Planning only. No implementation is authorised**; implementation needs its own GO. A separate story from PBDIGIT-446 (Communication) and PBDIGIT-447 (Governance).
+- **Status:** **PROPOSED, Rev 1.2 — ready for the Principal's decision.** Review of Rev 1: ACCEPT WITH CONDITIONS (O1P-1 … 9) → Rev 1.1; check of Rev 1.1: VERIFIED WITH OBSERVATIONS (CHK-7 … 10, text tidy-ups) → applied here. **Planning only. No implementation is authorised**; implementation needs its own GO. A separate story from PBDIGIT-446 (Communication) and PBDIGIT-447 (Governance).
 - **Owner:** Session A (Organisation context, PublicDigit).
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B: "establish the published Organisation `now()` contract required by Newsletter R1, preserving Organisation's ownership of organisational time".
@@ -29,13 +29,13 @@ Newsletter R1's send fixes **one instant τ** for the whole send, from the organ
   1. read the time-zone history first — routing checked before the clock; `NotTheRoutedOrganisation` propagates; `CalendarStoreUnavailable` → refused `Unavailable`; no stored zone → refused `NotEstablished` (**Q-O1-1**);
   2. read `OrganisationClock::now()` once; `CalendarStoreUnavailable` → refused `Unavailable`;
   3. answer `OrganisationNowAnswer::at(int $epochMicros)`.
-- **`OrganisationNowAnswer`** (new, `Application/Published/`): either `epochMicros(): int` or `refusal(): CalendarRefusal` — the same shape and refusal vocabulary as `LocalDateAnswer`. No time zone, no date (the consumer asks `localDateAt(τ)`).
+- **`OrganisationNowAnswer`** (new, `Application/Published/`): either `epochMicros(): ?int` or `refusal(): ?CalendarRefusal` — the same shape and refusal vocabulary as `LocalDateAnswer`. No time zone, no date (the consumer asks `localDateAt(τ)`).
 - **The binding that makes `now()` organisation-specific (O1P-2):** `OrganisationClock::now()` takes no `TenantId`; its adapter (`OrganisationDatabaseClock`) reads the **currently routed** connection and throws `NotTheRoutedOrganisation` if none. **The history read (`RoutedOrganisationTimeZoneRepository::find` → `connectionFor($organisation)`) is the only thing that ties the `$organisation` argument to the clock** — so no path may read the clock before a routed history read (a stop condition, §9).
 - **`OrganisationNowAnswer`, exactly (O1P-7):** `at(int $epochMicros)`, `refused(CalendarRefusal)`, `isRefused(): bool`, `epochMicros(): ?int`, `refusal(): ?CalendarRefusal` — the `LocalDateAnswer` model; no Domain type (`Instant` stays internal), no zone. **`now()` never refuses `BeforeCalendar`** (that is a property of a date, not of an instant).
-- **Publication (Q-O1-2):** list `OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer` and `CalendarRefusal` in `published-language.json` in this story (the **provider** publishes; the consumer's admission is Communication's C-2 decision, C-1 Q-C1-2).
+- **Publication (Q-O1-2), per its decision:** if (a), list the six types of Q-O1-2's recommendation (`OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer`, `CalendarRefusal`, `EstablishedExistenceAnswer`, `ExistenceBasis`) in `published-language.json` in this story; if (b), list nothing here (C-2 lists) (CHK-7). Consumer admission stays separate (C-1 Q-C1-2).
 
 ## 5. Risk tier
-`npm run engineering-path:classify` on `app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php`, `…/OrganisationNowAnswer.php`, `tests/Architecture/baselines/published-language.json`, `tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php`, `tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php` printed **R2** (Application layer; the A-3 baseline).
+`npm run engineering-path:classify` on `app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php`, `…/OrganisationNowAnswer.php`, `tests/Architecture/baselines/published-language.json`, `tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php`, `tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php` printed **R2** (Application layer; the A-3 baseline). **To be re-run at the GO** with every §7 path, including the `CalendarRefusal.php` docblock edit (CHK-10).
 
 ## 6. Strict TDD
 **Execution rule:** no production code before its behavioural test has been run and its failing result recorded (command, HEAD plus "uncommitted", exit status, failing names, reason); one behaviour at a time; minimum GREEN; refactor while green; no test weakened; independent review; stop.
@@ -58,7 +58,7 @@ Planted faults: read the clock before the history (O-T2 fails); swallow `NotTheR
 `app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php` (modify: add `now()`); `app/Contexts/Organisation/Application/Published/OrganisationNowAnswer.php` (new); `tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php` (new); `tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php` (modify: one case); `tests/Architecture/baselines/published-language.json` (modify, Q-O1-2); the Organisation developer guide **`developer_guide/organisation/15_pbdigit448_o1_organisation_now.md`** and `00_index.md`; the docblocks of `OrganisationCalendarQuery` and `CalendarRefusal` naming `now()` as a second named additive change (as PL-13 P2's does) (O1P-9); evidence under `docs/publicdigit/organisation/evidence/<date>-pbdigit448-o1/`; records: the register D-entry, `PBDIGIT-448`, the session log, `.claude/CONTEXT-publicdigit.md`, and — if Q-O1-2 (a) — the S-7 plan §8 C-2 row (O1P-9). **Nothing else** — no Communication or Governance file; no change to `today()` or `localDateAt()` behaviour.
 
 ## 8. Acceptance criteria
-O-AC1: O-T1 … O-T8 pass, each with a recorded RED. O-AC2: planted faults caught. O-AC3: Organisation unit and PostgreSQL suites have no new failure (compared by test name). O-AC4: the A-3 ratchet does not rise. O-AC5: the guide states the contract (instant only, refusal vocabulary, routing first).
+O-AC1: O-T1 … O-T7, O-T7b and O-T9 pass, each with a recorded RED; O-T8 (if Q-O1-2 (a)) is a reviewed data change, not a RED (CHK-9). O-AC2: planted faults caught. O-AC3: Organisation unit and PostgreSQL suites have no new failure (compared by test name). O-AC4: the A-3 ratchet does not rise. O-AC5: the guide states the contract (instant only, refusal vocabulary, routing first).
 
 ## 9. Stop conditions
 D-418 and the code disagree; **any path that reads the clock before a routed history read** (O1P-2); `now()` cannot be read without a second clock; any file outside §7; a consumer-side change becomes necessary; a RED fails for a reason other than the missing behaviour.
@@ -73,7 +73,7 @@ D-418 and the code disagree; **any path that reads the clock before a routed his
 `today()`/`localDateAt()` changes; any time-zone change; Communication's `SendClock` port and adapter (C-2); G-1; production.
 
 ## 12. Next actions
-1. A check that Rev 1.1 applied O1P-1 … 9. 2. The Principal's decision (plan; Q-O1-1, Q-O1-2). 3. A separate implementation GO.
+1. The Principal's decision (Q-O1-1, Q-O1-2). 2. The Principal's decision (plan; Q-O1-1, Q-O1-2). 3. A separate implementation GO.
 
 **Traceability:** D-418 · D-548 (Q-1 (d)) · S-7 plan §4, §8 (O-1), S7R23-8 · PL-13 P2 · PBDIGIT-446 journey step 2 · CLAUDE.md Rule 9.
 
