@@ -1,0 +1,21 @@
+# PBDIGIT-446 C-1 plan Rev 2.4.1: the Principal's reviewer's review (summary record) and Session A's response
+
+- **Verdict:** the overall direction is sound; **conditional approval** of the C-1 plan's architecture and scope, subject to two focused clarifications. **No C-1a GO yet.**
+- **Decisions:**
+  - F8's extension list approved (Core, standard, date, pcre, json, SPL, ctype, mbstring).
+  - **Q-C1-9 = YES:** an exact, tested Domain denylist; no-argument `DateTimeImmutable` construction refused; the Domain may receive a date value.
+  - Q-C1-1 … Q-C1-8 confirmed.
+  - No closing in C-1b; `PersonRef` opaque and non-empty; no new ADR.
+- **Instructions:**
+  - (A) Rev 2.4.2 with the denylist and the callable policy; the PBDIGIT-446 traceability table; the guard-scope freeze; planning only.
+  - (B) G-1 and O-1 plan proposals in parallel, each its own story, review and GO.
+- **Session A's response:** agreed in full.
+- **Delivered:**
+  - **C-1 Rev 2.4.2:**
+    - F10: the denylist in exact named categories; date construction refused in the Domain; conditional date functions only with an explicit positional time input; named arguments, unpacking and literal `null` fail closed.
+    - F11: the callable policy.
+    - §14.0: the scope freeze; §14.0a: the capability note.
+  - **PBDIGIT-446:** the nine-step traceability table with honest statuses — none complete; steps 1–3 blocked on G-1/O-1.
+  - **G-1 plan (PBDIGIT-447):** Q-G1-1 … Q-G1-5. Q-G1-3 (which answer authorises establishing and drafting) and Q-G1-4 (which person reference is the actor) are genuinely open.
+  - **O-1 plan (PBDIGIT-448):** `now()` modelled on `today()`; Q-O1-1, Q-O1-2.
+- **One point of detail beyond the review:** `new DateTimeImmutable($s)` with a variable argument is refused too, because `'now'` and relative strings read the clock and cannot be classified statically. The Domain uses epoch microseconds and `Y-m-d` strings (C-1b), so nothing legitimate is lost.

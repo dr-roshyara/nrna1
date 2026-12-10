@@ -48,7 +48,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - Review of Rev 2.2: ACCEPT WITH CONDITIONS (C1P22-1 … 9) → **Rev 2.3, ready for the Principal's decision**; Q-C1-8 evidence corrected (format stated in the approved S-3 design, D-446; not A-3-published) — recommendation now (c) with (b) until then.
 - **The Principal's review of Rev 2.3: REVISE** (nested functions, literal `define` and dynamic invocation, unknown-origin functions, published format condition, runtime extensions, focused review) — rulings Q-C1-1 … Q-C1-8 recorded → **Rev 2.4** (F1 any nesting + literal `define`; F7 fail-closed in Domain; F4 four origins; F8 approved extension list; §14.1 no new ADR).
 - Focused review of Rev 2.4: ACCEPT WITH CONDITIONS (C1P24-1 … 7) → **Rev 2.4.1, ready for the Principal's decision** (F7 structural, F9 string callables, F1 (v) eval/include, F8 incl. classes, Q-C1-9 optional denylist, D-19 PersonRef opaque).
-- **Next (the Principal):** decide the plan, F8's extension list and Q-C1-9; then a separate C-1a GO. G-1, O-1 separate. Next free decision: D-551.
+- **The Principal's review of Rev 2.4.1: conditional acceptance** (F8 approved; Q-C1-9 YES) → **Rev 2.4.2** (F10 denylist, F11 callable policy, scope freeze). PBDIGIT-446 capability traceability table added (no step complete; steps 1–3 blocked on G-1/O-1). **G-1 plan (PBDIGIT-447) and O-1 plan (PBDIGIT-448) proposed** — on the critical path to C-2.
+- **Next:** reviews (C-1 Rev 2.4.2 focused; G-1; O-1); then the Principal: C-1a GO; decisions Q-G1-1 … 5, Q-O1-1/2. Next free decision: D-551. G-1, O-1 separate. Next free decision: D-551.
 
 ## 📍 UPDATE (2026-12-10, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
 - Answers: Q-1 (d) Organisation `now()` (O-1); Q-13 (b) Governance authority in G-1; Q-15 (a) corrected (`outcome-unknown`); Q-4 and Q-15 amend M-TDD-01 for R1; the rest as recommended.
