@@ -39,7 +39,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 ## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
 - Answers: Q-1 (d) Organisation `now()` (O-1); Q-13 (b) Governance authority in G-1; Q-15 (a) corrected (`outcome-unknown`); Q-4 and Q-15 amend M-TDD-01 for R1; the rest as recommended.
-- **Next:** C-0 (Communication boundary guard + skeleton), test-first, independent review, stop. Later slices, G-1 and O-1 need their own GO. Next free decision: D-549.
+- **C-0 done** on branch `communication/pbdigit446-c0` (`0d0cf39f6`, worktree `nrna1-pbdigit446-c0`; not merged). Review: ACCEPT WITH CONDITIONS (C0R-1 … 9).
+- **Next (the Principal):** GO for a fix-up C-0b (C0R-1 … 5, recommended also 6 … 9), then close and merge; C-1, G-1, O-1 need their own GO. Next free decision: D-549.
 
 ## 📍 UPDATE (2026-12-10, Session A): **S-7 plan Rev 2.3 PROPOSED (the Principal's reviewer on Rev 2.2); awaiting independent review**
 - Q-1 → (d) Organisation's published `now()` (O-1); Q-13 → (b) Governance designation query in G-1, `sendNewsletter` for sending only; Q-15 corrected (attempt marker; `outcome-unknown`; accepted loss risk); opt-out linearised with the claim (advisory lock).
