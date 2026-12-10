@@ -1,0 +1,41 @@
+# C-1 / O-1 / G-1: cross-plan consistency, and the read-only worktree inventory
+
+- **Commissioned by:** the Principal's review of 2026-12-10 ("PBDIGIT-446, O-1 and G-1"), Parts D and E.
+- **Plans:**
+  - C-1 Rev 2.4.5 (`docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md`);
+  - O-1 Rev 1.3 (`docs/plans/20261210-1830-pbdigit448-o1-organisation-published-now-plan.md`);
+  - G-1 Rev 2.2 (`docs/plans/20261210-1830-pbdigit447-g1-governance-newsletter-authority-and-participation-plan.md`).
+- **Planning only; nothing implemented, merged, pushed or deleted.**
+- **Note for the Principal's reviewer:** the complete O-1 and G-1 plans were already in the repository at the paths above, each with an independent review and a check, recorded in `2026-12-10-pbdigit446-447-448-plan-reviews.md`. Only the C-1 plan had been attached to the review.
+
+## Part D — cross-plan consistency
+| Check | C-1 | O-1 | G-1 | Consistent? |
+|---|---|---|---|---|
+| Ownership | Communication owns series, issues, snapshots, deliveries, opt-outs | Organisation owns organisational time | Governance owns designation and authority | **yes** — no rule owned twice |
+| Published contract names | consumes none in C-1 (allowlist empty) | `OrganisationCalendarQuery::now()` → `OrganisationNowAnswer` (+ 5 listed types) | `NewsletterSendAuthority`, `NewsletterEditorDesignation`, `NewsletterParticipationRule` → `AuthorityAnswer`, `ParticipationRuleAnswer` | **yes** — the names S-7's ports expect: `SendClock` → `now()`; `EditorAuthority` → send; `SeriesDesignation` → designation; `ParticipationRule` → participation |
+| Time semantics | the Domain uses epoch-µs `int` and `Y-m-d`; no date objects | `now()` = epoch µs, zone-free; the local date via `localDateAt` | `int $day` = a Governance day ordinal of the organisation-local date, through `GovernanceDays` | **yes, with one conversion owned by C-2:** τ (O-1) → `localDateAt` (Organisation) → `Y-m-d` → `GovernanceDays` → `int $day` (G-1). C-2's adapters must do this conversion; recorded for C-2's plan |
+| Authority semantics | the Domain records evidence (`AnswerEvidence`), decides nothing | — | send = `NewsletterSendAuthority`; draft and establish = `NewsletterEditorDesignation` (same evaluation, stated) | **yes** — S-7 Q-13 (b) answered by Governance, not Communication |
+| Root unit | Communication's scope rule (R1 root only) | `RootUnitIdentity` (already published) | Governance takes `RootUnitIdentity::rootUnitId` itself; no unit argument | **yes** — one source of the root; the caller cannot choose a unit |
+| Person reference | `PersonRef` opaque and non-empty | — | R (Identity's `OrganisationPersonRef`, as a string; Q-G1-4 extends D-433 Q-6) | **yes** — C-1 stays opaque; G-1 passes R through without interpreting it; K-4 returns R |
+| Dependency direction | Communication → published contracts only (default deny; consumer allowlist) | Organisation publishes; consumes nothing new | Governance publishes; consumes `RootUnitIdentity` (already published) | **yes** — no cycle; no internal import |
+| Publication vs admission | admission only in C-2 | O-1 lists 6 types (amends S-7 §8/Q-6) | G-1 lists its types (Q-G1-6, a reading of D-408) | **yes** — both providers publish; Communication admits separately; **C-1's allowlist is not changed by O-1 or G-1** |
+| Cross-context persistence | none | none | none | **yes** |
+| Gates | C-1a GO; C-1b GO after C-1a's acceptance | its own GO | its own GO | **yes** — four separate implementation and acceptance gates |
+| C-2 | blocked until G-1 and O-1 are implemented and accepted | prerequisite | prerequisite | **yes** |
+
+**Finding for C-2 (no change to these plans):** the day conversion τ → local date → Governance day ordinal crosses two published contracts. It belongs to C-2's adapters and must be specified and tested there (the `GovernanceDayConversionGuardTest` precedent: conversion only through `GovernanceDays`).
+
+## Part E — read-only inventory of the four old worktrees
+All four are under `/tmp/claude-1891886374/-home-d0f38614-c3a6-41d3-9952-7f59ad699b2d-roshyara-personal-nrna1/1956815c-03b4-4dfa-880c-cf3ab6fd45f1/scratchpad/m1/`; they are PBDIGIT-445 M-1 test and planted-fault worktrees.
+
+| Worktree | Branch | HEAD | Merge status | Uncommitted / untracked | Used by a process? | Size |
+|---|---|---|---|---|---|---|
+| `wt-base` | detached | `d1726a8da` | ancestor of `election-flow-updated` | `M bootstrap/cache/services.php` (regenerated cache) | no process has its working directory there | 1.7 GB |
+| `wt-f1-m1t4` | detached | `d1726a8da` | ancestor | `M tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php`; `?? tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtAnswerTest.php` | no | 1.7 GB |
+| `wt-f2-b0t4` | detached | `d1726a8da` | ancestor | the same two test files + `services.php` | no | 1.7 GB |
+| `wt-f3-m1t6` | detached | `d1726a8da` | ancestor | the same two test files + `services.php` | no | 1.7 GB |
+
+- **The uncommitted test files are byte-identical to the versions committed on `election-flow-updated`** (verified with `cmp` against `git show election-flow-updated:<path>`). `services.php` is a regenerated cache. **No unique work would be lost.**
+- **Removal would need `git worktree remove --force`**, because of those uncommitted copies.
+- **About 6.8 GB in total.** `/tmp` (tmpfs, 16 GB) stood at 13 GB used, and the temporary folder hit its quota twice today.
+- **Not done:** no removal, deletion or cleanup. That needs a separate, explicit authorisation from the Principal.

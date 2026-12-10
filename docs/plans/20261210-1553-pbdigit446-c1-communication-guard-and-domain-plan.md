@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.4
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.5
 
-- **Status:** **PROPOSED, Rev 2.4.4 — ready for the Principal's C-1a GO (with Q-C1-10 and the Q-C1-9 extension).** The re-check of Rev 2.4.3: VERIFIED WITH OBSERVATIONS (CHK-1 … 6, text-only) → applied here (§27). The focused review of Rev 2.4.2: REVISE (C1P242-1 … 10, text-only; Domain-purity gaps, which the scope freeze's exception admits) → applied here (§26). The Principal's acceptance of the architecture and scope (review of Rev 2.4.1), F8's list and Q-C1-9 stand. **This is not an implementation GO.** **Planning only: no test, no production code, no configuration has been changed.** C-1a scope frozen (§14.0).
+- **Status:** **PROPOSED, Rev 2.4.5 — for a focused independent review of Rev 2.4.5, then the Principal's C-1a GO.** The Principal's review of Rev 2.4.4: architecture and general scope accepted; **not yet approved as the executable plan**; findings C1-1 … C1-6 → applied here (§28). Q-C1-1 … Q-C1-8 confirmed; Q-C1-9 stricter rule confirmed; Q-C1-10 (i) recommended. **No implementation GO. Planning only: no test, no production code, no configuration has been changed. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).**
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.4.5 | 2026-12-10 | The Principal's review of Rev 2.4.4 (C1-1 … C1-6; §28): the scope freeze names the actual frozen specification; **139** functions (verified), Appendix B (extension, first PHP version); **the date rule made consistent — no date class at all in the Domain** (Q-C1-11), F-P6 changed and the change recorded; combined-enforcement tests CE-1 … CE-9; C-1b's date invariant aligned |
 | 2.4.4 | 2026-12-10 | Re-check of Rev 2.4.3 (CHK-1 … 6, §27): F-N24 retargeted to the `gmdate`/`gmmktime` conditions; `mb_trim` removed (PHP 8.4+; the floor is `^8.3`); L6 row; labels; the full order of evaluation; hidden-state limits |
 | 2.4.3 | 2026-12-10 | Focused review of Rev 2.4.2 (REVISE; C1P242-1 … 10; §26): **F10 becomes fail-closed — an exact Domain function allowlist (Q-C1-10)**; date construction closed (`*_from_format`, instance `createFromFormat`, `extends DateTime*`); language constructs refused (shell backtick, `exit`, `echo`, `print`, inline HTML, superglobals); callable references to refused or conditional functions refused; F11 (6) narrowed to class-shaped callables in argument position; the order F1 → F7 → F8 → F10 → F11 → §5.3; limits stated; Q-C1-9 row split |
 | 2.4.2 | 2026-12-10 | The Principal's review of Rev 2.4.1 (conditional acceptance; §25): F8 list approved; **Q-C1-9 accepted — F10, the exact Domain denylist** (clock, sleep, environment, filesystem, process, external side effects; date construction and conditional date functions; named arguments and unpacking fail closed); **F11, the callable policy** (closures, first-class callables, callable arrays and strings); scope freeze; capability traceability moved to PBDIGIT-446 |
@@ -98,7 +99,7 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 | F6 | global/resolved constant `K` | in a non-`user` group of `get_defined_constants(true)` → allowed **if F8 admits that group (the group is the extension name, e.g. `Core`, `pcre`, `json` — verified by probe)**; `user` group or undefined → violation **in the Domain**. **Outside the Domain, `user` constants are allowed whatever their origin** — constants carry no file, so `app/`-defined constants cannot be told from vendor ones (a recorded limit, C1P22-6) | internal only | internal, vendor or `user` (limit) |
 | F7 | **dynamic invocation, defined structurally (C1P24-1):** any `Expr\FuncCall` whose name is **not a `Name`** (a variable, a string literal `'curl_init'()`, a property `($this->h)()`, an array element `$arr['k']()`, an array callable `[$o, 'm']()`, an immediately invoked closure); any `New_`, `StaticCall`, `StaticPropertyFetch` or `ClassConstFetch` whose class is an expression; any `MethodCall`, `NullsafeMethodCall`, `StaticCall` or `PropertyFetch` whose **name** is an expression; and any call to `call_user_func`, `call_user_func_array`, `forward_static_call`, `forward_static_call_array` — matched on the **unqualified or resolved** name, case-insensitively (so a `use function call_user_func as c` alias is caught) — **whatever its argument** | **in a Domain file: violation (fail closed)** — the Domain uses named classes and interfaces, never computed callables; **effect on legitimate code:** a Domain object cannot invoke a stored closure by `$fn()` or call a method by name — it takes an interface instead; closures may still be *created and passed* (e.g. to `array_map`), only *invoking an expression* is refused. **Outside the Domain:** a documented limit (literal `define` callables are still caught by F1 (iv)) | violation | documented limit |
 | F9 | **literal string callables (C1P24-1):** in a Domain file, every string literal (optional leading `\`, case-insensitive) passed as a **call argument** that names an existing function (`function_exists`) — e.g. `array_map('curl_init', …)`, `usort($a, 'app_helper')`, `array_filter($xs, 'is_string')` — is classified as a function reference by F4 and F8 | violation unless F4 (1) internal and F8 admits its extension; **effect:** a string argument that happens to equal an existing function's name is treated as that function (rare; fail closed) | per F4/F8 | — |
-| F10 | **Domain purity, fail closed (Q-C1-9 accepted; form per Q-C1-10; C1P242-1 … 7).** In a Domain file: **(a) functions — an exact allowlist.** Only these functions may be called or referenced (directly, by first-class callable, by F9 string or F11 callable); **every other function is a violation**, whatever extension provides it (Appendix A lists them by name). Consequently clock, sleep, environment, process, filesystem, network, output and other side-effect functions (`time`, `hrtime`, `sleep`, `getenv`, `exec`, `fopen`, `fputs`, `stat`, `syslog`, `printf`, `var_dump`, `getmypid`, `date_default_timezone_set`, `strftime`, `shuffle`, `array_rand` …) are refused **by absence**, not by enumeration. **(b) Dates:** constructing a date object is refused in every form — `new DateTime`, `new DateTimeImmutable` (with or without arguments; a string such as `'now'` reads the clock and cannot be classified statically — **this extends the Principal's no-argument ruling and is put for confirmation, Q-C1-9**), `date_create`, `date_create_immutable`, `date_create_from_format`, `date_create_immutable_from_format`; **any** static or instance call named `createFromFormat` whatever the receiver; `extends \DateTime` or `\DateTimeImmutable` (a subclass constructor reads the clock). **Allowed:** receiving a `DateTimeImmutable` value and calling its methods; `DateTimeImmutable::createFromMutable`/`createFromInterface` (copies). **(c) Time formatting with an explicit input only:** of the date functions, only `gmdate($format, $timestamp)` (two positional arguments, the second not a literal `null`), `gmmktime(…)` with all six positional arguments, and `checkdate(…)` are on the allowlist — the time-zone-dependent `date`, `mktime`, `strtotime`, `getdate`, `localtime`, `idate` are not (they depend on the `date.timezone` setting, C1P242-6); named arguments or unpacking in a `gmdate`/`gmmktime` call → violation. **(d) Classes refused although their extension is admitted:** `SplFileObject`, `SplFileInfo`, `SplTempFileObject`, `DirectoryIterator`, `FilesystemIterator`, `RecursiveDirectoryIterator`, `GlobIterator`, `Directory`. **(e) Language constructs refused:** `Expr\ShellExec` (backtick), `Expr\Exit_` (`exit`/`die`), `Stmt\Echo_`, `Expr\Print_`, `Stmt\InlineHTML`, `Stmt\Global_`, and any superglobal (`$GLOBALS`, `$_SERVER`, `$_ENV`, `$_GET`, `$_POST`, `$_COOKIE`, `$_FILES`, `$_REQUEST`, `$_SESSION`). **(f) Callable references:** a callable reference (string, first-class callable, array, `'X::m'`) to a function not on the allowlist, to `gmdate`/`gmmktime` (their arguments are unknown), or to a (b) method name is a violation | violation | — |
+| F10 | **Domain purity, fail closed (Q-C1-9 accepted; form per Q-C1-10; C1P242-1 … 7).** In a Domain file: **(a) functions — an exact allowlist.** Only these functions may be called or referenced (directly, by first-class callable, by F9 string or F11 callable); **every other function is a violation**, whatever extension provides it (Appendix A lists them by name). Consequently clock, sleep, environment, process, filesystem, network, output and other side-effect functions (`time`, `hrtime`, `sleep`, `getenv`, `exec`, `fopen`, `fputs`, `stat`, `syslog`, `printf`, `var_dump`, `getmypid`, `date_default_timezone_set`, `strftime`, `shuffle`, `array_rand` …) are refused **by absence**, not by enumeration. **(b) Dates (Q-C1-11 (a), recommended): no date class at all in a Domain file** — `DateTime`, `DateTimeImmutable`, `DateTimeInterface`, `DateInterval`, `DatePeriod`, `DateTimeZone` are refused in every position (`new`, static call, type declaration, `instanceof`, `catch`, `::class`, callable), because the guard cannot know statically that a variable holds a date and so cannot tell `$at->modify()` or `$at->add()` from a Domain method of the same name. C-1b needs none (τ in epoch µs, d as `Y-m-d`). In particular, constructing a date object is refused in every form — `new DateTime`, `new DateTimeImmutable` (with or without arguments; a string such as `'now'` reads the clock and cannot be classified statically — **this extends the Principal's no-argument ruling and is put for confirmation, Q-C1-9**), `date_create`, `date_create_immutable`, `date_create_from_format`, `date_create_immutable_from_format`; **any** static or instance call named `createFromFormat` whatever the receiver; `extends \DateTime` or `\DateTimeImmutable` (a subclass constructor reads the clock). **Under Q-C1-11 (a) nothing date-typed is allowed in the Domain**; under (b) a `DateTimeImmutable` parameter could be received and read only by `format()`/`getTimestamp()` — see Q-C1-11. **(c) Time formatting with an explicit input only:** of the date functions, only `gmdate($format, $timestamp)` (two positional arguments, the second not a literal `null`), `gmmktime(…)` with all six positional arguments, and `checkdate(…)` are on the allowlist — the time-zone-dependent `date`, `mktime`, `strtotime`, `getdate`, `localtime`, `idate` are not (they depend on the `date.timezone` setting, C1P242-6); named arguments or unpacking in a `gmdate`/`gmmktime` call → violation. **(d) Classes refused although their extension is admitted:** `SplFileObject`, `SplFileInfo`, `SplTempFileObject`, `DirectoryIterator`, `FilesystemIterator`, `RecursiveDirectoryIterator`, `GlobIterator`, `Directory`. **(e) Language constructs refused:** `Expr\ShellExec` (backtick), `Expr\Exit_` (`exit`/`die`), `Stmt\Echo_`, `Expr\Print_`, `Stmt\InlineHTML`, `Stmt\Global_`, and any superglobal (`$GLOBALS`, `$_SERVER`, `$_ENV`, `$_GET`, `$_POST`, `$_COOKIE`, `$_FILES`, `$_REQUEST`, `$_SESSION`). **(f) Callable references:** a callable reference (string, first-class callable, array, `'X::m'`) to a function not on the allowlist, to `gmdate`/`gmmktime` (their arguments are unknown), or to a (b) method name is a violation | violation | — |
 | F11 | **Callable policy (A2):** callbacks are allowed when their target is statically identifiable and passes the ordinary rules; hidden or computed targets are refused. **(1) Closures and arrow functions** passed as arguments → allowed (their bodies are scanned like all code). **(2) First-class callable syntax** — `strlen(...)`, `$this->m(...)`, `Foo::m(...)` → the name resolves statically and is classified by the ordinary rules (F2–F10 for functions, §5.3 for classes); allowed if the target is allowed. **(3) Callable arrays** `[X::class, 'm']`, `['X', 'm']`, `[$this, 'm']`, `[self::class, 'm']`, `[static::class, 'm']`: a 2-element array literal whose second element is a string literal; `X::class` is classified by the class rules (a foreign class is refused as anywhere else); **a first-element string literal is classified as a class name** when it names an existing class (no autoload) or starts with `App\`; `$this`/`self`/`static` → allowed; a non-literal method name → violation (F7). Allowed only if the class is allowed in that layer (in the Domain: Communication Domain, Shared Domain or an F8-approved internal class). **(4) Callable strings** `'X::m'` (a string literal matching `^\\?[A-Za-z_][\w\\]*::[A-Za-z_]\w*$`) passed as a call argument → the class part classified as in (3). **(5) Function-name strings** → F9. **(6) Ordinary arrays and strings are not flagged** merely for containing strings: (3) applies only to 2-element literals of that exact shape whose first element is a class reference; (4) only to strings of that exact shape; plain data such as `['a', 'b']` or `'a::b'` with no existing class is not classified — **in the Domain, only a callable-shaped array or `'X::m'` string in a call-argument position whose class part looks like a class (contains `\\`, or `class_exists($x, false)`, or starts with `App\\`) and resolves to no allowed class is refused** (fail closed); every other array or string of strings is data (C1P242-5). **`[$var, 'm']` with `$var` not `$this`:** allowed when the method name is a literal not on F10 (b)/(f)'s refused names — the object came through checked code; a non-literal name → F7. **Vendor classes in F-N25** are loaded by the fixture before the scan, and the not-loaded case is tested too | per the target | per the target |
 | F8 | **Domain runtime policy (finding 5): internal functions, constants and — since Rev 2.4.1 (C1P24-3) — classes are admitted only from an approved extension list** — `ReflectionFunction::getExtensionName()` for functions, `ReflectionClass::getExtensionName()` for class-like names (checked after the no-autoload existence test of §5.1), the `get_defined_constants(true)` group for constants (group names equal extension names, case included — verified; `SPL` and `ctype` define no constants). So `\PDO` (`PDO`), `\ReflectionFunction` (`Reflection`), `\CurlHandle` (`curl`) and `random_int` (`random`) are refused in the Domain; `\DateTimeImmutable` (`date`), `\InvalidArgumentException` (`SPL`), `\JsonSerializable` (`json`) are admitted. **F8 is an extension gate, not a purity gate:** approved extensions still contain clock, I/O and process functions (`time()`, `date()`, `microtime()`, `file_put_contents()`, `exec()` in `standard`/`date`; `SplFileObject` in `SPL`); keeping them out of the Domain is left to review and C-1b's design (time enters as an argument, C1P-11) — **now enforced by F10 (Q-C1-9 accepted)**. **Approved:** `Core`, `standard`, `date`, `pcre`, `json`, `SPL`, `ctype`, `mbstring` (**approved by the Principal, 2026-12-10**). Any other extension's function or constant in the Domain → violation, **whatever the machine has loaded**; a polyfilled user function (an extension missing) is a vendor user function → violation in the Domain, with a message naming the missing extension. **Reproducible baseline:** every evidence run records `php -v` and `php -m`; a guard assertion (L5) checks that the approved extensions are loaded and fails with a clear message if not, so a machine without them cannot silently produce a different verdict | approved extensions only | — |
 
@@ -215,6 +216,16 @@ For each collected name N:
 | F-N27 | Domain: `` `ls` ``, `exit(1)`, `echo 'x'`, `print 'x'`, inline HTML, `global $x`, `$_SERVER['REQUEST_TIME']`, `$GLOBALS['a']` | violation (F10 (e), C1P242-2) |
 | F-N28 | Domain: `array_map('date', ['Y'])`, `array_map(date(...), ['Y'])`, `array_map(gmdate(...), $xs)`, `[\\DateTimeImmutable::class, 'createFromFormat']`, `'DateTimeImmutable::createFromFormat'`, `[$at, 'createFromFormat']` | violation (F10 (f), C1P242-3) |
 | F-N29 | Domain: `date_create_from_format('Y', 'x')`, `$at->createFromFormat('Y', 'x')`, `final class Instant extends \\DateTimeImmutable {}`, `date('Y', $t)`, `mktime(0,0,0,1,1,2026)` | violation (F10 (b), (c): time-zone-dependent functions not allowlisted — C1P242-4, -6) |
+| F-N30 | Domain: a method with a `\DateTimeImmutable $at` parameter; `$at->modify('+1 day')`; `$at->add(new \DateInterval('P1D'))`; `instanceof \DateTimeInterface`; a `\DateTimeZone` | violation (F10 (b), Q-C1-11 (a); C1-3) |
+| CE-1 | **Combined enforcement (C1-4):** `use function exec as run; run('x');` in Domain | violation (import resolved → F10 (a)) |
+| CE-2 | `array_map(exec(...), $xs)` in Domain | violation (first-class callable → F10 (f)) |
+| CE-3 | `array_map(fn ($x) => exec($x), $xs)` in Domain | violation (the closure's body is scanned → F10 (a)) |
+| CE-4 | `usort($xs, [self::class, 'cmp'])` where `cmp()` calls `time()` | violation **at `cmp()`'s body** (every Domain file and method is scanned; an allowed callback cannot carry a refused call) |
+| CE-5 | `array_map('EXEC', $xs)`, `array_map('\\exec', $xs)` in Domain | violation (F9 case-insensitive, leading `\` → F10 (a)) |
+| CE-6 | Domain file in namespace N with an unqualified `strlen()` while a fixture-only namespace defines `N\strlen` | violation (F2 shadowing) |
+| CE-7 | `$f = 'strlen'; $f('x');` in Domain | violation (F7 — even for an allowlisted name) |
+| CE-8 | `use function App\Contexts\Communication\Domain\Newsletter\x as strlen; strlen();` | violation (F1/F3: own functions are not declared; the alias resolves to an unresolvable name) |
+| CE-9 | a function from an approved extension that is **not** on Appendix A (`str_rot13`, `levenshtein`) | violation (F10 (a) — extension admission alone is not enough) |
 | F-N9 | Domain: `use function App\Contexts\Communication\Domain\Newsletter\helper; helper();` (an own-namespace function import) | violation (F1 forbids the declaration; F3 → F4 unresolvable) — not allowed by §5.3 rule 1 (C1P22-2) |
 | F-N10 | Infrastructure: a **qualified** call to a global helper from `app/Helpers` (e.g. `\current_organisation_id()`, taken by name at RED) | violation (F4 decides, not rule 6; C1P22-2) |
 | F-N4 | Domain: `use function Illuminate\Support\collect as c; c();` | violation (F3 → F4) |
@@ -236,7 +247,7 @@ For each collected name N:
 | F-P3 | Infrastructure: unqualified `collect()` (a vendor helper) | allowed outside the Domain (F4) |
 | F-P4 | Domain: a closure created and passed (`array_map(fn ($x) => $x, $xs)`, `usort($xs, function ($a, $b) {…})`) | allowed (closures are not declarations, finding 1; passing is not invoking, F7) |
 | F-P5 | Domain: `preg_match()`, `json_encode()`, `ctype_digit()`, `mb_strlen()`, `PREG_SPLIT_NO_EMPTY`, `JSON_THROW_ON_ERROR` | allowed (F8 approved extensions) |
-| F-P6 | Domain: `array_filter($xs, 'is_string')`, a method taking `\DateTimeImmutable $at` and calling `$at->format('Y-m-d')`, `$at->getTimestamp()`, `$at->modify('+1 day')`; `throw new \InvalidArgumentException(…)`; `implements \JsonSerializable` | allowed (F9/F8; receiving and using a date value is allowed, F10 (b)) |
+| F-P6 | Domain: `array_filter($xs, 'is_string')`; `throw new \InvalidArgumentException(…)`; `implements \JsonSerializable` | allowed (F9/F8). **Changed in Rev 2.4.5 (C1-3):** the earlier positive cases "a method taking `\DateTimeImmutable $at` calling `format`, `getTimestamp`, `modify`" are **removed** — `modify()` derives a new date object and contradicts the date rule; under Q-C1-11 (a) the whole date-typed case is now negative (F-N30) |
 | F-P7 | Domain: `gmdate('c', $t)`, `gmmktime(0, 0, 0, 1, 1, 2026)`, `checkdate(2, 29, 2028)` | allowed (F10 (c) with explicit input) |
 | F-P8 | Domain: `array_map(fn ($x) => $x->id(), $xs)`, `usort($xs, [self::class, 'compare'])`, `array_map([$this, 'normalise'], $xs)`, `array_map(strlen(...), $xs)`, `usort($xs, 'App\\Contexts\\Communication\\Domain\\Newsletter\\Issue::compare')`, and plain data `in_array($x, ['a', 'b'])` | allowed (F11 (1)–(4), (6)) |
 | F-P9 | Domain: `in_array($state, ['draft', 'sent'])`, `$formats = ['Y-m-d', 'H:i']`, `const STATES = ['queued', 'failed']` | allowed (data; F11 (6), C1P242-5) |
@@ -252,7 +263,7 @@ For each collected name N:
 ## 8. C-1b: the Communication domain foundation
 
 ### 8.1 Files (Domain only, `app/Contexts/Communication/Domain/Newsletter/`)
-`Series`, `SeriesRef`, `Issue`, `IssueId`, `SendCommandKey` (the send command's idempotency key, S7P-13), `DeliveryKey` (issueId, personRef — the key passed to the mail port, S-7 §4), `SendSnapshot`, `Recipient`, `PersonRef` (Communication's own value for an organisation's person reference — the ubiquitous term of S-7 and M-TDD-01; **ruled Q-C1-8 (c) with (b) until then: opaque and non-empty** (D-19): no format check, no `@` heuristic, no import of Membership's `PersonRef` or of Organisation's unpublished `IssuedPersonRef`), `AnswerEvidence`, `Delivery`, `DeliveryState` (enum), `ExclusionReason` (enum), `ProviderOutcome` (enum: `NotReceived`, `Accepted`, `Rejected`, `Pending`, `Indeterminate`), `AttemptToken`, `InvalidNewsletterValue`, `NewsletterTransitionRefused`. `TenantId` from Shared. Each is in scope because S-7 §4 Domain names it or its invariant needs it; nothing else is added. **Time and tokens enter as arguments** (`now`, `startedAt`, `lease`, `bound`, `AttemptToken`) — the domain never reads a clock (C1P-11).
+`Series`, `SeriesRef`, `Issue`, `IssueId`, `SendCommandKey` (the send command's idempotency key, S7P-13), `DeliveryKey` (issueId, personRef — the key passed to the mail port, S-7 §4), `SendSnapshot`, `Recipient`, `PersonRef` (Communication's own value for an organisation's person reference — the ubiquitous term of S-7 and M-TDD-01; **ruled Q-C1-8 (c) with (b) until then: opaque and non-empty** (D-19): no format check, no `@` heuristic, no import of Membership's `PersonRef` or of Organisation's unpublished `IssuedPersonRef`), `AnswerEvidence`, `Delivery`, `DeliveryState` (enum), `ExclusionReason` (enum), `ProviderOutcome` (enum: `NotReceived`, `Accepted`, `Rejected`, `Pending`, `Indeterminate`), `AttemptToken`, `InvalidNewsletterValue`, `NewsletterTransitionRefused`. `TenantId` from Shared. Each is in scope because S-7 §4 Domain names it or its invariant needs it; nothing else is added. **The Domain uses no date objects (F10 (b), C1-5): time enters as epoch-microsecond `int`s and a day as a `Y-m-d` string; tokens and time enter as arguments** (`now`, `startedAt`, `lease`, `bound`, `AttemptToken`) — the domain never reads a clock (C1P-11).
 
 ### 8.2 TDD
 Per behaviour, under §7's **execution rule (PR-D)**: RED **run and recorded** before the production code (the test fails because the behaviour is missing — a missing class counts only when the test asserts behaviour, never existence), minimum GREEN, refactor while green, regression. No persistence, concurrency, Application, port or adapter code in C-1b. Tests in `tests/Unit/Contexts/Communication/Domain/Newsletter/` (`SeriesTest`, `IssueTest`, `SendSnapshotTest`, `DeliveryTest`, `TenantIsolationTest`), no database, no Laravel.
@@ -311,7 +322,7 @@ Per behaviour, under §7's **execution rule (PR-D)**: RED **run and recorded** b
 **C-1a:**
 | # | Criterion | Evidence |
 |---|---|---|
-| A1 | Every N-case (N1 … N33, N31a–c) and **F-N1 … F-N29** flagged; every P-case (P1 … P9) and **F-P1 … F-P10** allowed; L1–L5 hold; **L6: every Appendix A function exists in the running PHP and belongs to an F8-approved extension** | `CommunicationDependencyScanTest` output; RED and GREEN records; `php -v`, `php -m` per run |
+| A1 | Every N-case (N1 … N33, N31a–c), **F-N1 … F-N30** and **CE-1 … CE-9** flagged; every P-case (P1 … P9) and **F-P1 … F-P10** allowed; L1–L6 hold | `CommunicationDependencyScanTest` output; RED and GREEN records; `php -v`, `php -m` per run |
 | A2 | C0b2R-1 … 5 each closed by its named test; C0b2R-6 residue documented | matrix §6 against test names |
 | A3 | All 67 earlier planted cases still flagged | mapping table in the RED record |
 | A4 | Planted faults against the real tree (Domain, Application, Infrastructure, `.md`, `.sql`) flagged; controls allowed; tree clean after | fault files with sources and HEAD |
@@ -352,10 +363,11 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 | **Q-C1-8** | **`PersonRef`'s validation rule** — Communication's `PersonRef` is **K-4's organisation-scoped person reference R** (`MemberOfScope::$personRef`), not Identity's per-(Person, context) `ContextPersonRef`. **Evidence, corrected and completed (C1P22-1):** (1) the format **is stated in an approved design**: the S-3 tactical design approved by D-446 says "R is 32 lower-case hex" (`docs/plans/20261128-1124-s3-organisation-person-record-tactical-design-plan.md`:52) — Rev 2.2 wrongly said it existed only in code; (2) Identity enforces it in its Domain type `OrganisationPersonRef` (`/^[0-9a-f]{32}$/`), returned by `IssueReference`, which D-446 Q-S3-5 a accepted as meeting D-389's "published ports"; Organisation's `IssuedPersonRef` (Domain, not A-3-listed) enforces the same; (3) `MemberOfScope`'s docblock (K-4a.2, D-542) states "R (32 lower-case hex, as Identity issued it)" — but `MemberOfScope` is **not A-3-listed** (§2.3), so it is not yet published language; (4) **against a format check:** Membership's **published** `PersonRef` (`published-language.json`) validates only "non-empty"; D-225 Q-IG-1 (a) declares Identity's `ContextPersonRef` **opaque** (a different reference, but the same principle: consumers do not interpret references); (5) the two generators issue **different** references — `PostgresIssuedReferences` (R, per organisation entry) and `PostgresContextPersonRefs` (per Person and context, D-225) — so "Identity's single issuance rule" was imprecise; (6) no type stating the format is **A-3-published**. **Options:** (a) the Principal adopts "R is 32 lower-case hex" as Communication's check, citing D-446's approved design and D-542's documented contract; (b) Communication treats R as opaque (non-empty, as Membership's published `PersonRef` does; D-225's principle), and "no address in the snapshot" rests on structure alone; (c) Organisation first A-3-lists `MemberOfScope` with the format (C-2's listing, Q-6) and Communication validates against that publication. | **Ruled by the Principal (2026-12-10): option (c), with option (b) until then.** C-1b's `PersonRef` is **opaque and non-empty**; no unpublished Organisation type is imported; no format is inferred from implementation code or docblocks. **A later 32-lower-case-hex check requires all three:** (1) `MemberOfScope` listed in `published-language.json`; (2) Communication explicitly admitted to consume it (`CONSUMER_ALLOWLIST`); (3) **the published contract itself states or structurally constrains the format** — listing the type name alone does not publish its field's format (finding 4) |
 
 | **Q-C1-9** | A Domain denylist of clock, I/O and process functions and classes | **Ruled by the Principal (2026-12-10): YES** — purity enforced by tests; **no-argument** `DateTimeImmutable` construction refused; a Domain method may receive a date value. **Session A's extension, for the Principal's confirmation at the C-1a GO:** refuse **every** date construction in the Domain (also `new DateTimeImmutable($s)`, `*_from_format`, `createFromFormat`, subclassing), because a string argument can read the clock and cannot be classified statically; C-1b constructs no dates (τ in epoch µs, d as `Y-m-d`) |
-| **Q-C1-10** | **The form of Q-C1-9's rule (C1P242-1):** (i) an **exact allowlist** of the functions the Domain may call (Appendix A), everything else refused; or (ii) the named **denylist** of Rev 2.4.2, completed, with anything unlisted passing | **Recommendation: (i)** — the review showed dozens of unlisted clock, file, network and output functions in the approved extensions; a denylist does not converge (the C-0 lesson); an allowlist fails closed and is shorter. Its cost: a new Domain need for an unlisted function is an explicit, reviewed addition to Appendix A |
+| **Q-C1-10** | **The form of Q-C1-9's rule (C1P242-1):** (i) an **exact allowlist** of the functions the Domain may call (Appendix A — **139 functions, verified; Appendix B gives each one's extension and first PHP version**), everything else refused; or (ii) the named **denylist** of Rev 2.4.2, completed, with anything unlisted passing | **Recommendation: (i)** — the review showed dozens of unlisted clock, file, network and output functions in the approved extensions; a denylist does not converge (the C-0 lesson); an allowlist fails closed and is shorter. Its cost: a new Domain need for an unlisted function is an explicit, reviewed addition to Appendix A |
+| **Q-C1-11** | **The date rule, made consistent (C1-3):** (a) **no date class at all in the Domain** (F10 (b)); (b) a `DateTimeImmutable` may be **received** as a parameter and read only by `format()`/`getTimestamp()`; every deriving or mutating method refused | **Recommendation: (a).** (b) is what the Principal's review allows, but enforcing it needs the guard to know a variable's type: `$at->add()` cannot be told from a Domain method `add()` without type tracking the guard does not have, so (b) would be enforced by name and either flag Domain methods or miss date methods. C-1b needs no date objects (time enters as epoch µs `int`, d as a `Y-m-d` string), so (a) loses nothing and fails closed. (b) remains possible later, with its own reviewed type-tracking rule |
 
 ### 14.0 Scope freeze (A4)
-**C-1a is frozen at the approved Rev 2.4.1 design plus Rev 2.4.2's two corrections (F10, F11).** A later finding goes into **the backlog**, not another plan revision, **unless it is a genuine bypass of the Communication boundary (D-210, ADR §2) or of the Domain-purity policy (§5.1, F8, F10)** — those are fixed, never weakened. Cosmetic or speculative improvements are not plan revisions.
+**C-1a is frozen at this Rev 2.4.5 specification (C1-1):** §5.1 (layer and Domain rules), §5.1a **F1 … F11** (functions and constants; F7 dynamic invocation; F8 approved extensions; F9 string callables; F10 Domain purity — (a) the 139-function allowlist of Appendix A, (b) no date class, (c) `gmdate`/`gmmktime` conditions, (d) refused classes, (e) refused constructs, (f) callable references; F11 callable policy), §5.2 (collection and file predicate), §5.3 (rules 0 … 6 and the order of evaluation), §5.4 (text rules), §7's matrix (N1 … N33, N31a–c, F-N1 … F-N30, CE-1 … CE-9, P1 … P9, F-P1 … F-P10, L1 … L6), and Appendices A and B. A later finding goes into **the backlog**, not another plan revision, **unless it is a genuine bypass of the Communication boundary (D-210, ADR §2) or of the Domain-purity policy** — those are fixed through the stated exception process (a reviewed plan amendment), never weakened.
 
 ### 14.0a Business capability
 The capability this story delivers is **the minimum root-level Newsletter R1 journey**; its traceability table (journey step · owning context · contract · slice · evidence · status) lives on **PBDIGIT-446** (A3). **C-1 delivers architectural protection (C-1a) and the domain foundation (C-1b) — no journey step is complete because of C-1 alone.**
@@ -379,7 +391,7 @@ The capability this story delivers is **the minimum root-level Newsletter R1 jou
 | The allowlist blocks a legitimate future Domain function | an explicit, reviewed addition to Appendix A with an F-P case |
 
 ## 16. Next actions
-1. The Principal's **C-1a GO**, with Q-C1-10 and the confirmation of Session A's date-construction extension (Q-C1-9). 3. C-1a review and acceptance. 4. GO for C-1b.
+1. A focused independent review of Rev 2.4.5. 2. The Principal's **C-1a GO** (with Q-C1-10 and Q-C1-11). 3. C-1a, strict TDD first; review; acceptance. 4. GO for C-1b.
 
 ## 17. Progress
 - [x] Sources inspected (§1); canonical discovery (§2.3, §2.4); classifier R2 (§9)
@@ -402,7 +414,10 @@ The capability this story delivers is **the minimum root-level Newsletter R1 jou
 - [x] Rev 2.4.3
 - [x] Re-check of the Rev 2.4.3 changes: VERIFIED WITH OBSERVATIONS (CHK-1 … 6)
 - [x] Rev 2.4.4
-- [ ] C-1a GO · implementation · review · acceptance
+- [x] The Principal's review of Rev 2.4.4: architecture and scope accepted; C1-1 … C1-6
+- [x] Rev 2.4.5
+- [ ] Focused independent review of Rev 2.4.5
+- [ ] C-1a GO · implementation (strict TDD first) · review · acceptance
 - [ ] C-1b GO · implementation · review · acceptance
 
 ## 18. Traceability
@@ -535,3 +550,157 @@ D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, �
 | CHK-4 | F-N22 and F-N24 relabelled; F-P10 no longer repeats F-P7 |
 | CHK-5 | the order names F2–F6 and F9 |
 | CHK-6 | hidden-state limit stated |
+
+## 28. Traceability of the Principal's review of Rev 2.4.4 (C1-1 … C1-6)
+| Id | Rev 2.4.5 |
+|---|---|
+| C1-1 scope freeze | §14.0 names the actual frozen specification |
+| C1-2 139 vs 140 | verified: **139** (Session A's reports said 140 after removing `mb_trim` — corrected); Appendix B |
+| C1-3 date rule vs F-P6 | F10 (b): no date class in the Domain (Q-C1-11 (a)); F-P6 changed, the change recorded; F-N30 |
+| C1-4 complete enforcement | CE-1 … CE-9 combined-enforcement tests; L5/L6 runtime |
+| C1-5 C-1b consistency | §8.1: no date objects in the Domain |
+| C1-6 review of the final revision | a focused independent review of Rev 2.4.5 |
+
+## Appendix B. Extension and first PHP version of every Appendix A function (139; generated by Reflection on PHP 8.5.11, versions hand-checked; the project floor is `^8.3`)
+| Function | Extension | Since PHP |
+|---|---|---|
+| `strlen` | Core | ≤ 7.4 |
+| `strcmp` | Core | ≤ 7.4 |
+| `strncmp` | Core | ≤ 7.4 |
+| `strcasecmp` | Core | ≤ 7.4 |
+| `strncasecmp` | Core | ≤ 7.4 |
+| `get_class` | Core | ≤ 7.4 |
+| `is_a` | Core | ≤ 7.4 |
+| `is_subclass_of` | Core | ≤ 7.4 |
+| `str_contains` | standard | 8.0 |
+| `str_starts_with` | standard | 8.0 |
+| `str_ends_with` | standard | 8.0 |
+| `str_pad` | standard | ≤ 7.4 |
+| `str_repeat` | standard | ≤ 7.4 |
+| `str_replace` | standard | ≤ 7.4 |
+| `str_split` | standard | ≤ 7.4 |
+| `strtolower` | standard | ≤ 7.4 |
+| `strtoupper` | standard | ≤ 7.4 |
+| `ucfirst` | standard | ≤ 7.4 |
+| `lcfirst` | standard | ≤ 7.4 |
+| `ucwords` | standard | ≤ 7.4 |
+| `trim` | standard | ≤ 7.4 |
+| `ltrim` | standard | ≤ 7.4 |
+| `rtrim` | standard | ≤ 7.4 |
+| `substr` | standard | ≤ 7.4 |
+| `substr_count` | standard | ≤ 7.4 |
+| `strpos` | standard | ≤ 7.4 |
+| `stripos` | standard | ≤ 7.4 |
+| `strrpos` | standard | ≤ 7.4 |
+| `strstr` | standard | ≤ 7.4 |
+| `strrev` | standard | ≤ 7.4 |
+| `strtr` | standard | ≤ 7.4 |
+| `sprintf` | standard | ≤ 7.4 |
+| `vsprintf` | standard | ≤ 7.4 |
+| `number_format` | standard | ≤ 7.4 |
+| `implode` | standard | ≤ 7.4 |
+| `explode` | standard | ≤ 7.4 |
+| `wordwrap` | standard | ≤ 7.4 |
+| `bin2hex` | standard | ≤ 7.4 |
+| `hex2bin` | standard | ≤ 7.4 |
+| `base64_encode` | standard | ≤ 7.4 |
+| `base64_decode` | standard | ≤ 7.4 |
+| `md5` | standard | ≤ 7.4 |
+| `sha1` | standard | ≤ 7.4 |
+| `crc32` | standard | ≤ 7.4 |
+| `array_map` | standard | ≤ 7.4 |
+| `array_filter` | standard | ≤ 7.4 |
+| `array_reduce` | standard | ≤ 7.4 |
+| `array_values` | standard | ≤ 7.4 |
+| `array_keys` | standard | ≤ 7.4 |
+| `array_key_exists` | standard | ≤ 7.4 |
+| `array_key_first` | standard | ≤ 7.4 |
+| `array_key_last` | standard | ≤ 7.4 |
+| `array_merge` | standard | ≤ 7.4 |
+| `array_combine` | standard | ≤ 7.4 |
+| `array_flip` | standard | ≤ 7.4 |
+| `array_slice` | standard | ≤ 7.4 |
+| `array_search` | standard | ≤ 7.4 |
+| `array_unique` | standard | ≤ 7.4 |
+| `array_diff` | standard | ≤ 7.4 |
+| `array_diff_key` | standard | ≤ 7.4 |
+| `array_intersect` | standard | ≤ 7.4 |
+| `array_intersect_key` | standard | ≤ 7.4 |
+| `array_fill` | standard | ≤ 7.4 |
+| `array_fill_keys` | standard | ≤ 7.4 |
+| `array_column` | standard | ≤ 7.4 |
+| `array_chunk` | standard | ≤ 7.4 |
+| `array_pad` | standard | ≤ 7.4 |
+| `array_reverse` | standard | ≤ 7.4 |
+| `array_sum` | standard | ≤ 7.4 |
+| `array_product` | standard | ≤ 7.4 |
+| `array_count_values` | standard | ≤ 7.4 |
+| `array_is_list` | standard | 8.1 |
+| `in_array` | standard | ≤ 7.4 |
+| `count` | standard | ≤ 7.4 |
+| `sort` | standard | ≤ 7.4 |
+| `rsort` | standard | ≤ 7.4 |
+| `usort` | standard | ≤ 7.4 |
+| `uasort` | standard | ≤ 7.4 |
+| `uksort` | standard | ≤ 7.4 |
+| `ksort` | standard | ≤ 7.4 |
+| `krsort` | standard | ≤ 7.4 |
+| `asort` | standard | ≤ 7.4 |
+| `arsort` | standard | ≤ 7.4 |
+| `range` | standard | ≤ 7.4 |
+| `min` | standard | ≤ 7.4 |
+| `max` | standard | ≤ 7.4 |
+| `abs` | standard | ≤ 7.4 |
+| `intdiv` | standard | ≤ 7.4 |
+| `round` | standard | ≤ 7.4 |
+| `floor` | standard | ≤ 7.4 |
+| `ceil` | standard | ≤ 7.4 |
+| `fmod` | standard | ≤ 7.4 |
+| `intval` | standard | ≤ 7.4 |
+| `floatval` | standard | ≤ 7.4 |
+| `strval` | standard | ≤ 7.4 |
+| `boolval` | standard | ≤ 7.4 |
+| `is_int` | standard | ≤ 7.4 |
+| `is_string` | standard | ≤ 7.4 |
+| `is_bool` | standard | ≤ 7.4 |
+| `is_array` | standard | ≤ 7.4 |
+| `is_float` | standard | ≤ 7.4 |
+| `is_numeric` | standard | ≤ 7.4 |
+| `is_null` | standard | ≤ 7.4 |
+| `is_object` | standard | ≤ 7.4 |
+| `is_iterable` | standard | ≤ 7.4 |
+| `is_countable` | standard | ≤ 7.4 |
+| `gettype` | standard | ≤ 7.4 |
+| `get_debug_type` | standard | 8.0 |
+| `gmdate` | date | ≤ 7.4 |
+| `gmmktime` | date | ≤ 7.4 |
+| `checkdate` | date | ≤ 7.4 |
+| `preg_match` | pcre | ≤ 7.4 |
+| `preg_match_all` | pcre | ≤ 7.4 |
+| `preg_replace` | pcre | ≤ 7.4 |
+| `preg_replace_callback` | pcre | ≤ 7.4 |
+| `preg_split` | pcre | ≤ 7.4 |
+| `preg_quote` | pcre | ≤ 7.4 |
+| `preg_last_error` | pcre | ≤ 7.4 |
+| `preg_last_error_msg` | pcre | 8.0 |
+| `json_encode` | json | ≤ 7.4 |
+| `json_decode` | json | ≤ 7.4 |
+| `json_validate` | json | 8.3 |
+| `ctype_digit` | ctype | ≤ 7.4 |
+| `ctype_alnum` | ctype | ≤ 7.4 |
+| `ctype_alpha` | ctype | ≤ 7.4 |
+| `ctype_xdigit` | ctype | ≤ 7.4 |
+| `ctype_lower` | ctype | ≤ 7.4 |
+| `ctype_upper` | ctype | ≤ 7.4 |
+| `ctype_space` | ctype | ≤ 7.4 |
+| `ctype_print` | ctype | ≤ 7.4 |
+| `mb_strlen` | mbstring | ≤ 7.4 |
+| `mb_substr` | mbstring | ≤ 7.4 |
+| `mb_strtolower` | mbstring | ≤ 7.4 |
+| `mb_strtoupper` | mbstring | ≤ 7.4 |
+| `mb_str_pad` | mbstring | 8.3 |
+| `mb_check_encoding` | mbstring | ≤ 7.4 |
+| `mb_str_split` | mbstring | ≤ 7.4 |
+| `mb_strpos` | mbstring | ≤ 7.4 |
+| `iterator_to_array` | SPL | ≤ 7.4 |
+
