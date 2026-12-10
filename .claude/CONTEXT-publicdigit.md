@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan Rev 2 PROPOSED (after Rev 1 review REVISE); awaiting short re-check**
+## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan Rev 2.1 PROPOSED; awaiting independent re-check**
+- Rev 2 re-check VERIFIED WITH OBSERVATIONS (S7R2-1 … 6); the Principal's reviewer's Rev 1 review adds no-exactly-once, transactions/concurrency, layer rules, privacy, series lifecycle. Rev 2.1 answers both (§17b); disagreement recorded on Q-1 (the clock: own adapter vs a published Organisation "now", offered as Q-1 (d)).
+- **Next:** re-check of Rev 2.1; then the Principal's decisions Q-1 … Q-14. Next free decision: D-548.
+
+## 📍 UPDATE (2026-12-10, Session A): **S-7 plan Rev 2 PROPOSED (after Rev 1 review REVISE); awaiting short re-check**
 - Rev 1 review REVISE: BLOCKER S7P-1 — K-5/K-7 need Governance Domain types, which D-408 forbids listing → Q-12: a Governance prerequisite story (primitive published entries + D-368 F5/F6) before slice C-2. Also Q-13 (series in R1), Q-14 (S-7's no-entry-point constraint); clock via a Communication-owned routed adapter (D-418).
 - **Next:** short independent re-check of Rev 2; then the Principal's decisions Q-1 … Q-14. Next free decision: D-548.
 
