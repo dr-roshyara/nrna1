@@ -5,6 +5,11 @@
 - **Compared:** the merged state **`dac48a384`** (`election-flow-updated` after M-1, K-4a.1 and K-4a.2; D-538, D-541, D-544) against the pre-PBDIGIT-445 baseline **`d1726a8da`**. Both in temporary detached worktrees (`<regression-worktree>`, `<baseline-worktree>`); the main tree was not used for any run.
 - **Synthetic data only.** PostgreSQL only through `scripts/testing/membership-pg.sh` (pinned image; throwaway cluster; identity gate). Paths redacted; the harness's inner `SHA256SUMS` predate the redaction; the root `SHA256SUMS` covers every file except itself and those.
 
+## 0. Baselines and provenance (added by D-546, K43R-3, K43R-4)
+- **Re-run at `d1726a8da`:** only the five **unit** baselines. **Reused from evidence 58** (S-5 merge, `b27fb50c8`): the Architecture and full-harness failing lists (byte-identical copies) and the Organisation PostgreSQL count (249). Valid because the code between `b27fb50c8` and `d1726a8da` is identical (`git diff --stat b27fb50c8 d1726a8da -- app tests database config routes phpunit*.xml scripts/testing composer.lock` is empty). The full harness went **815 → 816** (+1, M1-T8).
+- **Provenance gaps (as K42R-6):** the unit outputs record no commit (the worktrees were detached at `d1726a8da` and `dac48a384`; the README is the record); the Organisation PostgreSQL run's arguments are not recorded (`tests/Feature/Contexts/Organisation` was named; inferred from 249 + 7 = 256).
+- **The regression worktree** `nrna1-k4a3-regression` remains for the Principal's cleanup decision (K43R-7).
+
 ## 1. The five-context unit regression (`unit/`; `--no-configuration`)
 | Context | Baseline `d1726a8da` | Now `dac48a384` | Failing names |
 |---|---|---|---|

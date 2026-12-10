@@ -3,7 +3,7 @@
 - **Status:** **APPROVED (D-536, 2026-12-09), all answers as recommended.** Story PBDIGIT-445. Each slice needs its own GO. Re-check history: The re-check of Rev 2.1 was VERIFIED WITH OBSERVATIONS (`3e2a30843`). Rev 2.2 applies its one-line wording fixes (O-1, O-2, O-3 and its observations); no direction changes. No implementation is authorised.
 - **Authority:** D-533 (GO to plan), D-534 (Rev 2), D-535 (Rev 2.1).
 - **Owner:** Session A.
-- **Story:** PBDIGIT-445 (proposed; created only on approval).
+- **Story:** PBDIGIT-445 (created on approval, D-536; **CLOSED for development and test, D-546**).
 
 Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)
 
@@ -255,10 +255,10 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - [x] K-4a.2 review ACCEPT WITH CONDITIONS; fix-up K-4a.2b; **K-4a.2 ACCEPTED for development and test (D-543); not merged**
 - [x] K-4a.2 merged locally into `election-flow-updated` (D-544, fast-forward to `02c7ae6a4`)
 - [x] **K-4a.3: GO (D-545); close-out done** (the five-context regression: no new failures beyond the known pre-existing set; guide 14 part 3; evidence `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a3/`)
-- [ ] the independent review of the close-out → the Principal's decision to close PBDIGIT-445
+- [x] the close-out review ACCEPT WITH CONDITIONS; wording fixed; **PBDIGIT-445 CLOSED for development and test (D-546)**
 
 ## 12. Next actions
-1. ~~The Principal: the GO for M-1~~ (D-537, D-538); ~~K-4a.1~~ (D-539, D-540, D-541); ~~K-4a.2~~ (D-542, D-543). ~~the K-4a.2 merge~~ (D-544). ~~K-4a.3~~ (D-545). **Now:** the independent review of the close-out, then the Principal's decision to close PBDIGIT-445; then S-7 (its own plan and GO). (§12 refreshed in K-4a.2b, K42R-9.)
+1. ~~The Principal: the GO for M-1~~ (D-537, D-538); ~~K-4a.1~~ (D-539, D-540, D-541); ~~K-4a.2~~ (D-542, D-543). ~~the K-4a.2 merge~~ (D-544). ~~K-4a.3~~ (D-545). ~~the close-out~~ (D-546: PBDIGIT-445 closed). **Next:** S-7 Newsletter R1 — its own plan and GO. (§12 refreshed in K-4a.2b, K42R-9.)
 
 ## 13. Traceability
 D-533, D-534, D-535; D-491; D-490; D-354; D-210, D-215 (M-TDD-01 rev 4; the blueprint); D-161, D-168; D-103; D-114, D-344; D-367 (K-7, not K-4); D-368; D-384, D-390, D-442; D-495; D-75, D-392 (10); EKS-127. The MEM-12 plan Rev 2.4. Reviews `5919b880f`, `65fb0abdc`.

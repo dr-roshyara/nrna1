@@ -37,8 +37,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **PBDIGIT-445 close-out done (K-4a.3, D-545); awaiting review and the decision to close**
-- Five-context regression on the merged `dac48a384` vs `d1726a8da`: no new failures beyond the known pre-existing set. Guide 14 part 3 (what K-4a delivers; A-9 evidenced at dev/test level, consumer clause awaits S-7; named limits).
+## 📍 UPDATE (2026-12-10, latest, Session A): **PBDIGIT-445 CLOSED for development and test (D-546)**
+- In-force members done: M-1, K-4a.1, K-4a.2, K-4a.3, all merged locally (no push). The organisation's root audience `MembersOfScopeAsAt` exists.
+- **A-9 evidenced in part** (corrected, K43R-1): open are the PBDIGIT-398 guard ("no second authority") and S-7's consumer clause.
+- **Next, the Principal:** S-7 Newsletter R1 (its own plan and GO); the temporary worktrees' cleanup. Next free decision: D-547.
+
+## 📍 UPDATE (2026-12-09, Session A): **PBDIGIT-445 close-out done (K-4a.3, D-545); awaiting review and the decision to close**
+- Five-context regression on the merged `dac48a384` vs `d1726a8da`: no new failures beyond the known pre-existing set. Guide 14 part 3 (what K-4a delivers; A-9 evidenced in part — corrected by D-546; named limits).
 - **Next:** the independent review; then the Principal: close PBDIGIT-445, or not; then S-7 (its own plan and GO). Next free decision: D-546.
 
 ## 📍 UPDATE (2026-12-09, Session A): **K-4a.2 merged locally into `election-flow-updated` (D-544); in-force members M-1 + K-4a.1 + K-4a.2 all merged; no push**

@@ -2,7 +2,7 @@
 
 > **Part 1** (K-4a.1): the read boundary to Membership. **Part 2** (K-4a.2): `MembersOfScopeAsAt`, the INV-K inventory, the S4 succession contract. **Part 3** (K-4a.3, at the end): the close-out — what K-4a delivers, where A-9 stands, the named limits.
 
-**Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a1-independent-review.md`); this guide corrected for K41R-1 and K41R-2 in fix-up K-4a.1b; **K-4a.1 accepted for development and test (D-540); not merged.** Part 1 is written now under the standing developer-guide Definition of Done, not as K-4a.3's work (K41R-8). Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
+**Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a1-independent-review.md`); this guide corrected for K41R-1 and K41R-2 in fix-up K-4a.1b; **K-4a.1 accepted for development and test (D-540); merged locally (D-541).** Part 1 is written now under the standing developer-guide Definition of Done, not as K-4a.3's work (K41R-8). Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
 
 ## Purpose
 Newsletter R1 and the root Forum need one authoritative answer: **who are this organisation's members on a given day?** Organisation answers it (K-4, D-354's interim root form), but **standing belongs to Membership** (D-103). So Organisation must read Membership — and only through Membership's published C2 `CoverageKnownAt` (D-210).
@@ -92,7 +92,7 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 
 # Part 2 (K-4a.2): `MembersOfScopeAsAt` — the audience itself
 
-**Status:** slice **K-4a.2**, implemented test-first on branch `organisation/pbdigit445-k4a2` (worktree `../nrna1-pbdigit445-k4a2`, base `7362e9470`) under the Principal's GO (D-542; two published types added to the path list). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a2-independent-review.md`); fix-up K-4a.2b (tests and docs; K42R-1 … K42R-9); **K-4a.2 accepted for development and test (D-543); not merged.** · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`.
+**Status:** slice **K-4a.2**, implemented test-first on branch `organisation/pbdigit445-k4a2` (worktree `../nrna1-pbdigit445-k4a2`, base `7362e9470`) under the Principal's GO (D-542; two published types added to the path list). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a2-independent-review.md`); fix-up K-4a.2b (tests and docs; K42R-1 … K42R-9); **K-4a.2 accepted for development and test (D-543); merged locally (D-544).** · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`.
 
 ## Purpose
 The one authoritative audience for Newsletter R1 and the root Forum: **"who are this organisation's members on the organisation-local date of τ, and what is their standing?"** K-4a answers it for the **root** (D-354's interim form); S4 will answer it for every unit.
@@ -168,7 +168,7 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 
 # Part 3 (K-4a.3): close-out of PBDIGIT-445
 
-**Status:** slice **K-4a.3** (records and verification only) under the Principal's GO (D-545), on `election-flow-updated` after M-1 (D-538), K-4a.1 (D-541) and K-4a.2 (D-544) were merged locally. **Awaiting the independent review and the Principal's decision to close PBDIGIT-445.** Development and test only; nothing pushed. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a3/`.
+**Status:** slice **K-4a.3** (records and verification only) under the Principal's GO (D-545), on `election-flow-updated` after M-1 (D-538), K-4a.1 (D-541) and K-4a.2 (D-544) were merged locally. Independent review ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a3-independent-review.md`); wording fixed (K43R-1 … K43R-7); **PBDIGIT-445 CLOSED for development and test (D-546).** Development and test only; nothing pushed. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a3/`.
 
 ## What PBDIGIT-445 delivers
 | Slice | Delivered | Decisions |
@@ -178,7 +178,7 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 | K-4a.2 (Organisation) | `MembersOfScopeAsAt` (the interim root audience) and its published types; INV-K; the S4 succession contract (Part 2) | D-542, D-543, D-544 |
 | K-4a.3 | the five-context regression, this close-out | D-545 |
 
-**In plain terms:** PublicDigit can now answer, for an organisation's root, "who are our members on the day of τ, and what is their standing?" — lapsed and suspended members included, ended members excluded from their end day, every failure a refusal and never an empty list.
+**In plain terms:** PublicDigit can now answer, for an organisation's root, "who are our members on the day of τ, and what is their standing?" — lapsed and suspended members included, ended members excluded from their end day; every failure is a refusal or a propagated exception — never an empty list (corrected, K43R-2).
 
 ## The five-context regression (evidence README)
 Against the pre-PBDIGIT-445 baseline `d1726a8da`, on the merged `dac48a384`: Organisation unit OK 731 → 769; Membership unit 921 → 928, the same 69 known errors; Governance unit 809, the same 13; Identity OK 41; Platform OK 202; Organisation PostgreSQL OK 256; full harness 816, the same 15 failures, 0 errors; Architecture 558, the same 72. **No new failures beyond the known pre-existing set.**
@@ -186,15 +186,16 @@ Against the pre-PBDIGIT-445 baseline `d1726a8da`, on the merged `dac48a384`: Org
 ## Where A-9 stands (MEM-12 §10; D-491: A-9's owner is MEM-12 + K-4)
 - **Membership half:** criteria 1 and 3 and the read-only part of 4 evidenced by M-1 (with B0); criterion 2 rests on existing tests (cited by MEM-12); "no second authority" rests on B0 T-6 and the PBDIGIT-398 guard (not built).
 - **Consumer half (K-4):** the adapter calls C2 in process at the caller's τ (K-4a.1); `MembersOfScopeAsAt(root, τ)` returns, per person, coverage, in-force and suspended intervals at that τ (K-4a.2); a refusal propagates (K-4a.2); INV-K shown by construction for today's holder-creating paths (K-4a.2; `AdmitMemberHandler` has no caller and must state INV-K when its journey is designed).
-- **Not yet:** "Communication and Deliberation consume K-4 only" — no consumer exists before S-7. **A-9 is evidenced at the development-and-test level on both halves; S-7 re-proves the consumer journey end to end (D-489 (3)).** This close-out does not claim A-9 satisfied.
+- **Not yet:** "Communication and Deliberation consume K-4 only" — no consumer exists before S-7. **A-9 is evidenced in part on both halves, at the development-and-test level (corrected, K43R-1).** Open: (a) the Membership half's "no second authority" awaits the PBDIGIT-398 guard, and its read-only evidence holds only while R-7 holds (M1R-6); (b) "Communication and Deliberation consume K-4 only" awaits S-7, which re-proves A-9 end to end (D-489 (3)). INV-K is shown by construction, with named limits. This close-out does not claim A-9 satisfied.
 
 ## Named limits carried forward (none blocks S-7's planning)
 - **M-1:** M1R-3 … M1R-6 (M1-T8's empty-item and count checks; cross-organisation write detection; R-7 documented, not asserted).
-- **K-4a.1:** K41R-5 (the adapter's fail-closed checks unreachable through the real C2), K41R-6 (`refused()` does not enforce which refusal carries closedThrough), K41R-7 (pinned in K-4a.2).
-- **K-4a.2:** `MembersOfScopeAnswer::refused()` likewise; no test that a calendar exception propagates; Ada carries two end-to-end expectations; INV-K's detection is textual (stated limits).
+- **K-4a.1:** K41R-5 (the adapter's fail-closed checks unreachable through the real C2), K41R-6 (`refused()` does not enforce which refusal carries closedThrough), and **K41R-7 resolved** (pinned in K-4a.2). M1R-1's wrong sentence remains, declared wrong, in M-1's saved fault diff (kept as evidence).
+- **K-4a.2:** `MembersOfScopeAnswer::refused()` likewise; no test that a calendar exception propagates; Ada carries two end-to-end expectations, no member in force and never suspended is shown end to end, and "ended" is shown for d = `to` only (K42R-4); the end-to-end fixtures are a scripted clock, registry and factory bindings and `FakeAuthority` (K42R-5); INV-K's detection is textual and skips `config/`, `bootstrap/`, `bin/`, `resources/` and the root (K42R-8).
+- **Authoritative list:** the Disposition columns of the four reviews (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-*`) are authoritative; this list summarises them (K43R-5).
 - **Process:** two scripted edits disclosed (one `app/` import tidy-up in K-4a.1; INV-K faults in a throwaway worktree in K-4a.2).
 - **Guards:** full least privilege for the adapter awaits PBDIGIT-398's per-symbol allowance.
-- **Housekeeping:** temporary fault and slice worktrees remain for the Principal's cleanup decision.
+- **Housekeeping:** temporary worktrees remain for the Principal's cleanup decision: the fault worktrees (`nrna1-m1-f4-b0t5`, `nrna1-m1-f5-m1t8`, `nrna1-k4a2-invk-faults`, and four under Session A's scratch area), the merged slice worktrees (`nrna1-pbdigit445-m1`, `-k4a1`, `-k4a2`) and the close-out regression worktree `nrna1-k4a3-regression` (K43R-7).
 
 ## What comes next
 - **S-7 Newsletter R1** consumes `MembersOfScopeAsAt` (and applies K-7 to the raw intervals); it chooses its send-time τ (M12R-17) and re-proves A-9 end to end. Its own plan and GO.
