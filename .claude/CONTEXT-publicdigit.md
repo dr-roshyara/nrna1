@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan Rev 2.3 PROPOSED (the Principal's reviewer on Rev 2.2); awaiting independent review**
+## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
+- Answers: Q-1 (d) Organisation `now()` (O-1); Q-13 (b) Governance authority in G-1; Q-15 (a) corrected (`outcome-unknown`); Q-4 and Q-15 amend M-TDD-01 for R1; the rest as recommended.
+- **Next:** C-0 (Communication boundary guard + skeleton), test-first, independent review, stop. Later slices, G-1 and O-1 need their own GO. Next free decision: D-549.
+
+## 📍 UPDATE (2026-12-10, Session A): **S-7 plan Rev 2.3 PROPOSED (the Principal's reviewer on Rev 2.2); awaiting independent review**
 - Q-1 → (d) Organisation's published `now()` (O-1); Q-13 → (b) Governance designation query in G-1, `sendNewsletter` for sending only; Q-15 corrected (attempt marker; `outcome-unknown`; accepted loss risk); opt-out linearised with the claim (advisory lock).
 - **Next:** independent review; if accepted, D-548 (the reviewer's recommended answers), the ADR, then C-0 only (the Principal's instruction). Next free decision: D-548.
 
