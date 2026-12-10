@@ -1,83 +1,120 @@
-# PBDIGIT-447 G-1: Governance's published newsletter authority and participation answers — EP-01 plan proposal, Rev 1
+# PBDIGIT-447 G-1: Governance's published newsletter authority and participation answers — EP-01 plan proposal, Rev 2
 
-- **Status:** **PROPOSED, Rev 1** — for an independent read-only review, then the Principal's decisions (Q-G1-1 … Q-G1-5). **Planning only. No implementation is authorised**; implementation needs its own GO. A separate story from PBDIGIT-446 (Communication) and PBDIGIT-448 (Organisation).
+- **Status:** **PROPOSED, Rev 2** — the independent review of Rev 1 (REVISE, G1P-1 … 15, text-only) applied (§14); for a check that the conditions were applied, then the Principal's decisions (§9). **Planning only. No implementation is authorised**; implementation needs its own GO. A separate story from PBDIGIT-446 (Communication) and PBDIGIT-448 (Organisation).
 - **Owner:** Session A (Governance context, PublicDigit).
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
-- **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B: "establish the published Governance authority and participation contracts required by Newsletter R1; preserve Governance ownership".
+- **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B.
+
+## 0. Revision history
+| Rev | Date | Change |
+|---|---|---|
+| 2 | 2026-12-10 | Review of Rev 1 (G1P-1 … 15): Q-G1-1 re-posed with D-548's approved shape (no unit argument) as the default; `UnitRef`'s two-part identity; G-1c defined; Q-G1-3 re-analysed (a designate-editor part is a committee decision; a series-creation decision needs a new part type → stop; drafting is not `sendNewsletter` reuse); the D-300 stop restated; Q-G1-4 answered from the source (R, per D-433 Q-6, D-75, K-4); F6's scope statement; malformed input throws (precedent); the day contract; the allowlist corrected; the published surface completed; who lists; names; G-T5 scope; isolation cases |
+| 1 | 2026-12-10 | First version (`48e67aca8`) |
 
 ## 1. Business purpose (minimum capability)
-Newsletter R1 needs two answers from Governance, callable by Communication **without any Governance Domain type**:
-1. **Authority** — is this person the newsletter editor for this series and unit on day d? (K-5; journey steps 1 and 3 of PBDIGIT-446.)
-2. **Participation** — which standing receives newsletters on day d? (K-7; journey step 3; applied by Communication to K-4's intervals.)
-Plus, per S-7 Q-13 (b), **which Governance answer authorises establishing and drafting a series** — a Governance decision Communication must not make. Nothing beyond what R1 needs: no permission engine, no Forum, no segmentation.
+Newsletter R1 needs from Governance, callable by Communication **without any Governance Domain type** (D-408):
+1. **Send authority** — is this person the newsletter editor for this series at the root unit on day d? (K-5; PBDIGIT-446 journey steps 1 and 3.)
+2. **Participation** — which standing receives newsletters on day d? (K-7; journey step 3.)
+3. **Drafting authority** (and the basis for establishing a local series) — S-7 Q-13 (b): a Governance answer Communication must not invent.
+Nothing beyond R1: no permission engine, no Forum, no segmentation, no new authority rule.
 
 ## 2. Authority and sources (verified)
 | Source | What it fixes |
 |---|---|
-| D-408 | no Governance **Domain** type is listed as published language |
-| S-7 plan Rev 2.4.1 Q-12 (a), D-548 | a separate Governance story publishes **primitive-typed Application entries** for K-5 and K-7 and resolves F5/F6, **before C-2** |
-| S-7 Q-13 (b), ADR §2 item 5, D-300, D-60, D-361, blueprint §5.1 step 1 | Governance owns designation and authority; **which Governance answer authorises establishing, drafting (and later closing) a series is decided in G-1**; D-300 option B (action-type matching) is undecided; a series is created by a committee decision (blueprint step 1, D-60); a designation = (person, series, unit) (D-361) |
-| D-368 (2) | K-7 accepted for development and test; **F5 (an explicit refusal verdict) and F6 (standing versus belonging; the `InForceUnrestricted` vocabulary) before the first consumer** |
-| Review `2026-11-26-session-c-independent-s3-1d-4-gq-3-review.md` | a consumer would have to import `Day` (Domain), `ParticipationRuleAsAt` (final class), `ParticipationRuleAnswer` (unlisted; its `answered(int, int, ParticipationRule)` factory leaks a Domain type), and for K-5 `FunctionalOfficeAuthorityCheck`, `FunctionalAct`, `PersonRef`, `UnitRef`; a refused K-7 answer drops the day asked (:179) |
-| `FunctionalOfficeAuthorityCheck::check(TenantId, PersonRef, FunctionalAct, Day): AuthorityAnswer` | K-5 today; `FunctionalAct::sendNewsletter(string $seriesRef, UnitRef $unit)` is the only act (D-300) |
-| `ParticipationRuleAsAt::forOrganisation(TenantId, Day): ParticipationRuleAnswer` | K-7 today; `ParticipationRule::platformDefault()` (D-161): newsletters `in-force-and-not-suspended` |
-| `AttestedMembershipAuthorityCheck::check(TenantId, string …, int $day)` | **the precedent** for a primitive-typed published Governance entry |
-| `published-language.json` | lists `AuthorityAnswer`, `AuthorityVerdict`, `GovernanceDays` (and other Governance types); **not** `ParticipationRuleAnswer`, `ParticipationRuleAsAt`, `FunctionalOfficeAuthorityCheck` |
-| Governance `PersonRef` (D-294) | opaque, non-empty |
+| D-408 | no Governance **Domain** type is published language; "the first context to import the Governance answer types lists them … in its own slice" |
+| **D-548 (S-7 Q-12 (a))** | a Governance story publishes primitive Application entries: **the editor check `(TenantId, string $actorRef, string $seriesRef, int $day)` for the root unit** and **the participation rule `(TenantId, int $day)`**, answering published types, plus F5/F6, before C-2 |
+| S-7 Q-13 (b), §4 ports (`SeriesDesignation` → "G-1's designation query"), §7, §8 | Governance owns designation and authority; which answer authorises establishing and drafting is decided in G-1; **S-7 Q-13 option (a) — using K-5 `sendNewsletter` for create/draft/close — was withdrawn** |
+| D-60, D-361, blueprint rev 3 §5.1 row 1 | who may send is decided by a committee; a designation = (person, series, unit), recorded by a **designate-editor resolution part — itself a committee decision at a sitting**; D-361: designation checks are "not action-type matching"; blueprint row 1: series creation by AuthorityCheck (D-58, D-60) |
+| D-300 | no action-type matching; option B undecided |
+| `PartType` | `create-office`, `appoint`, `end-term`, `designate-editor`, `designate-moderator`, `attest-register-package` — **no series-creation part type** |
+| D-368 (2); the 2026-11-26 S3-1d-4 review (:82–90, :103, :179, :256–257) | **F5**: an explicit refusal verdict (unlike `AuthorityAnswer`); a refusal drops the day asked (:179). **F6**: the standing **vs belonging** asymmetry — reading carries belonging, newsletters carry standing only; the audience is belonging-in-scope ∧ in force and unrestricted; recommendation: document in the Published Language that belonging/scope is applied by the consumer, and align naming |
+| `FunctionalOfficeAuthorityCheck::check(TenantId, PersonRef, FunctionalAct, Day): AuthorityAnswer` | K-5; `FunctionalAct::sendNewsletter(string $seriesRef, UnitRef $unit)` is the only act |
+| `ParticipationRuleAsAt::forOrganisation(TenantId, Day)` | K-7; calls `ParticipationRuleAnswer::refused($closedThrough, $reason)` (no day) and `answered(int, int, ParticipationRule)` (a Domain type in a published factory) |
+| `UnitRef::of(string $organisationId, string $unitId)` | **two UUIDs**; `EditorDesignation` stores the unit id |
+| `UnitsAsAt` port, `InterimRootUnitsAsAt` | Governance already derives the organisation's root unit itself |
+| `AttestedMembershipAuthorityCheck`, `FoundingRegistrarQuery` | **the primitive-entry precedent: a malformed request throws `\InvalidArgumentException` before any read**, with a value-free message |
+| `Day` (D-412), `GovernanceDays` (D-415) | a day ordinal, day 0 = 0001-01-01; the organisation-local date; converted only through `GovernanceDays`; bounded 0 … 3 652 058; for K-7 the day is provenance only (F10) |
+| `published-language.json` | lists `AuthorityAnswer`, `AuthorityVerdict`, `GovernanceDays`, `AttestedMembershipAuthorityCheck`, `FoundingRegistrarQuery`; **not** `ParticipationRuleAnswer`, `ParticipationRuleAsAt`, `FunctionalOfficeAuthorityCheck`, `AuthorityBasisKind` (the type of `AuthorityAnswer->basisKind`) |
+| **D-433 Q-6**, D-75, D-113 | "the founding registrar's Governance `PersonRef` **is** Identity's R (its 32-hex value) for this path"; one opaque person reference per organisation (D-75) |
+| `MemberOfScope::$personRef` (K-4) | R |
+| D-225 | `ContextPersonRef` is for **platform-level** contexts (e.g. Geography), not organisation contexts |
+| `StartTenure.person`, `EditorDesignation.person` | accept any opaque string; **no production writer exists** (only tests) |
 
 ## 3. DDD
-- **Owner:** Governance — authority, designation, the participation rule. **Communication only consumes answers**; it never decides who may act.
-- **Consumer:** Communication (PBDIGIT-446 C-2), through its own `EditorAuthority`, `ParticipationRule` and `SeriesDesignation` ports.
-- **No new authority model:** the entries wrap the existing checks; Governance's rules (D-145, D-300, D-357, D-358, D-361) are unchanged.
+- **Owner:** Governance — authority, designation, the participation rule. Communication only consumes answers.
+- **Consumer:** Communication (PBDIGIT-446 C-2) through its `EditorAuthority`, `ParticipationRule` and `SeriesDesignation` ports.
+- **No new authority rule, act or part type** in G-1 (§7).
 
-## 4. Design (hexagonal; proposed, subject to Q-G1-1 … 5)
-- **G-1a — primitive published entries (Application, Governance):**
-  - `NewsletterEditorAuthority::check(TenantId $organisation, string $actorRef, string $seriesRef, string $unitRef, int $day): AuthorityAnswer` → builds `PersonRef`, `UnitRef`, `Day`, `FunctionalAct::sendNewsletter` internally and delegates to `FunctionalOfficeAuthorityCheck` unchanged. Invalid primitives → a refusal in `AuthorityAnswer`'s vocabulary, never an exception carrying the value. (Q-G1-1 on the unit argument; Q-G1-4 on the actor reference.)
-  - `NewsletterParticipationRule::forDay(TenantId $organisation, int $day): ParticipationRuleAnswer` → delegates to `ParticipationRuleAsAt`.
-- **G-1b — F5 and F6 (K-7's answer):** F5 — `ParticipationRuleAnswer` carries an explicit verdict (answered | refused) **and keeps the day asked in a refusal**; F6 — the standing vocabulary aligned (Q-G1-2); the published factory no longer takes the Domain `ParticipationRule` (an internal named constructor, or primitives).
-- **G-1c — series operations (Q-G1-3):** the published answer that authorises establishing and drafting a series, in authority form (Authorised / NotAuthorised / Unknown + `closedThrough`; Unknown fails closed), as the Principal decides.
-- **Publication:** list the new entries and `ParticipationRuleAnswer` (and any G-1c answer) in `published-language.json` — the provider's act; Communication's admission is C-2's (C-1 Q-C1-2, L4 `GOVERNANCE_ADMISSION` = this story's decision ID).
+## 4. Design (hexagonal; per the recommendations in §9)
+- **G-1a — the send check:** `NewsletterSendAuthority::check(TenantId $organisation, string $actorRef, string $seriesRef, int $day): AuthorityAnswer` — **D-548's approved shape** (Q-G1-1 (b)): Governance resolves the root unit through its own `UnitsAsAt`, builds `UnitRef::of($organisation->value(), $rootUnitId)`, `PersonRef`, `Day` and `FunctionalAct::sendNewsletter`, and delegates to `FunctionalOfficeAuthorityCheck` **unchanged**. Named for its act, so it is never reused for drafting (G1P-13). **Malformed input** (empty actor or series, `$day` < 0 or > 3 652 058) **throws `\InvalidArgumentException` before any read, with a value-free message** (the precedent; G1P-8). **The day contract (G1P-9):** `$day` is a Governance day ordinal (D-412) of the organisation-local date, obtained through `GovernanceDays`.
+- **G-1b — participation:** `NewsletterParticipationRule::forDay(TenantId $organisation, int $day): ParticipationRuleAnswer`, same input policy and day contract, delegating to `ParticipationRuleAsAt`. **F5:** `ParticipationRuleAnswer` gains an explicit verdict (a new published enum `ParticipationVerdict`: `answered` | `refused`) and **keeps the day asked in a refusal**; its published factory no longer takes the Domain `ParticipationRule` (an internal named constructor used by `ParticipationRuleAsAt`). **F6** (Q-G1-2 (a)): the labels stay D-161's (`in-force-and-not-suspended` / `belonging`) with a recorded mapping to M-TDD-01's `InForceUnrestricted` and Membership's C1/C2 facts, **and `ParticipationRuleAnswer`'s documentation states that for newsletters belonging/scope is applied by the consumer through K-4's scope; the rule carries standing only** (G1P-7).
+- **G-1c — drafting and the series' existence (per Q-G1-3 (a)), defined (G1P-3):** `NewsletterEditorDesignation::check(TenantId $organisation, string $actorRef, string $seriesRef, int $day): AuthorityAnswer` — **an actor-centred check**: Authorised when the actor holds a valid editor term for exactly this series at the root unit on d, based on a valid designate-editor part (the same term-and-basis evaluation as K-5's steps 1–3, **with no act**: it answers "is the designated editor", not "may send"). It **returns no other person's identity** (AuthorityAnswer: "no other person's identity is ever returned"; D-151) and lists no designations. Communication establishes its local operational `Series` the first time an authorised designated editor acts for that `seriesRef` (Q-G1-3), and authorises drafting with the same check. Sending stays G-1a. Implemented by reusing `FunctionalOfficeAuthorityCheck`'s term-and-basis steps without `isCoveredBy` — **if that requires changing Governance's authority rules, stop (§7)**.
+- **Publication (Q-G1-6):** list `NewsletterSendAuthority`, `NewsletterParticipationRule`, `NewsletterEditorDesignation`, `ParticipationRuleAnswer`, `ParticipationVerdict` and `AuthorityBasisKind` (so a consumer's test double can build `AuthorityAnswer::authorised(…)`, G1P-11). `AuthorityAnswer` is already listed and Domain-free and **is sufficient** — but its term answers do not echo the asked day, actor, series or unit, **so the consumer stores its own d** (G1P-11).
 
 ## 5. Risk tier
-`npm run engineering-path:classify` on `app/Contexts/Governance/Application/Organisational/NewsletterAuthority.php`, `…/ParticipationRuleAsAt.php`, `…/PublishedLanguage/ParticipationRuleAnswer.php`, `tests/Architecture/baselines/published-language.json`, `tests/Unit/Contexts/Governance/Application/Organisational/NewsletterAuthorityTest.php` printed **R2**. (Final file names per §8 after Q-G1-1 … 5.)
+`npm run engineering-path:classify` on the final names — `app/Contexts/Governance/Application/Organisational/NewsletterSendAuthority.php`, `…/NewsletterParticipationRule.php`, `…/NewsletterEditorDesignation.php`, `…/ParticipationRuleAsAt.php`, `…/PublishedLanguage/ParticipationRuleAnswer.php`, `…/PublishedLanguage/ParticipationVerdict.php`, `tests/Architecture/baselines/published-language.json` — to be re-run at the GO; the Rev 1 names and the reviewer's re-run on the §4 names printed **R2** (G1P-13).
 
 ## 6. Strict TDD
-**Execution rule:** no production code before its behavioural test has been run and its failing result recorded; one behaviour at a time; minimum GREEN; refactor while green; no test weakened; planted faults; independent review; stop.
+**Execution rule:** no production code before its behavioural test has been run and its failing result recorded; one behaviour at a time; minimum GREEN; refactor while green; **no test weakened; any inverted assertion declared before the code changes**; planted faults; independent review; stop.
 
 | # | Behaviour (test first) |
 |---|---|
-| G-T1 | the editor entry answers exactly what `FunctionalOfficeAuthorityCheck` answers for the same (person, series, unit, day) — Authorised, NotAuthorised and Unknown each (existing fixtures) |
-| G-T2 | invalid primitives (empty actor, empty series, a day out of range) → refused, never an exception that carries the value |
-| G-T3 | the participation entry answers `ParticipationRuleAsAt`'s answer; a refused answer **keeps the day asked** and states its verdict (F5) |
-| G-T4 | the standing labels follow Q-G1-2's vocabulary (F6) |
-| G-T5 | no published entry or answer exposes a Governance Domain type (an architecture test over the listed types' public signatures, D-408) |
-| G-T6 | **tenant isolation** (Rule 9): two organisations; A's designation never authorises in B |
-| G-T7 | series operations per Q-G1-3 |
-| G-T8 | the A-3 listing; the ratchet does not rise |
-Planted faults: pass a different unit to the wrapped check (G-T1 fails); drop the day from a refusal (G-T3 fails); leak `Day` in a signature (G-T5 fails).
+| G-T1 | `NewsletterSendAuthority` answers exactly what `FunctionalOfficeAuthorityCheck` answers for the same (person, series, root unit, day) — Authorised, NotAuthorised, Unknown (existing fixtures) |
+| G-T2 | malformed input (empty actor, empty series, `$day` < 0, `$day` > 3 652 058) throws `\InvalidArgumentException` **before any read**, with no input value in the message (G1P-8, G1P-9) |
+| G-T3 | `NewsletterParticipationRule` answers `ParticipationRuleAsAt`'s answer; a refusal states its verdict **and keeps the day asked** (F5) |
+| G-T4 | labels are D-161's; the documented mapping exists; **the answer states that belonging/scope is the consumer's** (F6, G1P-7) |
+| G-T5 | **no listed Governance type exposes a Domain type** in its public methods, static factories or public properties (constructor injection of Application ports excluded); planted fault: a `Day` parameter (G1P-14) |
+| G-T6 | **tenant isolation** (Rule 9): a designation in A never authorises in B; **the root unit is A's own** — a unit id of B is never used for A (G1P-2); K-7's answer and refusal per tenant (G1P-15) |
+| G-T7 | `NewsletterEditorDesignation`: Authorised for the designated editor of exactly this series and root unit on d; NotAuthorised for another series, another person, a term not yet in effect, an ended term; Unknown when the basis cannot be established; **no other person's identity** in any answer |
+| G-T8 | the published list contains the §4 types (a reviewed data change, checked with the diff and the ratchet staying green; the G-T5 test reads the list) |
+Planted faults: resolve another unit than the root (G-T1/G-T6 fail); drop the day from a refusal (G-T3 fails); leak `Day` (G-T5 fails); let `NewsletterEditorDesignation` answer for a different series (G-T7 fails).
 
 ## 7. Stop conditions
-Q-G1-3 requires deciding D-300 option B (action-type matching) — **stop; that is the Principal's ARB decision, not G-1's**; any change to Governance's authority rules (D-145, D-300, D-357, D-358, D-361); any Communication or Organisation file; a RED failing for another reason; the file allowlist growing.
+- **Any new `FunctionalAct`, part type, or change to Governance's authority rules** (D-58/D-60 act scope, D-145, D-300, D-357, D-358, D-361) — D-300 option B is one reason among others (G1P-5); **a series-creation decision would need a new part type → stop** (G1P-4);
+- G-1c cannot be built from the existing term-and-basis steps without such a change;
+- any Communication or Organisation file; the file allowlist growing; a RED failing for another reason.
 
-## 8. File allowlist (proposed; finalised with the decisions)
-Governance Application: the two (or three, with G-1c) entry classes; `PublishedLanguage/ParticipationRuleAnswer.php` (F5/F6); `ParticipationRuleAsAt.php` only if F6 changes its labels; their unit tests under `tests/Unit/Contexts/Governance/Application/Organisational/`; one architecture test (G-T5); `tests/Architecture/baselines/published-language.json`; the Governance developer guide (one file) and index; evidence under `docs/publicdigit/governance/evidence/<date>-pbdigit447-g1/`; records. **Nothing else.**
+## 8. File allowlist
+Governance Application: `NewsletterSendAuthority.php`, `NewsletterParticipationRule.php`, `NewsletterEditorDesignation.php` (new); `PublishedLanguage/ParticipationRuleAnswer.php` (F5/F6), `PublishedLanguage/ParticipationVerdict.php` (new); **`ParticipationRuleAsAt.php`** (it calls the refusal without a day and the Domain-typed factory — G1P-10); tests: the three new unit tests; **`tests/Unit/…/ParticipationRuleAsAtTest.php`** and **`tests/Feature/…/PostgresParticipationRuleTest.php`** (extended; inverted assertions declared — G1P-10); one architecture test for G-T5; `tests/Architecture/baselines/published-language.json`; the Governance guide (one file, next number) and index; evidence `docs/publicdigit/governance/evidence/<date>-pbdigit447-g1/`; records (register, PBDIGIT-447, session log, CONTEXT). **Nothing else.**
 
-## 9. Open decisions for the Principal
+## 9. Decisions for the Principal
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| **Q-G1-1** | The unit in the editor check | (a) `string $unitRef` passed by the consumer (Communication gets the root unit from Organisation's published `RootUnitIdentity`); (b) Governance resolves the organisation's root unit itself | **(a)** — Governance answers for the unit it is asked about; R1's "root only" stays Communication's scope rule, not hard-wired into Governance |
-| **Q-G1-2** | F6: the standing vocabulary | (a) keep `in-force-and-not-suspended` / `belonging` (D-161's content) and **record** the mapping to M-TDD-01's `InForceUnrestricted` and Membership's C1/C2 facts; (b) rename to M-TDD-01's vocabulary | **(a)** — D-161 is the decided content; a recorded mapping closes F6 without renaming a decided rule |
-| **Q-G1-3** | Which Governance answer authorises **establishing** and **drafting** a series (Q-13 (b)) — and later closing | (a) **the designation answer**: the actor is the designated editor (D-361) of this series and unit on d — Communication establishes its operational `Series` when a designation for it exists, and drafting is authorised by the same designation (no new act; `sendNewsletter` still authorises sending only); (b) **a new `FunctionalAct` per operation** — needs D-300 option B (action-type matching), undecided: an ARB decision first; (c) establishing requires a **committee decision** (blueprint §5.1 step 1, D-60) answered by a new published query; drafting by (a) | **(a) for drafting; for establishing, the Principal chooses (a) or (c)** — (a) is the smallest (a designation already names the series, D-361); (c) is the blueprint's letter. **(b) is not recommended for R1** (it opens D-300 B). Closing is deferred with C-2 (Q-C1-7) |
-| **Q-G1-4** | **Which person reference is the actor?** Governance's `PersonRef` is opaque (D-294); designation records hold some reference; K-4 returns Organisation's R; D-225 gives each context its own `ContextPersonRef` | to be **established from the source before RED** (which reference Governance's designation records hold, and which reference C-2 can obtain for the signed-in editor) | **Establish, do not assume** — if it is not the reference C-2 can obtain without a new Identity contract, **stop and return** (it would be a cross-context mapping, not G-1's) |
-| **Q-G1-5** | The review's F2, F3, F7 (documentation, comments, test labels) | (a) in G-1; (b) a later follow-up as D-368 says | **(b)** — not needed for the first consumer; keeps G-1 minimal |
+| **Q-G1-1** | The unit in the send check | **(b) D-548's approved shape** — no unit argument; Governance resolves the root unit itself (its `UnitsAsAt` already does); **(a)** a unit argument — **an amendment of D-548**, and it must be the unit UUID only, built into `UnitRef::of($organisation, $unitId)` (G1P-2) | **(b)** — approved, feasible, and keeps R1's root-only scope where D-548 put it (G1P-1). Rev 1's recommendation of (a) is withdrawn: it departed from D-548 without saying so |
+| **Q-G1-2** | F6 | (a) keep D-161's labels, record the mapping, **and state that belonging/scope is the consumer's (via K-4)**; (b) rename to M-TDD-01's vocabulary | **(a)** |
+| **Q-G1-3** | What authorises **drafting**, and what establishes a **series**? (S-7 Q-13 (b)) | **(a)** the **designation**: a designate-editor part is itself a committee decision at a sitting naming series and unit (D-60, D-361) — it **may already satisfy blueprint §5.1 row 1**; drafting and the local series are authorised by `NewsletterEditorDesignation` (G-1c) — **not** by calling K-5 with `sendNewsletter` (S-7 Q-13 (a), withdrawn); **(c)** a separate recorded **series-creation decision** — needs a new part type, a change to Governance's recording model, **outside G-1 (stop; its own story)**; (b) a new `FunctionalAct` per operation — **outside G-1 (stop)** | **(a)** — the smallest; a designation already names the series by a committee decision. If the Principal reads blueprint row 1 as requiring a distinct series-creation decision, choose (c) and G-1 stops for a Governance recording-model story |
+| **Q-G1-4** | Which person reference is the actor? | **R** (Identity's 32-hex reference), as D-433 Q-6 fixes for the founding registrar "for this path"; D-75 (one opaque reference per organisation); K-4 returns R; D-225's `ContextPersonRef` is for platform-level contexts, not candidates here; no production writer of tenures or designations exists, and in R1 C-2 has no sign-in path (S-7 Q-10, Q-14) — the in-process caller supplies R | **The Principal extends D-433 Q-6 from the founding registrar's path to editor tenures and designations: their `PersonRef` is R** — a ruling, not a new Identity contract; future writers of tenures and designations must store R (G1P-6) |
+| **Q-G1-5** | The review's F2, F3, F7 | (a) in G-1; (b) a later follow-up (D-368) | **(b)** |
+| **Q-G1-6** | Who lists the Governance types? D-408 says the **first importing context** lists them "in its own slice" | (a) G-1 lists them (the provider), as a reading of D-408 under D-548 Q-12 (a); (b) C-2 lists them (the first importer) | **(a)**, recorded as the Principal's reading of D-408 — publication by the provider; the consumer's admission stays C-2's (C-1 Q-C1-2) (G1P-12) |
+| **Q-G1-7** | Malformed input | (a) throw `\InvalidArgumentException` before any read, value-free (the precedent); (b) a refusal in `AuthorityAnswer`'s vocabulary — a new reason to name | **(a)** (G1P-8) |
 
 ## 10. Acceptance criteria
-G-AC1: G-T1 … G-T8 pass, each with a recorded RED. G-AC2: planted faults caught. G-AC3: no published Governance type exposes a Domain type (D-408). G-AC4: D-368's F5 and F6 recorded as closed. G-AC5: Governance unit and PostgreSQL suites have no new failure (by test name); the ratchet does not rise.
+G-AC1: G-T1 … G-T8 pass, each with a recorded RED (G-T8 a reviewed data change). G-AC2: planted faults caught. G-AC3: no listed Governance type exposes a Domain type (D-408). G-AC4: D-368's F5 and F6 recorded as closed — F6 including the belonging/scope statement. G-AC5: Governance unit and PostgreSQL suites have no new failure (by test name); the ratchet does not rise.
 
 ## 11. Not in scope
-Communication's ports and adapters (C-2); Forum moderation; segmentation; any new authority rule; S3-1d-3, T-1, S3-2; production.
+Communication's ports and adapters (C-2); Forum moderation; segmentation; any new authority rule, act or part type; writers of tenures and designations; S3-1d-3, T-1, S3-2; production.
 
 ## 12. Next actions
-1. Independent read-only review of this plan. 2. The Principal's decisions Q-G1-1 … Q-G1-5 (Q-G1-3 may need an ARB step if (b) is chosen). 3. Q-G1-4 established from the source. 4. A separate implementation GO.
+1. A check that Rev 2 applied G1P-1 … 15. 2. The Principal's decisions Q-G1-1 … Q-G1-7. 3. A separate implementation GO.
 
-**Traceability:** D-408 · D-548 (S-7 Q-12 (a), Q-13 (b)) · D-368 (F5, F6) · D-300 · D-60 · D-361 · D-294 · D-225 · D-161 · S3-1d-2, S3-1d-4 · the 2026-11-26 S3-1d-4 review · PBDIGIT-446 journey steps 1 and 3 · CLAUDE.md Rule 9.
+## 13. Traceability
+D-408 · D-548 (Q-12 (a), Q-13 (b)) · D-368 (F5, F6) · D-300 · D-60 · D-361 · D-151 · D-294 · D-75 · D-113 · D-433 Q-6 · D-225 · D-161 · D-412 · D-415 · blueprint rev 3 §5.1 · the 2026-11-26 S3-1d-4 review · PBDIGIT-446 journey steps 1 and 3 · CLAUDE.md Rule 9.
+
+## 14. Traceability of the review of Rev 1 (G1P-1 … G1P-15)
+| Id | Rev 2 |
+|---|---|
+| G1P-1 (major) | Q-G1-1: D-548's shape (b) is the default; (a) named as an amendment; Rev 1's recommendation withdrawn |
+| G1P-2 (major) | the unit is Governance's own root (`UnitsAsAt`), built as `UnitRef::of(organisation, unitId)`; G-T6 case |
+| G1P-3 (major) | G-1c defined: `NewsletterEditorDesignation`, actor-centred, no listing, no other person; G-T7 |
+| G1P-4 (major) | Q-G1-3 re-analysed: a designate-editor part is a committee decision; (c) needs a new part type → stop; (a) is not `sendNewsletter` reuse |
+| G1P-5 | stop condition: any new act, part type or authority-rule change; D-300 B one reason |
+| G1P-6 (major) | Q-G1-4 answered: R, extending D-433 Q-6 by ruling |
+| G1P-7 (major) | F6 includes the belonging/scope statement; G-T4; G-AC4 |
+| G1P-8 (major) | malformed input throws before any read (precedent); Q-G1-7 |
+| G1P-9 | the day contract; out of range = < 0 or > 3 652 058 |
+| G1P-10 (major) | `ParticipationRuleAsAt.php` and its two tests on the allowlist; inverted assertions declared |
+| G1P-11 | `ParticipationVerdict` and `AuthorityBasisKind` listed; `AuthorityAnswer` sufficient; the consumer stores its own d |
+| G1P-12 | Q-G1-6: who lists, as the Principal's reading of D-408 |
+| G1P-13 | names `NewsletterSendAuthority`, `NewsletterEditorDesignation`; reclassify at the GO |
+| G1P-14 | G-T5 scope defined, with a planted fault |
+| G1P-15 | isolation: the unit; K-7 per tenant |

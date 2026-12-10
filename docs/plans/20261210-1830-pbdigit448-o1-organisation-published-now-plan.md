@@ -1,6 +1,6 @@
-# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1
+# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.1
 
-- **Status:** **PROPOSED, Rev 1** — for an independent read-only review, then the Principal's decision. **Planning only. No implementation is authorised**; implementation needs its own GO. A separate story from PBDIGIT-446 (Communication) and PBDIGIT-447 (Governance).
+- **Status:** **PROPOSED, Rev 1.1** — the independent review of Rev 1 (ACCEPT WITH CONDITIONS, O1P-1 … 9, text-only) applied (§13); for a check that the conditions were applied, then the Principal's decision. **Planning only. No implementation is authorised**; implementation needs its own GO. A separate story from PBDIGIT-446 (Communication) and PBDIGIT-447 (Governance).
 - **Owner:** Session A (Organisation context, PublicDigit).
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B: "establish the published Organisation `now()` contract required by Newsletter R1, preserving Organisation's ownership of organisational time".
@@ -30,6 +30,8 @@ Newsletter R1's send fixes **one instant τ** for the whole send, from the organ
   2. read `OrganisationClock::now()` once; `CalendarStoreUnavailable` → refused `Unavailable`;
   3. answer `OrganisationNowAnswer::at(int $epochMicros)`.
 - **`OrganisationNowAnswer`** (new, `Application/Published/`): either `epochMicros(): int` or `refusal(): CalendarRefusal` — the same shape and refusal vocabulary as `LocalDateAnswer`. No time zone, no date (the consumer asks `localDateAt(τ)`).
+- **The binding that makes `now()` organisation-specific (O1P-2):** `OrganisationClock::now()` takes no `TenantId`; its adapter (`OrganisationDatabaseClock`) reads the **currently routed** connection and throws `NotTheRoutedOrganisation` if none. **The history read (`RoutedOrganisationTimeZoneRepository::find` → `connectionFor($organisation)`) is the only thing that ties the `$organisation` argument to the clock** — so no path may read the clock before a routed history read (a stop condition, §9).
+- **`OrganisationNowAnswer`, exactly (O1P-7):** `at(int $epochMicros)`, `refused(CalendarRefusal)`, `isRefused(): bool`, `epochMicros(): ?int`, `refusal(): ?CalendarRefusal` — the `LocalDateAnswer` model; no Domain type (`Instant` stays internal), no zone. **`now()` never refuses `BeforeCalendar`** (that is a property of a date, not of an instant).
 - **Publication (Q-O1-2):** list `OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer` and `CalendarRefusal` in `published-language.json` in this story (the **provider** publishes; the consumer's admission is Communication's C-2 decision, C-1 Q-C1-2).
 
 ## 5. Risk tier
@@ -40,35 +42,51 @@ Newsletter R1's send fixes **one instant τ** for the whole send, from the organ
 
 | # | Behaviour (test first) | Test |
 |---|---|---|
-| O-T1 | `now()` answers the clock's reading in epoch microseconds | `OrganisationCalendarNowTest` (fake clock and stores, the `OrganisationCalendarTodayTest` pattern) |
-| O-T2 | the time-zone history is read **before** the clock; when the history read throws `NotTheRoutedOrganisation`, the clock is never read and the exception propagates | same |
+| O-T1 | `now()` answers the clock's reading in epoch microseconds — with a fake clock fixed **far from real time**, so reading the application clock instead is caught (O1P-1) | `OrganisationCalendarNowTest` (fake clock and stores, the `OrganisationCalendarTodayTest` pattern) |
+| O-T2 | the time-zone history is read **before** the clock; when the history read throws `NotTheRoutedOrganisation`, the clock is never read and the exception propagates; **a clock-side `NotTheRoutedOrganisation` also propagates, never becomes `Unavailable`** (O1P-8) | same |
 | O-T3 | history unavailable → refused `Unavailable`; clock unavailable → refused `Unavailable` | same |
-| O-T4 | no stored time zone → refused `NotEstablished` (per Q-O1-1) | same |
+| O-T4 | no stored time zone → refused `NotEstablished` (per Q-O1-1) **and the clock is not read** (O1P-8) | same |
 | O-T5 | the clock is read exactly once per call | same |
-| O-T6 | **tenant isolation** (CLAUDE.md Rule 9): two organisations; `now()` for A never reads B's stores | same, two `TenantId`s |
-| O-T7 | against PostgreSQL through the isolated harness: `now()` equals the organisation database's clock (between two `clock_timestamp()` readings), routed to the organisation's own database | `PostgresOrganisationCalendarQueryTest` (existing file, new case) |
-| O-T8 | `published-language.json` lists the four types; the A-3 ratchet does not rise | `ArchitectureRatchetTest` |
-Planted faults: read the clock before the history (O-T2 fails); swallow `NotTheRoutedOrganisation` (O-T2 fails); read the application clock (O-T7 fails).
+| O-T6 | **tenant isolation** (CLAUDE.md Rule 9; O1P-2): A has a stored zone, B has none; `now(A)` answers; `now(B)` refuses `NotEstablished` and the clock is **not read for B** | same, two `TenantId`s |
+| O-T7 | against PostgreSQL through the isolated harness: `now()` lies between two `clock_timestamp()` readings — **an end-to-end wiring check only** (both test databases share one cluster clock, so it cannot tell A from B or the application clock from the database's; O1P-1) | `PostgresOrganisationCalendarQueryTest` (existing file, new case) |
+| O-T7b | against PostgreSQL: `now(B)` while routed to A throws `NotTheRoutedOrganisation` — the twin of `test_today_for_an_organisation_that_is_not_routed_is_refused` (O1P-1, O1P-2) | same |
+| O-T9 | `OrganisationNowAnswer` exposes no Domain type and no zone member — the reflection check of `OrganisationCalendarQueryTest::test_the_answers_are_published_types_that_expose_no_zone_evidence_or_actor` applied to it (O1P-6) | `OrganisationCalendarNowTest` |
+| O-T8 | **conditional on Q-O1-2 (a), and not a RED (O1P-3):** the listing is a reviewed data change; evidence = the diff plus the existing `ArchitectureRatchetTest` staying green (the ratchet does not read the list's contents, so no RED is claimed). Verified: no file outside Organisation imports these types and the ratchet has no entry for them, so nothing becomes stale | diff + `ArchitectureRatchetTest` |
+Planted faults: read the clock before the history (O-T2 fails); swallow `NotTheRoutedOrganisation` (O-T2 fails); **read the application clock (O-T1 fails — the fake clock's fixed instant; O1P-1)**.
 
 ## 7. File allowlist
-`app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php` (modify: add `now()`); `app/Contexts/Organisation/Application/Published/OrganisationNowAnswer.php` (new); `tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php` (new); `tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php` (modify: one case); `tests/Architecture/baselines/published-language.json` (modify, Q-O1-2); the Organisation developer guide (one new file, next number under `developer_guide/organisation/`, and its index); evidence under `docs/publicdigit/organisation/evidence/<date>-pbdigit448-o1/`; records. **Nothing else** — no Communication or Governance file; no change to `today()` or `localDateAt()` behaviour.
+`app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php` (modify: add `now()`); `app/Contexts/Organisation/Application/Published/OrganisationNowAnswer.php` (new); `tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php` (new); `tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php` (modify: one case); `tests/Architecture/baselines/published-language.json` (modify, Q-O1-2); the Organisation developer guide **`developer_guide/organisation/15_pbdigit448_o1_organisation_now.md`** and `00_index.md`; the docblocks of `OrganisationCalendarQuery` and `CalendarRefusal` naming `now()` as a second named additive change (as PL-13 P2's does) (O1P-9); evidence under `docs/publicdigit/organisation/evidence/<date>-pbdigit448-o1/`; records: the register D-entry, `PBDIGIT-448`, the session log, `.claude/CONTEXT-publicdigit.md`, and — if Q-O1-2 (a) — the S-7 plan §8 C-2 row (O1P-9). **Nothing else** — no Communication or Governance file; no change to `today()` or `localDateAt()` behaviour.
 
 ## 8. Acceptance criteria
 O-AC1: O-T1 … O-T8 pass, each with a recorded RED. O-AC2: planted faults caught. O-AC3: Organisation unit and PostgreSQL suites have no new failure (compared by test name). O-AC4: the A-3 ratchet does not rise. O-AC5: the guide states the contract (instant only, refusal vocabulary, routing first).
 
 ## 9. Stop conditions
-D-418 and the code disagree; `now()` cannot be read without a second clock; any file outside §7; a consumer-side change becomes necessary; a RED fails for a reason other than the missing behaviour.
+D-418 and the code disagree; **any path that reads the clock before a routed history read** (O1P-2); `now()` cannot be read without a second clock; any file outside §7; a consumer-side change becomes necessary; a RED fails for a reason other than the missing behaviour.
 
 ## 10. Open decisions for the Principal
 | # | Question | Recommendation |
 |---|---|---|
-| **Q-O1-1** | Should `now()` refuse `NotEstablished` when the organisation has no stored time zone (as `today()` does), or answer the instant regardless? | **Refuse, as `today()`** — one consistent contract; the send needs `localDateAt(τ)` immediately after, which refuses anyway; the history read is also the routing check |
-| **Q-O1-2** | Who lists the calendar types in `published-language.json` — O-1 (the provider) or Communication's C-2 (the first consumer, as S-7 Q-6 said)? | **O-1** — publication is the provider's act; Communication's later admission (its consumer allowlist) is separate (C-1 Q-C1-2). This refines S-7 Q-6 for these types |
+| **Q-O1-1** | No stored time zone: (a) refuse `NotEstablished`, as `today()` does; (b) **routing-checked** (the history read still happens) **but answer the instant regardless** of a missing zone (O1P-5) | **(a)** — the consumer's `localDateAt(τ)` refuses `NotEstablished` immediately after anyway, so (b) only moves the refusal one call later. Both options keep the routing check. (`now()` never refuses `BeforeCalendar`, unlike `today()`) |
+| **Q-O1-2** | Who lists the calendar types in `published-language.json`: (a) O-1 (the provider), or (b) Communication's C-2 (the first consumer) **as the approved S-7 plan says** (§8 C-2 row "the listing (Q-6)"; Q-6 "the exact list fixed in each slice"). **Consequences (O1P-4):** (i) (a) **amends the approved S-7 plan's slice allocation** — the Principal's act, recorded in the decision's register entry and in S-7 §8; (ii) A-3 is **one list for every consumer**: once listed, Governance or Deliberation may import these types too, and the ratchet will not report it; (iii) listing `OrganisationCalendarQuery` publishes its **whole** surface, including `establishedExistence()`, whose answer types `EstablishedExistenceAnswer` and `ExistenceBasis` would stay unlisted — a partial publication unless they are listed too | **(a), listing all six types** (`OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer`, `CalendarRefusal`, `EstablishedExistenceAnswer`, `ExistenceBasis`), recorded as an amendment of S-7 §8 — publication is the provider's act, consumer admission stays per consumer (C-1 Q-C1-2); (b) remains valid if the Principal prefers to keep the approved allocation |
 
 ## 11. Not in scope
 `today()`/`localDateAt()` changes; any time-zone change; Communication's `SendClock` port and adapter (C-2); G-1; production.
 
 ## 12. Next actions
-1. Independent read-only review of this plan. 2. The Principal's decision (plan; Q-O1-1, Q-O1-2). 3. A separate implementation GO.
+1. A check that Rev 1.1 applied O1P-1 … 9. 2. The Principal's decision (plan; Q-O1-1, Q-O1-2). 3. A separate implementation GO.
 
 **Traceability:** D-418 · D-548 (Q-1 (d)) · S-7 plan §4, §8 (O-1), S7R23-8 · PL-13 P2 · PBDIGIT-446 journey step 2 · CLAUDE.md Rule 9.
+
+## 13. Traceability of the review of Rev 1 (O1P-1 … O1P-9)
+| Id | Rev 1.1 |
+|---|---|
+| O1P-1 (major) | the application-clock fault moved to O-T1 (fixed far-from-real-time fake clock); O-T7 an end-to-end wiring check only; O-T7b routing case |
+| O1P-2 (major) | §4: the history read is the only tenant binding; stop condition; O-T6 concrete (A has a zone, B none; clock not read for B) |
+| O1P-3 | O-T8 conditional on Q-O1-2, a reviewed data change, no RED claimed |
+| O1P-4 | Q-O1-2 re-posed: amends S-7 §8; one global list; partial publication — recommend listing all six types |
+| O1P-5 | Q-O1-1 option (b) stated fairly; `now()` never refuses `BeforeCalendar` |
+| O1P-6 | O-T9: no Domain type, no zone member |
+| O1P-7 | `OrganisationNowAnswer`'s exact API |
+| O1P-8 | O-T2 clock-side propagation; O-T4 clock not read |
+| O1P-9 | guide 15 named; records listed; docblocks |
+
