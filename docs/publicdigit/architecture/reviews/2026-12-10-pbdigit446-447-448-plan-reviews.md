@@ -44,3 +44,17 @@
   - CHK-13: the S-7 Q-12 row is cited.
   - → **Rev 2.1**, ready.
 - **Disk:** the check hit the disk quota of the temporary folder again (`/tmp` 13 GB of 16 GB used); cleanup is the Principal's.
+
+## Focused review of C-1 Rev 2.4.5 (`38c4af874`): REVISE (text-only) → Rev 2.4.6
+- **Verified:** 139 functions (Appendix A = Appendix B), extensions and first PHP versions correct, nothing newer than 8.3, no clock/IO/env/output/random function; matrix counts correct.
+- **C1P245-1 (high):** P3 and P8 still allowed `\DateTimeImmutable` in the Domain, contradicting F10 (b).
+- **C1P245-2 (high):** a computed callable in a callback position escaped (`$f = 'exec'; array_map($f, $xs)`; `Closure::fromCallable`; callback-taking SPL classes).
+- **C1P245-3:** Session A's Q-C1-11 (a) overclaimed "fails closed" — it bans naming, not holding.
+- **C1P245-4:** the freeze silently assumed Q-C1-11 (a).
+- **C1P245-5 … 9:** F8 note; stale text; F9's call forms; `is_subclass_of`/`is_a` autoloading and `get_class()`; L6 data table, §6 in the freeze, CE-8 label.
+- **Rev 2.4.6:**
+  - F10 (g): callable positions accept only closures, arrow functions, first-class callables or classified literals;
+  - F10 (d): `fromCallable` and the callback-taking SPL classes;
+  - F10 (h): the class-name-string conditions; CE-10;
+  - the allowlist is now **138**;
+  - the honest limit of (a) stated; the freeze made conditional on Q-C1-11.
