@@ -1,0 +1,6 @@
+# Architecture suite at C-0 (summary; full output not kept)
+ERRORS!
+Tests: 575, Assertions: 3044, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+SQLSTATE[08006] lines: 144 (2 per error; 72 errors = the known database-connection baseline)
+Non-08006 error lines: 0
+Lines mentioning Communication among failures: 0
