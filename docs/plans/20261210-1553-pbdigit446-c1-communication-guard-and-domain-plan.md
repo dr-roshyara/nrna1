@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.1
 
-- **Status:** **PROPOSED, Rev 2** — the independent review of Rev 1 (ACCEPT WITH CONDITIONS, C1P-1 … 12) applied; for a short re-check, then the Principal's decision. **Planning only: no test, no production code, no configuration has been changed.** C-1a and C-1b each need their own implementation GO; C-1b starts only after C-1a is accepted.
+- **Status:** **PROPOSED, Rev 2.1 — ready for the Principal's decision.** Review of Rev 1: ACCEPT WITH CONDITIONS (C1P-1 … 12) → Rev 2; re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6) → applied here. **Planning only: no test, no production code, no configuration has been changed.** C-1a and C-1b each need their own implementation GO; C-1b starts only after C-1a is accepted.
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.1 | 2026-12-10 | Re-check of Rev 2 (C1P2-1 … 6, §20): name-kind classification without autoloading for the Domain rule; explicit order of evaluation; non-`.php` files with `<?php` refused; inversion citations corrected; `AnswerEvidence` shape aligned; numbering |
 | 2 | 2026-12-10 | Review of Rev 1 (C1P-1 … 12, §19): every resolved name position; Domain purity and layer direction enforced; inversions of existing assertions declared and RED also run against the C-0 guard; contact outcomes and late definite outcomes in the domain; allowlist limited to Application contracts, Governance machine-gated, Platform raised (Q-C1-6), the reversal stated; `AnswerEvidence` shape provisional; namespace-declaration rule; simplified namespace imports; behaviour changes stated; ubiquitous-language renames; domain ↔ C-3 link; housekeeping (README, Risks, Next actions, N17 setup) |
 | 1 | 2026-12-10 | First version (`0b044dc3b`) |
 
@@ -57,7 +58,7 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 
 ## 4. DDD design
 - **Ownership (unchanged, D-548):** Communication owns series (a local operational record), issues, send snapshots, deliveries and per-series opt-outs. **Governance** owns designation and authority (G-1). **Organisation** owns the audience (K-4), the calendar and "now" (O-1), and contacts.
-- **C-1b models only Communication's facts.** Answers from other contexts enter the domain only as **Communication-owned evidence values** (`AnswerEvidence`: source, label, `closedThrough`), never as their types. No K-7 predicate (its vocabulary waits for G-1, S7R2-2). No authority decision in the domain: the domain records that a send was authorised by evidence supplied by the Application layer (C-2).
+- **C-1b models only Communication's facts.** Answers from other contexts enter the domain only as **Communication-owned evidence values** (`AnswerEvidence`, shape in §8.4: source, label, `rule`, `closedThrough` and its unit — §8.4), never as their types. No K-7 predicate (its vocabulary waits for G-1, S7R2-2). No authority decision in the domain: the domain records that a send was authorised by evidence supplied by the Application layer (C-2).
 - **Operational `Series` ≠ designation.** The domain's `Series` holds `seriesRef`, its organisation, open/closed, and opt-outs. It never creates, checks or changes a designation (Q-13 (b)).
 
 ## 5. Hexagonal design and the guard specification (C-1a)
@@ -69,11 +70,11 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 | Application | the above; Communication's own ports |
 | Infrastructure | the above; **another context's name only if it is in Communication's consumer allowlist AND in `published-language.json`** |
 | any file, any layer | never a prohibited name (§5.3) and never a forbidden table (§5.4) |
-**Domain purity and direction (C1P-2), enforced by the guard, not only by the A-1/A-2 ratchet** (A-1 catches only `Illuminate\`, `Laravel\`, `App\Models\`): a Domain file may name **only** Communication `Domain` classes, Shared **`Domain`** classes in the A-6 list, and PHP's internal classes (`ReflectionClass::isInternal()`); any vendor name (`Carbon\…`, `Ramsey\…`) and Shared `Infrastructure`/`Application` are violations. **Direction inside Communication:** Domain → own Domain only; Application → own Domain and Application (ports); Infrastructure → any own layer. Facades and Eloquent in Application stay with A-2.
+**Domain purity and direction (C1P-2), enforced by the guard, not only by the A-1/A-2 ratchet** (A-1 catches only `Illuminate\`, `Laravel\`, `App\Models\`): a Domain file may name **only** Communication `Domain` classes, Shared **`Domain`** classes in the A-6 list, and PHP's **internal names** — decided **by name kind, without autoloading** (C1P2-1): a class-like name is internal only if `class_exists`/`interface_exists`/`trait_exists`/`enum_exists($n, false)` is true (internal classes are always loaded) **and** `ReflectionClass::isInternal()`; a function name only if `function_exists($n)` and `ReflectionFunction::isInternal()`; a constant only if it is in `get_defined_constants(true)` outside the `user` group. **A name that resolves to none of these is a violation in a Domain file** (unresolvable fails closed; e.g. a not-yet-written class must be in Communication's own namespace, rule 1); any vendor name (`Carbon\…`, `Ramsey\…`) and Shared `Infrastructure`/`Application` are violations. **Direction inside Communication:** Domain → own Domain only; Application → own Domain and Application (ports); Infrastructure → any own layer. Facades and Eloquent in Application stay with A-2.
 
 ### 5.2 Name resolution (`tests/Architecture/Support/CommunicationDependencyScan.php`, new)
 - Parse every `.php` file under `app/Contexts/Communication` with `ParserFactory::createForNewestSupportedVersion()`; traverse with `NameResolver`. **A parse error is a violation** ("unparseable: <path>"), never a skip (fail closed).
-- **Which files:** every file under `app/Contexts/Communication` **containing `<?php`**, whatever its extension (`.php`, `.PHP`, `.inc`, `.blade.php`), is parsed (C1P-9 (b)); other files get the text rules (§5.4).
+- **Which files:** every `.php` file under `app/Contexts/Communication` is parsed; **a non-`.php` file containing `<?php` (`.inc`, `.blade.php`, `.PHP`, Markdown with a PHP example) is refused by rule 0** (C1P-9 (b), C1P2-3); all files get the text rules (§5.4).
 - **Collect every `Node\Name` after resolution** (C1P-1), lower-cased, without the leading `\`, in every position — `new`, static calls, **class constant fetches, static property fetches**, `instanceof`, types (incl. nullable, union, intersection), `extends`/`implements`, **`TraitUse` and its adaptations**, attributes, `catch`, `::class`, **qualified function calls and qualified constant fetches**, `use` items of every kind (`function`, `const`; groups expanded with each item) — **except**: (a) unqualified function and constant names that carry only the `namespacedName` fallback; (b) a `GroupUse` prefix on its own (classified through its expanded items); (c) the `Namespace_` declaration, which has its own rule (§5.3 rule 0).
 - **Strings:** `String_`, `InterpolatedStringPart`, heredoc and nowdoc values are scanned **case-insensitively** for `app\…` qualified names (single or doubled backslashes, normalised), each classified like a name (`class_alias('App\\Models\\User', …)`, container keys).
 - **Whole-namespace imports (C1P-8):** no special detection. Each `use` item is classified like any name: `use App\Models;` is a legacy `App\` name → violation; `use App\Contexts\Organisation\Application\Published as P;` is not an exact allowlisted class → violation. **Namespace aliases of published namespaces therefore fail closed** (documented; test N28).
@@ -81,7 +82,7 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 - `self`/`static`/`parent` resolve to the enclosing class (the `MembershipSourceScan` precedent).
 
 ### 5.3 Classification (default deny)
-**Rule 0 (C1P-7):** every parsed file's `namespace` lies under `App\Contexts\Communication\` and matches its path (PSR-4); otherwise a violation. **Matching (C1P-9 (c), (d)):** a namespace prefix matches only up to a separator (`App\Contexts\SharedX` is not `Shared`); every comparison — inventory, allowlist, `published-language.json` — is lower-cased.
+**Rule 0 (C1P-7; C1P2-3):** every `.php` file's `namespace` lies under `App\Contexts\Communication\` and matches its path (PSR-4); otherwise a violation. **Any non-`.php` file under Communication that contains `<?php` is itself a violation** (Communication has no templates; PHP examples belong in `developer_guide/`). **Order of evaluation (C1P2-2), first match decides:** rule 0 → rule 3 (prohibited inventory, for the precise diagnostic) → **layer direction and Domain purity (§5.1)** → rules 1, 2, 4, 5, 6. So a Domain file naming Shared `Infrastructure` or Communication `Application`/`Infrastructure` is a violation before rules 1–2 can allow it. **Matching (C1P-9 (c), (d)):** a namespace prefix matches only up to a separator (`App\Contexts\SharedX` is not `Shared`); every comparison — inventory, allowlist, `published-language.json` — is lower-cased.
 
 For each collected name N:
 1. `app\contexts\communication\…` → allowed.
@@ -92,7 +93,7 @@ For each collected name N:
    - **the legacy newsletter** (15 classes): `App\Models\OrganisationNewsletter`, `App\Models\NewsletterRecipient`, `App\Models\NewsletterAuditLog`, `App\Models\NewsletterAttachment`, `App\Services\NewsletterService`, `App\Services\LegacyNewsletterFreeze`, `App\Jobs\SendNewsletterBatchJob`, `App\Jobs\DispatchNewsletterBatchJob`, `App\Mail\OrganisationNewsletterMail`, `App\Events\Newsletter\NewsletterEmailSent`, `App\Events\Newsletter\NewsletterEmailFailed`, `App\Listeners\Newsletter\UpdateNewsletterCounters`, `App\Http\Controllers\Membership\OrganisationNewsletterController`, `App\Http\Controllers\NewsletterUnsubscribeController`, `App\Exceptions\InvalidNewsletterStateException` *(all 27 inventory classes verified to exist in `app/` on 2026-12-10; L2 keeps it so)*.
 4. `app\contexts\<other>\…` → allowed **only** in `Communication/Infrastructure/` **and** only if N is in `CONSUMER_ALLOWLIST` **and** in `published-language.json`; otherwise a violation (Domain, Infrastructure, or an unpublished Application class of another context — all rejected). In a Domain file, the Domain-purity rule (§5.1) applies first.
 5. any other `app\…` name (the legacy application layer: `App\Models`, `App\Services`, `App\Http`, `App\Traits`, `App\Observers`, `App\Console`, …) → **violation** (default deny; closes most of C0b2R-6). The inventory in 3. gives the precise diagnostic; 5. guarantees nothing outside it slips through.
-6. any other name (PHP built-ins, vendor namespaces) → allowed **outside the Domain** by this guard (framework rules for Application belong to A-2); **in the Domain only PHP internal classes** (§5.1).
+6. any other name (PHP built-ins, vendor namespaces) → allowed **outside the Domain** by this guard (framework rules for Application belong to A-2); **in the Domain only PHP internal classes, functions and constants** (§5.1).
 
 **`CONSUMER_ALLOWLIST`** (in the test, exact FQCNs) is **empty in C-1**. Machine checks: **L1** every entry is in `published-language.json`; **L3 (C1P-5 (a))** every entry lies under `App\Contexts\<X>\Application\` — published **Infrastructure** types (e.g. Platform's `RoutedOrganisationConnection`, which C-2's routed store will likely need) are refused unless the Principal admits them (**Q-C1-6**); **L4 (C1P-5 (b))** no Governance entry while the constant `GOVERNANCE_ADMISSION = null` — it is set to G-1's decision ID only when G-1 records its published answers, so `AuthorityAnswer` (already published) cannot be admitted early. **Pending admission (documented, not allowlisted):** the eleven Organisation types of ADR §2 item 2 (`MembersOfScopeAsAt`, `MembersOfScopeAnswer`, `MembersOfScopeRefusal`, `MemberOfScope`, `ScopeInterval`, `OrganisationCalendarQuery`, `LocalDateAnswer`, `CalendarRefusal`, `PersonContactQuery`, `ContactAnswer`, `ContactStatus`), admitted in C-2 after their A-3 listing. **This reverses** the statement in Session A's C-0b response (`2026-12-10-pbdigit446-c0b-principal-review-and-response.md` §3) and the D-549 addendum's wording that these types are "today's" allowlist: they are intended, not yet published under A-3 (C1P-5 (c)). **Admission procedure:** (1) the providing context lists the type in `published-language.json` under its own decision (A-3); (2) a Communication slice adds it to `CONSUMER_ALLOWLIST` in the same commit as the adapter that needs it, with a planted case; (3) review. Governance types are admitted only after G-1.
 
@@ -112,7 +113,7 @@ For each collected name N:
 | **C0b2R-6** "names built by concatenation, unqualified names inside `namespace App\Models;`, and membership-linked classes in other roots (`App\Traits`, `App\Observers`, `App\Console\Commands`)" | unqualified names resolve (closed); other roots by default deny (closed); **runtime-built names remain undetectable** (documented limit) | `unqualified_name_in_legacy_namespace`, `other_legacy_roots_denied` |
 
 ## 7. TDD sequence and test matrix — C-1a
-**Order:** (0) **RED-0 (C1P-3):** run the N-matrix's sources through the **current C-0 guard** (`forbiddenIn`/`otherContextsIn` at `d3c5c0671`) and record which escape today (expected at least C0b2R-1, -2, -6 and N19–N22) — the strongest proof the gap is real; (1) write `tests/Architecture/CommunicationDependencyScanTest.php` with the matrix below against a **stub** `CommunicationDependencyScan` that returns no violations → **RED** (every negative case fails for "not detected"; positives pass vacuously, which the RED record states); (2) implement the scan → **GREEN**; (3) switch `CommunicationBoundaryTest`'s tree test to the scan; keep all 67 planted cases and the 6 methods as regression. **The RED record classifies every existing assertion as kept, remapped (new rule name) or inverted (deliberate tightening, with the reason)** — known inversions: `use …Organisation\Application\Published\MembersOfScopeAsAt` and `…\PersonContactQuery` (allowed today, test lines ~240, 263) become violations (not allowlisted; not A-3 listed), and `use …Governance\Application\Organisational\FunctionalAct` (~265–268) becomes a violation (unpublished Application, L4) — P6 keeps only the non-class `sendNewsletter` string; planted cases that are not valid PHP (e.g. top-level `protected $table = 'members';`) are flagged by the table text rule and as \"unparseable\", which the record states; (4) planted faults against the real tree; (5) regression; (6) evidence; (7) independent review.
+**Order:** (0) **RED-0 (C1P-3):** run the N-matrix's sources through the **current C-0 guard** (`forbiddenIn`/`otherContextsIn` at `d3c5c0671`) and record which escape today (expected at least C0b2R-1, -2, -6 and N19–N22) — the strongest proof the gap is real; (1) write `tests/Architecture/CommunicationDependencyScanTest.php` with the matrix below against a **stub** `CommunicationDependencyScan` that returns no violations → **RED** (every negative case fails for "not detected"; positives pass vacuously, which the RED record states); (2) implement the scan → **GREEN**; (3) switch `CommunicationBoundaryTest`'s tree test to the scan; keep all 67 planted cases and the 6 methods as regression. **The RED record classifies every existing assertion as kept, remapped (new rule name) or inverted (deliberate tightening, with the reason)** — known inversions (C1P2-4): `use …Organisation\Application\Published\MembersOfScopeAsAt` (test lines **240, 268**) and `…\PersonContactQuery` (**263**) become violations (rule 4: not allowlisted, not in `published-language.json`), and `use …Governance\Application\Organisational\FunctionalAct` (**265**) becomes a violation (**rule 4**: not in `published-language.json`). Those C-0 assertions test `forbiddenIn` only; C-0's `otherContextsIn` already reported Organisation (line 250), so they were "allowed" only for Infrastructure-path code — the inversion is real for Infrastructure. **The new scan takes a virtual path for every snippet**, because the layer decides the verdict — P6 keeps only the non-class `sendNewsletter` string; planted cases that are not valid PHP (e.g. top-level `protected $table = 'members';`) are flagged by the table text rule and as \"unparseable\", which the record states; (4) planted faults against the real tree; (5) regression; (6) evidence; (7) independent review.
 
 | # | Case | Expected |
 |---|---|---|
@@ -146,7 +147,9 @@ For each collected name N:
 | N28 | `use App\Contexts\Organisation\Application\Published as P; new P\X();` with `X` allowlisted (fixture) | violation (namespace alias fails closed, C1P-8) |
 | N29 | `App\Contexts\SharedX\Y` | violation (prefix ends at a separator, C1P-9 (c)) |
 | N30 | `use APP\CONTEXTS\MEMBERSHIP\X;` (upper case) | violation (case-insensitive) |
-| N31 | a `.blade.php` or `.inc` file under Communication containing `<?php use App\Models\User; ?>` | violation (parsed, C1P-9 (b)) |
+| N31 | a `.blade.php`, `.inc` or `.md` file under Communication containing `<?php` | violation: "PHP outside a `.php` file" (rule 0, C1P2-3) |
+| N32 | a Domain file naming a class that exists nowhere (`\Nope\Missing`) | violation: unresolvable (C1P2-1) |
+| N33 | `\Illuminate\Support\collect()` (a vendor function) in a Domain file | violation (C1P2-1) |
 | P1 | Communication's own classes, grouped, aliased | allowed |
 | P2 | `App\Contexts\Shared\Domain\ValueObjects\TenantId` (incl. `as T`) | allowed |
 | P3 | PHP built-ins (`\DateTimeImmutable`, `\InvalidArgumentException`, enums) | allowed |
@@ -155,10 +158,11 @@ For each collected name N:
 | P6 | `FunctionalAct::sendNewsletter` as a **string or method name** | allowed (not a class reference) |
 | P7 | a fixture allowlist entry written in different case from `published-language.json` | allowed (lower-cased comparison, C1P-9 (d)) |
 | P8 | `\DateTimeImmutable`, a backed enum, `\JsonSerializable` in a Domain file | allowed (internal) |
+| P9 | `\sprintf()`, `use function sprintf;`, `\count()`, `\PHP_EOL`, `\PHP_INT_MAX` in a Domain file | allowed (internal function or constant, C1P2-1) |
 | L1 | every `CONSUMER_ALLOWLIST` entry is in `published-language.json` | holds (vacuous today; planted fixture proves it fails) |
+| L2 | every inventory class exists in `app/` (the list is grounded) | holds |
 | L3 | every entry under `App\Contexts\<X>\Application\` | holds; a fixture Platform Infrastructure entry fails |
 | L4 | no Governance entry while `GOVERNANCE_ADMISSION = null` | holds; a fixture `AuthorityAnswer` entry fails |
-| L2 | every inventory class exists in `app/` (the list is grounded) | holds |
 **Untested by design:** names built at runtime; reflection; `eval`; class names in comments (no longer flagged, §5.2).
 
 ## 8. C-1b: the Communication domain foundation
@@ -222,7 +226,7 @@ Per behaviour: RED (the test fails because the behaviour is missing — a missin
 **C-1a:**
 | # | Criterion | Evidence |
 |---|---|---|
-| A1 | Every N-case flagged, every P-case allowed, L1/L2 hold | `CommunicationDependencyScanTest` output; RED and GREEN records |
+| A1 | Every N-case flagged, every P-case allowed, L1–L4 hold | `CommunicationDependencyScanTest` output; RED and GREEN records |
 | A2 | C0b2R-1 … 5 each closed by its named test; C0b2R-6 residue documented | matrix §6 against test names |
 | A3 | All 67 earlier planted cases still flagged | mapping table in the RED record |
 | A4 | Planted faults against the real tree (Domain, Application, Infrastructure, `.md`, `.sql`) flagged; controls allowed; tree clean after | fault files with sources and HEAD |
@@ -257,8 +261,8 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 | **Q-C1-2** | The consumer allowlist is checked against `published-language.json` (A-3) rather than kept as an independent list of "published" types | **yes** — A-3 stays the single authority (§5.3) |
 | **Q-C1-3** | A new `CommunicationDependencyScan` rather than extending `MembershipSourceScan` | **new class**, to leave other contexts' guards untouched; a later shared extraction is a separate, reviewed refactoring |
 | **Q-C1-4** | The guide correction (the allowlist is a C-1 obligation) is made in C-1a's commit, where the allowlist becomes enforced | **yes** — no separate documentation change to closed C-0 |
+| **Q-C1-5** | `SendSnapshot` records other contexts' answers only as Communication-owned `AnswerEvidence` (source, label, `rule`, nullable `closedThrough` and its unit — §8.4), with no K-7 predicate in C-1b | **yes** (S7R2-2; ADR §2) |
 | **Q-C1-6** | May Communication consume **published Platform Infrastructure** types (`RoutedOrganisationConnection`, `NotTheRoutedOrganisation`) — every routed store in the repository uses them — or only Application contracts? C-1 admits none (L3) | **decide before C-2**; recommendation: admit these two exactly, by name, when C-2's store needs them |
-| **Q-C1-5** | `SendSnapshot` records other contexts' answers only as Communication-owned `AnswerEvidence` (source, label, `closedThrough`), with no K-7 predicate in C-1b | **yes** (S7R2-2; ADR §2) |
 
 **Assumptions:** the 15 legacy-newsletter classes and 12 models are the complete inventory today (L2 re-verifies); `TenantId` stays in Shared's A-6 list; the retry bound and lease are constructor parameters of the domain (their values are set in C-3).
 
@@ -273,14 +277,15 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 | A php-parser version change alters resolution | locked v5.9.0; the matrix runs on every change |
 
 ## 16. Next actions
-1. A short independent re-check of Rev 2 (C1P-1 … 12). 2. The Principal's decision on the plan and Q-C1-1 … Q-C1-6. 3. GO for C-1a. 4. C-1a review and acceptance. 5. GO for C-1b.
+1. The Principal's decision on the plan and Q-C1-1 … Q-C1-6. 3. GO for C-1a. 4. C-1a review and acceptance. 5. GO for C-1b.
 
 ## 17. Progress
 - [x] Sources inspected (§1); canonical discovery (§2.3, §2.4); classifier R2 (§9)
 - [x] Rev 1 written
 - [x] Independent read-only review of Rev 1: ACCEPT WITH CONDITIONS (C1P-1 … 12)
 - [x] Rev 2
-- [ ] Short re-check of Rev 2
+- [x] Short re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6)
+- [x] Rev 2.1
 - [ ] The Principal's decision (plan; Q-C1-1 … 6)
 - [ ] C-1a GO · implementation · review · acceptance
 - [ ] C-1b GO · implementation · review · acceptance
@@ -303,4 +308,14 @@ D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, �
 | C1P-10 | `PersonRef`, `SendCommandKey`, `DeliveryKey`; D-1 cited correctly, closed-series effect undecided |
 | C1P-11 | time and tokens as arguments; the C-3 link |
 | C1P-12 | README in the allowlist; §10 reworded; §15 Risks, §16 Next actions; N17 setup; `MembershipSourceScan` description corrected |
+
+## 20. Traceability of the re-check of Rev 2 (C1P2-1 … C1P2-6)
+| Id | Rev 2.1 |
+|---|---|
+| C1P2-1 (medium) | §5.1: internal names by kind, no autoloading; unresolvable fails closed; P9, N32, N33 |
+| C1P2-2 | §5.3: explicit order — rule 0 → inventory → layer direction and Domain purity → rules 1, 2, 4, 5, 6 |
+| C1P2-3 | rule 0 for `.php` files; any non-`.php` file with `<?php` refused; N31 asserts that violation |
+| C1P2-4 | inversions at lines 240, 263, 265, 268; rule 4 (not L4) for `FunctionalAct`; C-0 split and the virtual path stated |
+| C1P2-5 | §4 and Q-C1-5 aligned on §8.4's shape |
+| C1P2-6 | A1 says L1–L4; matrix and question tables reordered |
 
