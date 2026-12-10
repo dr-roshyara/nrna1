@@ -1,0 +1,12 @@
+HEAD d3c5c0671 (merge d3c5c0671)
+cmd: php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/BoundedContextMapCompletenessTest.php
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.......                                                             7 / 7 (100%)
+
+Time: 00:00.042, Memory: 14.00 MB
+
+OK (7 tests, 7 assertions)
+exit 0

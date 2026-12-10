@@ -1,0 +1,5 @@
+
+== Test-presence observation (advisory — never blocks) ==
+range: HEAD^1..HEAD · production files changed: 0 · test files changed: 1
+· observation: no production behavior changed in this range
+observation appended → engineering/verification/observations/test-presence.jsonl

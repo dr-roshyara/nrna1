@@ -1,0 +1,1 @@
+{"ts":"2026-12-10T14:45:08+00:00","range":"HEAD^1..HEAD","commit":"d3c5c0671","production_changed":0,"tests_changed":1,"production_without_tests":false,"production_files":[],"test_files":["tests/Architecture/CommunicationBoundaryTest.php"]}
