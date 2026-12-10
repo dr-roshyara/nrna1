@@ -5,6 +5,15 @@
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B: "establish the published Organisation `now()` contract required by Newsletter R1, preserving Organisation's ownership of organisational time".
 
+## 0. Revision history
+| Rev | Date | Change |
+|---|---|---|
+| 1.4 | 2026-12-10 | Focused review of Rev 1.3 (ACCEPT WITH CONDITIONS): X-4 RED classes (O-T10 `now()` half; O-T11 regression), X-8 zone not yet in effect + validation sentence, X-9 Q-6 annotation, X-10 §12 |
+| 1.3 | 2026-12-10 | The Principal's review: §4a, the contract in full; O-T10, O-T11 |
+| 1.2 | 2026-12-10 | Check of Rev 1.1 (VERIFIED WITH OBSERVATIONS, CHK-7 … 10) |
+| 1.1 | 2026-12-10 | Review of Rev 1 (ACCEPT WITH CONDITIONS, O1P-1 … 9; §13) |
+| 1 | 2026-12-10 | First version (`48e67aca8`) |
+
 ## 1. Business purpose (minimum capability)
 Newsletter R1's send fixes **one instant τ** for the whole send, from the organisation's own clock (S-7 plan Rev 2.4.1 §4 `SendIssue` step 1; Q-1 (d), D-548). Today Organisation publishes the organisation's local **date** (`localDateAt`, `today`) but not its **instant**. O-1 adds exactly that: **the organisation's "now"**, so a consumer never reads a second clock. It serves journey step 2 of PBDIGIT-446 (audience at one τ). Nothing more.
 
@@ -114,3 +123,11 @@ D-418 and the code disagree; **any path that reads the clock before a routed his
 | O1P-8 | O-T2 clock-side propagation; O-T4 clock not read |
 | O1P-9 | guide 15 named; records listed; docblocks |
 
+## 14. Traceability of the focused review of Rev 1.3 and its re-check
+| Id | Rev 1.4 |
+|---|---|
+| X-4 | O-AC1: O-T10's RED from its `now()` half; O-T11 regression evidence |
+| X-8 | §4a: a zone not yet in effect; the validation sentence |
+| X-9 | §4a and §7: the S-7 Q-6 annotation |
+| X-10 | §12 de-duplicated |
+| RC-9 | §0 revision history restored; this section |

@@ -72,3 +72,13 @@
   - X-6: infrastructure failures propagate;
   - X-7: R joins K-4.
 - **Cross-plan document:** ACCEPT WITH CONDITIONS — X-1 echoed in Part D (fixed); X-11: the (y, m, d) conversion; X-12: two more M-1 worktrees outside `/tmp` added.
+
+## Re-check of C-1 Rev 2.4.6, G-1 Rev 2.3, O-1 Rev 1.4: all VERIFIED WITH OBSERVATIONS
+- **C-1:**
+  - **RC-1 (high, a genuine bypass):** an allowlisted higher-order function used as a callable runs a data-named function (`array_map(array_map(...), ['exec'], …)`, confirmed on PHP).
+  - **RC-2:** a spread argument at a callable position.
+  - **RC-3 … 5:** freeze wording; Q-C1-9 wording; a literal `null`.
+  - → **Rev 2.4.7**: F10 (f′), (g) amended; CE-11.
+- **G-1:** X-1 confirmed sound. RC-6 (test files), RC-7 (Q-G1-1 row), RC-8 (factory names, validation) → **Rev 2.4**.
+- **O-1:** RC-9 (revision history and traceability) → added to Rev 1.4.
+- **Readiness:** all three are ready for the Principal's decisions and the separate GOs.
