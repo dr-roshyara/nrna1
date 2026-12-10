@@ -212,7 +212,9 @@ Rev 2: S7P-1 … S7P-16 answered (§17); Rev 2.1: S7R2-1 … 6 and the Principal
 - [x] Short re-check of Rev 2.4: VERIFIED WITH OBSERVATIONS
 - [x] Rev 2.4.1: its fixes
 - [x] **D-548: plan APPROVED; ADR; PBDIGIT-446; C-0 authorised**
-- [ ] C-0
+- [x] C-0 and the fix-up C-0b (`0d0cf39f6`, `626f64b77`, `21876577d`): **CLOSED (D-549)**; not merged
+- [ ] Merge of C-0 (the Principal's decision)
+- [ ] C-1 (its own GO): first RED = the tokenizer-based guard (C0b2R-1 … 5), then the domain
 - [ ] The Principal: Q-1 … Q-15; approve, revise or return
 
 ## 15. Next actions

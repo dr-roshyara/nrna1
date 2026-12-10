@@ -37,7 +37,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-10, latest, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
+## 📍 UPDATE (2026-12-10, latest, Session A): **PBDIGIT-446 C-0 CLOSED (D-549); not merged**
+- Branch `communication/pbdigit446-c0` (worktree `nrna1-pbdigit446-c0`): `0d0cf39f6` C-0, `626f64b77` + `21876577d` C-0b. Reviews: C-0 accept with conditions → re-check 1 (completed) → re-check 2: nothing blocks closing.
+- **Carried into C-1's first RED (D-549):** the guard on tokenizer-resolved names (C0b2R-1 whitespace around `\{`, C0b2R-2 comment in `use` / lower-case folders, C0b2R-3 … 5).
+- **Next (the Principal):** merge GO (guarded fast-forward); C-1 GO; G-1 and O-1 as their own stories. Next free decision: D-550.
+
+## 📍 UPDATE (2026-12-10, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
 - Answers: Q-1 (d) Organisation `now()` (O-1); Q-13 (b) Governance authority in G-1; Q-15 (a) corrected (`outcome-unknown`); Q-4 and Q-15 amend M-TDD-01 for R1; the rest as recommended.
 - **C-0 done** on branch `communication/pbdigit446-c0` (`0d0cf39f6`, worktree `nrna1-pbdigit446-c0`; not merged). Review: ACCEPT WITH CONDITIONS (C0R-1 … 9).
 - **Next (the Principal):** GO for a fix-up C-0b (C0R-1 … 5, recommended also 6 … 9), then close and merge; C-1, G-1, O-1 need their own GO. Next free decision: D-549.

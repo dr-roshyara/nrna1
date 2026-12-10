@@ -1,6 +1,6 @@
 # PBDIGIT-446: S-7 Newsletter R1 — the Communication context's first capability
 
-- **Status:** PLAN APPROVED (D-548). **C-0 authorised** (the Principal's instruction, 2026-12-10, recorded in D-548). Every later slice needs its own GO.
+- **Status:** PLAN APPROVED (D-548). **C-0 CLOSED (D-549)** on branch `communication/pbdigit446-c0` (`0d0cf39f6`, `626f64b77`, `21876577d`), **not yet merged** (the Principal's decision). Every later slice needs its own GO.
 - **Epic:** PBDIGIT-406 ("Newsletter S6", the tracker's S-7).
 - **Plan:** `docs/plans/20261210-0815-s7-newsletter-r1-plan.md` Rev 2.4.1. **ADR:** `docs/publicdigit/adr/ADR_20261210_1200_Communication_Context_And_Newsletter_R1_Boundaries.md`.
 - **Owner:** Session A.
@@ -11,8 +11,8 @@ An organisation's designated editor sends an issue of a root-level newsletter se
 ## Slices
 | Slice | Content | GO |
 |---|---|---|
-| C-0 | the Communication boundary guard (first test) and the context skeleton | **given (D-548)** |
-| C-1 | the domain | not given |
+| C-0 | the Communication boundary guard (first test) and the context skeleton; fix-up C-0b | **given (D-548); CLOSED (D-549)** |
+| C-1 | **first RED: the guard on tokenizer-resolved names (C0b2R-1 … 5, D-549)**; then the domain | not given |
 | (G-1) | Governance prerequisite (PBDIGIT-447, proposed): primitive published K-5/K-7 entries, the authority answer(s) for series operations, D-368 F5/F6 | not given (its own story) |
 | (O-1) | Organisation prerequisite: an additive published `OrganisationCalendarQuery::now()` | not given (its own story) |
 | C-2 | series, draft, send (after G-1 and O-1) | not given |
