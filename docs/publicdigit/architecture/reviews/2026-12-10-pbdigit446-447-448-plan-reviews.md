@@ -58,3 +58,17 @@
   - F10 (h): the class-name-string conditions; CE-10;
   - the allowlist is now **138**;
   - the honest limit of (a) stated; the freeze made conditional on Q-C1-11.
+
+## Focused review of O-1 Rev 1.3, G-1 Rev 2.2 and the cross-plan document (`38c4af874`)
+- **O-1:** ACCEPT WITH CONDITIONS → Rev 1.4:
+  - X-4: RED classes for O-T10/O-T11;
+  - X-8: a zone not yet in effect; the validation sentence;
+  - X-9: the Q-6 annotation;
+  - X-10: §12.
+- **G-1:** REVISE → Rev 2.3. **X-1 (major):** G-1a's direct import of `RootUnitIdentity` would break D-297's `GovernanceOrganisationalPurityTest`; now a Governance port with an Infrastructure adapter (Q-G1-8). Also:
+  - X-2: `ParticipationRuleAnswer`'s primitive factories;
+  - X-3: RED classes;
+  - X-5: F3's name kept; the remainder goes to PBDIGIT-449;
+  - X-6: infrastructure failures propagate;
+  - X-7: R joins K-4.
+- **Cross-plan document:** ACCEPT WITH CONDITIONS — X-1 echoed in Part D (fixed); X-11: the (y, m, d) conversion; X-12: two more M-1 worktrees outside `/tmp` added.
