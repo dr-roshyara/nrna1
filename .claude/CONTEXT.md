@@ -3,7 +3,12 @@
 ## 📍 UPDATE (2026-12-10, EKS session Lane 2, EKS-130): **Q-34 not closable; Q-42 / A1 / Q-10 / Q-36 traced as [REL]; Stage 1 specified (E5 = 14 tests); EKS strategy Rev 2 written; Stage 1 NOT READY** (CURRENT for this lane)
 
 - **Authority:** bootstrap **UNRESOLVED** all session (no lane REGISTER). Read-only, except writes on the Principal's explicit instruction (the strategy record, the session log, this entry).
-- **Strategy (PROPOSED, not adopted):** `docs/eks/business_strategy/20261210-eks-business-strategy-and-product-model.md` (untracked; placement PENDING). EKS is a product-independent Engineering Enablement Platform; PKS is product-owned. It conflicts with the earlier hosted-PKS note in the same folder (to be settled by Decision H).
+- **Strategy (PROPOSED, not adopted):** `docs/eks/business_strategy/20261210-eks-business-strategy-and-product-model.md` (committed `042d5e428`; placement PENDING).
+- **PKS Specification v1 design (PROPOSED):**
+  - The commission was approved by the Principal on 2026-12-10 (design only; not yet in a governance record).
+  - The design is at `…/personal/eks-bridge-evidence/eks130-lane2-20261210/20261210-pks-specification-v1-design.md`, outside the repository as the commission requires.
+  - It builds on the accepted DEC-1 and Knowledge Package contract v1 and on EKS-130 §12/§13.2.
+  - Open decisions PD-1 … PD-8. An independent read-only review was commissioned on 2026-12-10. EKS is a product-independent Engineering Enablement Platform; PKS is product-owned. It conflicts with the earlier hosted-PKS note in the same folder (to be settled by Decision H).
 - **Evidence and review:** `…/personal/eks-bridge-evidence/eks130-lane2-20261210/` (review Parts 1–6, E5 audit, M0 at `1ba917361e45…`, `PROVENANCE.md`, checksums OK).
 - **Findings:**
   - EKS-130 §19 is stale on the A1 GO.
@@ -23,7 +28,7 @@
     - the recording act (Q-10, Q-36, Q-42, A1, the everyday registration);
     - Q-41, Q-44 … Q-47;
     - the EKS-130 Rev 10 text GO;
-    - approval of the PKS Specification v1 design commission.
+    - the PKS Specification v1 decisions PD-1 … PD-8, after the independent review.
   - No S2/S3, extraction, repository or bridge change. Not committed, not pushed.
 
 ## 📍 UPDATE (2026-12-09, EKS session, EKS-130): **plan "developer guide after each story" APPROVED; R-105 (`pks/developer_guide/`); Phase 0 on hold** *(superseded above for this lane)*
