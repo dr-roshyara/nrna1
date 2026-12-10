@@ -1,0 +1,3 @@
+<?php
+namespace App\Contexts\Communication\Infrastructure;
+use App\Jobs\SendNewsletterBatchJob;

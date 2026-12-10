@@ -1,0 +1,10 @@
+HEAD 0d0cf39f6 + uncommitted C-0b changes
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...........................................................       59 / 59 (100%)
+
+Time: 00:00.034, Memory: 14.00 MB
+
+OK (59 tests, 70 assertions)

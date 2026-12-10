@@ -1,0 +1,5 @@
+HEAD 0d0cf39f6 + uncommitted C-0b changes
+Engineering Knowledge Platform — knowledge-lint
+Scanned 37 governed documents.
+
+✅ All documents pass.

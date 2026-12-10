@@ -1,0 +1,11 @@
+5e628c1ffab9b3d43db5eef2373af3916770b180bef18e31eb3c12282cae6139  ./faults/after-cleanup.txt
+a20cfbc43c7e7c7bfe87f82e1fe74dc62af65f2b38b3d863ef0f181cc6168111  ./faults/C1-context-in-infra-allowed.txt
+b296c992b3675c806bc1ddd1be582852811d685c5f2be9f8a89d159481317806  ./faults/F1-membership.txt
+36a976797bc60acbe8eb4a3c0879f7976747b421ecdbe41768964b2170a63400  ./faults/F2-users-in-adapter.txt
+278019a335271d0913b0c6894c218fd2c8397228d8cede345173b40cf7265474  ./faults/F3-context-outside-infra.txt
+4640ab1a0e5fefd3045ccc6af0aeec787d168398b86d221a71d53dbc97e8e877  ./faults/F4-legacy-table-in-sql.txt
+a33f69e086ca5ce75d2bb6c1e1fa47c52061a4c0ed3bb128f18c192fa4b5a4eb  ./green/architecture-summary.txt
+b15d6afe3738965fb99fca20abcdf103ee6ef0b12ab8ffc53eeb84cd0e379703  ./green/context-map.txt
+a5fa5037a2839f80dde50fabfadbbae17b4309f57c3f2c094bdf76cefc9ea0af  ./green/guard.txt
+75b07111c0ad0472fd29eab95f7c3bb1641d5646e9bda1ffc71fd96337ebed79  ./README.md
+cd54fc2848cf0041cffb5715a72285004fef34601120f23f22b8db8a9f107535  ./red/guard-and-map.txt

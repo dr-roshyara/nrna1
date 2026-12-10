@@ -1,0 +1,28 @@
+HEAD 626f64b77 + uncommitted C-0b re-check changes
+planted: app/Contexts/Communication/Infrastructure/H2.php (source: sources/H2-nested-grouped-context-in-adapter.php.txt)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F............................................................... 65 / 73 ( 89%)
+........                                                          73 / 73 (100%)
+
+Time: 00:00.053, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationBoundaryTest::test_no_communication_file_references_membership_the_login_address_or_the_legacy_newsletter
+Communication receives standing only through Organisation (D-210), never the login address (D-354) and never the legacy newsletter (D-331)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Infrastructure/H2.php: a grouped or aliased import',
++]
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:133
+
+FAILURES!
+Tests: 73, Assertions: 87, Failures: 1.

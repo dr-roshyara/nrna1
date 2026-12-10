@@ -1,0 +1,12 @@
+HEAD 626f64b77 + uncommitted C-0b re-check changes
+planted: app/Contexts/Communication/Infrastructure/C3.php (source: sources/C3-own-column-and-published-allowed.php.txt)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................................................................. 65 / 73 ( 89%)
+........                                                          73 / 73 (100%)
+
+Time: 00:00.037, Memory: 14.00 MB
+
+OK (73 tests, 87 assertions)

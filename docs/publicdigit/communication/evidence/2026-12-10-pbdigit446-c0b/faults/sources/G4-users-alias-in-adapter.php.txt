@@ -1,0 +1,3 @@
+<?php
+namespace App\Contexts\Communication\Infrastructure;
+final class G4 { public function q($db){ return $db->table("users as u")->get(); } }

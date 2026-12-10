@@ -1,0 +1,17 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F.......................                                          24 / 24 (100%)
+
+Time: 00:00.151, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationBoundaryTest::test_the_communication_context_exists_so_the_guard_is_never_vacuous
+Failed asserting that directory "<c0-worktree>/app/Contexts/Communication" exists.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:79
+
+FAILURES!
+Tests: 24, Assertions: 28, Failures: 1.
