@@ -1,0 +1,17 @@
+364a5f804246c4f004e098c3b9268c295b17da8b44d9d4bfafaae529f22e3e00  ./faults/after-cleanup.txt
+7f0caf6144c474fe0beaf74bbae3f2941f7875ea4aca0324667f8294dc55fb6b  ./faults/C2-published-in-adapter-allowed.txt
+1a2c97b0c174059e0dc89b8b84cb97c394f1075a7c16cf6bd718edbdd5e23dde  ./faults/G1-grouped-membership.txt
+6d68ced71267cd6e078506ea2f2dcca2e85a592a3d33cef2a9ca4b0f1ded68e8  ./faults/G2-legacy-job-in-adapter.txt
+97d1d368fc08a93e0acbddc0bbb961e1fac464dc460e09c7450921413c2db0fd  ./faults/G3-other-domain-in-adapter.txt
+3e72a34347cac2b82e2d02a04507ebef54e1b174bcb8af68fe3ed82b520c9b4a  ./faults/G4-users-alias-in-adapter.txt
+642b38ba3705fea52f9ef11dc2893c9e4cc7a470a8456dd7a0e540ced7d13573  ./faults/sources/C2-published-in-adapter-allowed.php.txt
+4091a30049a11b9123ff46e44135fc1c8e99c09d334df9a09069e2140468c054  ./faults/sources/G1-grouped-membership.php.txt
+3abd3de4f5099109df1f627d559dcee66ea569698347f0b56d2e97ef2b7e0457  ./faults/sources/G2-legacy-job-in-adapter.php.txt
+be616ce36a6b3096c572e35132759c2db536cc3667c6e412fffb143389fa9fc5  ./faults/sources/G3-other-domain-in-adapter.php.txt
+0cf554b0b03d5e3f6821d9fb7def7240fa7e0e65fa46529551e27d0819a68209  ./faults/sources/G4-users-alias-in-adapter.php.txt
+1995ea9ee37a8b46877b61c06afb01c5db5e084d99b0c3f2c595a034b89576c0  ./green/architecture-summary.txt
+c045f41708611da6e39db90676d4bcc52d909da41574d689897a248e6831af76  ./green/context-map.txt
+76daff787e6f05ef3585e8abece97cabb3b5d98f49ce12e3a52e20d62a4412df  ./green/guard.txt
+544ab6bf2fd67353047d99071a20ff57bec87e0cc007b234eb77f5ad2c70cd9f  ./green/knowledge-lint.txt
+101eff1221e889b0ee8f72c0300bbee9d15fdf2645bb245034a5877dee2d44e8  ./README.md
+100aa3094bbc4b2eb79d03194f68edd92cdaa29f352c28ec4837bdf75fc5f00d  ./red/guard.txt

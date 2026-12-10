@@ -1,0 +1,27 @@
+HEAD 0d0cf39f6 + uncommitted C-0b changes
+planted: app/Contexts/Communication/Infrastructure/G4.php (source: sources/G4-users-alias-in-adapter.php.txt)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F.........................................................       59 / 59 (100%)
+
+Time: 00:00.045, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationBoundaryTest::test_no_communication_file_references_membership_the_login_address_or_the_legacy_newsletter
+Communication receives standing only through Organisation (D-210), never the login address (D-354) and never the legacy newsletter (D-331)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Infrastructure/G4.php: a forbidden table, quoted',
++]
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:106
+
+FAILURES!
+Tests: 59, Assertions: 70, Failures: 1.

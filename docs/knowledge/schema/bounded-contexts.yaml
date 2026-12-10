@@ -79,13 +79,14 @@ contexts:
     code_path: app/Contexts/Shared
     maturity: foundation
 
-  # PBDIGIT-434: the four unambiguous contexts of EKS-102 proposal rev 3.1 §2.1; descriptions
-  # from the ratified baseline §3 (D-214), shortened only. No maturity is recorded (none stated).
+  # PBDIGIT-446 (D-548): a new context, created by the S-7 plan and ADR_20261210_1200. No maturity is recorded.
   communication:
     label: Communication
     description: "Newsletter series (a local operational record), issues, send snapshots, delivery records and per-series opt-outs. Consumes only published Organisation and Governance contracts through its own adapters; never reads Membership, the login address or the legacy newsletter (D-548; ADR_20261210_1200; PBDIGIT-446)."
     code_path: app/Contexts/Communication
 
+  # PBDIGIT-434: the four unambiguous contexts of EKS-102 proposal rev 3.1 §2.1; descriptions
+  # from the ratified baseline §3 (D-214), shortened only. No maturity is recorded (none stated).
   identity:
     label: Identity
     description: "Platform identity: Person (registered people only), Account, login address, authentication, sessions, account lifecycle, PersonRef issuance and resolution, claims, bindings."

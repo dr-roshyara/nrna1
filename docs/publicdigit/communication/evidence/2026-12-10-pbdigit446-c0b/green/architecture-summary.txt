@@ -1,0 +1,5 @@
+HEAD 0d0cf39f6 + uncommitted C-0b changes
+# Architecture suite (summary; full output not kept)
+Tests: 617, Assertions: 3092, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+SQLSTATE[08006] lines: 144 (72 errors = the known database-connection baseline)
+Non-08006 error lines: 0

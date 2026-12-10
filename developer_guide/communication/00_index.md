@@ -4,6 +4,6 @@ The Communication bounded context (newsletter series, issues, send snapshots, de
 
 | # | Guide | Slice | Status |
 |---|---|---|---|
-| 01 | [The boundary guard and the context skeleton](01_c0_boundary_guard.md) | C-0 | written with the slice |
+| 01 | [The boundary guard and the context skeleton](01_c0_boundary_guard.md) | C-0, C-0b | written with the slice; updated by the fix-up |
 
 Later slices (C-1 domain, C-2 series/draft/send, C-3 delivery, C-4 opt-out, C-5 end to end) add one guide each when they receive their GO.

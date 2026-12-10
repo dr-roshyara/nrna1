@@ -1,0 +1,185 @@
+HEAD 0d0cf39f6 + uncommitted test changes
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............FFFFFFFFFFFFFFFFFFFFFFFFFFF.......FFFFF...F.       59 / 59 (100%)
+
+Time: 00:00.055, Memory: 14.00 MB
+
+There were 33 failures:
+
+1) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped Membership import (C0R-1)" ('<?php\nuse App\Contexts\{Memb...\X};\n', 'a grouped or aliased context import')
+Failed asserting that an array contains 'a grouped or aliased context import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+2) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped import of any context (C0R-1)" ('<?php\nuse App\Contexts\{Orga...At};\n', 'a grouped or aliased context import')
+Failed asserting that an array contains 'a grouped or aliased context import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+3) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "namespace alias of the contexts root (C0R-1)" ('<?php\nuse App\Contexts as C;...X();\n', 'a grouped or aliased context import')
+Failed asserting that an array contains 'a grouped or aliased context import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+4) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "namespace import of a context (C0R-1)" ('<?php\nuse App\Contexts\Organ...ion;\n', 'a grouped or aliased context import')
+Failed asserting that an array contains 'a grouped or aliased context import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+5) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "namespace alias of a context (C0R-1)" ('<?php\nuse App\Contexts\Organ...s O;\n', 'a grouped or aliased context import')
+Failed asserting that an array contains 'a grouped or aliased context import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+6) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "another context's Domain (C0R-6)" ('<?php\nuse App\Contexts\Organ...ord;\n', 'another context's Domain or I...ucture')
+Failed asserting that an array contains 'another context's Domain or Infrastructure'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+7) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "another context's Infrastructure (C0R-6)" ('<?php\n$c = 'App\\Contexts\\G...\X';\n', 'another context's Domain or I...ucture')
+Failed asserting that an array contains 'another context's Domain or Infrastructure'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+8) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy freeze class (C0R-9)" ('<?php\nuse App\Services\Legac...eze;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+9) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy job (C0R-2)" ('<?php\nuse App\Jobs\SendNewsl...Job;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+10) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy dispatch job (C0R-2)" ('<?php\nuse App\Jobs\DispatchN...Job;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+11) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy mailable (C0R-2)" ('<?php\nuse App\Mail\Organisat...ail;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+12) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy event (C0R-2)" ('<?php\nuse App\Events\Newslet...ent;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+13) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy listener (C0R-2)" ('<?php\nuse App\Listeners\News...ers;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+14) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy controller (C0R-2)" ('<?php\nuse App\Http\Controlle...ler;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+15) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy unsubscribe controller (C0R-2)" ('<?php\nuse App\Http\Controlle...ler;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+16) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy exception (C0R-2)" ('<?php\nuse App\Exceptions\Inv...ion;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+17) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy recipient model (C0R-2)" ('<?php\nuse App\Models\Newslet...ent;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+18) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "ElectionMembership model (C0R-4)" ('<?php\nuse App\Models\Electio...hip;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+19) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "MembershipFee model (C0R-4)" ('<?php\nuse App\Models\MembershipFee;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+20) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "MemberImportJob model (C0R-4)" ('<?php\nuse App\Models\MemberI...Job;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+21) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "CommitteeMemberProjection model (C0R-4)" ('<?php\nuse App\Models\Committ...ion;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+22) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "OrganisationUser model (C0R-4)" ('<?php\nuse App\Models\Organis...ser;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+23) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "UserOrganisationRole model (C0R-4)" ('<?php\nuse App\Models\UserOrg...ole;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+24) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "User ::class (C0R-1)" ('<?php\n$c = \App\Models\User::class;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+25) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "users with an alias (C0R-3)" ('<?php\nDB::table('users as u'...t();\n', 'a forbidden table, quoted')
+Failed asserting that an array contains 'a forbidden table, quoted'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+26) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "schema-qualified users in SQL (C0R-3)" ('<?php\n$db->select('select * ...s');\n', 'a forbidden table, in SQL')
+Failed asserting that an array contains 'a forbidden table, in SQL'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+27) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "schema-qualified members, quoted (C0R-3)" ('<?php\nDB::table('public.members');\n', 'a forbidden table, quoted')
+Failed asserting that an array contains 'a forbidden table, quoted'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+28) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "membership_fees table (C0R-4)" ('<?php\nDB::table('membership_fees');\n', 'a forbidden table, quoted')
+Failed asserting that an array contains 'a forbidden table, quoted'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+29) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "member_directories table (C0R-4)" ('<?php\n$db->select('select * ...s');\n', 'a forbidden table, in SQL')
+Failed asserting that an array contains 'a forbidden table, in SQL'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+30) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "organisation_users table (C0R-4)" ('<?php\nDB::table('organisatio...s');\n', 'a forbidden table, quoted')
+Failed asserting that an array contains 'a forbidden table, quoted'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+31) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "user_organisation_roles table (C0R-4)" ('<?php\nDB::table('user_organi...s');\n', 'a forbidden table, quoted')
+Failed asserting that an array contains 'a forbidden table, quoted'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+32) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "committee_member_projection table (C0R-4)" ('<?php\nDB::table('committee_m...n');\n', 'a forbidden table, quoted')
+Failed asserting that an array contains 'a forbidden table, quoted'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:176
+
+33) Tests\Architecture\CommunicationBoundaryTest::test_the_adapter_only_rule_detects_another_context_and_allows_shared
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Organisation',
+-]
++Array &0 []
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:196
+
+FAILURES!
+Tests: 59, Assertions: 69, Failures: 33.
