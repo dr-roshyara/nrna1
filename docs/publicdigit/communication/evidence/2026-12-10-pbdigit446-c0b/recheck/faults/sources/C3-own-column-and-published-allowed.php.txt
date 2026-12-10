@@ -1,0 +1,4 @@
+<?php
+namespace App\Contexts\Communication\Infrastructure;
+final class C3 { public function up($t){ $t->foreignId("newsletter_series_id"); } }
+use App\Contexts\Organisation\Application\Published\PersonContactQuery;

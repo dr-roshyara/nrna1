@@ -1,0 +1,3 @@
+HEAD 626f64b77 + uncommitted C-0b re-check changes
+Tests: 631, Assertions: 3109, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+72 errors = the known 08006 database-connection baseline; non-08006 error lines: 0

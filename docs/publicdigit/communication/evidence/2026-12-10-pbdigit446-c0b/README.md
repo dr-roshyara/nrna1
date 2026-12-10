@@ -31,3 +31,19 @@
 | C0R-9 | one planted case per alternative (freeze class, `election_memberships`, backtick, INTO/UPDATE/TABLE) |
 
 Paths are redacted (`<c0-worktree>`, `<path>`).
+
+## Re-check of C-0b (`626f64b77`): VERIFIED WITH OBSERVATIONS → completed in the same fix-up (`recheck/`)
+The re-check found C0R-1 and C0R-6 only partly closed. Because the Principal's GO was "all 9, then close", they were completed before closing. Runs on `626f64b77` + the uncommitted changes, which the follow-up commit contains exactly.
+
+| Finding | Fix | Evidence |
+|---|---|---|
+| C0bR-1 (medium) | the rule "a grouped or aliased import" now covers the legacy namespaces (`App\\Models|Services|Jobs|Mail|Events|Listeners|Http|Exceptions|Notifications|Policies`): grouped, aliased, root imports; deeper namespace imports recognised by the folder they name (`use App\\Http\\Controllers;`) | planted H1, H3 |
+| C0bR-2 (medium) | a grouping anywhere below another context (Shared and Communication excepted) | planted H2 |
+| C0bR-3 (low) | the namespace rules and `otherContextsIn` are case-insensitive | planted cases |
+| C0bR-4 (low) | the legacy tables listed exactly (no `newsletter_*` / `membership_*` wildcard), so Communication's columns such as `newsletter_series_id` pass | control C3; allowed-source test |
+| C0bR-5 (info) | the stray docblock removed | diff |
+| C0bR-6 (info) | no action | — |
+
+- RED: 14 new planted cases (and 5 renamed expectations: the rule is now "a grouped or aliased import") + 3 new allowed sources → 15 failures (`recheck/red/guard.txt`). GREEN: 73 tests, 87 assertions, OK.
+- Planted against the real tree: H1 a grouped model import, H2 a nested grouped context import, H3 a namespace import — each flagged in `Infrastructure/`; control C3 (own column + a published read) OK; cleanup OK.
+- Context map OK; knowledge-lint OK; Architecture 631 tests, 72 errors = the 08006 baseline.

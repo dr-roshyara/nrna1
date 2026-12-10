@@ -1,0 +1,100 @@
+HEAD 626f64b77 + uncommitted C-0b re-check test changes
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+........................................................FFFFFFFFF 65 / 73 ( 89%)
+FFFFF..F                                                          73 / 73 (100%)
+
+Time: 00:00.055, Memory: 14.00 MB
+
+There were 15 failures:
+
+1) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped model import (C0bR-1)" ('<?php\nuse App\Models\{User, ...er};\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+2) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped model import, leading slash (C0bR-1)" ('<?php\nuse \App\Models\{User};\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+3) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "aliased models namespace (C0bR-1)" ('<?php\nuse App\Models as M;\n...(1);\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+4) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "models namespace import (C0bR-1)" ('<?php\nuse App\Models;\n$u = ...(1);\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+5) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped legacy job import (C0bR-1)" ('<?php\nuse App\Jobs\{SendNews...ob};\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+6) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped legacy service import (C0bR-1)" ('<?php\nuse App\Services\{News...ce};\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+7) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "deeper namespace import (C0bR-1)" ('<?php\nuse App\Http\Controlle...ass;\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+8) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "aliased deeper namespace (C0bR-1)" ('<?php\nuse App\Http\Controlle...s C;\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+9) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "nested grouped import below a context (C0bR-2)" ('<?php\nuse App\Contexts\Organ...rd};\n', 'a grouped or aliased import')
+Failed asserting that an array contains 'a grouped or aliased import'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+10) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case Membership (C0bR-3)" ('<?php\nuse App\Contexts\membe...n\X;\n', 'a Membership type')
+Failed asserting that an array contains 'a Membership type'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+11) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case Domain layer (C0bR-3)" ('<?php\nuse App\Contexts\Organ...n\X;\n', 'another context's Domain or I...ucture')
+Failed asserting that an array contains 'another context's Domain or Infrastructure'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+12) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case models (C0bR-3)" ('<?php\nuse App\models\User;\n', 'a membership or login-address model')
+Failed asserting that an array contains 'a membership or login-address model'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+13) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case root (C0bR-3)" ('<?php\nuse app\contexts\Membe...p\X;\n', 'a Membership type')
+Failed asserting that an array contains 'a Membership type'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+14) Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case legacy job (C0bR-3)" ('<?php\nuse App\jobs\SendNewsl...Job;\n', 'a legacy newsletter class')
+Failed asserting that an array contains 'a legacy newsletter class'.
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:207
+
+15) Tests\Architecture\CommunicationBoundaryTest::test_allowed_context_references_are_not_flagged_by_the_layer_or_import_rules
+<?php
+$table->foreignId('newsletter_series_id');
+$table->string('newsletter_issue_title');
+
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'a forbidden table, quoted',
++]
+
+<c0-worktree>/tests/Architecture/CommunicationBoundaryTest.php:243
+
+FAILURES!
+Tests: 73, Assertions: 85, Failures: 15.
