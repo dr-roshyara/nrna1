@@ -26,3 +26,21 @@
   - F8, an approved-extension list with L5;
   - the rulings recorded;
   - §14.1: no new ADR — the decisions go in the plan and a D-number at approval; Session A's earlier "ADR first" phrase is withdrawn for C-1.
+
+## Focused independent review of Rev 2.4 (`c089e2dbf`): ACCEPT WITH CONDITIONS (text-only), applied in Rev 2.4.1
+- **The Principal's findings:**
+  - 1, 3, 6, B: answered.
+  - 2 partly (C1P24-1): non-`Variable` call forms and literal string callables escaped.
+  - 4: answered, but §8.1 and D-5 were stale (C1P24-5).
+  - 5 partly (C1P24-3): classes outside F8; F8 is not a purity gate.
+  - A: answered, with drift (C1P24-6).
+- **Also:** C1P24-2 (medium) `eval` and `include` were not forbidden; C1P24-4 fixture hygiene; C1P24-7 the effect of F1 (iv).
+- **Rev 2.4.1:**
+  - F7 structural;
+  - F9 literal string callables;
+  - F1 (v) `eval` and `include`;
+  - F8 covers classes and is stated as an extension gate, with an optional clock/I-O/process denylist (Q-C1-9);
+  - temporary fixture roots and unique names;
+  - D-19 `PersonRef` opaque and non-empty;
+  - consistency fixes.
+- **Readiness:** ready for the Principal's decision.
