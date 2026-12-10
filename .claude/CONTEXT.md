@@ -1,6 +1,32 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-09, EKS session, EKS-130): **plan "developer guide after each story" APPROVED; R-105 (`pks/developer_guide/`); Phase 0 on hold** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-10, EKS session Lane 2, EKS-130): **Q-34 not closable; Q-42 / A1 / Q-10 / Q-36 traced as [REL]; Stage 1 specified (E5 = 14 tests); EKS strategy Rev 2 written; Stage 1 NOT READY** (CURRENT for this lane)
+
+- **Authority:** bootstrap **UNRESOLVED** all session (no lane REGISTER). Read-only, except writes on the Principal's explicit instruction (the strategy record, the session log, this entry).
+- **Strategy (PROPOSED, not adopted):** `docs/eks/business_strategy/20261210-eks-business-strategy-and-product-model.md` (untracked; placement PENDING). EKS is a product-independent Engineering Enablement Platform; PKS is product-owned. It conflicts with the earlier hosted-PKS note in the same folder (to be settled by Decision H).
+- **Evidence and review:** `…/personal/eks-bridge-evidence/eks130-lane2-20261210/` (review Parts 1–6, E5 audit, M0 at `1ba917361e45…`, `PROVENANCE.md`, checksums OK).
+- **Findings:**
+  - EKS-130 §19 is stale on the A1 GO.
+  - 14 PublicDigit-dependent engine tests (proposed final count 808).
+  - The M0/T/T+/M1 model; acceptance records A–F.
+  - AIP-14 versus R-102: S-1 (O-B recommended).
+- **Next:**
+  - Governance: lane registration plus the `docs/eks` placement ruling.
+  - The Principal:
+    - adopt strategy Rev 2;
+    - S-1;
+    - Q-34 (EKS and harness);
+    - Q-37;
+    - D12;
+    - the open/closed boundary;
+    - Decision H;
+    - the recording act (Q-10, Q-36, Q-42, A1, the everyday registration);
+    - Q-41, Q-44 … Q-47;
+    - the EKS-130 Rev 10 text GO;
+    - approval of the PKS Specification v1 design commission.
+  - No S2/S3, extraction, repository or bridge change. Not committed, not pushed.
+
+## 📍 UPDATE (2026-12-09, EKS session, EKS-130): **plan "developer guide after each story" APPROVED; R-105 (`pks/developer_guide/`); Phase 0 on hold** *(superseded above for this lane)*
 
 - Plan `docs/plans/20261209-1405-eks-130-story-developer-guide-capability-plan.md`; G-3 decision record §15; ruling R-105. Narrow freeze/G-3 exception for S1–S3 only.
 - **S1 done** (`pks/developer_guide/`). **Next (Principal):** GO for S2 (engine, test-first), S3 (blind pilot on S-5 Steps 6–8 against guide 13). Session A unaffected. Not pushed.
