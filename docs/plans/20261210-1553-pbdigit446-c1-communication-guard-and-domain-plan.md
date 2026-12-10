@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.1
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.2
 
-- **Status:** **PROPOSED, Rev 2.1 — ready for the Principal's decision.** Review of Rev 1: ACCEPT WITH CONDITIONS (C1P-1 … 12) → Rev 2; re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6) → applied here. **Planning only: no test, no production code, no configuration has been changed.** C-1a and C-1b each need their own implementation GO; C-1b starts only after C-1a is accepted.
+- **Status:** **PROPOSED, Rev 2.2 — for an independent read-only review, then the Principal's decision.** Review of Rev 1: ACCEPT WITH CONDITIONS (C1P-1 … 12) → Rev 2; re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6) → Rev 2.1; **the Principal's review of Rev 2.1: REVISE** (PR-A function/constant lookup, PR-B `.blade.php`, PR-C1 closing a series, PR-C2 `PersonRef` format, PR-D TDD rule) → applied here. **The Principal's reviewer's rulings on Q-C1-1 … Q-C1-6 are recorded in §14; they are design directions, not plan approval and not an implementation GO.** **Two questions are returned to the Principal (Q-C1-7, Q-C1-8): C-1b cannot be fully specified until they are answered.** **Planning only: no test, no production code, no configuration has been changed.** C-1a and C-1b each need their own implementation GO; C-1b starts only after C-1a is accepted.
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.2 | 2026-12-10 | The Principal's review of Rev 2.1 (REVISE; §21): PHP's real function/constant lookup in the Domain rule, verified by probe; namespace-level function and constant declarations forbidden; global user functions from `app/` refused in every layer; the exact file-path predicate (`.blade.php` explicitly forbidden); closing a series — the sources define no effect, deferred (Q-C1-7); `PersonRef` format — no approved source defines it, returned (Q-C1-8); the recorded-RED rule; the reviewer's Q-C1-1 … 6 rulings recorded; Q-C1-6 out of C-1's approval |
 | 2.1 | 2026-12-10 | Re-check of Rev 2 (C1P2-1 … 6, §20): name-kind classification without autoloading for the Domain rule; explicit order of evaluation; non-`.php` files with `<?php` refused; inversion citations corrected; `AnswerEvidence` shape aligned; numbering |
 | 2 | 2026-12-10 | Review of Rev 1 (C1P-1 … 12, §19): every resolved name position; Domain purity and layer direction enforced; inversions of existing assertions declared and RED also run against the C-0 guard; contact outcomes and late definite outcomes in the domain; allowlist limited to Application contracts, Governance machine-gated, Platform raised (Q-C1-6), the reversal stated; `AnswerEvidence` shape provisional; namespace-declaration rule; simplified namespace imports; behaviour changes stated; ubiquitous-language renames; domain ↔ C-3 link; housekeeping (README, Risks, Next actions, N17 setup) |
 | 1 | 2026-12-10 | First version (`0b044dc3b`) |
@@ -72,17 +73,43 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 | any file, any layer | never a prohibited name (§5.3) and never a forbidden table (§5.4) |
 **Domain purity and direction (C1P-2), enforced by the guard, not only by the A-1/A-2 ratchet** (A-1 catches only `Illuminate\`, `Laravel\`, `App\Models\`): a Domain file may name **only** Communication `Domain` classes, Shared **`Domain`** classes in the A-6 list, and PHP's **internal names** — decided **by name kind, without autoloading** (C1P2-1): a class-like name is internal only if `class_exists`/`interface_exists`/`trait_exists`/`enum_exists($n, false)` is true (internal classes are always loaded) **and** `ReflectionClass::isInternal()`; a function name only if `function_exists($n)` and `ReflectionFunction::isInternal()`; a constant only if it is in `get_defined_constants(true)` outside the `user` group. **A name that resolves to none of these is a violation in a Domain file** (unresolvable fails closed; e.g. a not-yet-written class must be in Communication's own namespace, rule 1); any vendor name (`Carbon\…`, `Ramsey\…`) and Shared `Infrastructure`/`Application` are violations. **Direction inside Communication:** Domain → own Domain only; Application → own Domain and Application (ports); Infrastructure → any own layer. Facades and Eloquent in Application stay with A-2.
 
+### 5.1a Functions and constants: PHP's real lookup (PR-A; verified by probe, php-parser 5.9.0, PHP 8.5)
+**What the probe established** (a Communication-Domain-namespace snippet run through `NameResolver` after `vendor/autoload.php`):
+- an **unqualified** call or constant (`sprintf()`, `collect()`, `own()`, `PHP_EOL`, `true`) stays a plain `Name`; `NameResolver` only attaches a `namespacedName` candidate (`…\Newsletter\sprintf`). It does **not** decide which one PHP will call;
+- an **imported** (`use function …\collect as c2;`, `use const App\Models\FOO;`) or **fully qualified** (`\strlen`, `\PHP_INT_MAX`) name becomes `FullyQualified`;
+- `function_exists('sprintf')`/`('strlen')` → internal; `function_exists('collect')` → **user** (a vendor helper); `PHP_EOL`, `PHP_INT_MAX` are in the `Core` group of `get_defined_constants(true)`;
+- the test bootstrap `vendor/autoload.php` already loads composer's `autoload.files` (vendor helpers and the four `app/Helpers/*.php` files), so their global functions exist during the scan. The guard **executes nothing further** and **never autoloads a class** (§5.1).
+
+**PHP's runtime rule:** in namespace N, an unqualified function `f` calls `N\f` if that function is defined at call time, otherwise the global `\f`; constants likewise (`N\C`, else `\C`). `NameResolver` cannot know which; the guard therefore classifies **both candidates statically**:
+
+| # | Reference | Rule | Verdict in a **Domain** file | Elsewhere in Communication |
+|---|---|---|---|---|
+| F1 | a namespace-level `function` declaration, a namespace-level `const` statement, or `define(…)` anywhere under Communication | Communication declares no free functions or constants (classes only) | violation | violation |
+| F2 | unqualified `f()` in namespace N | if `function_exists("N\\f")` → **user function shadowing** → violation; else classify `\f` by F4 | per F4 | per F4 |
+| F3 | imported (`use function X\f`) or fully qualified `\X\f()` | classify the resolved target by F4 | per F4 | per F4 |
+| F4 | global/resolved function `g` | internal (`function_exists($g)` ∧ `ReflectionFunction::isInternal()`) → allowed; user function **defined in a file under `app/`** (`ReflectionFunction::getFileName()`) → **violation everywhere** (legacy application layer, like rule 5); user function from vendor → violation in Domain; not defined at all → **violation in Domain (unresolvable, fail closed)** | internal only | internal or vendor; never `app/` |
+| F5 | unqualified constant `C` in namespace N | `true`, `false`, `null` (case-insensitive) → allowed; if `defined("N\\C")` → violation; else classify `\C` by F6 | per F6 | per F6 |
+| F6 | global/resolved constant `K` | in a non-`user` group of `get_defined_constants(true)` → allowed; `user` group or undefined → violation in Domain | internal only | internal or vendor |
+| F7 | dynamic calls (`$f()`, `call_user_func('x')`, string callables) | not statically resolvable | **documented limit** (§7 "untested by design") | same |
+
+**Residual limit (stated, not hidden):** a function `N\f` defined only by a file loaded *after* the scan's bootstrap would shadow `\f` at run time without the guard seeing it. F1 forbids such declarations inside Communication; a declaration inside Communication's namespace from outside Communication is outside this guard's reach and is recorded as a limit.
+
 ### 5.2 Name resolution (`tests/Architecture/Support/CommunicationDependencyScan.php`, new)
 - Parse every `.php` file under `app/Contexts/Communication` with `ParserFactory::createForNewestSupportedVersion()`; traverse with `NameResolver`. **A parse error is a violation** ("unparseable: <path>"), never a skip (fail closed).
-- **Which files:** every `.php` file under `app/Contexts/Communication` is parsed; **a non-`.php` file containing `<?php` (`.inc`, `.blade.php`, `.PHP`, Markdown with a PHP example) is refused by rule 0** (C1P-9 (b), C1P2-3); all files get the text rules (§5.4).
-- **Collect every `Node\Name` after resolution** (C1P-1), lower-cased, without the leading `\`, in every position — `new`, static calls, **class constant fetches, static property fetches**, `instanceof`, types (incl. nullable, union, intersection), `extends`/`implements`, **`TraitUse` and its adaptations**, attributes, `catch`, `::class`, **qualified function calls and qualified constant fetches**, `use` items of every kind (`function`, `const`; groups expanded with each item) — **except**: (a) unqualified function and constant names that carry only the `namespacedName` fallback; (b) a `GroupUse` prefix on its own (classified through its expanded items); (c) the `Namespace_` declaration, which has its own rule (§5.3 rule 0).
+- **Which files — the exact predicate (PR-B), applied to the repository-relative path `p` of every file under `app/Contexts/Communication`, in this order:**
+  1. `preg_match('/\.blade\.php$/i', p)` → **violation "template under Communication"**, whatever the content (Communication has no views; Q-14);
+  2. `str_ends_with(p, '.php')` (lower case, exact) → **parsed as PHP** (§5.2–§5.3);
+  3. otherwise, if the content contains `<?php` or `<?=` (case-insensitive) → **violation "PHP outside a `.php` file"** (`.inc`, `.PHP`, `.phtml`, Markdown with a PHP example);
+  4. every file, parsed or not, also gets the text rules (§5.4).
+  The generic `.php`-suffix test is never relied on for `.blade.php`: step 1 runs first.
+- **Collect every `Node\Name` after resolution** (C1P-1), lower-cased, without the leading `\`, in every position — `new`, static calls, **class constant fetches, static property fetches**, `instanceof`, types (incl. nullable, union, intersection), `extends`/`implements`, **`TraitUse` and its adaptations**, attributes, `catch`, `::class`, **qualified function calls and qualified constant fetches**, `use` items of every kind (`function`, `const`; groups expanded with each item) — **except**: (a) unqualified **function and constant** names — they are **not** resolved by `NameResolver` and are classified by §5.1a instead; (b) a `GroupUse` prefix on its own (classified through its expanded items); (c) the `Namespace_` declaration, which has its own rule (§5.3 rule 0).
 - **Strings:** `String_`, `InterpolatedStringPart`, heredoc and nowdoc values are scanned **case-insensitively** for `app\…` qualified names (single or doubled backslashes, normalised), each classified like a name (`class_alias('App\\Models\\User', …)`, container keys).
 - **Whole-namespace imports (C1P-8):** no special detection. Each `use` item is classified like any name: `use App\Models;` is a legacy `App\` name → violation; `use App\Contexts\Organisation\Application\Published as P;` is not an exact allowlisted class → violation. **Namespace aliases of published namespaces therefore fail closed** (documented; test N28).
 - **Not names any more (C1P-9 (a)):** class names in PHP **comments and docblocks** are not flagged (C-0 flagged them as text). Tables in comments stay flagged by the text rule.
 - `self`/`static`/`parent` resolve to the enclosing class (the `MembershipSourceScan` precedent).
 
 ### 5.3 Classification (default deny)
-**Rule 0 (C1P-7; C1P2-3):** every `.php` file's `namespace` lies under `App\Contexts\Communication\` and matches its path (PSR-4); otherwise a violation. **Any non-`.php` file under Communication that contains `<?php` is itself a violation** (Communication has no templates; PHP examples belong in `developer_guide/`). **Order of evaluation (C1P2-2), first match decides:** rule 0 → rule 3 (prohibited inventory, for the precise diagnostic) → **layer direction and Domain purity (§5.1)** → rules 1, 2, 4, 5, 6. So a Domain file naming Shared `Infrastructure` or Communication `Application`/`Infrastructure` is a violation before rules 1–2 can allow it. **Matching (C1P-9 (c), (d)):** a namespace prefix matches only up to a separator (`App\Contexts\SharedX` is not `Shared`); every comparison — inventory, allowlist, `published-language.json` — is lower-cased.
+**Rule 0 (C1P-7; C1P2-3; PR-B):** the file predicate of §5.2 (`.blade.php` and PHP outside a `.php` file are violations); every parsed file's `namespace` lies under `App\Contexts\Communication\` and matches its path (PSR-4); otherwise a violation. PHP examples belong in `developer_guide/`. **Order of evaluation (C1P2-2), first match decides:** rule 0 → rule 3 (prohibited inventory, for the precise diagnostic) → **layer direction and Domain purity (§5.1)** → rules 1, 2, 4, 5, 6. So a Domain file naming Shared `Infrastructure` or Communication `Application`/`Infrastructure` is a violation before rules 1–2 can allow it. **Matching (C1P-9 (c), (d)):** a namespace prefix matches only up to a separator (`App\Contexts\SharedX` is not `Shared`); every comparison — inventory, allowlist, `published-language.json` — is lower-cased.
 
 For each collected name N:
 1. `app\contexts\communication\…` → allowed.
@@ -113,6 +140,8 @@ For each collected name N:
 | **C0b2R-6** "names built by concatenation, unqualified names inside `namespace App\Models;`, and membership-linked classes in other roots (`App\Traits`, `App\Observers`, `App\Console\Commands`)" | unqualified names resolve (closed); other roots by default deny (closed); **runtime-built names remain undetectable** (documented limit) | `unqualified_name_in_legacy_namespace`, `other_legacy_roots_denied` |
 
 ## 7. TDD sequence and test matrix — C-1a
+**Execution rule (PR-D), binding for C-1a and C-1b:** no production file — and no change to the scan's logic — is written before the behavioural test for it has been **run and its failing result recorded** (command, HEAD plus "uncommitted", exit status, the failing test names and the reason). One behaviour at a time. GREEN is the minimum that passes. Refactoring only while every test stays green. No test is weakened, skipped or deleted to make an implementation pass; any change to an existing assertion is listed in the RED record (kept / remapped / inverted) before the code changes. A test that only asserts that a class exists is not a RED. Positive and negative controls are both demonstrated after GREEN. An independent read-only review closes each slice.
+
 **Order:** (0) **RED-0 (C1P-3):** run the N-matrix's sources through the **current C-0 guard** (`forbiddenIn`/`otherContextsIn` at `d3c5c0671`) and record which escape today (expected at least C0b2R-1, -2, -6 and N19–N22) — the strongest proof the gap is real; (1) write `tests/Architecture/CommunicationDependencyScanTest.php` with the matrix below against a **stub** `CommunicationDependencyScan` that returns no violations → **RED** (every negative case fails for "not detected"; positives pass vacuously, which the RED record states); (2) implement the scan → **GREEN**; (3) switch `CommunicationBoundaryTest`'s tree test to the scan; keep all 67 planted cases and the 6 methods as regression. **The RED record classifies every existing assertion as kept, remapped (new rule name) or inverted (deliberate tightening, with the reason)** — known inversions (C1P2-4): `use …Organisation\Application\Published\MembersOfScopeAsAt` (test lines **240, 268**) and `…\PersonContactQuery` (**263**) become violations (rule 4: not allowlisted, not in `published-language.json`), and `use …Governance\Application\Organisational\FunctionalAct` (**265**) becomes a violation (**rule 4**: not in `published-language.json`). Those C-0 assertions test `forbiddenIn` only; C-0's `otherContextsIn` already reported Organisation (line 250), so they were "allowed" only for Infrastructure-path code — the inversion is real for Infrastructure. **The new scan takes a virtual path for every snippet**, because the layer decides the verdict — P6 keeps only the non-class `sendNewsletter` string; planted cases that are not valid PHP (e.g. top-level `protected $table = 'members';`) are flagged by the table text rule and as \"unparseable\", which the record states; (4) planted faults against the real tree; (5) regression; (6) evidence; (7) independent review.
 
 | # | Case | Expected |
@@ -147,9 +176,19 @@ For each collected name N:
 | N28 | `use App\Contexts\Organisation\Application\Published as P; new P\X();` with `X` allowlisted (fixture) | violation (namespace alias fails closed, C1P-8) |
 | N29 | `App\Contexts\SharedX\Y` | violation (prefix ends at a separator, C1P-9 (c)) |
 | N30 | `use APP\CONTEXTS\MEMBERSHIP\X;` (upper case) | violation (case-insensitive) |
-| N31 | a `.blade.php`, `.inc` or `.md` file under Communication containing `<?php` | violation: "PHP outside a `.php` file" (rule 0, C1P2-3) |
+| N31a | `Infrastructure/Mail/x.blade.php` — once with PHP, once **with no PHP at all** | violation "template under Communication" (predicate step 1, PR-B) — the second variant proves the rule does not depend on content |
+| N31b | `x.inc`, `X.PHP`, `x.phtml`, `README.md` each containing `<?php` (and one with `<?=`) | violation "PHP outside a `.php` file" (step 3) |
+| N31c | `README.md` without PHP | allowed by the predicate (text rules only) |
 | N32 | a Domain file naming a class that exists nowhere (`\Nope\Missing`) | violation: unresolvable (C1P2-1) |
 | N33 | `\Illuminate\Support\collect()` (a vendor function) in a Domain file | violation (C1P2-1) |
+| F-N1 | Domain: unqualified `collect([])` in `namespace App\Contexts\Communication\Domain\Newsletter;` (global `\collect` is a vendor user function) | violation (F2 → F4) |
+| F-N2 | Domain: unqualified `sprintf()` while a fixture defines `App\Contexts\Communication\Domain\Newsletter\sprintf` (shadowing) | violation (F2) |
+| F-N3 | a Communication file declaring `function helper() {}` or `const LIMIT = 3;` at namespace level, or calling `define('X', 1)` | violation (F1) |
+| F-N4 | Domain: `use function Illuminate\Support\collect as c; c();` | violation (F3 → F4) |
+| F-N5 | Domain: unqualified `undefined_fn()` (exists nowhere) | violation "unresolvable" (F4) |
+| F-N6 | any layer: a global function defined in `app/Helpers/*.php` (taken from the bootstrap at RED, by name) | violation (F4, legacy `app/`) |
+| F-N7 | Domain: `use const App\Models\FOO;` and an unqualified constant `UNDEFINED_C` | violation (F3/F6, F5/F6) |
+| F-N8 | Domain: a constant defined by `define()` in a fixture (group `user`), referenced unqualified | violation (F6) |
 | P1 | Communication's own classes, grouped, aliased | allowed |
 | P2 | `App\Contexts\Shared\Domain\ValueObjects\TenantId` (incl. `as T`) | allowed |
 | P3 | PHP built-ins (`\DateTimeImmutable`, `\InvalidArgumentException`, enums) | allowed |
@@ -159,28 +198,31 @@ For each collected name N:
 | P7 | a fixture allowlist entry written in different case from `published-language.json` | allowed (lower-cased comparison, C1P-9 (d)) |
 | P8 | `\DateTimeImmutable`, a backed enum, `\JsonSerializable` in a Domain file | allowed (internal) |
 | P9 | `\sprintf()`, `use function sprintf;`, `\count()`, `\PHP_EOL`, `\PHP_INT_MAX` in a Domain file | allowed (internal function or constant, C1P2-1) |
+| F-P1 | Domain: **unqualified** `sprintf()`, `count()`, `strlen()` with no namespaced definition | allowed (F2 → F4 internal) |
+| F-P2 | Domain: **unqualified** `PHP_EOL`, `PHP_INT_MAX`, `true`, `NULL` | allowed (F5 → F6 internal; literals) |
+| F-P3 | Infrastructure: unqualified `collect()` (a vendor helper) | allowed outside the Domain (F4) |
 | L1 | every `CONSUMER_ALLOWLIST` entry is in `published-language.json` | holds (vacuous today; planted fixture proves it fails) |
 | L2 | every inventory class exists in `app/` (the list is grounded) | holds |
 | L3 | every entry under `App\Contexts\<X>\Application\` | holds; a fixture Platform Infrastructure entry fails |
 | L4 | no Governance entry while `GOVERNANCE_ADMISSION = null` | holds; a fixture `AuthorityAnswer` entry fails |
-**Untested by design:** names built at runtime; reflection; `eval`; class names in comments (no longer flagged, §5.2).
+**Untested by design:** names built at runtime; reflection; `eval`; dynamic callables (F7); a namespaced function defined outside Communication and loaded after the bootstrap (§5.1a residual limit); class names in comments (no longer flagged, §5.2).
 
 ## 8. C-1b: the Communication domain foundation
 
 ### 8.1 Files (Domain only, `app/Contexts/Communication/Domain/Newsletter/`)
-`Series`, `SeriesRef`, `Issue`, `IssueId`, `SendCommandKey` (the send command's idempotency key, S7P-13), `DeliveryKey` (issueId, personRef — the key passed to the mail port, S-7 §4), `SendSnapshot`, `Recipient`, `PersonRef` (Communication's own value for an organisation's person reference — the ubiquitous term of S-7 and M-TDD-01; validated against the **format of Organisation's published person references**, verified at C-1b's RED, not an `@` heuristic), `AnswerEvidence`, `Delivery`, `DeliveryState` (enum), `ExclusionReason` (enum), `ProviderOutcome` (enum: `NotReceived`, `Accepted`, `Rejected`, `Pending`, `Indeterminate`), `AttemptToken`, `InvalidNewsletterValue`, `NewsletterTransitionRefused`. `TenantId` from Shared. Each is in scope because S-7 §4 Domain names it or its invariant needs it; nothing else is added. **Time and tokens enter as arguments** (`now`, `startedAt`, `lease`, `bound`, `AttemptToken`) — the domain never reads a clock (C1P-11).
+`Series`, `SeriesRef`, `Issue`, `IssueId`, `SendCommandKey` (the send command's idempotency key, S7P-13), `DeliveryKey` (issueId, personRef — the key passed to the mail port, S-7 §4), `SendSnapshot`, `Recipient`, `PersonRef` (Communication's own value for an organisation's person reference — the ubiquitous term of S-7 and M-TDD-01; **its validation rule is open, Q-C1-8 (PR-C2)**: no `@` heuristic, no import of Membership's `PersonRef` or of Organisation's unpublished `IssuedPersonRef`), `AnswerEvidence`, `Delivery`, `DeliveryState` (enum), `ExclusionReason` (enum), `ProviderOutcome` (enum: `NotReceived`, `Accepted`, `Rejected`, `Pending`, `Indeterminate`), `AttemptToken`, `InvalidNewsletterValue`, `NewsletterTransitionRefused`. `TenantId` from Shared. Each is in scope because S-7 §4 Domain names it or its invariant needs it; nothing else is added. **Time and tokens enter as arguments** (`now`, `startedAt`, `lease`, `bound`, `AttemptToken`) — the domain never reads a clock (C1P-11).
 
 ### 8.2 TDD
-Per behaviour: RED (the test fails because the behaviour is missing — a missing class counts only when the test asserts behaviour, never existence), minimum GREEN, refactor, regression. Tests in `tests/Unit/Contexts/Communication/Domain/Newsletter/` (`SeriesTest`, `IssueTest`, `SendSnapshotTest`, `DeliveryTest`, `TenantIsolationTest`), no database, no Laravel.
+Per behaviour, under §7's **execution rule (PR-D)**: RED **run and recorded** before the production code (the test fails because the behaviour is missing — a missing class counts only when the test asserts behaviour, never existence), minimum GREEN, refactor while green, regression. No persistence, concurrency, Application, port or adapter code in C-1b. Tests in `tests/Unit/Contexts/Communication/Domain/Newsletter/` (`SeriesTest`, `IssueTest`, `SendSnapshotTest`, `DeliveryTest`, `TenantIsolationTest`), no database, no Laravel.
 
 ### 8.3 Invariants and their tests
 | # | Invariant (source) | Test |
 |---|---|---|
-| D-1 | A `Series` belongs to one organisation (`TenantId`); a closed series refuses new drafts and sends (S-7 §4 `CloseSeries`). **Not decided in C-1b:** what closing does to already `queued` deliveries; designation withdrawal is Application/G-1 (Q-13) (C1P-10) | `SeriesTest` |
+| D-1 | A `Series` belongs to one organisation (`TenantId`). **Closing (PR-C1; Q-C1-7):** the approved sources name `CloseSeries` (S-7 §4, §8 C-2, AC-3; ADR §2 item 5) but **define none of its effects** — neither on new drafts and sends, nor on already `queued` deliveries. The nearest rule (S-7 Q-13: "its `queued` deliveries continue") is about **designation withdrawal**, a different act. **C-1b therefore implements no closing behaviour:** `Series` has an `open` state only, no `close()` operation, and `Delivery` takes no series state as input — so no interpretation can be implemented by accident. Closing is specified in C-2 after the Principal answers Q-C1-7. | `SeriesTest` (D-1 covers organisation membership only) |
 | D-2 | Opt-out per series by `PersonRef`; re-subscribe allowed; idempotent (Q-7) | `SeriesTest` |
 | D-3 | `Issue`: non-empty subject; **plain-text** body (Q-9); editable only as draft; **sent once** (S-7 §4) | `IssueTest` |
 | D-4 | Repeat semantics (S7P-13): the same `SendCommandKey` returns the existing send; a different send of a sent issue is refused | `IssueTest` |
-| D-5 | `SendSnapshot` is immutable; holds τ (epoch µs), d (`Y-m-d`), recipients `{PersonRef, inclusion basis}` unique per person, and `AnswerEvidence` for K-4, K-5, K-7 (§8.4); **no address**: the snapshot has no address field and `PersonRef` accepts only the published person-reference format (ADR §2 item 6; AC-5) | `SendSnapshotTest` |
+| D-5 | `SendSnapshot` is immutable; holds τ (epoch µs), d (`Y-m-d`), recipients `{PersonRef, inclusion basis}` unique per person, and `AnswerEvidence` for K-4, K-5, K-7 (§8.4); **no address**: the snapshot has no address field (structural; ADR §2 item 6; AC-5); `PersonRef`'s format check follows the Principal's answer to Q-C1-8 | `SendSnapshotTest` |
 | D-6 | An empty recipient set is a **complete** snapshot (zero deliveries), never a failure (S-7 §4) | `SendSnapshotTest` |
 | D-7 | `Delivery` per (issue, recipient): states `queued`, `handed-to-provider`, `accepted`, `rejected`, `failed`, `excluded(reason)`, `outcome-unknown` (M-TDD-01 :185 + Q-15) | `DeliveryTest` |
 | D-8 | Claim only from `queued`, or `failed` below the bound, with no open attempt; a second claim is refused (S7R23-1, S7R23-5) | `DeliveryTest` |
@@ -253,16 +295,18 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 - **Stop and return to the Principal if:** the approved S-7 design and the code conflict; a needed contract is unpublished; any Governance, Organisation, Membership or shared-baseline file would change; a cross-context internal dependency seems necessary; the file allowlist must grow; a decision boundary is ambiguous; a RED fails for a reason other than the missing behaviour; the classifier or EP-01 cannot be applied.
 
 ## 14. Authorisation, review and open questions
-**Plan approval is not an implementation GO.** Sequence: independent read-only review of this plan → the Principal's decision on the plan and Q-C1-1 … 6 → **GO for C-1a** → C-1a review and acceptance → **GO for C-1b** → C-1b review and acceptance. No push; no cleanup.
+**Plan approval is not an implementation GO.** Sequence: independent read-only review of this plan → the Principal's decision on the plan and **Q-C1-7, Q-C1-8** (Q-C1-1 … 5 ruled; Q-C1-6 deferred to before C-2 and **not part of C-1's approval**) → **GO for C-1a** → C-1a review and acceptance → **GO for C-1b** → C-1b review and acceptance. No push; no cleanup.
 
-| # | Question | Recommendation |
+| # | Question | Recommendation / ruling |
 |---|---|---|
-| **Q-C1-1** | Name resolution: php-parser `NameResolver` (the repository's established mechanism, built on PHP's tokenizer) or a hand-written `token_get_all` resolver. **D-549's wording ("PHP's tokenizer") needs the Principal's ruling**; php-parser's lexer is built on `PhpToken::tokenize()` | **php-parser** (§2.4) |
-| **Q-C1-2** | The consumer allowlist is checked against `published-language.json` (A-3) rather than kept as an independent list of "published" types | **yes** — A-3 stays the single authority (§5.3) |
-| **Q-C1-3** | A new `CommunicationDependencyScan` rather than extending `MembershipSourceScan` | **new class**, to leave other contexts' guards untouched; a later shared extraction is a separate, reviewed refactoring |
-| **Q-C1-4** | The guide correction (the allowlist is a C-1 obligation) is made in C-1a's commit, where the allowlist becomes enforced | **yes** — no separate documentation change to closed C-0 |
-| **Q-C1-5** | `SendSnapshot` records other contexts' answers only as Communication-owned `AnswerEvidence` (source, label, `rule`, nullable `closedThrough` and its unit — §8.4), with no K-7 predicate in C-1b | **yes** (S7R2-2; ADR §2) |
-| **Q-C1-6** | May Communication consume **published Platform Infrastructure** types (`RoutedOrganisationConnection`, `NotTheRoutedOrganisation`) — every routed store in the repository uses them — or only Application contracts? C-1 admits none (L3) | **decide before C-2**; recommendation: admit these two exactly, by name, when C-2's store needs them |
+| **Q-C1-1** | Name resolution: php-parser `NameResolver` (the repository's established mechanism, built on PHP's tokenizer) or a hand-written `token_get_all` resolver. **D-549's wording ("PHP's tokenizer") needs the Principal's ruling**; php-parser's lexer is built on `PhpToken::tokenize()` | **Ruled by the Principal's reviewer (2026-12-10): use the existing `nikic/php-parser` and `NameResolver`; no second hand-written mechanism; the function/constant gap corrected and tested first (§5.1a)** |
+| **Q-C1-2** | The consumer allowlist is checked against `published-language.json` (A-3) rather than kept as an independent list of "published" types | **Ruled: `published-language.json` is the single publication authority; the consumer allowlist starts empty** |
+| **Q-C1-3** | A new `CommunicationDependencyScan` rather than extending `MembershipSourceScan` | **Ruled: a new `CommunicationDependencyScan`; `MembershipSourceScan` is not modified** |
+| **Q-C1-4** | The guide correction (the allowlist is a C-1 obligation) is made in C-1a's commit, where the allowlist becomes enforced | **Ruled: corrected in the C-1a commit, distinguishing C-0's behaviour from C-1a's enforcement** |
+| **Q-C1-5** | `SendSnapshot` records other contexts' answers only as Communication-owned `AnswerEvidence` (source, label, `rule`, nullable `closedThrough` and its unit — §8.4), with no K-7 predicate in C-1b | **Ruled: Communication-owned `AnswerEvidence`; no foreign answer or domain types; no K-7 predicate in C-1b** |
+| **Q-C1-6** | May Communication consume **published Platform Infrastructure** types (`RoutedOrganisationConnection`, `NotTheRoutedOrganisation`) — every routed store in the repository uses them — or only Application contracts? C-1 admits none (L3) | **Ruled: deferred until immediately before C-2; neither type is admitted in C-1; reassessed when C-2 demonstrates the need** |
+| **Q-C1-7** | **What does closing a series do?** (a) to new drafts and sends; (b) to deliveries already `queued` when it closes. Sources: S-7 §4/§8/AC-3 and ADR §2 item 5 name `CloseSeries` without effects; S-7 Q-13's "queued deliveries continue" governs designation withdrawal only | **Deferred to C-2 by decision** (C-1b implements no closing; D-1). Recommendation for C-2: (a) refuses new drafts and sends; (b) queued deliveries continue — mirroring Q-13's withdrawal rule and D-367 (the send was authorised when made); the Principal decides before C-2 |
+| **Q-C1-8** | **`PersonRef`'s validation rule.** Verified: the format "32 lower-case hexadecimal" exists only in code — Organisation's **unpublished** Domain type `IssuedPersonRef` (`/^[0-9a-f]{32}$/D`, citing D-446 Q-S3-4 a) and Identity's generator `bin2hex(random_bytes(16))` (`PostgresIssuedReferences.php:33`, `PostgresContextPersonRefs.php:33`); D-446's text does not state the format; `published-language.json` does not list `IssuedPersonRef`; the published `MemberOfScope` exposes a plain `string $personRef`. **No approved published source defines it.** Options: (a) the Principal adopts "32 lower-case hex" as a recorded decision (sourced from Identity's issuance), Communication validates it with its own rule; (b) Communication treats the reference as opaque (non-empty; no format check), relying on the snapshot's structure for "no address"; (c) Organisation publishes the format first (outside S-7, its own story) | **Stop for the Principal (PR-C2).** Recommendation: **(a)** — the format is Identity's single issuance rule (D-111), and a recorded decision makes it a source instead of an invention; C-2's adapter then asserts each published `personRef` against it. Until answered, C-1b's `PersonRef` tests are not written |
 
 **Assumptions:** the 15 legacy-newsletter classes and 12 models are the complete inventory today (L2 re-verifies); `TenantId` stays in Shared's A-6 list; the retry bound and lease are constructor parameters of the domain (their values are set in C-3).
 
@@ -277,7 +321,7 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 | A php-parser version change alters resolution | locked v5.9.0; the matrix runs on every change |
 
 ## 16. Next actions
-1. The Principal's decision on the plan and Q-C1-1 … Q-C1-6. 3. GO for C-1a. 4. C-1a review and acceptance. 5. GO for C-1b.
+1. Independent read-only review of Rev 2.2. 2. The Principal's decision on the plan, **Q-C1-7 and Q-C1-8** (Q-C1-1 … 5 ruled; Q-C1-6 deferred). 3. GO for C-1a. 4. C-1a review and acceptance. 5. GO for C-1b.
 
 ## 17. Progress
 - [x] Sources inspected (§1); canonical discovery (§2.3, §2.4); classifier R2 (§9)
@@ -286,7 +330,10 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 - [x] Rev 2
 - [x] Short re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6)
 - [x] Rev 2.1
-- [ ] The Principal's decision (plan; Q-C1-1 … 6)
+- [x] The Principal's review of Rev 2.1: REVISE (PR-A … PR-D); rulings Q-C1-1 … 6
+- [x] Rev 2.2
+- [ ] Independent review of Rev 2.2
+- [ ] The Principal's decision (plan; Q-C1-7, Q-C1-8)
 - [ ] C-1a GO · implementation · review · acceptance
 - [ ] C-1b GO · implementation · review · acceptance
 
@@ -318,4 +365,17 @@ D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, �
 | C1P2-4 | inversions at lines 240, 263, 265, 268; rule 4 (not L4) for `FunctionalAct`; C-0 split and the virtual path stated |
 | C1P2-5 | §4 and Q-C1-5 aligned on §8.4's shape |
 | C1P2-6 | A1 says L1–L4; matrix and question tables reordered |
+
+## 21. Traceability of the Principal's review of Rev 2.1 (REVISE)
+| Point | Rev 2.2 |
+|---|---|
+| PR-A function and constant fallback | §5.1a: PHP's runtime rule stated; behaviour of `NameResolver` verified by probe; F1–F7; F-N1 … F-N8, F-P1 … F-P3; residual limit stated |
+| PR-A no autoloading, no execution, fail closed | §5.1 (classes) and §5.1a (functions, constants): only `function_exists`/`defined`/reflection on already-loaded definitions; unresolvable → violation |
+| PR-B `.blade.php` | §5.2 exact predicate, `.blade.php` checked first and forbidden regardless of content; N31a (with and without PHP), N31b, N31c |
+| N10 must be behavioural | unchanged requirement (§7): N10 runs the scan on a fixture where a Membership type is listed and allowlisted, and asserts the violation |
+| PR-C1 closing a series | D-1: no approved source defines closing's effects; C-1b implements no closing; Q-C1-7 deferred with a recommendation |
+| PR-C2 `PersonRef` format | §8.1, D-5: no approved published source; **stop — Q-C1-8** with options and evidence |
+| PR-D recorded RED before code | §7 execution rule; §8.2 |
+| Rulings Q-C1-1 … Q-C1-6 | §14, recorded as design directions |
+| Q-C1-6 out of C-1's approval | §14 sequence and §16 |
 
