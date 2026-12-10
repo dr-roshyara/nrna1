@@ -20,3 +20,14 @@
   - **PR-C1:** the approved sources define no closing effects, so C-1b implements no closing (Q-C1-7, deferred to C-2).
   - **PR-C2:** no approved published source defines the format; "32 lower-case hex" exists only in Organisation's unpublished `IssuedPersonRef` and Identity's generator. Returned to the Principal (Q-C1-8, recommendation (a)).
   - **On "write the ADR and start the implementation":** not applicable yet. The review withholds plan approval and any GO; the ADR follows the plan's approval.
+
+## Independent review of Rev 2.2 (`7ec42a719`): ACCEPT WITH CONDITIONS (text-only), applied in Rev 2.3
+- **Probe claims verified** (PHP 8.5.11, php-parser 5.9.0).
+- **PR-B, PR-C1, PR-D and the rulings:** answered.
+- **PR-A partly:**
+  - C1P22-2: say which rule decides function and constant names.
+  - C1P22-3: F-N2's shadow function leaks into other tests in the same process.
+  - C1P22-4/5: `\true` and `define` detection.
+  - C1P22-6/7: limits for `user` constants and polyfills.
+- **PR-C2 partly** (C1P22-1, medium): Session A's Q-C1-8 evidence was incomplete, and wrong that the format "exists only in code". The approved S-3 design (D-446) states "R is 32 lower-case hex"; Identity's published-port type enforces it; Membership's published `PersonRef` and D-225 weigh the other way. **Corrected in Rev 2.3.** The recommendation changed to (c) "validate when `MemberOfScope` is A-3-listed", with (b) "opaque, non-empty" until then.
+- **Minor:** C1P22-8 §4 versus D-1; C1P22-9 counts.

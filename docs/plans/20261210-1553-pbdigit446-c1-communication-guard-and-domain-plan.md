@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.2
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.3
 
-- **Status:** **PROPOSED, Rev 2.2 — for an independent read-only review, then the Principal's decision.** Review of Rev 1: ACCEPT WITH CONDITIONS (C1P-1 … 12) → Rev 2; re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6) → Rev 2.1; **the Principal's review of Rev 2.1: REVISE** (PR-A function/constant lookup, PR-B `.blade.php`, PR-C1 closing a series, PR-C2 `PersonRef` format, PR-D TDD rule) → applied here. **The Principal's reviewer's rulings on Q-C1-1 … Q-C1-6 are recorded in §14; they are design directions, not plan approval and not an implementation GO.** **Two questions are returned to the Principal (Q-C1-7, Q-C1-8): C-1b cannot be fully specified until they are answered.** **Planning only: no test, no production code, no configuration has been changed.** C-1a and C-1b each need their own implementation GO; C-1b starts only after C-1a is accepted.
+- **Status:** **PROPOSED, Rev 2.3 — ready for the Principal's decision** (independent review of Rev 2.2: ACCEPT WITH CONDITIONS, C1P22-1 … 9, text-only, applied here; §22). Review of Rev 1: ACCEPT WITH CONDITIONS (C1P-1 … 12) → Rev 2; re-check of Rev 2: VERIFIED WITH OBSERVATIONS (C1P2-1 … 6) → Rev 2.1; **the Principal's review of Rev 2.1: REVISE** (PR-A function/constant lookup, PR-B `.blade.php`, PR-C1 closing a series, PR-C2 `PersonRef` format, PR-D TDD rule) → applied here. **The Principal's reviewer's rulings on Q-C1-1 … Q-C1-6 are recorded in §14; they are design directions, not plan approval and not an implementation GO.** **Two questions are returned to the Principal (Q-C1-7, Q-C1-8): C-1b cannot be fully specified until they are answered.** **Planning only: no test, no production code, no configuration has been changed.** C-1a and C-1b each need their own implementation GO; C-1b starts only after C-1a is accepted.
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.3 | 2026-12-10 | Review of Rev 2.2 (C1P22-1 … 9, §22): **Q-C1-8's evidence corrected and completed** (the format is stated in the approved S-3 design and enforced by Identity's published-port type; Membership's published `PersonRef` and D-225 weigh the other way); functions and constants decided only by F1–F6; F-N2 isolated; `\true` exempt; `define` detection; limits for `user` constants and polyfills; §4 aligned with D-1; A1 names the F cases |
 | 2.2 | 2026-12-10 | The Principal's review of Rev 2.1 (REVISE; §21): PHP's real function/constant lookup in the Domain rule, verified by probe; namespace-level function and constant declarations forbidden; global user functions from `app/` refused in every layer; the exact file-path predicate (`.blade.php` explicitly forbidden); closing a series — the sources define no effect, deferred (Q-C1-7); `PersonRef` format — no approved source defines it, returned (Q-C1-8); the recorded-RED rule; the reviewer's Q-C1-1 … 6 rulings recorded; Q-C1-6 out of C-1's approval |
 | 2.1 | 2026-12-10 | Re-check of Rev 2 (C1P2-1 … 6, §20): name-kind classification without autoloading for the Domain rule; explicit order of evaluation; non-`.php` files with `<?php` refused; inversion citations corrected; `AnswerEvidence` shape aligned; numbering |
 | 2 | 2026-12-10 | Review of Rev 1 (C1P-1 … 12, §19): every resolved name position; Domain purity and layer direction enforced; inversions of existing assertions declared and RED also run against the C-0 guard; contact outcomes and late definite outcomes in the domain; allowlist limited to Application contracts, Governance machine-gated, Platform raised (Q-C1-6), the reversal stated; `AnswerEvidence` shape provisional; namespace-declaration rule; simplified namespace imports; behaviour changes stated; ubiquitous-language renames; domain ↔ C-3 link; housekeeping (README, Risks, Next actions, N17 setup) |
@@ -60,7 +61,7 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 ## 4. DDD design
 - **Ownership (unchanged, D-548):** Communication owns series (a local operational record), issues, send snapshots, deliveries and per-series opt-outs. **Governance** owns designation and authority (G-1). **Organisation** owns the audience (K-4), the calendar and "now" (O-1), and contacts.
 - **C-1b models only Communication's facts.** Answers from other contexts enter the domain only as **Communication-owned evidence values** (`AnswerEvidence`, shape in §8.4: source, label, `rule`, `closedThrough` and its unit — §8.4), never as their types. No K-7 predicate (its vocabulary waits for G-1, S7R2-2). No authority decision in the domain: the domain records that a send was authorised by evidence supplied by the Application layer (C-2).
-- **Operational `Series` ≠ designation.** The domain's `Series` holds `seriesRef`, its organisation, open/closed, and opt-outs. It never creates, checks or changes a designation (Q-13 (b)).
+- **Operational `Series` ≠ designation.** The domain's `Series` holds `seriesRef`, its organisation (no open/closed state in C-1b — D-1, Q-C1-7), and opt-outs. It never creates, checks or changes a designation (Q-13 (b)).
 
 ## 5. Hexagonal design and the guard specification (C-1a)
 
@@ -84,15 +85,17 @@ The instruction says "PHP-tokenizer-based name resolution". **Canonical discover
 
 | # | Reference | Rule | Verdict in a **Domain** file | Elsewhere in Communication |
 |---|---|---|---|---|
-| F1 | a namespace-level `function` declaration, a namespace-level `const` statement, or `define(…)` anywhere under Communication | Communication declares no free functions or constants (classes only) | violation | violation |
+| F1 | a namespace-level `function` declaration, a namespace-level `const` statement, or a call to **`define`** — matched on the unqualified **or** resolved name `define`, case-insensitively (`define(…)`, `DEFINE(…)`, `\define(…)`, `use function define as d; d(…)`), **checked before F2** — anywhere under Communication (C1P22-5) | Communication declares no free functions or constants (classes only); `call_user_func('define', …)` is F7 | violation | violation |
 | F2 | unqualified `f()` in namespace N | if `function_exists("N\\f")` → **user function shadowing** → violation; else classify `\f` by F4 | per F4 | per F4 |
 | F3 | imported (`use function X\f`) or fully qualified `\X\f()` | classify the resolved target by F4 | per F4 | per F4 |
 | F4 | global/resolved function `g` | internal (`function_exists($g)` ∧ `ReflectionFunction::isInternal()`) → allowed; user function **defined in a file under `app/`** (`ReflectionFunction::getFileName()`) → **violation everywhere** (legacy application layer, like rule 5); user function from vendor → violation in Domain; not defined at all → **violation in Domain (unresolvable, fail closed)** | internal only | internal or vendor; never `app/` |
-| F5 | unqualified constant `C` in namespace N | `true`, `false`, `null` (case-insensitive) → allowed; if `defined("N\\C")` → violation; else classify `\C` by F6 | per F6 | per F6 |
-| F6 | global/resolved constant `K` | in a non-`user` group of `get_defined_constants(true)` → allowed; `user` group or undefined → violation in Domain | internal only | internal or vendor |
+| F5 | constant `C`, unqualified or fully qualified | `true`, `false`, `null` in **any case, with or without a leading `\`** → allowed (C1P22-4); otherwise, if unqualified in namespace N and `defined("N\\C")` → violation; else classify `\C` by F6 | per F6 | per F6 |
+| F6 | global/resolved constant `K` | in a non-`user` group of `get_defined_constants(true)` → allowed; `user` group or undefined → violation **in the Domain**. **Outside the Domain, `user` constants are allowed whatever their origin** — constants carry no file, so `app/`-defined constants cannot be told from vendor ones (a recorded limit, C1P22-6) | internal only | internal, vendor or `user` (limit) |
 | F7 | dynamic calls (`$f()`, `call_user_func('x')`, string callables) | not statically resolvable | **documented limit** (§7 "untested by design") | same |
 
-**Residual limit (stated, not hidden):** a function `N\f` defined only by a file loaded *after* the scan's bootstrap would shadow `\f` at run time without the guard seeing it. F1 forbids such declarations inside Communication; a declaration inside Communication's namespace from outside Communication is outside this guard's reach and is recorded as a limit.
+**Residual limit (stated, not hidden):** a function `N\f` defined only by a file loaded *after* the scan's bootstrap would shadow `\f` at run time without the guard seeing it. F1 forbids such declarations inside Communication; a declaration inside Communication's namespace from outside Communication is outside this guard's reach and is recorded as a limit. **Also (C1P22-7):** F4's `isInternal()` depends on the loaded PHP extensions — a Symfony polyfill defines user functions such as `mb_strlen` when `mbstring` is missing, so a Domain verdict can differ between machines; the evidence records `php -m` for every run, and the harness's extension set is the reference.
+
+**Which rule decides (C1P22-2):** after rule 0 and rule 3 (the inventory, e.g. N15's `use function App\Contexts\Membership\f`), **every function or constant name — unqualified, qualified, imported with `use function`/`use const`, or fully qualified — is decided only by F1–F6**, never by §5.3 rules 1, 2, 4, 5 or 6. Class-like names keep §5.3.
 
 ### 5.2 Name resolution (`tests/Architecture/Support/CommunicationDependencyScan.php`, new)
 - Parse every `.php` file under `app/Contexts/Communication` with `ParserFactory::createForNewestSupportedVersion()`; traverse with `NameResolver`. **A parse error is a violation** ("unparseable: <path>"), never a skip (fail closed).
@@ -182,8 +185,10 @@ For each collected name N:
 | N32 | a Domain file naming a class that exists nowhere (`\Nope\Missing`) | violation: unresolvable (C1P2-1) |
 | N33 | `\Illuminate\Support\collect()` (a vendor function) in a Domain file | violation (C1P2-1) |
 | F-N1 | Domain: unqualified `collect([])` in `namespace App\Contexts\Communication\Domain\Newsletter;` (global `\collect` is a vendor user function) | violation (F2 → F4) |
-| F-N2 | Domain: unqualified `sprintf()` while a fixture defines `App\Contexts\Communication\Domain\Newsletter\sprintf` (shadowing) | violation (F2) |
-| F-N3 | a Communication file declaring `function helper() {}` or `const LIMIT = 3;` at namespace level, or calling `define('X', 1)` | violation (F1) |
+| F-N2 | Domain: unqualified `sprintf()` in a **fixture-only namespace** `App\Contexts\Communication\Domain\FixtureShadow` (virtual Domain path), where the fixture defines `App\Contexts\Communication\Domain\FixtureShadow\sprintf` (shadowing). PHP cannot undefine a function, so the shadow lives in a namespace no other test or real file uses (C1P22-3) | violation (F2) |
+| F-N3 | a Communication file declaring `function helper() {}` or `const LIMIT = 3;` at namespace level, or calling `define('X', 1)`, `DEFINE('X', 1)`, `\define('X', 1)`, or `use function define as d; d('X', 1);` | violation (F1) |
+| F-N9 | Domain: `use function App\Contexts\Communication\Domain\Newsletter\helper; helper();` (an own-namespace function import) | violation (F1 forbids the declaration; F3 → F4 unresolvable) — not allowed by §5.3 rule 1 (C1P22-2) |
+| F-N10 | Infrastructure: a **qualified** call to a global helper from `app/Helpers` (e.g. `\current_organisation_id()`, taken by name at RED) | violation (F4 decides, not rule 6; C1P22-2) |
 | F-N4 | Domain: `use function Illuminate\Support\collect as c; c();` | violation (F3 → F4) |
 | F-N5 | Domain: unqualified `undefined_fn()` (exists nowhere) | violation "unresolvable" (F4) |
 | F-N6 | any layer: a global function defined in `app/Helpers/*.php` (taken from the bootstrap at RED, by name) | violation (F4, legacy `app/`) |
@@ -199,7 +204,7 @@ For each collected name N:
 | P8 | `\DateTimeImmutable`, a backed enum, `\JsonSerializable` in a Domain file | allowed (internal) |
 | P9 | `\sprintf()`, `use function sprintf;`, `\count()`, `\PHP_EOL`, `\PHP_INT_MAX` in a Domain file | allowed (internal function or constant, C1P2-1) |
 | F-P1 | Domain: **unqualified** `sprintf()`, `count()`, `strlen()` with no namespaced definition | allowed (F2 → F4 internal) |
-| F-P2 | Domain: **unqualified** `PHP_EOL`, `PHP_INT_MAX`, `true`, `NULL` | allowed (F5 → F6 internal; literals) |
+| F-P2 | Domain: unqualified `PHP_EOL`, `PHP_INT_MAX`, `true`, `NULL`, and fully qualified `\true`, `\FALSE`, `\null` | allowed (F5 literals; F6 internal; C1P22-4) |
 | F-P3 | Infrastructure: unqualified `collect()` (a vendor helper) | allowed outside the Domain (F4) |
 | L1 | every `CONSUMER_ALLOWLIST` entry is in `published-language.json` | holds (vacuous today; planted fixture proves it fails) |
 | L2 | every inventory class exists in `app/` (the list is grounded) | holds |
@@ -268,7 +273,7 @@ Per behaviour, under §7's **execution rule (PR-D)**: RED **run and recorded** b
 **C-1a:**
 | # | Criterion | Evidence |
 |---|---|---|
-| A1 | Every N-case flagged, every P-case allowed, L1–L4 hold | `CommunicationDependencyScanTest` output; RED and GREEN records |
+| A1 | Every N-case (N1 … N33, N31a–c) and **F-N1 … F-N10** flagged; every P-case (P1 … P9) and **F-P1 … F-P3** allowed; L1–L4 hold | `CommunicationDependencyScanTest` output; RED and GREEN records |
 | A2 | C0b2R-1 … 5 each closed by its named test; C0b2R-6 residue documented | matrix §6 against test names |
 | A3 | All 67 earlier planted cases still flagged | mapping table in the RED record |
 | A4 | Planted faults against the real tree (Domain, Application, Infrastructure, `.md`, `.sql`) flagged; controls allowed; tree clean after | fault files with sources and HEAD |
@@ -306,7 +311,7 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 | **Q-C1-5** | `SendSnapshot` records other contexts' answers only as Communication-owned `AnswerEvidence` (source, label, `rule`, nullable `closedThrough` and its unit — §8.4), with no K-7 predicate in C-1b | **Ruled: Communication-owned `AnswerEvidence`; no foreign answer or domain types; no K-7 predicate in C-1b** |
 | **Q-C1-6** | May Communication consume **published Platform Infrastructure** types (`RoutedOrganisationConnection`, `NotTheRoutedOrganisation`) — every routed store in the repository uses them — or only Application contracts? C-1 admits none (L3) | **Ruled: deferred until immediately before C-2; neither type is admitted in C-1; reassessed when C-2 demonstrates the need** |
 | **Q-C1-7** | **What does closing a series do?** (a) to new drafts and sends; (b) to deliveries already `queued` when it closes. Sources: S-7 §4/§8/AC-3 and ADR §2 item 5 name `CloseSeries` without effects; S-7 Q-13's "queued deliveries continue" governs designation withdrawal only | **Deferred to C-2 by decision** (C-1b implements no closing; D-1). Recommendation for C-2: (a) refuses new drafts and sends; (b) queued deliveries continue — mirroring Q-13's withdrawal rule and D-367 (the send was authorised when made); the Principal decides before C-2 |
-| **Q-C1-8** | **`PersonRef`'s validation rule.** Verified: the format "32 lower-case hexadecimal" exists only in code — Organisation's **unpublished** Domain type `IssuedPersonRef` (`/^[0-9a-f]{32}$/D`, citing D-446 Q-S3-4 a) and Identity's generator `bin2hex(random_bytes(16))` (`PostgresIssuedReferences.php:33`, `PostgresContextPersonRefs.php:33`); D-446's text does not state the format; `published-language.json` does not list `IssuedPersonRef`; the published `MemberOfScope` exposes a plain `string $personRef`. **No approved published source defines it.** Options: (a) the Principal adopts "32 lower-case hex" as a recorded decision (sourced from Identity's issuance), Communication validates it with its own rule; (b) Communication treats the reference as opaque (non-empty; no format check), relying on the snapshot's structure for "no address"; (c) Organisation publishes the format first (outside S-7, its own story) | **Stop for the Principal (PR-C2).** Recommendation: **(a)** — the format is Identity's single issuance rule (D-111), and a recorded decision makes it a source instead of an invention; C-2's adapter then asserts each published `personRef` against it. Until answered, C-1b's `PersonRef` tests are not written |
+| **Q-C1-8** | **`PersonRef`'s validation rule** — Communication's `PersonRef` is **K-4's organisation-scoped person reference R** (`MemberOfScope::$personRef`), not Identity's per-(Person, context) `ContextPersonRef`. **Evidence, corrected and completed (C1P22-1):** (1) the format **is stated in an approved design**: the S-3 tactical design approved by D-446 says "R is 32 lower-case hex" (`docs/plans/20261128-1124-s3-organisation-person-record-tactical-design-plan.md`:52) — Rev 2.2 wrongly said it existed only in code; (2) Identity enforces it in its Domain type `OrganisationPersonRef` (`/^[0-9a-f]{32}$/`), returned by `IssueReference`, which D-446 Q-S3-5 a accepted as meeting D-389's "published ports"; Organisation's `IssuedPersonRef` (Domain, not A-3-listed) enforces the same; (3) `MemberOfScope`'s docblock (K-4a.2, D-542) states "R (32 lower-case hex, as Identity issued it)" — but `MemberOfScope` is **not A-3-listed** (§2.3), so it is not yet published language; (4) **against a format check:** Membership's **published** `PersonRef` (`published-language.json`) validates only "non-empty"; D-225 Q-IG-1 (a) declares Identity's `ContextPersonRef` **opaque** (a different reference, but the same principle: consumers do not interpret references); (5) the two generators issue **different** references — `PostgresIssuedReferences` (R, per organisation entry) and `PostgresContextPersonRefs` (per Person and context, D-225) — so "Identity's single issuance rule" was imprecise; (6) no type stating the format is **A-3-published**. **Options:** (a) the Principal adopts "R is 32 lower-case hex" as Communication's check, citing D-446's approved design and D-542's documented contract; (b) Communication treats R as opaque (non-empty, as Membership's published `PersonRef` does; D-225's principle), and "no address in the snapshot" rests on structure alone; (c) Organisation first A-3-lists `MemberOfScope` with the format (C-2's listing, Q-6) and Communication validates against that publication. | **Returned to the Principal (PR-C2).** Recommendation: **(c), with (b) until then** — the format is approved (D-446) but not yet published language; C-1b validates R as **opaque and non-empty** (no interpretation of a foreign reference), and the format check is added when C-2 A-3-lists `MemberOfScope`. (a) is acceptable if the Principal prefers an early check; it couples Communication to a format that is approved but not published. |
 
 **Assumptions:** the 15 legacy-newsletter classes and 12 models are the complete inventory today (L2 re-verifies); `TenantId` stays in Shared's A-6 list; the retry bound and lease are constructor parameters of the domain (their values are set in C-3).
 
@@ -319,9 +324,10 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 | Domain rules and C-3's SQL drift apart | the C-3 link (§8.3) |
 | Default deny blocks a needed published Infrastructure type | Q-C1-6 before C-2 |
 | A php-parser version change alters resolution | locked v5.9.0; the matrix runs on every change |
+| Domain verdicts on functions differ between machines (polyfills when an extension is missing) | `php -m` recorded per run; the harness's extension set is the reference (C1P22-7) |
 
 ## 16. Next actions
-1. Independent read-only review of Rev 2.2. 2. The Principal's decision on the plan, **Q-C1-7 and Q-C1-8** (Q-C1-1 … 5 ruled; Q-C1-6 deferred). 3. GO for C-1a. 4. C-1a review and acceptance. 5. GO for C-1b.
+1. The Principal's decision on the plan, **Q-C1-7 and Q-C1-8** (Q-C1-1 … 5 ruled; Q-C1-6 deferred). 3. GO for C-1a. 4. C-1a review and acceptance. 5. GO for C-1b.
 
 ## 17. Progress
 - [x] Sources inspected (§1); canonical discovery (§2.3, §2.4); classifier R2 (§9)
@@ -332,7 +338,8 @@ Every run records the commit under test (HEAD, plus "uncommitted changes" when b
 - [x] Rev 2.1
 - [x] The Principal's review of Rev 2.1: REVISE (PR-A … PR-D); rulings Q-C1-1 … 6
 - [x] Rev 2.2
-- [ ] Independent review of Rev 2.2
+- [x] Independent review of Rev 2.2: ACCEPT WITH CONDITIONS (C1P22-1 … 9)
+- [x] Rev 2.3
 - [ ] The Principal's decision (plan; Q-C1-7, Q-C1-8)
 - [ ] C-1a GO · implementation · review · acceptance
 - [ ] C-1b GO · implementation · review · acceptance
@@ -378,4 +385,17 @@ D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, �
 | PR-D recorded RED before code | §7 execution rule; §8.2 |
 | Rulings Q-C1-1 … Q-C1-6 | §14, recorded as design directions |
 | Q-C1-6 out of C-1's approval | §14 sequence and §16 |
+
+## 22. Traceability of the review of Rev 2.2 (C1P22-1 … C1P22-9)
+| Id | Rev 2.3 |
+|---|---|
+| C1P22-1 (medium) | Q-C1-8: six evidence points — approved S-3 design, Identity's published-port type, `MemberOfScope`'s docblock (not A-3-listed), Membership's non-empty published `PersonRef`, D-225 opaque, two distinct generators; options (a)/(b)/(c); recommendation changed to (c) with (b) until then |
+| C1P22-2 (medium) | §5.1a: after rule 0 and rule 3, every function or constant name is decided only by F1–F6; F-N9, F-N10 |
+| C1P22-3 (medium) | F-N2 uses a fixture-only namespace, so no shadow function leaks into other tests |
+| C1P22-4 | F5 exempts `\true`, `\false`, `\null`; F-P2 |
+| C1P22-5 | F1 matches `define` unqualified or resolved, case-insensitive, before F2; F-N3 |
+| C1P22-6 | F6: `user` constants allowed outside the Domain whatever their origin — a recorded limit |
+| C1P22-7 | residual limit: extension-dependent `isInternal()` (polyfills); `php -m` in the evidence |
+| C1P22-8 | §4 aligned with D-1 (no open/closed state in C-1b) |
+| C1P22-9 | A1 names F-N1 … F-N10 and F-P1 … F-P3 |
 
