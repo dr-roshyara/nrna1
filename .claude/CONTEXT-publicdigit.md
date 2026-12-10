@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **K-4a.2 merged locally into `election-flow-updated` (D-544); in-force members M-1 + K-4a.1 + K-4a.2 all merged; no push**
+## 📍 UPDATE (2026-12-09, latest, Session A): **PBDIGIT-445 close-out done (K-4a.3, D-545); awaiting review and the decision to close**
+- Five-context regression on the merged `dac48a384` vs `d1726a8da`: no new failures beyond the known pre-existing set. Guide 14 part 3 (what K-4a delivers; A-9 evidenced at dev/test level, consumer clause awaits S-7; named limits).
+- **Next:** the independent review; then the Principal: close PBDIGIT-445, or not; then S-7 (its own plan and GO). Next free decision: D-546.
+
+## 📍 UPDATE (2026-12-09, Session A): **K-4a.2 merged locally into `election-flow-updated` (D-544); in-force members M-1 + K-4a.1 + K-4a.2 all merged; no push**
 - Guarded fast-forward `7362e9470` → `02c7ae6a4`; the CEH session's session-log lines kept at the end (the Principal's choice); the AUTO-STATUS block kept.
 - **Next, the Principal:** the GO, or not, for **K-4a.3** (close-out: the five-context regression, PBDIGIT-445 closure); worktree cleanup. Next free decision: D-545.
 

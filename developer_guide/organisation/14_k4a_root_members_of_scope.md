@@ -1,6 +1,6 @@
 # 14. K-4a: the organisation's members on a given day (interim root audience)
 
-> **Part 1** (K-4a.1): the read boundary to Membership. **Part 2** (K-4a.2, below): `MembersOfScopeAsAt`, the INV-K inventory, the S4 succession contract.
+> **Part 1** (K-4a.1): the read boundary to Membership. **Part 2** (K-4a.2): `MembersOfScopeAsAt`, the INV-K inventory, the S4 succession contract. **Part 3** (K-4a.3, at the end): the close-out — what K-4a delivers, where A-9 stands, the named limits.
 
 **Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a1-independent-review.md`); this guide corrected for K41R-1 and K41R-2 in fix-up K-4a.1b; **K-4a.1 accepted for development and test (D-540); not merged.** Part 1 is written now under the standing developer-guide Definition of Done, not as K-4a.3's work (K41R-8). Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
 
@@ -162,3 +162,42 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 - **Pinned-τ tests:** Membership's ledger clock must read beyond τ when the query closes the boundary, or the answer is `boundary-not-closed`.
 
 **Traceability (Part 2):** PBDIGIT-445 · plan Rev 2.2 §5 (the query, INV-K, the S4 contract), §7 K-4a.2, §8 (amended by D-542), §9 · D-536, D-542, D-354, D-490, D-390 · M-TDD-01 rev 4 :49, :147, :149, :205 · MEM-12 §7.3 · blueprint :185.
+
+
+---
+
+# Part 3 (K-4a.3): close-out of PBDIGIT-445
+
+**Status:** slice **K-4a.3** (records and verification only) under the Principal's GO (D-545), on `election-flow-updated` after M-1 (D-538), K-4a.1 (D-541) and K-4a.2 (D-544) were merged locally. **Awaiting the independent review and the Principal's decision to close PBDIGIT-445.** Development and test only; nothing pushed. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a3/`.
+
+## What PBDIGIT-445 delivers
+| Slice | Delivered | Decisions |
+|---|---|---|
+| M-1 (Membership) | tests proving C2's guarantees: a refusal is never "no members"; each organisation's database answers only for itself; an unreadable registry raises; a read writes nothing (guide `developer_guide/membership/48_…`) | D-537, D-538 |
+| K-4a.1 (Organisation) | the read boundary: `MembershipCoveragePort` + Organisation-owned answer types; the single C2 adapter; `referencesCarried`; the guards (Part 1) | D-539, D-540, D-541 |
+| K-4a.2 (Organisation) | `MembersOfScopeAsAt` (the interim root audience) and its published types; INV-K; the S4 succession contract (Part 2) | D-542, D-543, D-544 |
+| K-4a.3 | the five-context regression, this close-out | D-545 |
+
+**In plain terms:** PublicDigit can now answer, for an organisation's root, "who are our members on the day of τ, and what is their standing?" — lapsed and suspended members included, ended members excluded from their end day, every failure a refusal and never an empty list.
+
+## The five-context regression (evidence README)
+Against the pre-PBDIGIT-445 baseline `d1726a8da`, on the merged `dac48a384`: Organisation unit OK 731 → 769; Membership unit 921 → 928, the same 69 known errors; Governance unit 809, the same 13; Identity OK 41; Platform OK 202; Organisation PostgreSQL OK 256; full harness 816, the same 15 failures, 0 errors; Architecture 558, the same 72. **No new failures beyond the known pre-existing set.**
+
+## Where A-9 stands (MEM-12 §10; D-491: A-9's owner is MEM-12 + K-4)
+- **Membership half:** criteria 1 and 3 and the read-only part of 4 evidenced by M-1 (with B0); criterion 2 rests on existing tests (cited by MEM-12); "no second authority" rests on B0 T-6 and the PBDIGIT-398 guard (not built).
+- **Consumer half (K-4):** the adapter calls C2 in process at the caller's τ (K-4a.1); `MembersOfScopeAsAt(root, τ)` returns, per person, coverage, in-force and suspended intervals at that τ (K-4a.2); a refusal propagates (K-4a.2); INV-K shown by construction for today's holder-creating paths (K-4a.2; `AdmitMemberHandler` has no caller and must state INV-K when its journey is designed).
+- **Not yet:** "Communication and Deliberation consume K-4 only" — no consumer exists before S-7. **A-9 is evidenced at the development-and-test level on both halves; S-7 re-proves the consumer journey end to end (D-489 (3)).** This close-out does not claim A-9 satisfied.
+
+## Named limits carried forward (none blocks S-7's planning)
+- **M-1:** M1R-3 … M1R-6 (M1-T8's empty-item and count checks; cross-organisation write detection; R-7 documented, not asserted).
+- **K-4a.1:** K41R-5 (the adapter's fail-closed checks unreachable through the real C2), K41R-6 (`refused()` does not enforce which refusal carries closedThrough), K41R-7 (pinned in K-4a.2).
+- **K-4a.2:** `MembersOfScopeAnswer::refused()` likewise; no test that a calendar exception propagates; Ada carries two end-to-end expectations; INV-K's detection is textual (stated limits).
+- **Process:** two scripted edits disclosed (one `app/` import tidy-up in K-4a.1; INV-K faults in a throwaway worktree in K-4a.2).
+- **Guards:** full least privilege for the adapter awaits PBDIGIT-398's per-symbol allowance.
+- **Housekeeping:** temporary fault and slice worktrees remain for the Principal's cleanup decision.
+
+## What comes next
+- **S-7 Newsletter R1** consumes `MembersOfScopeAsAt` (and applies K-7 to the raw intervals); it chooses its send-time τ (M12R-17) and re-proves A-9 end to end. Its own plan and GO.
+- **S4** (the full Organisation model) must extend `MembersOfScopeAsAtContract` (PBDIGIT-403).
+
+**Traceability (Part 3):** PBDIGIT-445 · plan Rev 2.2 §7 K-4a.3 · D-536 … D-545 · MEM-12 Rev 2.4 §10 · D-489 (3), D-491 · M-TDD-01 rev 4.
