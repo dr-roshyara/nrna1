@@ -12,7 +12,7 @@ An organisation's designated editor sends an issue of a root-level newsletter se
 | Slice | Content | GO |
 |---|---|---|
 | C-0 | the Communication boundary guard (first test) and the context skeleton; fix-up C-0b | **given (D-548); CLOSED (D-549)** |
-| C-1 | **first RED: the guard on tokenizer-resolved names (C0b2R-1 … 5, D-549), with an explicit allowlist of published contracts (C0R-6 in full) and an exact class inventory (D-549 addendum)**; then the domain | not given |
+| C-1 | **first RED: the guard on tokenizer-resolved names (C0b2R-1 … 5, D-549), with an explicit allowlist of published contracts (C0R-6 in full) and an exact class inventory (D-549 addendum); defined name resolution (namespaces, groups, aliases, FQNs, comments/whitespace, case, malformed imports, built-ins) failing closed when unresolvable**; then the domain | not given |
 | (G-1) | Governance prerequisite (PBDIGIT-447, proposed): primitive published K-5/K-7 entries, the authority answer(s) for series operations, D-368 F5/F6 | not given (its own story) |
 | (O-1) | Organisation prerequisite: an additive published `OrganisationCalendarQuery::now()` | not given (its own story) |
 | C-2 | series, draft, send (after G-1 and O-1) | not given |

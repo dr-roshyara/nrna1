@@ -41,7 +41,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - Branch `communication/pbdigit446-c0` (worktree `nrna1-pbdigit446-c0`): `0d0cf39f6` C-0, `626f64b77` + `21876577d` C-0b. Reviews: C-0 accept with conditions → re-check 1 (completed) → re-check 2: nothing blocks closing.
 - **Carried into C-1's first RED (D-549):** the guard on tokenizer-resolved names (C0b2R-1 whitespace around `\{`, C0b2R-2 comment in `use` / lower-case folders, C0b2R-3 … 5).
 - **Principal's reviewer on C-0b** (assessed an earlier state): recorded with Session A's verified response; agreed gaps added to C-1's first RED (published allowlist; exact class inventory; D-549 addendum); disagreement: do not reopen C-0 unless the Principal decides C-0c.
-- **Next (the Principal):** confirm D-549 (or C-0c); merge GO; C-1 GO; G-1 and O-1 as their own stories. Next free decision: D-550.
+- **Second assessment (the Principal's reviewer):** D-549 stands, no C-0c; read-only **merge preflight done** (`docs/publicdigit/architecture/reviews/2026-12-10-pbdigit446-c0-merge-preflight.md`): clean merge, no FF possible (target advanced), no shared files, Architecture 72 failures identical to baseline by name; recommendation GO for a guarded two-parent local merge.
+- **Next (the Principal):** the local-merge GO; then a C-1 plan and GO; G-1 and O-1 as their own stories. Next free decision: D-550.
 
 ## 📍 UPDATE (2026-12-10, Session A): **S-7 plan APPROVED (D-548); ADR accepted; PBDIGIT-446; C-0 authorised**
 - Answers: Q-1 (d) Organisation `now()` (O-1); Q-13 (b) Governance authority in G-1; Q-15 (a) corrected (`outcome-unknown`); Q-4 and Q-15 amend M-TDD-01 for R1; the rest as recommended.
