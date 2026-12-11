@@ -98,3 +98,20 @@
   - FG1-3 … 9: D-58, the R1-only unit equality, capacities, `create-office`, stale (a)-listing text, factories, the FQ check, verbatim comparison, Rev 2.2 row;
   - **FG1-10 (major, the reviewer's correction): D-158, the accepted design, names a series decision separate from the editor designation** → Q-G1-3 (a) is an R1 reading, (c) the faithful one; the Principal rules.
 - **The reviews ran without a shell** (`/tmp` quota). Open checks needing a shell: the `sprintf` conversion probe; other callers of the `ParticipationRuleAnswer` factories.
+
+## Independent read-only review of C-1 Rev 2.4.10, G-1 Rev 2.6, decision package Rev 3, PBDIGIT-450 (2026-12-11): ACCEPT WITH CONDITIONS
+- **Reproduced:** the sprintf probe (PHP 8.5.11, `C`, `de_DE.UTF-8`, `de_DE.ISO-8859-1`, `de_DE`), with all values matching package §0.3; `%D`, `%K`, `%i`, `%n` throw ValueError.
+- **No changes found:** to D-408, S-7 or D-158. The worktree section reports status only.
+- **Findings, all applied before the commit:**
+  - RV6-1 (major): (c)'s establishment condition carved out of "no new authority rule".
+  - RV6-2 (major): ADR §2 item 5 / D-367 refined only by an explicit decision; C-2 must never consume K-5 directly.
+  - RV6-3 (major): the series-status answer is internal and unpublished everywhere.
+  - RV6-4 (major): the D-20 claim was stronger than the test; fixed with a type allowlist and `final` Domain classes.
+  - RV6-5: the combined-outcome table in G-T11.
+  - RV6-6: stale G-1 text removed.
+  - RV6-7: references corrected to §0.3.
+  - RV6-8: D-5 feasibility of typed variadics.
+  - RV6-9: L8 added to the freeze clause.
+  - RV6-10: flags listed; `l` refused.
+  - RV6-11: notation `%.2<c>`.
+  - RV6-12: the root-unit sentence matched to its evidence.
