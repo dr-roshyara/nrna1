@@ -9,8 +9,8 @@
 |---|---|---|
 | C-1 `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` | Rev 2.4.11 | `960818bff3b8480be5d0977913f8861745a4c075067bc46440775ed112615d30` |
 | O-1 `docs/plans/20261210-1830-pbdigit448-o1-organisation-published-now-plan.md` | Rev 1.5.2 | `3a221319b8028b6f9b05a134bd7e1104fbe971ff80c2cb8ce70eb37ed3a7c9f2` |
-| G-1 `docs/plans/20261210-1830-pbdigit447-g1-governance-newsletter-authority-and-participation-plan.md` | Rev 2.7.1 | `e1d00dd8c5aa18bafb6c4601c7d40d00878875f927aa2f8ca47836fc63adc2f6` |
-| PBDIGIT-450 `docs/plans/20261211-1549-pbdigit450-governance-newsletter-series-establishment-plan.md` | **Rev 1.3** | `cdba4313ca938eb7936c3d903e8075bb568a70c93d6850ad2435f701f8375dc4` |
+| G-1 `docs/plans/20261210-1830-pbdigit447-g1-governance-newsletter-authority-and-participation-plan.md` | Rev 2.8 | `65b24962d1eb198f726c9a212ca7aabbee33dcbeebfbc635e6fcd5673c582669` |
+| PBDIGIT-450 `docs/plans/20261211-1549-pbdigit450-governance-newsletter-series-establishment-plan.md` | **Rev 1.4** | `328944dbcd13cb6ee83b1c703857df1db045e697a4d98a04e0b6c2047d91ccc8` |
 
 The architectural rulings are D-551. **Common rules for every GO:**
 - strict TDD first, with a recorded behavioural RED before production code; no class-existence test as a RED;
@@ -49,7 +49,7 @@ The architectural rulings are D-551. **Common rules for every GO:**
 - **Not authorised by GO-2:** any Communication or Governance file; changes to `today()`/`localDateAt()`; listing the types.
 
 ## 4. GO-3 — G-1b: the participation answer (PBDIGIT-447, part b only)
-- **Requested:** an implementation GO for **G-1b only**, per G-1 Rev 2.7 §4 (G-1b), §4a (F5/F6, the two factory signatures), §8a (the G-1b subset), Q-G1-2 (a) and Q-G1-5 (c).
+- **Requested:** an implementation GO for **G-1b only**, per G-1 Rev 2.8 §4 (G-1b; **Rev 2.8 changes only G-1a/G-1c — the G-1b scope is unchanged from Rev 2.7**), §4a (F5/F6, the two factory signatures), §8a (the G-1b subset), Q-G1-2 (a) and Q-G1-5 (c).
 - **Worktree and branch:** `governance/pbdigit447-g1b`.
 - **Files (the G-1b subset of §8):**
   - `NewsletterParticipationRule.php` (new);
@@ -74,7 +74,9 @@ The architectural rulings are D-551. **Common rules for every GO:**
     - Rev 1 was independently reviewed: REVISE (→ Rev 1.1).
     - Rev 1.2 answered the Principal's review: the temporal semantics were verified in code, and Q-450-7 was added.
     - **Rev 1.2 was then independently reviewed** — the first review of the revised plan. It **confirmed the temporal diagnosis from the code** and returned **REVISE (R12-1 … R12-10)**.
-    - **Rev 1.3 applies all ten** (plan §16; `2026-12-10-pbdigit446-447-448-plan-reviews.md`). **Rev 1.3 itself has not been re-reviewed**; a short re-check of its changed rows can precede acceptance if the Principal wants it.
+    - Rev 1.3 applied all ten (plan §16).
+    - **Rev 1.3 was independently reviewed** (the Principal's review of 2026-12-11 commissioned it, with Findings A–E): **REVISE (R13-1 … R13-10)**, all applied in **Rev 1.4** (plan §17), together with **G-1 Rev 2.8** (the head re-check specified as G-T12).
+    - **A focused independent re-check of the Rev 1.4 and G-1 Rev 2.8 changes: ACCEPT WITH CONDITIONS (F1–F8), all applied before this commit** (plan §18). Record: `2026-12-10-pbdigit446-447-448-plan-reviews.md`.
   - **Correction (the Principal's review PR3-1):** the earlier version of this section asked for rulings on Q-450-1 … Q-450-5 only. Q-450-6 (added in Rev 1.1) and Q-450-7 (added in Rev 1.2) were missing.
 - **Requested now: (i) the Principal's acceptance of the plan and rulings on all seven open questions** (the plan's §10; Session A recommends, and decides none):
 
@@ -86,7 +88,7 @@ The architectural rulings are D-551. **Common rules for every GO:**
   | Q-450-4 | Several establishments of the same series and unit | (a) all kept; existential answer; the cited witness is the earliest by (`effectiveOn`, `resolutionRef`, `partRef`) — not D-397's forbidden selection, *to be confirmed by the Principal*; (b) refuse a second at recording | (a) |
   | Q-450-5 | Must the deciding organ be a committee specifically? | (a) the part's competence evaluation is the test, as for designations; (b) an organ-kind check — a new authority rule | (a) |
   | **Q-450-6** | **`create-office` also names a series and unit (it creates the `newsletter-editor(seriesRef, unitScope)` office). Must it be preceded by, or combined with, an establishment?** | **(a) no — creating the office is a separate act; G-1's composed answer already requires the establishment for any authority; (b) refuse `create-office` for a newsletter-editor office whose series has no establishment — a new rule on `create-office`** | (a) |
-  | **Q-450-7** | **Temporal semantics (§4.2a): may an answer include evidence recorded between the knowledge-boundary close and the read?** (Verified in code: yes today, for K-5 and every Governance query; T-6c pins it for this evaluation.) | **(a) accept and state; (b) a per-resolution recording time (migration) and bounded reads, Governance-wide (PBDIGIT-451); (c) no migration: the closing caller re-reads the decision-log head after its evidence reads and answers Unknown (`knowledge-moved-during-read`) if anything was recorded after `closedThrough` — in G-1a/G-1c for Newsletter R1; Governance-wide via PBDIGIT-451** | **(c) for G-1a/G-1c**; PBDIGIT-450's evaluation is unchanged under every option |
+  | **Q-450-7** | **Temporal semantics (§4.2a): may an answer include evidence recorded between the knowledge-boundary close and the read?** (Verified in code, independently twice: yes today, for K-5 and every Governance query; T-6c pins it for this evaluation. Under (c): strict `>` on the caller's integer `closedThrough`; per organisation; Organisation's reads not covered after S4.) | **(a) accept and state; (b) a per-resolution recording time (migration) and bounded reads, Governance-wide (PBDIGIT-451); (c) no migration: the closing caller re-reads the decision-log head after its evidence reads and answers Unknown (`knowledge-moved-during-read`) if anything was recorded after `closedThrough` — in G-1a/G-1c for Newsletter R1; Governance-wide via PBDIGIT-451** | **(c) for G-1a/G-1c**; PBDIGIT-450's evaluation is unchanged under every option |
 
 - **(ii) A separate implementation GO,** requested only after (i).
 - **When granted, the implementation:**
@@ -102,10 +104,10 @@ The architectural rulings are D-551. **Common rules for every GO:**
 | C-1b | C-1a accepted | its own GO | **blocked** |
 | O-1 | D-551 | GO-2 | ready for GO |
 | G-1b | D-551 | GO-3 | ready for GO |
-| PBDIGIT-450 plan | D-551 | GO-4 (i): plan acceptance and Q-450-1 … 7 | Rev 1.3; Rev 1 and Rev 1.2 independently reviewed (both REVISE, applied); awaiting the Principal |
+| PBDIGIT-450 plan | D-551 | GO-4 (i): plan acceptance and Q-450-1 … 7 | Rev 1.4; Rev 1, 1.2 and 1.3 independently reviewed (REVISE, applied) and the Rev 1.4 changes re-checked (conditions applied); awaiting the Principal |
 | PBDIGIT-450 implementation | GO-4 (i) | GO-4 (ii) | **blocked** |
-| G-1a (send authority) | PBDIGIT-450 accepted; G-1 Rev 2.7 | its own GO | **blocked** |
-| G-1c (editor designation; drafting) | PBDIGIT-450 accepted; G-1 Rev 2.7 | its own GO | **blocked** |
+| G-1a (send authority) | PBDIGIT-450 accepted; G-1 Rev 2.8 (head re-check, G-T12) reviewed and, under Q-450-7 (c), accepted | its own GO | **blocked** |
+| G-1c (editor designation; drafting) | PBDIGIT-450 accepted; G-1 Rev 2.8 (head re-check, G-T12) reviewed and, under Q-450-7 (c), accepted | its own GO | **blocked** |
 | C-2 | O-1, G-1a, G-1b, G-1c and PBDIGIT-450 accepted | its own plan and GO | **blocked** |
 | Worktree cleanup | — | a separate decision | not requested here |
 
@@ -130,7 +132,7 @@ Each slice records its **exact base commit** (the `election-flow-updated` HEAD a
 
 ## 8. Unresolved risks and stop conditions
 - **PBDIGIT-450:** Q-450-1 … Q-450-7 are open; Q-450-7 (temporal semantics) also shapes G-1a/G-1c. In particular, whether a designation without an establishment is refused at recording (recommended: no; answer time only) and how capacities are handled (recommended: refuse).
-- **G-1a/G-1c:** the single knowledge-boundary close (G-1 Rev 2.7 §4) means G-1a uses the (a1) designation evaluation rather than calling K-5's self-closing `check`. G-T1 must still prove that the K-5 part equals K-5's answer.
+- **G-1a/G-1c:** the single knowledge-boundary close (G-1 Rev 2.7 §4), and under Q-450-7 (c) the head re-check after the last Governance read (G-1 Rev 2.8, G-T12; K-5 unchanged; Communication never consumes K-5) means G-1a uses the (a1) designation evaluation rather than calling K-5's self-closing `check`. G-T1 must still prove that the K-5 part equals K-5's answer.
 - **C-2 must never admit K-5** (`FunctionalOfficeAuthorityCheck`) to `CONSUMER_ALLOWLIST` (D-551). C-1a's L1 machinery makes any admission explicit, but the prohibition itself is C-2's to state and test.
 - **Environment:** L8 needs the `de_DE.UTF-8` and `de_DE.ISO-8859-1` locales (present today; a missing locale fails loudly). The `/tmp` quota previously blocked the shell; worktrees and evidence go under `/home`.
 - **Stop conditions:** as each plan states. In common: any file outside the allowlist; a change to an accepted decision (D-158, D-361, D-408, S-7, the ADR); a needed publication or admission not decided; a RED failing for another reason; cross-context Domain imports; unexpected side effects.

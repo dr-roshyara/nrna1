@@ -1,6 +1,6 @@
-# PBDIGIT-450: Governance — the committee decision establishing a newsletter series, and its internal status evaluation — EP-01 plan, Rev 1.3
+# PBDIGIT-450: Governance — the committee decision establishing a newsletter series, and its internal status evaluation — EP-01 plan, Rev 1.4
 
-- **Status:** **PROPOSED, Rev 1.3 — plan only, NOT AUTHORISED for implementation.** The independent review of **Rev 1.2** (the first review of the revised plan; it confirmed the temporal diagnosis from the code) returned **REVISE (R12-1 … R12-10)**; all 10 findings are applied (§16). Rev 1.3 has **not** been re-reviewed; a short re-check of the changed rows is offered (§12). Rev 1.2 status: Rev 1.2 answers the Principal's review of 2026-12-11 (PR3-1 … PR3-3, §15): the temporal semantics are verified in code and corrected (§4.2a, **Q-450-7**). The independent review covers **Rev 1.2 itself**. Rev 1.1 status: Prepared under the Principal's instruction "D-551 and Newsletter R1 next gates", Part C (2026-12-11).
+- **Status:** **PROPOSED, Rev 1.4 — plan only, NOT AUTHORISED for implementation.** The independent review of **Rev 1.3** (the Principal's review of 2026-12-11 commissioned it, with Findings A–E) returned **REVISE (R13-1 … R13-10)**; all are applied (§17). A short re-check of the Rev 1.4 rows follows (§17). Rev 1.3 status: The independent review of **Rev 1.2** (the first review of the revised plan; it confirmed the temporal diagnosis from the code) returned **REVISE (R12-1 … R12-10)**; all 10 findings are applied (§16). Rev 1.3 has **not** been re-reviewed; a short re-check of the changed rows is offered (§12). Rev 1.2 status: Rev 1.2 answers the Principal's review of 2026-12-11 (PR3-1 … PR3-3, §15): the temporal semantics are verified in code and corrected (§4.2a, **Q-450-7**). The independent review covers **Rev 1.2 itself**. Rev 1.1 status: Prepared under the Principal's instruction "D-551 and Newsletter R1 next gates", Part C (2026-12-11).
   - The independent review of Rev 1 returned **REVISE** (PR450-1 … PR450-11); all 11 findings are applied (§14).
   - **Next:** the Principal accepts the plan and rules Q-450-1 … Q-450-7; then a **separate implementation GO**. Strict TDD first.
 - **Owner:** Session A (Governance context, PublicDigit).
@@ -10,6 +10,7 @@
 
 | Rev | Date | Change |
 |---|---|---|
+| 1.4 | 2026-12-11 | Independent review of Rev 1.3: REVISE (R13-1 … 10, §17): `seriesOf` accepts **strings only**; T-6c (with T-4b, T-6b) mandatory in AC-1 and §8; the Step 0 skeleton returns a declared sentinel (no exception) so every RED is an assertion failure; the phantom G-T11 citation replaced by G-1 Rev 2.8's G-T12 and a §11 gate; (c)'s comparison, scope and limits specified; corruption poisoning stated and tested; an untrimmed `seriesRef` input refused; transaction citations corrected; absent-series SQL clause |
 | 1.3 | 2026-12-11 | Independent review of Rev 1.2: REVISE (R12-1 … 10, §16). The close–read window is **tested** (T-6c, the GB-4 seam); **Q-450-7 re-posed with a strict option (c) that needs no migration** (re-read the head after the evidence reads; fail closed), now recommended for the authority answers; the decision-log join removed. One trim set shared by PHP and SQL; the witness and Ended rules made existential across parts; regex `\z`; the GB-4 asymmetry stated; T-6b RED stated; sources re-verified at `48f18afc8`; Q-450-6/7 order; the GO record corrected |
 | 1.2 | 2026-12-11 | The Principal's review (§15): **§4.2a temporal semantics verified against the code and corrected.** `closedThrough` is a *completeness* bound, not a visibility bound; the evidence read is not bounded by it — identically for K-5; no stored answer is recomputed (D-357). Rev 1.1's read-after-close argument withdrawn. **Q-450-7** added (accept and state, or a Governance-wide bounded read — backlog PBDIGIT-451). New tests T-4b (as known now) and T-6b (completeness). Q-450-6 carried into the GO request |
 | 1.1 | 2026-12-11 | Independent review of Rev 1: REVISE (PR450-1 … 11, §14) → series read and narrowing made fail-closed (`seriesOf`, `btrim`/non-string superset); non-scalar content fails closed (`is_scalar` guards); canonical lower-case UUID units, malformed checked before reads; **Ended only if the unit was active on the effective day and is not on d**, otherwise NotEstablished `scope-unit-not-active`; ActiveUnits organisation and day checked; D-351 (3) root-only made explicit (**Q-450-3 re-posed, recommended (c)**); Q-450-6 `create-office` added; verdict precedence, witness order and reasons exact; D-397 citation corrected; the read-after-close argument stated; the skeleton step declared before the behavioural REDs; planted faults completed; guide number 27 reserved |
@@ -69,7 +70,7 @@ D-551 keeps this distinction:
 - **`PartType::EstablishNewsletterSeries = 'establish-newsletter-series'`.**
 - **`SeriesEstablishment`** (new, `final readonly`):
   - Defined fields: `series` and `unit`.
-  - **`seriesOf(array $content): ?string`** is the single series reader, used both by `fromPart` and by the Application evaluation (PR450-1). It returns the value only if it `is_scalar`, cast to a string and **trimmed with the explicit set `" \t\n\r\0\x0B"`** — the same set the SQL narrowing uses (`btrim(x, E' \t\n\r\x0B')`; PostgreSQL text cannot hold `\0`, so the sets are equivalent for stored values; R12-3); it returns null for a missing, non-scalar or empty-after-trim value.
+  - **`seriesOf(array $content): ?string`** is the single series reader, used both by `fromPart` and by the Application evaluation (PR450-1). It returns the value only if it **`is_string`** (R13-1: the contract types part content as `array<string,string>` — `PartInput.php:10`, `Part.php:10,17` — and every series parameter is a `string`, `PositionKind.php:27`, `FunctionalAct.php:25`; nothing enforces it at run time, so a JSON number or boolean is **not** cast: `42` must never become series "42"), **trimmed with the explicit set `" \t\n\r\0\x0B"`** — the same set the SQL narrowing uses (`btrim(x, E' \t\n\r\x0B')`; PostgreSQL text cannot hold `\0`, so the sets are equivalent for stored values; R12-3); it returns null for a missing, **non-string** (number, boolean, null, array, object) or empty-after-trim value — refused at recording (`SeriesEstablishmentIncomplete`) and Unknown when read.
   - **`fromPart(Part): ?self`** returns null when:
     - the part has another type;
     - `seriesOf` is null;
@@ -87,9 +88,10 @@ D-551 keeps this distinction:
 `evaluateWithin(KnowledgeBoundary $closed, TenantId $organisation, string $seriesRef, string $unitId, Day $day): SeriesStatusAnswer`.
 
 **Order of checks:**
-1. **Malformed input, before any read** (D-551 Q-G1-7 (a)) → `\InvalidArgumentException`, value-free: `seriesRef` empty after trim, or `unitId` not a canonical lower-case UUID.
+1. **Malformed input, before any read** (D-551 Q-G1-7 (a)) → `\InvalidArgumentException`, value-free: `seriesRef` empty, **or not equal to its own trim** (an untrimmed input is malformed, exactly as for the unit; K-5 compares untrimmed, `FunctionalAct.php:40`; R13-7), or `unitId` not a canonical lower-case UUID.
 2. **Boundary not closed** → `\LogicException`. The evaluation never closes the boundary; the caller closes once (D-366; G-1 Rev 2.7 §4).
-3. **Candidates:** `findResolutionsEstablishingSeries($organisation, $seriesRef)` (a superset, §4.3). Then, part by part, keep the parts of type `EstablishNewsletterSeries` whose **`seriesOf(content)` is null** (unreadable) **or equals `trim($seriesRef)`**. *These are the "matching parts".*
+3. **Candidates:** `findResolutionsEstablishingSeries($organisation, $seriesRef)` (a superset, §4.3). Then, part by part, keep the parts of type `EstablishNewsletterSeries` whose **`seriesOf(content)` is null** (unreadable) **or equals `$seriesRef`** (already proven trimmed by step 1).
+   - **Consequence, stated (R13-6):** an unreadable part matches **every** requested series, so **one** unreadable establishment makes the answer **Unknown for every series of that organisation**. Through the application such a part cannot be recorded (`fromPart` null → refused at recording), so it arises only from direct database corruption; resolutions are immutable and no correction path exists in R1, so the effect is **permanent until repaired by an operational act outside this story**. This is the GB-4 fail-closed rule, kept for R1; weakening it is a Principal decision, not proposed here. *These are the "matching parts".*
 4. **Verdict, in this exact precedence:**
 
 | Step | Condition | Verdict | Reason |
@@ -141,23 +143,26 @@ There is no personal data.
 - **(a)** Accept and state: "complete through `closedThrough`; may include evidence recorded between the close and the read", as K-5 does today.
 - **(b)** A per-resolution recording time (**a migration**) and reads filtered by `≤ closedThrough`, Governance-wide. *Rev 1.2's "join through the decision log" is removed: no column links a resolution to its log entry, so no join is possible without a migration.*
 - **(c) — no migration; recommended for the authority answers.** **After its last evidence read, the closing caller re-reads the decision-log head.** If `last_recorded_at` is later than `closedThrough`, something was recorded during the window, and the answer is **Unknown** (`knowledge-moved-during-read`), never a guess; the caller may simply ask again.
-  - **Why it is sound under READ COMMITTED:** a recording writes its resolution **and** updates the head in **one** transaction (`PostgresGovernanceStore.php:228-262`). Any post-close resolution the evidence reads saw is therefore reflected in a head read made afterwards.
-  - **The cost:** an unrelated recording in the window also yields Unknown (rare; fail closed).
-  - **Where it lives:** in the **closer**, not in `evaluateWithin` — for Newsletter R1 that is **G-1a and G-1c** (they close once, D-366). It needs one read method on the `GovernanceKnowledge` port, in G-1's scope; the Governance-wide application to K-5, K-7 and T-1 is **PBDIGIT-451**.
+  - **Why it is sound under READ COMMITTED:** a recording writes its resolution **and** updates the head in **one** transaction (the body `PostgresGovernanceStore.php:228-262` runs inside `transaction($body)` at `:270`, or inside `decide()`'s `beginTransaction` at `:151`; R13-8). Any post-close resolution the evidence reads saw is therefore reflected in a head read made afterwards (READ COMMITTED: each statement takes a new snapshot; `last_recorded_at` is monotone, the `regressed` guard `:238`).
+  - **The exact comparison (R13-5):** against the **caller's** integer `closedThrough` (epoch microseconds), never the head's current `closed_through` (later closes move it): `SELECT (extract(epoch FROM last_recorded_at) * 1000000)::bigint > ?` — the closer's own conversion (`GovernanceDecisionLogCloser.php:73`; numeric on PostgreSQL ≥ 14), **never** `to_timestamp(double)`. **Strict `>` is exact:** a commit is refused at `clock_timestamp() <= closed_through` under the head lock (`PostgresGovernanceStore.php:234-239`), and a close meeting a locked head returns the older committed value (`GovernanceDecisionLogCloser.php:53, :68`), so no post-close recording can equal `closedThrough`; `last_seq` is not needed. Other closes move only `closed_through`, so they cause no false Unknown.
+  - **Order:** the re-check is the closer's **last** Governance read — after the designation reads (a1) and after `evaluateWithin`.
+  - **The cost:** any recording **of the same organisation** in the window — related or not — yields Unknown (fail closed; per organisation, other organisations unaffected); its frequency depends on that organisation's recording rate.
+  - **What it does not cover (R13-5, the Principal's point 3):** Organisation's reads (`UnitsAsAt`, the root unit) are **outside** the Governance decision log and in no snapshot with the boundary (`UnitsAsAt.php:11-20`: no boundary parameter). Today they are pure derivations with no database read (`InterimRootUnitsAsAt.php:36-45`, `RootUnitIdentity.php:15-25`), so there is no exposure in R1. **After Organisation S4** they are not covered by the head re-check; no cross-context snapshot is claimed.
+  - **Where it lives:** in the **closer**, not in `evaluateWithin` — for Newsletter R1 that is **G-1a and G-1c** (they close once, D-366). It needs one read method on the `GovernanceKnowledge` port, its adapters and the port's test doubles — **specified in G-1 Rev 2.8** (G-T12); the Governance-wide application to K-5, K-7 and T-1 is **PBDIGIT-451**.
   - **Its consequence:** in that rare window, G-1a may answer Unknown where K-5 alone would answer Authorised. G-T1's equality then holds outside the window, and Communication never consumes K-5 (D-551).
 
 **For this story,** under every option: `evaluateWithin` stays a pure evaluation over the evidence it reads (it cannot see the head); T-6c pins that it **does** see post-close evidence, so the closer's obligation under (c) is explicit and testable.
 
 **Tests added:**
-- **T-4b** (`NewsletterSeriesStatusTest`, unit; behavioural): about a past day d, ask → NotEstablished; record an establishment with `effectiveOn` ≤ d; ask again → Established. The first `SeriesStatusAnswer` value is unchanged (answers are immutable values; nothing recomputes them). *RED: the evaluation is missing (after Step 0 it throws) → assertion fails.*
+- **T-4b** (`NewsletterSeriesStatusTest`, unit; behavioural): about a past day d, ask → NotEstablished; record an establishment with `effectiveOn` ≤ d; ask again → Established. The first `SeriesStatusAnswer` value is unchanged (answers are immutable values; nothing recomputes them). *RED: after Step 0 the skeleton answers Unknown/`skeleton`, so the first assertion (`not-established`) fails as an assertion.*
 - **T-6b** (`PostgresSeriesEstablishmentTest`, PostgreSQL; completeness): an establishment committed **before** `asKnownNow` is always visible to `evaluateWithin` with that boundary. *RED (R12-9): after Step 0 the Postgres store returns `[]`, so the assertion `verdict === established` fails.*
-- **T-6c** (`PostgresSeriesEstablishmentTest`, PostgreSQL; **the close–read window, deterministic**, R12-1): through the repository seam used by `PostgresPackageAttestationsTest.php:266-300`, commit an establishment **after** `asKnownNow` and **before** `findResolutionsEstablishingSeries` runs; assert the evaluation **sees** it (Established, with the earlier `closedThrough`). This pins the evaluation's unbounded read, which the closer must answer for under Q-450-7 (c), or accept under (a). *RED: the store returns `[]` after Step 0, so the assertion fails.* Under Q-450-7 (c), the closer's fail-closed re-check is tested in G-1a/G-1c's G-T11 with the same seam.
+- **T-6c** (`PostgresSeriesEstablishmentTest`, PostgreSQL; **the close–read window, deterministic**, R12-1): through the repository seam used by `PostgresPackageAttestationsTest.php:266-300`, commit an establishment **after** `asKnownNow` and **before** `findResolutionsEstablishingSeries` runs; assert the evaluation **sees** it (Established, with the earlier `closedThrough`). This pins the evaluation's unbounded read, which the closer must answer for under Q-450-7 (c), or accept under (a). *RED: after Step 0 the store returns `[]` and the skeleton answers Unknown/`skeleton`, so the assertion `verdict === established` fails.* The T-6, T-6b and T-6c REDs are recorded **after T-4 is green** (the real evaluation over the skeleton store), so they fail for the store, not for the evaluation. Under Q-450-7 (c), the closer's fail-closed re-check is **not** tested here: it is G-1 Rev 2.8's **G-T12** (R13-4).
 
 ### 4.3 Infrastructure (`app/Contexts/Governance/Infrastructure/Organisational/`)
 - **`PostgresGovernanceStore::findResolutionsEstablishingSeries`:** resolutions of `organisation_id` with an `establish-newsletter-series` part where:
   - `btrim(part->'content'->>'series', E' \t\n\r\x0B') = ?` with the bound argument already trimmed by the same set in PHP (R12-3);
   - **or** `jsonb_typeof(part->'content'->'series')` is not `'string'`;
-  - **or** `series` is absent.
+  - **or** `part->'content'->'series' IS NULL` (absent; not the `?` operator, which also matches a JSON array containing the string `"series"`; R13-9).
 
   So a padded, mistyped or missing series is always returned, and the reader decides (PR450-1). The order is deterministic; there is no migration, table or index.
 - **`RoutedGovernanceStore`:** routed delegation.
@@ -170,7 +175,7 @@ The existing `RecordResolution` use case. **Under Q-450-3 (c), `RecordResolution
 **Step 0, declared skeleton (PR450-9) — no behaviour, no RED claimed, committed to the worktree before the first RED:**
 - the `PartType` case;
 - an empty `SeriesEstablishment` with `fromPart` returning null;
-- `NewsletterSeriesStatus` throwing `\LogicException('not implemented')`;
+- `NewsletterSeriesStatus::evaluateWithin` returning a **declared sentinel** — `SeriesStatusAnswer` Unknown with reason **`skeleton`** — and doing nothing else (no read, no input check, no boundary check) (R13-3). No test expects the reason `skeleton`, and **every Unknown assertion in T-4 and T-6 asserts the reason too** (`establishment-unreadable`, never the verdict alone; re-check F3), so every T-4/T-4b assertion on (verdict, reason, witness) **fails as an assertion**, never as a PHPUnit error; the malformed-input and not-closed cases fail because **no exception is thrown**;
 - `SeriesStatusAnswer` and `SeriesStatusVerdict`;
 - the new interface method, with the **five** implementations (Postgres, Routed, InMemory, the anonymous doubles at `AttestationReadSideTestCase.php:97` and `PostgresPackageAttestationsTest.php:278`) returning `[]`.
 
@@ -180,12 +185,12 @@ The skeleton exists so that every RED below fails **on an assertion about behavi
 
 | # | Test (file) | Behaviour proven |
 |---|---|---|
-| T-1 | `SeriesEstablishmentTest` (Unit Domain, new) | **Accepted and refused fields:** both fields → value; `series`/`unit` missing, empty, whitespace, **JSON array or object** → null (no exception); `unit` upper-case, non-UUID or `"<uuid>\n"` (trailing newline, after trim allowed; an untrimmed **input** to `evaluateWithin` with a trailing newline → `InvalidArgumentException`) → as specified (R12-7); `capacities` absent, `null`, `''` or `[]` → value; `capacities` `['x']`, `{}`-with-keys or `'board'` → null. **Matching:** `seriesOf` trims; `establishes` compares the series byte-wise and the unit exactly |
+| T-1 | `SeriesEstablishmentTest` (Unit Domain, new) | **Accepted and refused fields:** both fields → value; `series`/`unit` missing, empty, whitespace, **JSON array or object, number (`42`), boolean (`true`, `false`) or null** → null (no exception), and through `Resolution::record` → `SeriesEstablishmentIncomplete` (R13-1); `unit` upper-case, non-UUID or `"<uuid>\n"` (trailing newline, after trim allowed; an untrimmed **input** to `evaluateWithin` with a trailing newline → `InvalidArgumentException`) → as specified (R12-7); `capacities` absent, `null`, `''` or `[]` → value; `capacities` `['x']`, `{}`-with-keys or `'board'` → null. **Matching:** `seriesOf` trims; `establishes` compares the series byte-wise and the unit exactly |
 | T-2 | `ResolutionTest` (extended) | refuses an incomplete establishment (`SeriesEstablishmentIncomplete`); accepts a complete one; accepts an establishment **and** a designate-editor part for the same series in one resolution; reconstitution of a stored incomplete part does not throw |
 | T-3 | `RecordResolutionTest` (extended) | `'establish-newsletter-series'` recorded end to end through `PartInput`; incomplete forms refused. **Under Q-450-3 (c):** a non-root unit is refused (`SeriesScopeNotRoot`) and the root accepted |
 | T-4 | `NewsletterSeriesStatusTest` (Unit Application, new; in-memory store; a `UnitsAsAt` double honouring `UnitsAsAtContractTestCase`) | **one case per row a–h**; *a designate-editor part alone → NotEstablished*; **Ended** (active on `effectiveOn`, inactive on d) **through the real evaluation and the real port interface**; **an earlier part whose unit was inactive on its `effectiveOn` plus a later valid part → Established, the later part cited (R12-4)**; **a never-active unit → NotEstablished `scope-unit-not-active`, not Ended**; **padded stored series `" S "` → Established**; **witness order** (two counting parts → the earlier `effectiveOn`; equal days → `strcmp` order); **Unknown beats Established** (one unreadable plus one valid part); `ActiveUnitsMismatch` for a double answering another organisation or day; boundary not closed → `LogicException`; malformed series or non-canonical unit → `InvalidArgumentException` with **zero** repository or units calls (call-counting doubles); an infrastructure exception from `UnitsAsAt` propagates |
 | T-5 | Tenant isolation (`NewsletterSeriesStatusTest`, its own named test) | an establishment in A never establishes in B, even with the same series and A's unit id; B's `UnitsAsAt` is consulted for B (Rule 9, two `TenantId`s) |
-| T-6 | `PostgresSeriesEstablishmentTest` (Feature, new; `GovernancePostgresTestCase`; the isolated harness only) | through the real store: found; another series and another organisation not found (**its own named test for the `organisation_id` filter**); padded `" S "`, **tab- and newline-padded `"\tS\n"`** found (R12-3); number-, array- and object-typed `series` and an absent `series` are all returned (the superset), and the evaluation answers Unknown; content round-trips |
+| T-6 | `PostgresSeriesEstablishmentTest` (Feature, new; `GovernancePostgresTestCase`; the isolated harness only) | through the real store: found; another series and another organisation not found (**its own named test for the `organisation_id` filter**); padded `" S "`, **tab- and newline-padded `"\tS\n"`** found (R12-3); number-, boolean-, array- and object-typed `series` and an absent `series` are all returned (the superset), and the evaluation answers Unknown — **including when asked about a *different* series, "S2" (the poisoning, R13-6)**; content round-trips |
 | T-7 | `NewsletterSeriesStatusUnpublishedTest` (Architecture, new) | `NewsletterSeriesStatus`, `SeriesStatusAnswer` and `SeriesStatusVerdict` are not in `published-language.json` and not under `PublishedLanguage\`. **A guard over a ratchet; its RED is the planted fault** (listing `SeriesStatusAnswer`). Import purity is left to `GovernanceOrganisationalPurityTest` (R-1), not duplicated |
 | R-1 | Regression | `FunctionalOfficeAuthorityCheckTest`, `GovernanceOrganisationalPurityTest`, the Governance Organisational unit suite, the Governance PostgreSQL suite and the Architecture suite: no new failure **by test name** against a baseline taken before Step 0 |
 
@@ -209,10 +214,10 @@ The skeleton exists so that every RED below fails **on an assertion about behavi
 | drop the non-string clause | T-6 superset test |
 | move `SeriesStatusAnswer` into `PublishedLanguage\` | T-7 |
 
-**The stated limit:** Ended cannot occur in live R1, because the root never leaves `UnitsAsAt`. It is proven through the port double on the real evaluation path, and G-1's G-T11 reuses that seam.
+**The stated limit:** Ended cannot occur in live R1, because the root never leaves `UnitsAsAt`. It is proven through the port double on the real evaluation path, and G-1's G-T11 (the establishment composition) reuses that seam.
 
 ## 6. Acceptance criteria
-- **AC-1:** Step 0 is recorded with green suites. T-1 … T-6 (with T-4b and T-6b) each have a recorded RED for the intended reason and pass. T-7 passes with its planted fault caught. R-1 shows no new failure by name.
+- **AC-1:** Step 0 is recorded with green suites. T-1 … T-6, **and T-4b, T-6b and T-6c — each mandatory, named, with a recorded RED** (R13-2), each have a recorded RED for the intended reason and pass. T-7 passes with its planted fault caught. R-1 shows no new failure by name.
 - **AC-2:** every planted fault in §5 is caught by its named test.
 - **AC-3:** no published-language change; no Communication, Membership or Identity file changed; Organisation is read through ports only; no migration.
 - **AC-4:** `EditorDesignation.php`, `FunctionalOfficeAuthorityCheck.php`, `CompetenceEvaluation.php` and D-361's rules are unchanged (the diff and R-1).
@@ -252,7 +257,7 @@ The skeleton exists so that every RED below fails **on an assertion about behavi
 - `…/Doubles/InMemoryGovernanceStore.php`;
 - `…/AttestationReadSideTestCase.php` (double gains the method; no assertion change);
 - `tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php` (likewise);
-- `…/PostgresSeriesEstablishmentTest.php` (new; T-6, T-6b);
+- `…/PostgresSeriesEstablishmentTest.php` (new; T-6, T-6b, T-6c);
 - `tests/Architecture/NewsletterSeriesStatusUnpublishedTest.php` (new).
 
 **Additionally, only under Q-450-3 (c):**
@@ -283,13 +288,14 @@ G-1's §8 then drops these entries (G-1a reuses them).
 | Q-450-4 | Several establishments of the same series and unit | (a) all are kept; the answer is existential, and the cited witness is the earliest by (`effectiveOn`, `resolutionRef`, `partRef`) — **this is not D-397's forbidden selection** (§4.2), which the Principal confirms; (b) refuse a second one at recording | **(a)**, with the Principal's confirmation of the existential reading |
 | Q-450-5 | Must the deciding organ be a *committee* specifically? | (a) as for designations: the part's competence evaluation is the test; (b) an organ-kind check — a new authority rule → stop | **(a)** |
 | Q-450-6 | `create-office` also names a series and unit (it creates the `newsletter-editor(seriesRef, unitScope)` office). Must it be preceded by, or combined with, an establishment? | (a) no — creating the office is a separate act; G-1's composed answer already requires the establishment for any authority; (b) refuse `create-office` for a newsletter-editor office whose series has no establishment — a new rule on `create-office` | **(a)** — the answers are protected by D-551's composition; (b) would change an existing part type's rules |
-| **Q-450-7** (Rev 1.2; re-posed in Rev 1.3) | Temporal semantics (§4.2a): may an answer include evidence recorded between the knowledge-boundary close and the read? | (a) accept and state, as K-5 and every Governance query do today; (b) a per-resolution recording time (migration) and bounded reads, Governance-wide (PBDIGIT-451); **(c) no migration: the closing caller re-reads the decision-log head after its evidence reads and answers Unknown (`knowledge-moved-during-read`) if anything was recorded after `closedThrough`** — in G-1a/G-1c for Newsletter R1; Governance-wide via PBDIGIT-451 | **(c) for the composed authority answers (G-1a/G-1c)** — it removes the window the Principal's review objects to, without a migration; PBDIGIT-450's evaluation itself is unchanged under every option (T-6c pins its read); Governance-wide (c) or (b) later via PBDIGIT-451 |
+| **Q-450-7** (Rev 1.2; re-posed in Rev 1.3) | Temporal semantics (§4.2a): may an answer include evidence recorded between the knowledge-boundary close and the read? | (a) accept and state, as K-5 and every Governance query do today; (b) a per-resolution recording time (migration) and bounded reads, Governance-wide (PBDIGIT-451); **(c) no migration: the closing caller re-reads the decision-log head after its evidence reads and answers Unknown (`knowledge-moved-during-read`) if anything was recorded after `closedThrough`** — in G-1a/G-1c for Newsletter R1; Governance-wide via PBDIGIT-451 | **(c) for the composed authority answers (G-1a/G-1c)** — it closes the Governance window the Principal's review objects to, without a migration (Organisation's reads are not covered after S4, §4.2a); PBDIGIT-450's evaluation itself is unchanged under every option (T-6c pins its read); Governance-wide (c) or (b) later via PBDIGIT-451 |
 
 ## 11. Sequencing
 1. This plan → independent review (done: REVISE, applied) → **the Principal's acceptance and rulings Q-450-1 … 7** → a **separate implementation GO**.
 2. Implementation (Step 0, then strict TDD) → independent review → acceptance (a register D-entry).
-3. Then **separate** GOs for G-1a and G-1c, consuming `NewsletterSeriesStatus::evaluateWithin` within their single close (and, under Q-450-3 (c), the port built here).
-4. C-2 after O-1, all of G-1 and PBDIGIT-450 are accepted.
+3. **Gate (R13-4):** no GO for G-1a or G-1c before **G-1 Rev 2.8** (the head re-check, G-T12) is independently reviewed and, if Q-450-7 is ruled (c), accepted.
+4. Then **separate** GOs for G-1a and G-1c, consuming `NewsletterSeriesStatus::evaluateWithin` within their single close (and, under Q-450-3 (c), the port built here).
+5. C-2 after O-1, all of G-1 and PBDIGIT-450 are accepted.
 
 ## 12. Progress
 - [x] Sources verified at `68aa6ecc9`; risk tier R2; Rev 1.
@@ -298,12 +304,14 @@ G-1's §8 then drops these entries (G-1a reuses them).
 - [x] Rev 1.2 (the Principal's review: temporal semantics, Q-450-7).
 - [x] Independent read-only review of Rev 1.2: REVISE (R12-1 … 10).
 - [x] Rev 1.3.
-- [ ] Optional short re-check of the Rev 1.3 rows (if the Principal wants it before accepting).
+- [x] Independent review of Rev 1.3: REVISE (R13-1 … 10).
+- [x] Rev 1.4; G-1 Rev 2.8.
+- [x] Short re-check of the Rev 1.4 / G-1 Rev 2.8 rows: ACCEPT WITH CONDITIONS (F1–F8), applied (§18).
 - [ ] The Principal's acceptance and rulings Q-450-1 … 7.
 - [ ] The Principal's implementation GO.
 
 ## 13. Traceability
-D-158 (:28, :55, :64) · D-351 (3)/(5) · D-551 · D-58 · D-60 · D-361 · D-357 · D-366 · D-397 · D-400 (`8d51e362d`) · D-443 · D-297 · D-408 · G-1 plan Rev 2.7 §4, §8, G-T10, G-T11 · CLAUDE.md Rule 9 · backlog stub `docs/publicdigit/backlog/PBDIGIT-450-governance-newsletter-series-establishment-decision.md`.
+D-158 (:28, :55, :64) · D-351 (3)/(5) · D-551 · D-58 · D-60 · D-361 · D-357 · D-366 · D-397 · D-400 (`8d51e362d`) · D-443 · D-297 · D-408 · G-1 plan Rev 2.8 §4, §8, G-T10, G-T11, G-T12 · CLAUDE.md Rule 9 · backlog stub `docs/publicdigit/backlog/PBDIGIT-450-governance-newsletter-series-establishment-decision.md`.
 
 ## 14. Traceability of the independent review of Rev 1 (PR450-1 … PR450-11)
 | Id | Rev 1.1 |
@@ -340,4 +348,30 @@ D-158 (:28, :55, :64) · D-351 (3)/(5) · D-551 · D-58 · D-60 · D-361 · D-35
 | R12-8 | the GB-4 asymmetry stated (§4.2a (v)) |
 | R12-9 | T-6b's RED stated |
 | R12-10 | sources re-verified at `48f18afc8`; Q-450-6/7 order; backlog stub revision |
+
+## 17. Traceability of the independent review of Rev 1.3 (R13-1 … R13-10; the Principal's Findings A–E)
+| Id | Rev 1.4 |
+|---|---|
+| R13-1 (major; Finding B) | `seriesOf` strings only; numbers and booleans refused at recording, Unknown when read; T-1 and T-6 cases |
+| R13-2 (major; Finding A) | AC-1 and §8 name T-4b, T-6b and T-6c as mandatory |
+| R13-3 (major) | Step 0 skeleton returns Unknown/`skeleton` and throws nothing: every RED is an assertion failure; the not-closed and malformed cases have a RED |
+| R13-4 (major; Finding E) | the phantom G-T11 citation replaced by G-1 Rev 2.8 G-T12; §11 gate |
+| R13-5 (Finding D) | (c): strict `>` on the caller's integer `closedThrough` in bigint microseconds; last read; per organisation; Organisation reads not covered after S4 |
+| R13-6 (Finding C) | poisoning stated (corruption only, permanent) and tested with a different series |
+| R13-7 | untrimmed `seriesRef` input refused, as the unit |
+| R13-8 | transaction citations `:270`, `:151` (also PBDIGIT-451) |
+| R13-9 | absent series as `-> 'series' IS NULL` |
+| R13-10 | PBDIGIT-451 constraint wording; G-1 status line |
+
+## 18. Re-check of the Rev 1.4 rows and G-1 Rev 2.8 (independent, read-only): ACCEPT WITH CONDITIONS → applied
+| Id | Applied |
+|---|---|
+| F1 (major) | G-T12: "recording in the window, then a second close, then the re-check → Unknown" catches the wrong-value fault; "later close only" stays the no-false-Unknown control |
+| F2 | G-T11 table: "head moved → Unknown, dominates all" (only under (c)); G-T12 case with designation NotAuthorised |
+| F3 | T-6 REDs after T-4 is green; every Unknown assertion also asserts the reason |
+| F4 | the `>=` fault caught by a PostgreSQL equal-value case |
+| F5 | G-T12 path `tests/Feature/Contexts/Governance/Organisational/` |
+| F6 | citation `:234-239` |
+| F7 | §13 cites G-1 Rev 2.8 and G-T12 |
+| F8 | G-1 changelog row points to §17/§18 |
 

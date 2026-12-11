@@ -160,3 +160,21 @@
   - R12-9: T-6b's RED.
   - R12-10: source commit, question order, backlog revision.
 - **Rev 1.3 has not been re-reviewed.**
+
+## The Principal's follow-up review (2026-12-11; Findings A–E) — independent review of PBDIGIT-450 Rev 1.3: REVISE → Rev 1.4 and G-1 Rev 2.8; focused re-check: ACCEPT WITH CONDITIONS → applied
+- **Rev 1.3 review, verified against the committed blob `cdba4313…`: REVISE.**
+  - A: T-6c was not mandatory in AC-1.
+  - B: a series reference is a string by contract (`PartInput.php:10`, `Part.php:10,17`), but the plan's `is_scalar` would have cast `42` to "42".
+  - C: one unreadable part poisons every series of its organisation; it is reachable only by corruption and is permanent.
+  - D: the (c) head re-check is sound (atomic write and head update, `:270`/`:151`; READ COMMITTED; strict `>` exact by the `<= closed_through` refusal `:234-239` and the NOWAIT close), but it must compare the caller's integer `closedThrough` in bigint microseconds. Organisation's reads are not covered after S4.
+  - E: G-1 Rev 2.7.1 only cross-referenced the re-check, and the cited "G-T11" had no re-check case.
+  - Also: the Step 0 skeleton made the REDs errors; untrimmed `seriesRef`; citations; the `?` operator.
+- **Applied:**
+  - PBDIGIT-450 Rev 1.4 (§17);
+  - G-1 Rev 2.8: the re-check in G-1a/G-1c, `GovernanceKnowledge::recordedSince`, both adapters, the six port doubles, G-T12, a G-T11 dominance row; G-1b unchanged; K-5 unchanged;
+  - the PBDIGIT-451 wording.
+- **Focused re-check of the changes: ACCEPT WITH CONDITIONS (F1–F8), all applied before commit (§18):**
+  - F1: G-T12's wrong-value planted fault needed a "recording then second close" case;
+  - F2: the dominance row in G-T11;
+  - F3: Unknown assertions must assert the reason;
+  - F4–F8: the equal-value PostgreSQL case, test path, citations, traceability.
