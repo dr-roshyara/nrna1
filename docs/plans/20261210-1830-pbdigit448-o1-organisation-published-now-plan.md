@@ -1,6 +1,6 @@
-# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.5
+# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.5.1
 
-- **Status:** **PROPOSED, Rev 1.5 — for a final focused independent review, then the Principal's decision and a separate implementation GO.** The Principal's reviewer's final review (2026-12-11): design sound; Q-O1-1 YES; **Q-O1-2 only with an explicit S-7/D-408 resolution** → the source wording checked (§10): **the accepted rule is first-importer listing, so the recommendation changes to (b)**. **Implementation, when authorised, is strict TDD first.**
+- **Status:** **PROPOSED, Rev 1.5.1 — ready for the Principal's decision and a separate implementation GO** (final focused review of Rev 1.5: ACCEPT WITH CONDITIONS, FO1-1 … 5, applied). The Principal's reviewer's final review (2026-12-11): design sound; Q-O1-1 YES; **Q-O1-2 only with an explicit S-7/D-408 resolution** → the source wording checked (§10): **the accepted rule is first-importer listing, so the recommendation changes to (b)**. **Implementation, when authorised, is strict TDD first.**
 - **Owner:** Session A (Organisation context, PublicDigit).
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B: "establish the published Organisation `now()` contract required by Newsletter R1, preserving Organisation's ownership of organisational time".
@@ -8,6 +8,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 1.5.1 | 2026-12-11 | Final review of Rev 1.5 (ACCEPT WITH CONDITIONS, FO1-1 … 5): (a) amends S-7 §8/Q-6, not D-408's text (D-408 covers Governance answer types); C-2 lists `OrganisationNowAnswer`; superseded rows annotated; `BeforeCalendar` reason corrected; classifier re-run at the GO on the decided option's paths (FO1-4) |
 | 1.5 | 2026-12-11 | The Principal's reviewer's final review: D-408, D-548 and S-7 Q-6/§8 quoted; **Q-O1-2 recommendation changed to (b)** — keep the accepted first-importer listing (C-2); `published-language.json` leaves O-1's allowlist unless (a) is decided as an amendment |
 | 1.4 | 2026-12-10 | Focused review of Rev 1.3 (ACCEPT WITH CONDITIONS): X-4 RED classes (O-T10 `now()` half; O-T11 regression), X-8 zone not yet in effect + validation sentence, X-9 Q-6 annotation, X-10 §12 |
 | 1.3 | 2026-12-10 | The Principal's review: §4a, the contract in full; O-T10, O-T11 |
@@ -41,8 +42,8 @@ Newsletter R1's send fixes **one instant τ** for the whole send, from the organ
   3. answer `OrganisationNowAnswer::at(int $epochMicros)`.
 - **`OrganisationNowAnswer`** (new, `Application/Published/`): either `epochMicros(): ?int` or `refusal(): ?CalendarRefusal` — the same shape and refusal vocabulary as `LocalDateAnswer`. No time zone, no date (the consumer asks `localDateAt(τ)`).
 - **The binding that makes `now()` organisation-specific (O1P-2):** `OrganisationClock::now()` takes no `TenantId`; its adapter (`OrganisationDatabaseClock`) reads the **currently routed** connection and throws `NotTheRoutedOrganisation` if none. **The history read (`RoutedOrganisationTimeZoneRepository::find` → `connectionFor($organisation)`) is the only thing that ties the `$organisation` argument to the clock** — so no path may read the clock before a routed history read (a stop condition, §9).
-- **`OrganisationNowAnswer`, exactly (O1P-7):** `at(int $epochMicros)`, `refused(CalendarRefusal)`, `isRefused(): bool`, `epochMicros(): ?int`, `refusal(): ?CalendarRefusal` — the `LocalDateAnswer` model; no Domain type (`Instant` stays internal), no zone. **`now()` never refuses `BeforeCalendar`** (that is a property of a date, not of an instant).
-- **Publication (Q-O1-2), per its decision:** under **(b), recommended, nothing is listed in O-1** — C-2 lists what it imports (D-408's rule, S-7 Q-6/§8); under (a), an explicit amendment, the six types (`OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer`, `CalendarRefusal`, `EstablishedExistenceAnswer`, `ExistenceBasis`) are listed here. Consumer admission stays separate (C-1 Q-C1-2).
+- **`OrganisationNowAnswer`, exactly (O1P-7):** `at(int $epochMicros)`, `refused(CalendarRefusal)`, `isRefused(): bool`, `epochMicros(): ?int`, `refusal(): ?CalendarRefusal` — the `LocalDateAnswer` model; no Domain type (`Instant` stays internal), no zone. **`now()` never refuses `BeforeCalendar`**: it does not consult the zone settings, so `BeforeCalendar` cannot arise; `localDateAt(τ)` reports it (FO1-5).
+- **Publication (Q-O1-2), per its decision:** under **(b), recommended, nothing is listed in O-1** — C-2 lists what it imports (S-7 §8 C-2 row and Q-6, applying D-408's pattern — FO1-1); under (a), an explicit amendment, the six types (`OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer`, `CalendarRefusal`, `EstablishedExistenceAnswer`, `ExistenceBasis`) are listed here. Consumer admission stays separate (C-1 Q-C1-2).
 
 ## 4a. The contract in full (the Principal's review, 2026-12-10)
 | Aspect | Definition |
@@ -57,7 +58,7 @@ Newsletter R1's send fixes **one instant τ** for the whole send, from the organ
 | **A stored zone not yet in effect at τ** (the first setting starts later) | `now()` answers; `localDateAt(τ)` refuses `BeforeCalendar`; the send refuses (X-8) |
 | **Validation, in one sentence** | `now()` validates nothing about the zone; the consumer's `localDateAt(τ)` does (X-8) |
 | **Not routed** | `NotTheRoutedOrganisation` propagates (I-6), from the history read or the clock read |
-| **Never** | a fallback to any system, PHP or machine time zone; `BeforeCalendar` (a property of a date, not an instant); an exception carrying organisation data |
+| **Never** | a fallback to any system, PHP or machine time zone; `BeforeCalendar` from `now()` (it does not consult the zone settings; `localDateAt(τ)` reports it — FO1-5); an exception carrying organisation data |
 | **Published types (Q-O1-2)** | **(b), recommended: none listed by O-1** (C-2 lists on first import, D-408); under (a) exactly six, listed by this story's implementation: `OrganisationCalendarQuery`, `OrganisationNowAnswer`, `LocalDateAnswer`, `CalendarRefusal`, `EstablishedExistenceAnswer`, `ExistenceBasis` — each in `App\Contexts\Organisation\Application\Published\`, owned by Organisation |
 | **Versioning** | the repository has no version numbers for published language; a change is a **named additive change** recorded in the query's docblock (precedent: "PL-13 P2"). O-1 is recorded as "**PL-13 O-1 (PBDIGIT-448)**: an additive `now()`"; nothing existing changes (`today()`, `localDateAt()`, `establishedExistence()` unchanged; O-T11) |
 | **Consumer admission** | separate: Communication's C-2 adds the types it uses to its consumer allowlist; **C-1's allowlist is not changed by O-1** |
@@ -101,7 +102,7 @@ D-418 and the code disagree; **any path that reads the clock before a routed his
 | # | Question | Recommendation |
 |---|---|---|
 | **Q-O1-1** | No stored time zone: (a) refuse `NotEstablished`, as `today()` does; (b) **routing-checked** (the history read still happens) **but answer the instant regardless** of a missing zone (O1P-5) | **(a)** — the consumer's `localDateAt(τ)` refuses `NotEstablished` immediately after anyway, so (b) only moves the refusal one call later. Both options keep the routing check. (`now()` never refuses `BeforeCalendar`, unlike `today()`) |
-| **Q-O1-2** | Who lists the calendar types in `published-language.json`: (a) O-1 (the provider) — **an amendment of D-408's rule and of S-7 Q-6/§8, the Principal's act**; (b) Communication's C-2, the first importing slice, **as accepted**. **Source evidence (verified 2026-12-11):** **D-408** — "The first context to **import** the Governance answer types (S-4 or S-5) **lists them in `published-language.json` in its own slice**. The A-3 ratchet enforces that at the first import. No Governance Domain type is ever listed."; **D-548** — "Q-6 only Application published types listed, never Domain types"; "Q-12 (a) a separate Governance story G-1 … before C-2, **D-408 kept**"; **S-7 Q-6** — the listing rule, with K-4, calendar, contact and "Q-12's new Governance entries" named and "the exact list fixed in each slice"; **S-7 §8 C-2 row** — "the listing (Q-6)" is C-2's. **So the accepted rule is: the first importing slice lists.** Consequences of (a) (O1P-4): one global list (any context may then import), and the six-type completeness question. | **(b) — keep the accepted rule** (Rev 1.4's (a) is withdrawn: provider publication is a sound principle, but it is not the decided one, and it must not be adopted silently). O-1 then changes no published list; C-2 lists the types it imports, which also keeps publication and first use in one reviewed slice. **(a) remains available as an explicit amendment** of D-408 and S-7 Q-6/§8 |
+| **Q-O1-2** | Who lists the calendar types in `published-language.json`: (a) O-1 (the provider) — **an amendment of the S-7 §8 C-2 row and of Q-6's calendar list (approved by D-548), departing from D-408's pattern without amending D-408's text** (FO1-1: D-408 is scoped to "the Governance answer types (S-4 or S-5)"; it binds G-1 directly, O-1 only through S-7 Q-6, which cites it); (b) Communication's C-2, the first importing slice, **as accepted** — and C-2 lists `OrganisationNowAnswer` with the calendar types it imports under Q-6's "exact list fixed in each slice" (FO1-2; carried into the C-2 plan). **Source evidence (verified 2026-12-11):** **D-408** — "The first context to **import** the Governance answer types (S-4 or S-5) **lists them in `published-language.json` in its own slice**. The A-3 ratchet enforces that at the first import. No Governance Domain type is ever listed."; **D-548** — "Q-6 only Application published types listed, never Domain types"; "Q-12 (a) a separate Governance story G-1 … before C-2, **D-408 kept**"; **S-7 Q-6** — the listing rule, with K-4, calendar, contact and "Q-12's new Governance entries" named and "the exact list fixed in each slice"; **S-7 §8 C-2 row** — "the listing (Q-6)" is C-2's. **So the accepted rule is: the first importing slice lists.** Consequences of (a) (O1P-4): one global list (any context may then import), and the six-type completeness question. | **(b) — keep the accepted rule** (Rev 1.4's (a) is withdrawn: provider publication is a sound principle, but it is not the decided one, and it must not be adopted silently). O-1 then changes no published list; C-2 lists the types it imports, which also keeps publication and first use in one reviewed slice. **(a) remains available as an explicit amendment** of S-7 §8's C-2 row and Q-6's list (FO1-1) |
 
 ## 11. Not in scope
 `today()`/`localDateAt()` changes; any time-zone change; Communication's `SendClock` port and adapter (C-2); G-1; production.
@@ -117,7 +118,7 @@ D-418 and the code disagree; **any path that reads the clock before a routed his
 | O1P-1 (major) | the application-clock fault moved to O-T1 (fixed far-from-real-time fake clock); O-T7 an end-to-end wiring check only; O-T7b routing case |
 | O1P-2 (major) | §4: the history read is the only tenant binding; stop condition; O-T6 concrete (A has a zone, B none; clock not read for B) |
 | O1P-3 | O-T8 conditional on Q-O1-2, a reviewed data change, no RED claimed |
-| O1P-4 | Q-O1-2 re-posed: amends S-7 §8; one global list; partial publication — recommend listing all six types |
+| O1P-4 | Q-O1-2 re-posed: amends S-7 §8; one global list; partial publication — recommend listing all six types — **superseded by Rev 1.5 (Q-O1-2 (b))** (FO1-3) |
 | O1P-5 | Q-O1-1 option (b) stated fairly; `now()` never refuses `BeforeCalendar` |
 | O1P-6 | O-T9: no Domain type, no zone member |
 | O1P-7 | `OrganisationNowAnswer`'s exact API |
@@ -129,6 +130,6 @@ D-418 and the code disagree; **any path that reads the clock before a routed his
 |---|---|
 | X-4 | O-AC1: O-T10's RED from its `now()` half; O-T11 regression evidence |
 | X-8 | §4a: a zone not yet in effect; the validation sentence |
-| X-9 | §4a and §7: the S-7 Q-6 annotation |
+| X-9 | §4a and §7: the S-7 Q-6 annotation — **superseded by Rev 1.5 (Q-O1-2 (b): no S-7 amendment)** (FO1-3) |
 | X-10 | §12 de-duplicated |
 | RC-9 | §0 revision history restored; this section |

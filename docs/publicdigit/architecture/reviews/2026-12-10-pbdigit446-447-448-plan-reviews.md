@@ -82,3 +82,19 @@
 - **G-1:** X-1 confirmed sound. RC-6 (test files), RC-7 (Q-G1-1 row), RC-8 (factory names, validation) → **Rev 2.4**.
 - **O-1:** RC-9 (revision history and traceability) → added to Rev 1.4.
 - **Readiness:** all three are ready for the Principal's decisions and the separate GOs.
+
+## Final focused reviews of C-1 Rev 2.4.8, O-1 Rev 1.5, G-1 Rev 2.5 (`28cf1e24f`): all ACCEPT WITH CONDITIONS
+- **C-1 → Rev 2.4.9:**
+  - FC1-1 (high): callable references to argument-conditioned functions bypassed F10 (i)/(h) — closed;
+  - FC1-2: sort flags; FC1-3: the `sprintf` grammar and conversions `e E f g G`; FC1-4: `mb_*` `'UTF-8'` via the `encoding` parameter (L7);
+  - FC1-5: D-20 made testable and narrowed;
+  - FC1-6 … 9: limits text, indirect execution, cross-references, package.
+- **O-1 → Rev 1.5.1:**
+  - FO1-1: D-408 is scoped to Governance answer types; O-1's allocation rests on S-7 §8/Q-6;
+  - FO1-2 … 5: `OrganisationNowAnswer` listed by C-2; superseded rows; classifier; `BeforeCalendar` reason.
+- **G-1 → Rev 2.5.1:**
+  - FG1-1 (major): closing unanswered → Q-G1-9 (no closing in R1; D-158: a series ends by committee decision);
+  - FG1-2 (major): (a2) delegates through the send act, rejected by ADR §4 → (a1) recommended;
+  - FG1-3 … 9: D-58, the R1-only unit equality, capacities, `create-office`, stale (a)-listing text, factories, the FQ check, verbatim comparison, Rev 2.2 row;
+  - **FG1-10 (major, the reviewer's correction): D-158, the accepted design, names a series decision separate from the editor designation** → Q-G1-3 (a) is an R1 reading, (c) the faithful one; the Principal rules.
+- **The reviews ran without a shell** (`/tmp` quota). Open checks needing a shell: the `sprintf` conversion probe; other callers of the `ParticipationRuleAnswer` factories.

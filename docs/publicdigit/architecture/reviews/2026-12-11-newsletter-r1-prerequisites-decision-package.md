@@ -30,7 +30,11 @@
   - new case CE-12.
 
   C-1b needs none of the removed functions.
-- **The guard's enforcement in combination** (F1–F11, CE-1 … CE-12) covers:
+- **Final reviews (2026-12-11), all ACCEPT WITH CONDITIONS, applied:**
+  - **C-1 → Rev 2.4.9:** FC1-1, callable references to argument-conditioned functions, closed; plus the sort-flag rule, the `sprintf` grammar, `mb_*` `'UTF-8'` literals, the D-20 narrowing and the limits text.
+  - **O-1 → Rev 1.5.1:** D-408 binds Governance types; O-1's allocation rests on S-7 Q-6/§8.
+  - **G-1 → Rev 2.5.1:** closing (Q-G1-9: no closing in R1 — D-158 has a series end by committee decision); (a2) conflicts with ADR §4, so **(a1) is now recommended**; **D-158, the accepted Newsletter design, names a series decision separate from the editor designation, so Q-G1-3 (a) is an R1 reading and (c) the faithful one — the Principal must rule**.
+- **The guard's enforcement in combination** (F1–F11, CE-1 … CE-12; complete for callable references since Rev 2.4.9, FC1-9) covers:
   - dynamic function and method calls;
   - callable strings and arrays;
   - first-class callables;
@@ -51,7 +55,7 @@
   - there is no PHP or system fallback;
   - an unusable zone or one not yet in effect is not consulted by `now()` — the consumer's `localDateAt` refuses explicitly;
   - tenant isolation (O-T6) and the PostgreSQL routing tests (O-T7, O-T7b) are in place.
-- **Q-O1-2 — the source settles it (see §E):** D-408 makes the **first importing slice** list published types, and S-7 Q-6/§8 give the listing to C-2. **The recommendation changes to (b): keep the accepted allocation; O-1 lists nothing.** Provider publication, option (a), remains possible only as an **explicit amendment** of D-408 and S-7 Q-6/§8.
+- **Q-O1-2 — the source settles it (see §E):** S-7's §8 C-2 row and Q-6 (approved by D-548) give the listing to C-2, **applying D-408's first-importer pattern** — D-408's own text covers the Governance answer types, so it binds G-1 directly and O-1 only through S-7 Q-6 (FO1-1). Option (a) would amend S-7 §8/Q-6, not D-408's text. **The recommendation changes to (b): keep the accepted allocation; O-1 lists nothing.** Provider publication, option (a), remains possible only as an **explicit amendment** of D-408 and S-7 Q-6/§8.
 
 ## D. G-1 (PBDIGIT-447) — `docs/plans/20261210-1830-pbdigit447-g1-governance-newsletter-authority-and-participation-plan.md` Rev 2.5
 - **Root unit:** reached through Governance's `OrganisationRootUnit` port; the Infrastructure adapter calls the published `RootUnitIdentity`; the Application layer has no Organisation dependency (D-297's purity test).
@@ -127,7 +131,8 @@
 | O-1 | Q-O1-2 | **(b) — keep D-408 / S-7: C-2 lists** | **changed from (a)** after reading D-408 |
 | G-1 | Q-G1-1 | (b) root unit through the port | |
 | G-1 | Q-G1-2 | (a) D-161 labels + scope statement | |
-| G-1 | Q-G1-3 | (a2); **confirm: a designation satisfies blueprint §5.1 row 1 for R1** | blueprint rev 3 is PROPOSED |
+| G-1 | Q-G1-3 | **(a) as an explicit R1 reading of D-158** (root only, no extra capacities); **(c) a separate series decision is the faithful reading** and becomes necessary before non-root scopes; implementation **(a1)** (changed from (a2): ADR §4 rejects authorising series operations through the send act) | **D-158 (accepted) names two acts** — the Principal rules |
+| G-1 | **Q-G1-9** (new) | **(a) no closing in R1** — D-158: a series ends by committee decision or when its scope unit ends, never by its editor; no part type exists | consistent with C-1 Q-C1-7 |
 | G-1 | Q-G1-4 | extend D-433 Q-6: editors' `PersonRef` = the R K-4 returns | |
 | G-1 | Q-G1-5 | (c) in-file fixes; rest PBDIGIT-449 | |
 | G-1 | Q-G1-6 | **(b) — keep D-408: C-2 lists** | **changed from (a)** |
