@@ -1,0 +1,46 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 632 (  9%)
+............................................................... 126 / 632 ( 19%)
+............................................................... 189 / 632 ( 29%)
+....F.......................................................... 252 / 632 ( 39%)
+............................................................... 315 / 632 ( 49%)
+............................................................... 378 / 632 ( 59%)
+............................................................... 441 / 632 ( 69%)
+............................................................... 504 / 632 ( 79%)
+............................................................... 567 / 632 ( 89%)
+............................................................... 630 / 632 ( 99%)
+.F                                                              632 / 632 (100%)
+
+Time: 00:00.252, Memory: 14.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-12 sprintf('%g', $x)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$x);\n', 'F10 (i): conversion `g`')
+not detected: expected `F10 (i): conversion `g``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_L8_admitted_floating_conversions_are_locale_free_at_run_time
+e and E stay refused (Q-C1-13 (b), D-551)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'F',
+-    1 => 'h',
+-    2 => 'H',
++    1 => 'g',
++    2 => 'h',
++    3 => 'H',
+ ]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:699
+
+FAILURES!
+Tests: 632, Assertions: 1342, Failures: 2.
+exit status: 1

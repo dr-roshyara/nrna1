@@ -1,0 +1,22 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-11 19:08:21.987855999 +0100
++++ M5-pcre-error-as-no-match/CommunicationDependencyScan.php	2026-12-11 19:13:00.893244089 +0100
+@@ -200,7 +200,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -897,7 +897,9 @@
+         if ($result === false || preg_last_error() !== PREG_NO_ERROR) {
+             $this->found[] = '§5.4: PCRE error: ' . preg_last_error_msg() . " ($what)";
+ 
+-            return -1;
++            array_pop($this->found);
++
++            return 0;
+         }
+ 
+         return $result;

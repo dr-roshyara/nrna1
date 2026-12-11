@@ -1,0 +1,9 @@
+
+> knowledge-lint
+> php scripts/knowledge-lint.php
+
+Engineering Knowledge Platform — knowledge-lint
+Scanned 37 governed documents.
+
+✅ All documents pass.
+exit status: 0

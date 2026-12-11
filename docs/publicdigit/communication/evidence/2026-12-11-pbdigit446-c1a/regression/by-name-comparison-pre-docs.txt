@@ -1,0 +1,17 @@
+baseline: 631 tests {'pass': 558, 'error': 72, 'skipped': 1}
+after:    1263 tests {'pass': 1190, 'error': 72, 'skipped': 1}
+missing after (in baseline, not after): 0
+new tests: 632 (non-pass among them: 0)
+pass -> non-pass: 0
+non-pass -> pass: 0
+
+== missing
+
+== pass -> non-pass
+
+== new non-pass
+
+== non-pass -> pass
+
+== new tests by class
+632	Tests\Architecture\CommunicationDependencyScanTest

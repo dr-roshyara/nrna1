@@ -1,0 +1,2 @@
+exit status: 1
+HEAD: e7eff1caee050b19d5210465cb30dd817d86d736 + uncommitted changes; boundary test switched to the scan; run with the stub loaded first (bootstrap <scratch>/red/stub/bootstrap-stub.php)

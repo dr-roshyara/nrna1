@@ -1,0 +1,29 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 632 (  9%)
+............................................................... 126 / 632 ( 19%)
+............................................................... 189 / 632 ( 29%)
+............................................................... 252 / 632 ( 39%)
+............................................................... 315 / 632 ( 49%)
+............................................................... 378 / 632 ( 59%)
+............................................................... 441 / 632 ( 69%)
+............................................................... 504 / 632 ( 79%)
+............................................................... 567 / 632 ( 89%)
+......................................................F........ 630 / 632 ( 99%)
+..                                                              632 / 632 (100%)
+
+Time: 00:00.258, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_F_N17_application_directory_is_not_app
+not detected: expected `F4 (4)` for F-N17 application/; reported: ["app/Contexts/Communication/Infrastructure/Fixture.php: F4 (3): `tests\\fixture\\c1a\\fn17\\inapplication` is an application function (app/lication/x.php; the legacy application layer)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:591
+
+FAILURES!
+Tests: 632, Assertions: 1374, Failures: 1.
+exit status: 1

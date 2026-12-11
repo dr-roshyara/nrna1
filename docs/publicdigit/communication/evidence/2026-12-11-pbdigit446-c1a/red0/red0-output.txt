@@ -1,0 +1,593 @@
+C-0 guard logic at base e7eff1cae (CommunicationBoundaryTest::forbiddenIn / ::otherContextsIn)
+negative cases: 583; caught by C-0: 380; ESCAPE C-0: 203
+
+== ESCAPE C-0 ==
+N8 unlisted, not allowlisted Organisation type in Infrastructure
+N22 TraitUse
+N23 Carbon in Domain
+N24 Shared Infrastructure in Domain
+N25 Domain names Communication Application
+N25 Application names Communication Infrastructure
+N26 namespace App\Models under Communication
+N26 namespace not matching its path
+N27 malformed use
+N29 SharedX is not Shared
+N31a blade template with PHP
+N31a blade template without any PHP
+N31b .inc with PHP
+N31b .PHP (upper case) with PHP
+N31b .phtml with PHP
+N31b README.md with <?php
+N31b README.md with <?=
+N32 class that exists nowhere, in Domain
+N33 \Illuminate\Support\collect() in Domain (no such function: unresolvable)
+N33 a real namespaced vendor function in Domain
+F-N1 unqualified collect() in Domain
+F-N3 namespace-level function (Domain)
+F-N3 namespace-level const (Domain)
+F-N3 define (Domain)
+F-N3 DEFINE (Domain)
+F-N3 \define (Domain)
+F-N3 aliased define (Domain)
+F-N3 define first-class callable (Domain)
+F-N11 function inside if (Domain)
+F-N11 function inside a method (Domain)
+F-N12 call_user_func define (Domain)
+F-N12 call_user_func_array \define (Domain)
+F-N12 array_map DEFINE (Domain)
+F-N3 namespace-level function (Infrastructure)
+F-N3 namespace-level const (Infrastructure)
+F-N3 define (Infrastructure)
+F-N3 DEFINE (Infrastructure)
+F-N3 \define (Infrastructure)
+F-N3 aliased define (Infrastructure)
+F-N3 define first-class callable (Infrastructure)
+F-N11 function inside if (Infrastructure)
+F-N11 function inside a method (Infrastructure)
+F-N12 call_user_func define (Infrastructure)
+F-N12 call_user_func_array \define (Infrastructure)
+F-N12 array_map DEFINE (Infrastructure)
+F-N20 eval (Domain)
+F-N20 include (Domain)
+F-N20 require_once (Domain)
+F-N20 eval (Application)
+F-N20 include (Application)
+F-N20 require_once (Application)
+F-N20 eval (Infrastructure)
+F-N20 include (Infrastructure)
+F-N20 require_once (Infrastructure)
+F-N13 $fn()
+F-N13 call_user_func($name)
+F-N13 new $class()
+F-N13 $obj->$method()
+F-N13 $class::$method()
+F-N16 curl_init (non-approved extension)
+F-N16 iconv (non-approved extension)
+F-N18 string literal invoked
+F-N18 property invoked
+F-N18 array element invoked
+F-N18 array callable invoked
+F-N18 immediately invoked arrow function
+F-N18 computed method name
+F-N18 expression class constant
+F-N18 aliased call_user_func
+F-N19 string callable curl_init
+F-N19 string callable app helper
+F-N19 string callable random_int
+F-N21 new \PDO
+F-N21 \ReflectionFunction
+F-N21 \CurlHandle as a type
+F-N22 time()
+F-N22 usleep(1)
+F-N22 getenv('X')
+F-N22 exec('ls')
+F-N22 file_get_contents('x')
+F-N22 mail('a', 'b', 'c')
+F-N22 new \SplFileObject
+F-N23 new \DateTimeImmutable()
+F-N23 new \DateTimeImmutable('now')
+F-N23 new \DateTimeImmutable($s)
+F-N23 date_create_immutable('+1 day')
+F-N23 \DateTimeImmutable::createFromFormat('Y-m-d', $s)
+F-N24 gmdate('Y')
+F-N24 gmdate('Y', null)
+F-N24 gmdate(format: 'Y', timestamp: $t)
+F-N24 gmdate(...$a)
+F-N24 gmmktime(0, 0, 0)
+F-N25 string callable time
+F-N25 callable array with \PDO
+F-N25 callable array not loaded vendor class
+F-N25 [$this, $name]
+F-N26 fputs($h, 'x')
+F-N26 stat('x')
+F-N26 syslog(1, 'x')
+F-N26 printf('x')
+F-N26 getmypid()
+F-N26 date_default_timezone_set('UTC')
+F-N26 strftime('%Y')
+F-N26 shuffle($a)
+F-N27 backtick
+F-N27 exit
+F-N27 echo
+F-N27 print
+F-N27 inline HTML
+F-N27 global
+F-N27 $_SERVER
+F-N27 $GLOBALS
+F-N28 string callable date
+F-N28 date(...)
+F-N28 gmdate(...)
+F-N28 callable array createFromFormat
+F-N28 callable string createFromFormat
+F-N28 [$at, createFromFormat]
+F-N29 date_create_from_format
+F-N29 ->createFromFormat
+F-N29 extends \DateTimeImmutable
+F-N29 date()
+F-N29 mktime()
+F-N30 \DateTimeImmutable parameter
+F-N30 $at->modify() (via its type)
+F-N30 $at->add(new \DateInterval)
+F-N30 instanceof \DateTimeInterface
+F-N30 \DateTimeZone
+F-N4 imported vendor function as alias (no such function)
+F-N4 imported real vendor function as alias
+F-N5 undefined function
+F-N6 app/Helpers function (Domain)
+F-N6 app/Helpers function (Application)
+F-N6 app/Helpers function (Infrastructure)
+F-N7 use const App\Models\FOO
+F-N7 undefined constant
+F-N9 own-namespace function import
+F-N10 qualified app helper in Infrastructure
+CE-1 aliased exec
+CE-2 exec(...)
+CE-3 closure body
+CE-4 callback body
+CE-5 EXEC
+CE-5 \exec
+CE-7 $f = strlen; $f()
+CE-8 alias named strlen
+CE-9 str_rot13
+CE-9 levenshtein
+CE-12 iterator_to_array($it)
+CE-12 ctype_digit($s)
+CE-12 mb_strlen($s)
+CE-12 mb_strtolower($s, $enc)
+CE-12 sprintf('%.2f', $x)
+CE-12 sprintf($fmt, $x)
+CE-12 sort($xs, SORT_LOCALE_STRING)
+CE-12 array_map(mb_strtolower(...), $xs)
+CE-12 array_map('mb_strlen', $xs)
+CE-12 array_map(sprintf(...), $f, $v)
+CE-12 array_map('vsprintf', $f, $v)
+CE-12 array_map('array_unique', $a, $fl)
+CE-12 array_map('is_a', $o, $c, $t)
+CE-12 sort($xs, 5)
+CE-12 sort($xs, $f)
+CE-12 sort(...$a)
+CE-12 sprintf('%1$f', $x)
+CE-12 sprintf("%'*10.2f", $x)
+CE-12 sprintf('%G', $x)
+CE-12 sprintf('a' . $f, $x)
+CE-12 mb_strlen($s, null)
+CE-12 mb_strlen($s, 'auto')
+CE-12 mb_strlen(...$a)
+CE-12 sprintf('%D', $x)
+CE-12 sprintf('%i', $x)
+CE-12 sprintf('%g', $x)
+CE-12 vsprintf('%.2G', $a)
+CE-12 sprintf('%.2e', $x)
+CE-12 sprintf('%E', $x)
+CE-12 vsprintf('%e', $a)
+CE-12 sprintf('%ld', $x)
+CE-11 array_map(array_map(...), $names, $args)
+CE-11 array_map('array_map', $n, $a)
+CE-11 array_reduce($xs, array_map(...), $init)
+CE-11 usort($xs, 'usort')
+CE-11 array_map(...$args)
+CE-11 array_filter(...$a)
+CE-10 variable callable
+CE-10 property callable
+CE-10 named callable argument
+CE-10 Closure::fromCallable
+CE-10 CallbackFilterIterator
+CE-10 ArrayObject
+CE-10 is_a with allow_string
+CE-10 get_class()
+§6 N3 whitespace (context)
+§6 N3 whitespace (models)
+§6 N4 comment inside use
+§6 N5 lower-case namespace import
+§6 nonexistent namespace import
+§6 N13 unqualified in App\Models
+§6 N14 App\Traits
+§6 N14 App\Observers
+§6 N14 App\Console\Commands
+§6 N16 unparseable
+
+== caught by C-0 (rule) ==
+N1 Membership import in Domain  <=  a Membership type | another context's Domain or Infrastructure | other context Membership
+N2 grouped Membership import  <=  a grouped or aliased import
+N6 alias of the contexts root, unpublished Application  <=  a grouped or aliased import
+N7 another context's Domain in Infrastructure  <=  another context's Domain or Infrastructure
+N9 allowlisted Organisation type in Domain  <=  other context Organisation
+N10 published Membership type, allowlisted (inventory overrides)  <=  a Membership type
+N12 class_alias string  <=  a membership or login-address model
+N15 use function Membership  <=  a Membership type
+N15 use const Membership  <=  a Membership type | other context Membership
+N19 qualified Membership function call (Infrastructure)  <=  a Membership type
+N19 qualified Membership function call (Domain)  <=  a Membership type | other context Membership
+N20 inline class constant  <=  a membership or login-address model
+N20 inline static property  <=  a membership or login-address model
+N21 interpolated string  <=  a membership or login-address model
+N21 heredoc  <=  a membership or login-address model
+N21 nowdoc  <=  a membership or login-address model
+N28 namespace alias of a published namespace  <=  a grouped or aliased import
+N30 upper-case Membership  <=  a Membership type
+F-N25 callable string of the User model  <=  a membership or login-address model
+F-N25 callable string of the User model (inventory)  <=  a membership or login-address model
+N11 use App\Models\Member  <=  a membership or login-address model
+N11 new App\Models\Member  <=  a membership or login-address model
+N11 ::class App\Models\Member  <=  a membership or login-address model
+N11 type App\Models\Member  <=  a membership or login-address model
+N11 catch App\Models\Member  <=  a membership or login-address model
+N11 attribute App\Models\Member  <=  a membership or login-address model
+N11 use App\Models\MemberImportJob  <=  a membership or login-address model
+N11 new App\Models\MemberImportJob  <=  a membership or login-address model
+N11 ::class App\Models\MemberImportJob  <=  a membership or login-address model
+N11 type App\Models\MemberImportJob  <=  a membership or login-address model
+N11 catch App\Models\MemberImportJob  <=  a membership or login-address model
+N11 attribute App\Models\MemberImportJob  <=  a membership or login-address model
+N11 use App\Models\MembershipApplication  <=  a membership or login-address model
+N11 new App\Models\MembershipApplication  <=  a membership or login-address model
+N11 ::class App\Models\MembershipApplication  <=  a membership or login-address model
+N11 type App\Models\MembershipApplication  <=  a membership or login-address model
+N11 catch App\Models\MembershipApplication  <=  a membership or login-address model
+N11 attribute App\Models\MembershipApplication  <=  a membership or login-address model
+N11 use App\Models\MembershipFee  <=  a membership or login-address model
+N11 new App\Models\MembershipFee  <=  a membership or login-address model
+N11 ::class App\Models\MembershipFee  <=  a membership or login-address model
+N11 type App\Models\MembershipFee  <=  a membership or login-address model
+N11 catch App\Models\MembershipFee  <=  a membership or login-address model
+N11 attribute App\Models\MembershipFee  <=  a membership or login-address model
+N11 use App\Models\MembershipPayment  <=  a membership or login-address model
+N11 new App\Models\MembershipPayment  <=  a membership or login-address model
+N11 ::class App\Models\MembershipPayment  <=  a membership or login-address model
+N11 type App\Models\MembershipPayment  <=  a membership or login-address model
+N11 catch App\Models\MembershipPayment  <=  a membership or login-address model
+N11 attribute App\Models\MembershipPayment  <=  a membership or login-address model
+N11 use App\Models\MembershipRenewal  <=  a membership or login-address model
+N11 new App\Models\MembershipRenewal  <=  a membership or login-address model
+N11 ::class App\Models\MembershipRenewal  <=  a membership or login-address model
+N11 type App\Models\MembershipRenewal  <=  a membership or login-address model
+N11 catch App\Models\MembershipRenewal  <=  a membership or login-address model
+N11 attribute App\Models\MembershipRenewal  <=  a membership or login-address model
+N11 use App\Models\MembershipType  <=  a membership or login-address model
+N11 new App\Models\MembershipType  <=  a membership or login-address model
+N11 ::class App\Models\MembershipType  <=  a membership or login-address model
+N11 type App\Models\MembershipType  <=  a membership or login-address model
+N11 catch App\Models\MembershipType  <=  a membership or login-address model
+N11 attribute App\Models\MembershipType  <=  a membership or login-address model
+N11 use App\Models\ElectionMembership  <=  a membership or login-address model
+N11 new App\Models\ElectionMembership  <=  a membership or login-address model
+N11 ::class App\Models\ElectionMembership  <=  a membership or login-address model
+N11 type App\Models\ElectionMembership  <=  a membership or login-address model
+N11 catch App\Models\ElectionMembership  <=  a membership or login-address model
+N11 attribute App\Models\ElectionMembership  <=  a membership or login-address model
+N11 use App\Models\CommitteeMemberProjection  <=  a membership or login-address model
+N11 new App\Models\CommitteeMemberProjection  <=  a membership or login-address model
+N11 ::class App\Models\CommitteeMemberProjection  <=  a membership or login-address model
+N11 type App\Models\CommitteeMemberProjection  <=  a membership or login-address model
+N11 catch App\Models\CommitteeMemberProjection  <=  a membership or login-address model
+N11 attribute App\Models\CommitteeMemberProjection  <=  a membership or login-address model
+N11 use App\Models\User  <=  a membership or login-address model
+N11 new App\Models\User  <=  a membership or login-address model
+N11 ::class App\Models\User  <=  a membership or login-address model
+N11 type App\Models\User  <=  a membership or login-address model
+N11 catch App\Models\User  <=  a membership or login-address model
+N11 attribute App\Models\User  <=  a membership or login-address model
+N11 use App\Models\OrganisationUser  <=  a membership or login-address model
+N11 new App\Models\OrganisationUser  <=  a membership or login-address model
+N11 ::class App\Models\OrganisationUser  <=  a membership or login-address model
+N11 type App\Models\OrganisationUser  <=  a membership or login-address model
+N11 catch App\Models\OrganisationUser  <=  a membership or login-address model
+N11 attribute App\Models\OrganisationUser  <=  a membership or login-address model
+N11 use App\Models\UserOrganisationRole  <=  a membership or login-address model
+N11 new App\Models\UserOrganisationRole  <=  a membership or login-address model
+N11 ::class App\Models\UserOrganisationRole  <=  a membership or login-address model
+N11 type App\Models\UserOrganisationRole  <=  a membership or login-address model
+N11 catch App\Models\UserOrganisationRole  <=  a membership or login-address model
+N11 attribute App\Models\UserOrganisationRole  <=  a membership or login-address model
+N11 use App\Models\OrganisationNewsletter  <=  a legacy newsletter class
+N11 new App\Models\OrganisationNewsletter  <=  a legacy newsletter class
+N11 ::class App\Models\OrganisationNewsletter  <=  a legacy newsletter class
+N11 type App\Models\OrganisationNewsletter  <=  a legacy newsletter class
+N11 catch App\Models\OrganisationNewsletter  <=  a legacy newsletter class
+N11 attribute App\Models\OrganisationNewsletter  <=  a legacy newsletter class
+N11 use App\Models\NewsletterRecipient  <=  a legacy newsletter class
+N11 new App\Models\NewsletterRecipient  <=  a legacy newsletter class
+N11 ::class App\Models\NewsletterRecipient  <=  a legacy newsletter class
+N11 type App\Models\NewsletterRecipient  <=  a legacy newsletter class
+N11 catch App\Models\NewsletterRecipient  <=  a legacy newsletter class
+N11 attribute App\Models\NewsletterRecipient  <=  a legacy newsletter class
+N11 use App\Models\NewsletterAuditLog  <=  a legacy newsletter class
+N11 new App\Models\NewsletterAuditLog  <=  a legacy newsletter class
+N11 ::class App\Models\NewsletterAuditLog  <=  a legacy newsletter class
+N11 type App\Models\NewsletterAuditLog  <=  a legacy newsletter class
+N11 catch App\Models\NewsletterAuditLog  <=  a legacy newsletter class
+N11 attribute App\Models\NewsletterAuditLog  <=  a legacy newsletter class
+N11 use App\Models\NewsletterAttachment  <=  a legacy newsletter class
+N11 new App\Models\NewsletterAttachment  <=  a legacy newsletter class
+N11 ::class App\Models\NewsletterAttachment  <=  a legacy newsletter class
+N11 type App\Models\NewsletterAttachment  <=  a legacy newsletter class
+N11 catch App\Models\NewsletterAttachment  <=  a legacy newsletter class
+N11 attribute App\Models\NewsletterAttachment  <=  a legacy newsletter class
+N11 use App\Services\NewsletterService  <=  a legacy newsletter class
+N11 new App\Services\NewsletterService  <=  a legacy newsletter class
+N11 ::class App\Services\NewsletterService  <=  a legacy newsletter class
+N11 type App\Services\NewsletterService  <=  a legacy newsletter class
+N11 catch App\Services\NewsletterService  <=  a legacy newsletter class
+N11 attribute App\Services\NewsletterService  <=  a legacy newsletter class
+N11 use App\Services\LegacyNewsletterFreeze  <=  a legacy newsletter class
+N11 new App\Services\LegacyNewsletterFreeze  <=  a legacy newsletter class
+N11 ::class App\Services\LegacyNewsletterFreeze  <=  a legacy newsletter class
+N11 type App\Services\LegacyNewsletterFreeze  <=  a legacy newsletter class
+N11 catch App\Services\LegacyNewsletterFreeze  <=  a legacy newsletter class
+N11 attribute App\Services\LegacyNewsletterFreeze  <=  a legacy newsletter class
+N11 use App\Jobs\SendNewsletterBatchJob  <=  a legacy newsletter class
+N11 new App\Jobs\SendNewsletterBatchJob  <=  a legacy newsletter class
+N11 ::class App\Jobs\SendNewsletterBatchJob  <=  a legacy newsletter class
+N11 type App\Jobs\SendNewsletterBatchJob  <=  a legacy newsletter class
+N11 catch App\Jobs\SendNewsletterBatchJob  <=  a legacy newsletter class
+N11 attribute App\Jobs\SendNewsletterBatchJob  <=  a legacy newsletter class
+N11 use App\Jobs\DispatchNewsletterBatchJob  <=  a legacy newsletter class
+N11 new App\Jobs\DispatchNewsletterBatchJob  <=  a legacy newsletter class
+N11 ::class App\Jobs\DispatchNewsletterBatchJob  <=  a legacy newsletter class
+N11 type App\Jobs\DispatchNewsletterBatchJob  <=  a legacy newsletter class
+N11 catch App\Jobs\DispatchNewsletterBatchJob  <=  a legacy newsletter class
+N11 attribute App\Jobs\DispatchNewsletterBatchJob  <=  a legacy newsletter class
+N11 use App\Mail\OrganisationNewsletterMail  <=  a legacy newsletter class
+N11 new App\Mail\OrganisationNewsletterMail  <=  a legacy newsletter class
+N11 ::class App\Mail\OrganisationNewsletterMail  <=  a legacy newsletter class
+N11 type App\Mail\OrganisationNewsletterMail  <=  a legacy newsletter class
+N11 catch App\Mail\OrganisationNewsletterMail  <=  a legacy newsletter class
+N11 attribute App\Mail\OrganisationNewsletterMail  <=  a legacy newsletter class
+N11 use App\Events\Newsletter\NewsletterEmailSent  <=  a legacy newsletter class
+N11 new App\Events\Newsletter\NewsletterEmailSent  <=  a legacy newsletter class
+N11 ::class App\Events\Newsletter\NewsletterEmailSent  <=  a legacy newsletter class
+N11 type App\Events\Newsletter\NewsletterEmailSent  <=  a legacy newsletter class
+N11 catch App\Events\Newsletter\NewsletterEmailSent  <=  a legacy newsletter class
+N11 attribute App\Events\Newsletter\NewsletterEmailSent  <=  a legacy newsletter class
+N11 use App\Events\Newsletter\NewsletterEmailFailed  <=  a legacy newsletter class
+N11 new App\Events\Newsletter\NewsletterEmailFailed  <=  a legacy newsletter class
+N11 ::class App\Events\Newsletter\NewsletterEmailFailed  <=  a legacy newsletter class
+N11 type App\Events\Newsletter\NewsletterEmailFailed  <=  a legacy newsletter class
+N11 catch App\Events\Newsletter\NewsletterEmailFailed  <=  a legacy newsletter class
+N11 attribute App\Events\Newsletter\NewsletterEmailFailed  <=  a legacy newsletter class
+N11 use App\Listeners\Newsletter\UpdateNewsletterCounters  <=  a legacy newsletter class
+N11 new App\Listeners\Newsletter\UpdateNewsletterCounters  <=  a legacy newsletter class
+N11 ::class App\Listeners\Newsletter\UpdateNewsletterCounters  <=  a legacy newsletter class
+N11 type App\Listeners\Newsletter\UpdateNewsletterCounters  <=  a legacy newsletter class
+N11 catch App\Listeners\Newsletter\UpdateNewsletterCounters  <=  a legacy newsletter class
+N11 attribute App\Listeners\Newsletter\UpdateNewsletterCounters  <=  a legacy newsletter class
+N11 use App\Http\Controllers\Membership\OrganisationNewsletterController  <=  a legacy newsletter class
+N11 new App\Http\Controllers\Membership\OrganisationNewsletterController  <=  a legacy newsletter class
+N11 ::class App\Http\Controllers\Membership\OrganisationNewsletterController  <=  a legacy newsletter class
+N11 type App\Http\Controllers\Membership\OrganisationNewsletterController  <=  a legacy newsletter class
+N11 catch App\Http\Controllers\Membership\OrganisationNewsletterController  <=  a legacy newsletter class
+N11 attribute App\Http\Controllers\Membership\OrganisationNewsletterController  <=  a legacy newsletter class
+N11 use App\Http\Controllers\NewsletterUnsubscribeController  <=  a legacy newsletter class
+N11 new App\Http\Controllers\NewsletterUnsubscribeController  <=  a legacy newsletter class
+N11 ::class App\Http\Controllers\NewsletterUnsubscribeController  <=  a legacy newsletter class
+N11 type App\Http\Controllers\NewsletterUnsubscribeController  <=  a legacy newsletter class
+N11 catch App\Http\Controllers\NewsletterUnsubscribeController  <=  a legacy newsletter class
+N11 attribute App\Http\Controllers\NewsletterUnsubscribeController  <=  a legacy newsletter class
+N11 use App\Exceptions\InvalidNewsletterStateException  <=  a legacy newsletter class
+N11 new App\Exceptions\InvalidNewsletterStateException  <=  a legacy newsletter class
+N11 ::class App\Exceptions\InvalidNewsletterStateException  <=  a legacy newsletter class
+N11 type App\Exceptions\InvalidNewsletterStateException  <=  a legacy newsletter class
+N11 catch App\Exceptions\InvalidNewsletterStateException  <=  a legacy newsletter class
+N11 attribute App\Exceptions\InvalidNewsletterStateException  <=  a legacy newsletter class
+N18 members 'members'  <=  a forbidden table, quoted
+N18 members "members"  <=  a forbidden table, quoted
+N18 members 'x `members` y'  <=  a forbidden table, quoted
+N18 members 'public.members'  <=  a forbidden table, quoted
+N18 members 'members as x'  <=  a forbidden table, quoted
+N18 members 'select 1 from members'  <=  a forbidden table, in SQL
+N18 members 'select 1 from x join members on 1 = 1'  <=  a forbidden table, in SQL
+N18 members 'insert into members (a) values (1)'  <=  a forbidden table, in SQL
+N18 members 'update members set a = 1'  <=  a forbidden table, in SQL
+N18 members 'truncate table members'  <=  a forbidden table, in SQL
+N18 members 'select 1 from public.members'  <=  a forbidden table, in SQL
+N18 users 'users'  <=  a forbidden table, quoted
+N18 users "users"  <=  a forbidden table, quoted
+N18 users 'x `users` y'  <=  a forbidden table, quoted
+N18 users 'public.users'  <=  a forbidden table, quoted
+N18 users 'users as x'  <=  a forbidden table, quoted
+N18 users 'select 1 from users'  <=  a forbidden table, in SQL
+N18 users 'select 1 from x join users on 1 = 1'  <=  a forbidden table, in SQL
+N18 users 'insert into users (a) values (1)'  <=  a forbidden table, in SQL
+N18 users 'update users set a = 1'  <=  a forbidden table, in SQL
+N18 users 'truncate table users'  <=  a forbidden table, in SQL
+N18 users 'select 1 from public.users'  <=  a forbidden table, in SQL
+N18 election_memberships 'election_memberships'  <=  a forbidden table, quoted
+N18 election_memberships "election_memberships"  <=  a forbidden table, quoted
+N18 election_memberships 'x `election_memberships` y'  <=  a forbidden table, quoted
+N18 election_memberships 'public.election_memberships'  <=  a forbidden table, quoted
+N18 election_memberships 'election_memberships as x'  <=  a forbidden table, quoted
+N18 election_memberships 'select 1 from election_memberships'  <=  a forbidden table, in SQL
+N18 election_memberships 'select 1 from x join election_memberships on 1 = 1'  <=  a forbidden table, in SQL
+N18 election_memberships 'insert into election_memberships (a) values (1)'  <=  a forbidden table, in SQL
+N18 election_memberships 'update election_memberships set a = 1'  <=  a forbidden table, in SQL
+N18 election_memberships 'truncate table election_memberships'  <=  a forbidden table, in SQL
+N18 election_memberships 'select 1 from public.election_memberships'  <=  a forbidden table, in SQL
+N18 committee_member_projection 'committee_member_projection'  <=  a forbidden table, quoted
+N18 committee_member_projection "committee_member_projection"  <=  a forbidden table, quoted
+N18 committee_member_projection 'x `committee_member_projection` y'  <=  a forbidden table, quoted
+N18 committee_member_projection 'public.committee_member_projection'  <=  a forbidden table, quoted
+N18 committee_member_projection 'committee_member_projection as x'  <=  a forbidden table, quoted
+N18 committee_member_projection 'select 1 from committee_member_projection'  <=  a forbidden table, in SQL
+N18 committee_member_projection 'select 1 from x join committee_member_projection on 1 = 1'  <=  a forbidden table, in SQL
+N18 committee_member_projection 'insert into committee_member_projection (a) values (1)'  <=  a forbidden table, in SQL
+N18 committee_member_projection 'update committee_member_projection set a = 1'  <=  a forbidden table, in SQL
+N18 committee_member_projection 'truncate table committee_member_projection'  <=  a forbidden table, in SQL
+N18 committee_member_projection 'select 1 from public.committee_member_projection'  <=  a forbidden table, in SQL
+N18 member_directories 'member_directories'  <=  a forbidden table, quoted
+N18 member_directories "member_directories"  <=  a forbidden table, quoted
+N18 member_directories 'x `member_directories` y'  <=  a forbidden table, quoted
+N18 member_directories 'public.member_directories'  <=  a forbidden table, quoted
+N18 member_directories 'member_directories as x'  <=  a forbidden table, quoted
+N18 member_directories 'select 1 from member_directories'  <=  a forbidden table, in SQL
+N18 member_directories 'select 1 from x join member_directories on 1 = 1'  <=  a forbidden table, in SQL
+N18 member_directories 'insert into member_directories (a) values (1)'  <=  a forbidden table, in SQL
+N18 member_directories 'update member_directories set a = 1'  <=  a forbidden table, in SQL
+N18 member_directories 'truncate table member_directories'  <=  a forbidden table, in SQL
+N18 member_directories 'select 1 from public.member_directories'  <=  a forbidden table, in SQL
+N18 member_import_jobs 'member_import_jobs'  <=  a forbidden table, quoted
+N18 member_import_jobs "member_import_jobs"  <=  a forbidden table, quoted
+N18 member_import_jobs 'x `member_import_jobs` y'  <=  a forbidden table, quoted
+N18 member_import_jobs 'public.member_import_jobs'  <=  a forbidden table, quoted
+N18 member_import_jobs 'member_import_jobs as x'  <=  a forbidden table, quoted
+N18 member_import_jobs 'select 1 from member_import_jobs'  <=  a forbidden table, in SQL
+N18 member_import_jobs 'select 1 from x join member_import_jobs on 1 = 1'  <=  a forbidden table, in SQL
+N18 member_import_jobs 'insert into member_import_jobs (a) values (1)'  <=  a forbidden table, in SQL
+N18 member_import_jobs 'update member_import_jobs set a = 1'  <=  a forbidden table, in SQL
+N18 member_import_jobs 'truncate table member_import_jobs'  <=  a forbidden table, in SQL
+N18 member_import_jobs 'select 1 from public.member_import_jobs'  <=  a forbidden table, in SQL
+N18 membership_applications 'membership_applications'  <=  a forbidden table, quoted
+N18 membership_applications "membership_applications"  <=  a forbidden table, quoted
+N18 membership_applications 'x `membership_applications` y'  <=  a forbidden table, quoted
+N18 membership_applications 'public.membership_applications'  <=  a forbidden table, quoted
+N18 membership_applications 'membership_applications as x'  <=  a forbidden table, quoted
+N18 membership_applications 'select 1 from membership_applications'  <=  a forbidden table, in SQL
+N18 membership_applications 'select 1 from x join membership_applications on 1 = 1'  <=  a forbidden table, in SQL
+N18 membership_applications 'insert into membership_applications (a) values (1)'  <=  a forbidden table, in SQL
+N18 membership_applications 'update membership_applications set a = 1'  <=  a forbidden table, in SQL
+N18 membership_applications 'truncate table membership_applications'  <=  a forbidden table, in SQL
+N18 membership_applications 'select 1 from public.membership_applications'  <=  a forbidden table, in SQL
+N18 membership_fees 'membership_fees'  <=  a forbidden table, quoted
+N18 membership_fees "membership_fees"  <=  a forbidden table, quoted
+N18 membership_fees 'x `membership_fees` y'  <=  a forbidden table, quoted
+N18 membership_fees 'public.membership_fees'  <=  a forbidden table, quoted
+N18 membership_fees 'membership_fees as x'  <=  a forbidden table, quoted
+N18 membership_fees 'select 1 from membership_fees'  <=  a forbidden table, in SQL
+N18 membership_fees 'select 1 from x join membership_fees on 1 = 1'  <=  a forbidden table, in SQL
+N18 membership_fees 'insert into membership_fees (a) values (1)'  <=  a forbidden table, in SQL
+N18 membership_fees 'update membership_fees set a = 1'  <=  a forbidden table, in SQL
+N18 membership_fees 'truncate table membership_fees'  <=  a forbidden table, in SQL
+N18 membership_fees 'select 1 from public.membership_fees'  <=  a forbidden table, in SQL
+N18 membership_payments 'membership_payments'  <=  a forbidden table, quoted
+N18 membership_payments "membership_payments"  <=  a forbidden table, quoted
+N18 membership_payments 'x `membership_payments` y'  <=  a forbidden table, quoted
+N18 membership_payments 'public.membership_payments'  <=  a forbidden table, quoted
+N18 membership_payments 'membership_payments as x'  <=  a forbidden table, quoted
+N18 membership_payments 'select 1 from membership_payments'  <=  a forbidden table, in SQL
+N18 membership_payments 'select 1 from x join membership_payments on 1 = 1'  <=  a forbidden table, in SQL
+N18 membership_payments 'insert into membership_payments (a) values (1)'  <=  a forbidden table, in SQL
+N18 membership_payments 'update membership_payments set a = 1'  <=  a forbidden table, in SQL
+N18 membership_payments 'truncate table membership_payments'  <=  a forbidden table, in SQL
+N18 membership_payments 'select 1 from public.membership_payments'  <=  a forbidden table, in SQL
+N18 membership_renewals 'membership_renewals'  <=  a forbidden table, quoted
+N18 membership_renewals "membership_renewals"  <=  a forbidden table, quoted
+N18 membership_renewals 'x `membership_renewals` y'  <=  a forbidden table, quoted
+N18 membership_renewals 'public.membership_renewals'  <=  a forbidden table, quoted
+N18 membership_renewals 'membership_renewals as x'  <=  a forbidden table, quoted
+N18 membership_renewals 'select 1 from membership_renewals'  <=  a forbidden table, in SQL
+N18 membership_renewals 'select 1 from x join membership_renewals on 1 = 1'  <=  a forbidden table, in SQL
+N18 membership_renewals 'insert into membership_renewals (a) values (1)'  <=  a forbidden table, in SQL
+N18 membership_renewals 'update membership_renewals set a = 1'  <=  a forbidden table, in SQL
+N18 membership_renewals 'truncate table membership_renewals'  <=  a forbidden table, in SQL
+N18 membership_renewals 'select 1 from public.membership_renewals'  <=  a forbidden table, in SQL
+N18 membership_types 'membership_types'  <=  a forbidden table, quoted
+N18 membership_types "membership_types"  <=  a forbidden table, quoted
+N18 membership_types 'x `membership_types` y'  <=  a forbidden table, quoted
+N18 membership_types 'public.membership_types'  <=  a forbidden table, quoted
+N18 membership_types 'membership_types as x'  <=  a forbidden table, quoted
+N18 membership_types 'select 1 from membership_types'  <=  a forbidden table, in SQL
+N18 membership_types 'select 1 from x join membership_types on 1 = 1'  <=  a forbidden table, in SQL
+N18 membership_types 'insert into membership_types (a) values (1)'  <=  a forbidden table, in SQL
+N18 membership_types 'update membership_types set a = 1'  <=  a forbidden table, in SQL
+N18 membership_types 'truncate table membership_types'  <=  a forbidden table, in SQL
+N18 membership_types 'select 1 from public.membership_types'  <=  a forbidden table, in SQL
+N18 organisation_users 'organisation_users'  <=  a forbidden table, quoted
+N18 organisation_users "organisation_users"  <=  a forbidden table, quoted
+N18 organisation_users 'x `organisation_users` y'  <=  a forbidden table, quoted
+N18 organisation_users 'public.organisation_users'  <=  a forbidden table, quoted
+N18 organisation_users 'organisation_users as x'  <=  a forbidden table, quoted
+N18 organisation_users 'select 1 from organisation_users'  <=  a forbidden table, in SQL
+N18 organisation_users 'select 1 from x join organisation_users on 1 = 1'  <=  a forbidden table, in SQL
+N18 organisation_users 'insert into organisation_users (a) values (1)'  <=  a forbidden table, in SQL
+N18 organisation_users 'update organisation_users set a = 1'  <=  a forbidden table, in SQL
+N18 organisation_users 'truncate table organisation_users'  <=  a forbidden table, in SQL
+N18 organisation_users 'select 1 from public.organisation_users'  <=  a forbidden table, in SQL
+N18 user_organisation_roles 'user_organisation_roles'  <=  a forbidden table, quoted
+N18 user_organisation_roles "user_organisation_roles"  <=  a forbidden table, quoted
+N18 user_organisation_roles 'x `user_organisation_roles` y'  <=  a forbidden table, quoted
+N18 user_organisation_roles 'public.user_organisation_roles'  <=  a forbidden table, quoted
+N18 user_organisation_roles 'user_organisation_roles as x'  <=  a forbidden table, quoted
+N18 user_organisation_roles 'select 1 from user_organisation_roles'  <=  a forbidden table, in SQL
+N18 user_organisation_roles 'select 1 from x join user_organisation_roles on 1 = 1'  <=  a forbidden table, in SQL
+N18 user_organisation_roles 'insert into user_organisation_roles (a) values (1)'  <=  a forbidden table, in SQL
+N18 user_organisation_roles 'update user_organisation_roles set a = 1'  <=  a forbidden table, in SQL
+N18 user_organisation_roles 'truncate table user_organisation_roles'  <=  a forbidden table, in SQL
+N18 user_organisation_roles 'select 1 from public.user_organisation_roles'  <=  a forbidden table, in SQL
+N18 organisation_newsletters 'organisation_newsletters'  <=  a forbidden table, quoted
+N18 organisation_newsletters "organisation_newsletters"  <=  a forbidden table, quoted
+N18 organisation_newsletters 'x `organisation_newsletters` y'  <=  a forbidden table, quoted
+N18 organisation_newsletters 'public.organisation_newsletters'  <=  a forbidden table, quoted
+N18 organisation_newsletters 'organisation_newsletters as x'  <=  a forbidden table, quoted
+N18 organisation_newsletters 'select 1 from organisation_newsletters'  <=  a forbidden table, in SQL
+N18 organisation_newsletters 'select 1 from x join organisation_newsletters on 1 = 1'  <=  a forbidden table, in SQL
+N18 organisation_newsletters 'insert into organisation_newsletters (a) values (1)'  <=  a forbidden table, in SQL
+N18 organisation_newsletters 'update organisation_newsletters set a = 1'  <=  a forbidden table, in SQL
+N18 organisation_newsletters 'truncate table organisation_newsletters'  <=  a forbidden table, in SQL
+N18 organisation_newsletters 'select 1 from public.organisation_newsletters'  <=  a forbidden table, in SQL
+N18 newsletter_attachments 'newsletter_attachments'  <=  a forbidden table, quoted
+N18 newsletter_attachments "newsletter_attachments"  <=  a forbidden table, quoted
+N18 newsletter_attachments 'x `newsletter_attachments` y'  <=  a forbidden table, quoted
+N18 newsletter_attachments 'public.newsletter_attachments'  <=  a forbidden table, quoted
+N18 newsletter_attachments 'newsletter_attachments as x'  <=  a forbidden table, quoted
+N18 newsletter_attachments 'select 1 from newsletter_attachments'  <=  a forbidden table, in SQL
+N18 newsletter_attachments 'select 1 from x join newsletter_attachments on 1 = 1'  <=  a forbidden table, in SQL
+N18 newsletter_attachments 'insert into newsletter_attachments (a) values (1)'  <=  a forbidden table, in SQL
+N18 newsletter_attachments 'update newsletter_attachments set a = 1'  <=  a forbidden table, in SQL
+N18 newsletter_attachments 'truncate table newsletter_attachments'  <=  a forbidden table, in SQL
+N18 newsletter_attachments 'select 1 from public.newsletter_attachments'  <=  a forbidden table, in SQL
+N18 newsletter_audit_logs 'newsletter_audit_logs'  <=  a forbidden table, quoted
+N18 newsletter_audit_logs "newsletter_audit_logs"  <=  a forbidden table, quoted
+N18 newsletter_audit_logs 'x `newsletter_audit_logs` y'  <=  a forbidden table, quoted
+N18 newsletter_audit_logs 'public.newsletter_audit_logs'  <=  a forbidden table, quoted
+N18 newsletter_audit_logs 'newsletter_audit_logs as x'  <=  a forbidden table, quoted
+N18 newsletter_audit_logs 'select 1 from newsletter_audit_logs'  <=  a forbidden table, in SQL
+N18 newsletter_audit_logs 'select 1 from x join newsletter_audit_logs on 1 = 1'  <=  a forbidden table, in SQL
+N18 newsletter_audit_logs 'insert into newsletter_audit_logs (a) values (1)'  <=  a forbidden table, in SQL
+N18 newsletter_audit_logs 'update newsletter_audit_logs set a = 1'  <=  a forbidden table, in SQL
+N18 newsletter_audit_logs 'truncate table newsletter_audit_logs'  <=  a forbidden table, in SQL
+N18 newsletter_audit_logs 'select 1 from public.newsletter_audit_logs'  <=  a forbidden table, in SQL
+N18 newsletter_recipients 'newsletter_recipients'  <=  a forbidden table, quoted
+N18 newsletter_recipients "newsletter_recipients"  <=  a forbidden table, quoted
+N18 newsletter_recipients 'x `newsletter_recipients` y'  <=  a forbidden table, quoted
+N18 newsletter_recipients 'public.newsletter_recipients'  <=  a forbidden table, quoted
+N18 newsletter_recipients 'newsletter_recipients as x'  <=  a forbidden table, quoted
+N18 newsletter_recipients 'select 1 from newsletter_recipients'  <=  a forbidden table, in SQL
+N18 newsletter_recipients 'select 1 from x join newsletter_recipients on 1 = 1'  <=  a forbidden table, in SQL
+N18 newsletter_recipients 'insert into newsletter_recipients (a) values (1)'  <=  a forbidden table, in SQL
+N18 newsletter_recipients 'update newsletter_recipients set a = 1'  <=  a forbidden table, in SQL
+N18 newsletter_recipients 'truncate table newsletter_recipients'  <=  a forbidden table, in SQL
+N18 newsletter_recipients 'select 1 from public.newsletter_recipients'  <=  a forbidden table, in SQL
+N18 org_memberships 'org_memberships'  <=  a membership ledger table | a forbidden table, quoted
+N18 org_memberships "org_memberships"  <=  a membership ledger table | a forbidden table, quoted
+N18 org_memberships 'x `org_memberships` y'  <=  a membership ledger table | a forbidden table, quoted
+N18 org_memberships 'public.org_memberships'  <=  a membership ledger table | a forbidden table, quoted
+N18 org_memberships 'org_memberships as x'  <=  a membership ledger table | a forbidden table, quoted
+N18 org_memberships 'select 1 from org_memberships'  <=  a membership ledger table | a forbidden table, in SQL
+N18 org_memberships 'select 1 from x join org_memberships on 1 = 1'  <=  a membership ledger table | a forbidden table, in SQL
+N18 org_memberships 'insert into org_memberships (a) values (1)'  <=  a membership ledger table | a forbidden table, in SQL
+N18 org_memberships 'update org_memberships set a = 1'  <=  a membership ledger table | a forbidden table, in SQL
+N18 org_memberships 'truncate table org_memberships'  <=  a membership ledger table | a forbidden table, in SQL
+N18 org_memberships 'select 1 from public.org_memberships'  <=  a membership ledger table | a forbidden table, in SQL
+
+== positive cases C-0 would flag ==
+P4 allowlisted and listed published class, plain and aliased  <=  a grouped or aliased import
+exit=0

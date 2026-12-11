@@ -1,0 +1,1311 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFFF.FFFFFF...FFFFF...FFF.......F...........................  63 / 632 (  9%)
+....................................FFFF....................... 126 / 632 ( 19%)
+..............F..FFFFF......................................... 189 / 632 ( 29%)
+....................FF..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF 252 / 632 ( 39%)
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF 315 / 632 ( 49%)
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF... 378 / 632 ( 59%)
+............................................................... 441 / 632 ( 69%)
+............................................................... 504 / 632 ( 79%)
+............................................................... 567 / 632 ( 89%)
+......F..F...................F........F.FFFFFF..FF..........F.. 630 / 632 ( 99%)
+..                                                              632 / 632 (100%)
+
+Time: 00:00.276, Memory: 14.00 MB
+
+There were 209 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N1 Membership import in Domain" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...n\X;\n', 'rule 3: prohibited: `app\cont...ain\x`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\domain\x``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\\Contexts\\Membership\\Domain\\X` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N2 grouped Membership import" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...\X};\n', 'rule 3: prohibited: `app\cont...hip\x`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\x``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\\Contexts\\Membership\\X` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N6 alias of the contexts root, unpublished Application" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...X();\n', 'rule 4: another context: `app...ion\x`')
+not detected: expected `rule 4: another context: `app\contexts\governance\application\x``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N7 another context's Domain in Infrastructure" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ord;\n', 'rule 4: another context: `app...ecord`')
+not detected: expected `rule 4: another context: `app\contexts\organisation\domain\person\personrecord``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N8 unlisted, not allowlisted Organisation type in Infrastructure" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...sAt;\n', 'rule 4: another context: `app...easat`')
+not detected: expected `rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N9 allowlisted Organisation type in Domain" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...sAt;\n', '§5.1: layer', ['App\Contexts\Organisation\App...peAsAt'])
+not detected: expected `§5.1: layer`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\\Contexts\\Organisation\\Application\\Published\\MembersOfScopeAsAt` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N10 published Membership type, allowlisted (inventory overrides)" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...nAt;\n', 'rule 3: prohibited: `app\cont...ownat`', ['App\Contexts\Membership\Appli...nownAt'])
+not detected: expected `rule 3: prohibited: `app\contexts\membership\application\organisational\coverageknownat``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N15 use function Membership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...p\f;\n', 'rule 3: prohibited: `app\cont...hip\f`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\f``; reported: ["app/Contexts/Communication/Infrastructure/Fixture.php: F4: unresolvable function `app\\contexts\\membership\\f` (defined nowhere at scan time)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N15 use const Membership" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...p\C;\n', 'rule 3: prohibited: `app\cont...hip\c`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\c``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F6: undefined constant `App\\Contexts\\Membership\\C`"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N19 qualified Membership function call (Infrastructure)" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...f();\n', 'rule 3: prohibited: `app\cont...hip\f`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\f``; reported: ["app/Contexts/Communication/Infrastructure/Fixture.php: F4: unresolvable function `app\\contexts\\membership\\f` (defined nowhere at scan time)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N19 qualified Membership function call (Domain)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...f();\n', 'rule 3: prohibited: `app\cont...hip\f`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\f``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4: unresolvable function `app\\contexts\\membership\\f` (defined nowhere at scan time)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N20 inline class constant" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...FOO;\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N20 inline static property" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...:$p;\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+14) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N22 TraitUse" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...;\n}\n', 'rule 5: default deny: `app\mo...trait`')
+not detected: expected `rule 5: default deny: `app\models\sometrait``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+15) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N23 Carbon in Domain" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...n();\n', '§5.1: Domain purity: `carbon\carbon`')
+not detected: expected `§5.1: Domain purity: `carbon\carbon``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `Carbon\\Carbon` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+16) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N24 Shared Infrastructure in Domain" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...sor;\n', '§5.1: layer')
+not detected: expected `§5.1: layer`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\\Contexts\\Shared\\Infrastructure\\Outbox\\OutboxEventProcessor` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+17) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N25 Domain names Communication Application" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ort;\n', '§5.1: layer')
+not detected: expected `§5.1: layer`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\\Contexts\\Communication\\Application\\Port` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+18) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N25 Application names Communication Infrastructure" ('app/Contexts/Communication/Ap...re.php', '<?php\n\ndeclare(strict_types...ter;\n', '§5.1: layer')
+not detected: expected `§5.1: layer`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+19) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N28 namespace alias of a published namespace" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...y();\n', 'rule 4: another context: `app...ished`', ['App\Contexts\Organisation\App...entity'])
+not detected: expected `rule 4: another context: `app\contexts\organisation\application\published``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+20) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N29 SharedX is not Shared" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...Y();\n', 'rule 4: another context: `app...edx\y`')
+not detected: expected `rule 4: another context: `app\contexts\sharedx\y``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+21) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N30 upper-case Membership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...P\X;\n', 'rule 3: prohibited: `app\cont...hip\x`')
+not detected: expected `rule 3: prohibited: `app\contexts\membership\x``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+22) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N32 class that exists nowhere, in Domain" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...g();\n', '§5.1: Domain purity: `nope\mi...lvable')
+not detected: expected `§5.1: Domain purity: `nope\missing` is unresolvable`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `Nope\\Missing` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+23) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N22 new \SplFileObject" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...x');\n', 'F10 (d)')
+not detected: expected `F10 (d)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+24) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N23 new \DateTimeImmutable()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+25) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N23 new \DateTimeImmutable('now')" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...w');\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (2): `now` is a vendor user function (vendor/laravel/framework/src/Illuminate/Foundation/helpers.php)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+26) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N23 new \DateTimeImmutable($s)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$s);\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+27) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N29 extends \DateTimeImmutable" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e {}\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+28) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N30 \DateTimeImmutable parameter" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+29) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N30 $at->modify() (via its type)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+30) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N30 $at->add(new \DateInterval)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...'));\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+31) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N30 instanceof \DateTimeInterface" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ace;\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+32) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N30 \DateTimeZone" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...C');\n', 'F10 (b)')
+not detected: expected `F10 (b)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+33) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-10 CallbackFilterIterator" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...cb);\n', 'F10 (d)')
+not detected: expected `F10 (d)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+34) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-10 ArrayObject" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$a);\n', 'F10 (d)')
+not detected: expected `F10 (d)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+35) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\Member" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ber;\n', 'rule 3: prohibited: `app\mode...ember`')
+not detected: expected `rule 3: prohibited: `app\models\member``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+36) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\Member" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...r();\n', 'rule 3: prohibited: `app\mode...ember`')
+not detected: expected `rule 3: prohibited: `app\models\member``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+37) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\Member" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...ember`')
+not detected: expected `rule 3: prohibited: `app\models\member``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+38) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\Member" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...ember`')
+not detected: expected `rule 3: prohibited: `app\models\member``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+39) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\Member" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ember`')
+not detected: expected `rule 3: prohibited: `app\models\member``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+40) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\Member" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ember`')
+not detected: expected `rule 3: prohibited: `app\models\member``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+41) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\MemberImportJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...Job;\n', 'rule 3: prohibited: `app\mode...rtjob`')
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+42) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\MemberImportJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...b();\n', 'rule 3: prohibited: `app\mode...rtjob`')
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+43) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\MemberImportJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...rtjob`')
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+44) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\MemberImportJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...rtjob`')
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+45) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\MemberImportJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...rtjob`')
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+46) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\MemberImportJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...rtjob`')
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+47) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\MembershipApplication" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ion;\n', 'rule 3: prohibited: `app\mode...ation`')
+not detected: expected `rule 3: prohibited: `app\models\membershipapplication``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+48) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\MembershipApplication" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...n();\n', 'rule 3: prohibited: `app\mode...ation`')
+not detected: expected `rule 3: prohibited: `app\models\membershipapplication``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+49) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\MembershipApplication" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...ation`')
+not detected: expected `rule 3: prohibited: `app\models\membershipapplication``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+50) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\MembershipApplication" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...ation`')
+not detected: expected `rule 3: prohibited: `app\models\membershipapplication``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+51) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\MembershipApplication" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ation`')
+not detected: expected `rule 3: prohibited: `app\models\membershipapplication``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+52) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\MembershipApplication" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ation`')
+not detected: expected `rule 3: prohibited: `app\models\membershipapplication``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+53) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\MembershipFee" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...Fee;\n', 'rule 3: prohibited: `app\mode...ipfee`')
+not detected: expected `rule 3: prohibited: `app\models\membershipfee``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+54) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\MembershipFee" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'rule 3: prohibited: `app\mode...ipfee`')
+not detected: expected `rule 3: prohibited: `app\models\membershipfee``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+55) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\MembershipFee" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...ipfee`')
+not detected: expected `rule 3: prohibited: `app\models\membershipfee``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+56) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\MembershipFee" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...ipfee`')
+not detected: expected `rule 3: prohibited: `app\models\membershipfee``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+57) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\MembershipFee" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ipfee`')
+not detected: expected `rule 3: prohibited: `app\models\membershipfee``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+58) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\MembershipFee" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ipfee`')
+not detected: expected `rule 3: prohibited: `app\models\membershipfee``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+59) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\MembershipPayment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ent;\n', 'rule 3: prohibited: `app\mode...yment`')
+not detected: expected `rule 3: prohibited: `app\models\membershippayment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+60) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\MembershipPayment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...t();\n', 'rule 3: prohibited: `app\mode...yment`')
+not detected: expected `rule 3: prohibited: `app\models\membershippayment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+61) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\MembershipPayment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...yment`')
+not detected: expected `rule 3: prohibited: `app\models\membershippayment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+62) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\MembershipPayment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...yment`')
+not detected: expected `rule 3: prohibited: `app\models\membershippayment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+63) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\MembershipPayment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...yment`')
+not detected: expected `rule 3: prohibited: `app\models\membershippayment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+64) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\MembershipPayment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...yment`')
+not detected: expected `rule 3: prohibited: `app\models\membershippayment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+65) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\MembershipRenewal" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...wal;\n', 'rule 3: prohibited: `app\mode...newal`')
+not detected: expected `rule 3: prohibited: `app\models\membershiprenewal``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+66) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\MembershipRenewal" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...l();\n', 'rule 3: prohibited: `app\mode...newal`')
+not detected: expected `rule 3: prohibited: `app\models\membershiprenewal``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+67) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\MembershipRenewal" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...newal`')
+not detected: expected `rule 3: prohibited: `app\models\membershiprenewal``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+68) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\MembershipRenewal" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...newal`')
+not detected: expected `rule 3: prohibited: `app\models\membershiprenewal``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+69) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\MembershipRenewal" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...newal`')
+not detected: expected `rule 3: prohibited: `app\models\membershiprenewal``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+70) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\MembershipRenewal" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...newal`')
+not detected: expected `rule 3: prohibited: `app\models\membershiprenewal``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+71) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\MembershipType" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ype;\n', 'rule 3: prohibited: `app\mode...ptype`')
+not detected: expected `rule 3: prohibited: `app\models\membershiptype``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+72) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\MembershipType" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'rule 3: prohibited: `app\mode...ptype`')
+not detected: expected `rule 3: prohibited: `app\models\membershiptype``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+73) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\MembershipType" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...ptype`')
+not detected: expected `rule 3: prohibited: `app\models\membershiptype``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+74) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\MembershipType" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...ptype`')
+not detected: expected `rule 3: prohibited: `app\models\membershiptype``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+75) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\MembershipType" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ptype`')
+not detected: expected `rule 3: prohibited: `app\models\membershiptype``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+76) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\MembershipType" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ptype`')
+not detected: expected `rule 3: prohibited: `app\models\membershiptype``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+77) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\ElectionMembership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...hip;\n', 'rule 3: prohibited: `app\mode...rship`')
+not detected: expected `rule 3: prohibited: `app\models\electionmembership``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+78) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\ElectionMembership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...p();\n', 'rule 3: prohibited: `app\mode...rship`')
+not detected: expected `rule 3: prohibited: `app\models\electionmembership``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+79) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\ElectionMembership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...rship`')
+not detected: expected `rule 3: prohibited: `app\models\electionmembership``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+80) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\ElectionMembership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...rship`')
+not detected: expected `rule 3: prohibited: `app\models\electionmembership``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+81) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\ElectionMembership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...rship`')
+not detected: expected `rule 3: prohibited: `app\models\electionmembership``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+82) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\ElectionMembership" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...rship`')
+not detected: expected `rule 3: prohibited: `app\models\electionmembership``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+83) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\CommitteeMemberProjection" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ion;\n', 'rule 3: prohibited: `app\mode...ction`')
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+84) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\CommitteeMemberProjection" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...n();\n', 'rule 3: prohibited: `app\mode...ction`')
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+85) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\CommitteeMemberProjection" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...ction`')
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+86) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\CommitteeMemberProjection" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...ction`')
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+87) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\CommitteeMemberProjection" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ction`')
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+88) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\CommitteeMemberProjection" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...ction`')
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+89) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\User" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ser;\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+90) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\User" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...r();\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+91) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\User" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+92) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\User" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+93) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\User" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+94) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\User" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\models\user`')
+not detected: expected `rule 3: prohibited: `app\models\user``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+95) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\OrganisationUser" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ser;\n', 'rule 3: prohibited: `app\mode...nuser`')
+not detected: expected `rule 3: prohibited: `app\models\organisationuser``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+96) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\OrganisationUser" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...r();\n', 'rule 3: prohibited: `app\mode...nuser`')
+not detected: expected `rule 3: prohibited: `app\models\organisationuser``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+97) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\OrganisationUser" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...nuser`')
+not detected: expected `rule 3: prohibited: `app\models\organisationuser``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+98) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\OrganisationUser" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...nuser`')
+not detected: expected `rule 3: prohibited: `app\models\organisationuser``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+99) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\OrganisationUser" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...nuser`')
+not detected: expected `rule 3: prohibited: `app\models\organisationuser``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+100) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\OrganisationUser" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...nuser`')
+not detected: expected `rule 3: prohibited: `app\models\organisationuser``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+101) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\UserOrganisationRole" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ole;\n', 'rule 3: prohibited: `app\mode...nrole`')
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+102) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\UserOrganisationRole" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'rule 3: prohibited: `app\mode...nrole`')
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+103) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\UserOrganisationRole" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...nrole`')
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+104) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\UserOrganisationRole" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...nrole`')
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+105) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\UserOrganisationRole" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...nrole`')
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+106) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\UserOrganisationRole" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...nrole`')
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+107) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\OrganisationNewsletter" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ter;\n', 'rule 3: prohibited: `app\mode...etter`')
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+108) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\OrganisationNewsletter" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...r();\n', 'rule 3: prohibited: `app\mode...etter`')
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+109) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\OrganisationNewsletter" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...etter`')
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+110) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\OrganisationNewsletter" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...etter`')
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+111) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\OrganisationNewsletter" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...etter`')
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+112) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\OrganisationNewsletter" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...etter`')
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+113) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\NewsletterRecipient" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ent;\n', 'rule 3: prohibited: `app\mode...pient`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+114) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\NewsletterRecipient" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...t();\n', 'rule 3: prohibited: `app\mode...pient`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+115) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\NewsletterRecipient" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...pient`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+116) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\NewsletterRecipient" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...pient`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+117) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\NewsletterRecipient" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...pient`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+118) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\NewsletterRecipient" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...pient`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+119) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\NewsletterAuditLog" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...Log;\n', 'rule 3: prohibited: `app\mode...itlog`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterauditlog``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+120) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\NewsletterAuditLog" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...g();\n', 'rule 3: prohibited: `app\mode...itlog`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterauditlog``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+121) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\NewsletterAuditLog" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...itlog`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterauditlog``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+122) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\NewsletterAuditLog" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...itlog`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterauditlog``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+123) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\NewsletterAuditLog" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...itlog`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterauditlog``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+124) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\NewsletterAuditLog" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...itlog`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterauditlog``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+125) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Models\NewsletterAttachment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ent;\n', 'rule 3: prohibited: `app\mode...hment`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterattachment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+126) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Models\NewsletterAttachment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...t();\n', 'rule 3: prohibited: `app\mode...hment`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterattachment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+127) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Models\NewsletterAttachment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mode...hment`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterattachment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+128) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Models\NewsletterAttachment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mode...hment`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterattachment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+129) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Models\NewsletterAttachment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...hment`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterattachment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+130) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Models\NewsletterAttachment" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mode...hment`')
+not detected: expected `rule 3: prohibited: `app\models\newsletterattachment``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+131) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Services\NewsletterService" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ice;\n', 'rule 3: prohibited: `app\serv...rvice`')
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+132) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Services\NewsletterService" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'rule 3: prohibited: `app\serv...rvice`')
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+133) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Services\NewsletterService" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\serv...rvice`')
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+134) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Services\NewsletterService" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\serv...rvice`')
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+135) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Services\NewsletterService" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\serv...rvice`')
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+136) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Services\NewsletterService" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\serv...rvice`')
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+137) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Services\LegacyNewsletterFreeze" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...eze;\n', 'rule 3: prohibited: `app\serv...reeze`')
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+138) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Services\LegacyNewsletterFreeze" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'rule 3: prohibited: `app\serv...reeze`')
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+139) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Services\LegacyNewsletterFreeze" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\serv...reeze`')
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+140) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Services\LegacyNewsletterFreeze" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\serv...reeze`')
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+141) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Services\LegacyNewsletterFreeze" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\serv...reeze`')
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+142) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Services\LegacyNewsletterFreeze" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\serv...reeze`')
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+143) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Jobs\SendNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...Job;\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+144) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Jobs\SendNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...b();\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+145) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Jobs\SendNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+146) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Jobs\SendNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+147) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Jobs\SendNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+148) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Jobs\SendNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+149) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Jobs\DispatchNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...Job;\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+150) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Jobs\DispatchNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...b();\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+151) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Jobs\DispatchNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+152) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Jobs\DispatchNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+153) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Jobs\DispatchNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+154) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Jobs\DispatchNewsletterBatchJob" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\jobs...chjob`')
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+155) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Mail\OrganisationNewsletterMail" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ail;\n', 'rule 3: prohibited: `app\mail...rmail`')
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+156) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Mail\OrganisationNewsletterMail" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...l();\n', 'rule 3: prohibited: `app\mail...rmail`')
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+157) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Mail\OrganisationNewsletterMail" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\mail...rmail`')
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+158) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Mail\OrganisationNewsletterMail" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\mail...rmail`')
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+159) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Mail\OrganisationNewsletterMail" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mail...rmail`')
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+160) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Mail\OrganisationNewsletterMail" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\mail...rmail`')
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+161) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Events\Newsletter\NewsletterEmailSent" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ent;\n', 'rule 3: prohibited: `app\even...lsent`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+162) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Events\Newsletter\NewsletterEmailSent" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...t();\n', 'rule 3: prohibited: `app\even...lsent`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+163) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Events\Newsletter\NewsletterEmailSent" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\even...lsent`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+164) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Events\Newsletter\NewsletterEmailSent" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\even...lsent`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+165) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Events\Newsletter\NewsletterEmailSent" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\even...lsent`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+166) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Events\Newsletter\NewsletterEmailSent" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\even...lsent`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+167) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Events\Newsletter\NewsletterEmailFailed" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...led;\n', 'rule 3: prohibited: `app\even...ailed`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailfailed``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+168) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Events\Newsletter\NewsletterEmailFailed" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...d();\n', 'rule 3: prohibited: `app\even...ailed`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailfailed``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+169) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Events\Newsletter\NewsletterEmailFailed" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\even...ailed`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailfailed``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+170) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Events\Newsletter\NewsletterEmailFailed" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\even...ailed`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailfailed``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+171) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Events\Newsletter\NewsletterEmailFailed" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\even...ailed`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailfailed``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+172) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Events\Newsletter\NewsletterEmailFailed" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\even...ailed`')
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailfailed``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+173) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Listeners\Newsletter\UpdateNewsletterCounters" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ers;\n', 'rule 3: prohibited: `app\list...nters`')
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+174) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Listeners\Newsletter\UpdateNewsletterCounters" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...s();\n', 'rule 3: prohibited: `app\list...nters`')
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+175) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Listeners\Newsletter\UpdateNewsletterCounters" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\list...nters`')
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+176) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Listeners\Newsletter\UpdateNewsletterCounters" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\list...nters`')
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+177) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Listeners\Newsletter\UpdateNewsletterCounters" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\list...nters`')
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+178) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Listeners\Newsletter\UpdateNewsletterCounters" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\list...nters`')
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+179) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Http\Controllers\Membership\OrganisationNewsletterController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ler;\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+180) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Http\Controllers\Membership\OrganisationNewsletterController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...r();\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+181) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Http\Controllers\Membership\OrganisationNewsletterController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+182) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Http\Controllers\Membership\OrganisationNewsletterController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+183) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Http\Controllers\Membership\OrganisationNewsletterController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+184) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Http\Controllers\Membership\OrganisationNewsletterController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+185) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Http\Controllers\NewsletterUnsubscribeController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ler;\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+186) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Http\Controllers\NewsletterUnsubscribeController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...r();\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+187) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Http\Controllers\NewsletterUnsubscribeController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+188) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Http\Controllers\NewsletterUnsubscribeController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+189) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Http\Controllers\NewsletterUnsubscribeController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+190) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Http\Controllers\NewsletterUnsubscribeController" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\http...oller`')
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+191) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 use App\Exceptions\InvalidNewsletterStateException" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ion;\n', 'rule 3: prohibited: `app\exce...ption`')
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+192) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 new App\Exceptions\InvalidNewsletterStateException" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...n();\n', 'rule 3: prohibited: `app\exce...ption`')
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+193) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 ::class App\Exceptions\InvalidNewsletterStateException" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'rule 3: prohibited: `app\exce...ption`')
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+194) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 type App\Exceptions\InvalidNewsletterStateException" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'rule 3: prohibited: `app\exce...ption`')
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+195) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 catch App\Exceptions\InvalidNewsletterStateException" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\exce...ption`')
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+196) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N11 attribute App\Exceptions\InvalidNewsletterStateException" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'rule 3: prohibited: `app\exce...ption`')
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+197) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "P1 own classes, grouped and aliased" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...l();\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Communication\Domain\Newsletter\Issue` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++    1 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Communication\Domain\Newsletter\Series` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++    2 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Communication\Domain\Newsletter\Delivery` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:446
+
+198) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "P2 TenantId, plain and aliased" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ass;\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Shared\Domain\ValueObjects\TenantId` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:446
+
+199) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "F-P8 statically identifiable callbacks" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Communication\Domain\Newsletter\Fixture` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++    1 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F11 (4): the class part of the callable `App\Contexts\Communication\Domain\Newsletter\Issue::compare` — §5.1: Domain purity: `App\Contexts\Communication\Domain\Newsletter\Issue` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:446
+
+200) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "F10 (h) is_a and get_class allowed forms" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$x);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Communication\Domain\Newsletter\Issue` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:446
+
+201) Tests\Architecture\CommunicationDependencyScanTest::test_whitespace_around_group_separator_is_resolved
+not detected: expected `rule 3: prohibited: `app\contexts\membership\x`` for N3 context; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:454
+
+202) Tests\Architecture\CommunicationDependencyScanTest::test_comment_inside_use
+not detected: expected `rule 3: prohibited: `app\models\user`` for N4; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:462
+
+203) Tests\Architecture\CommunicationDependencyScanTest::test_lower_case_namespace_import
+not detected: expected `rule 5: default deny: `app\http\controllers`` for N5; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:469
+
+204) Tests\Architecture\CommunicationDependencyScanTest::test_namespace_import_detected_without_filesystem
+not detected: expected `rule 5: default deny: `app\http\controllers``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:476
+
+205) Tests\Architecture\CommunicationDependencyScanTest::test_alias_of_allowlisted_published_class_is_allowed
+not detected: expected `rule 4: another context`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:486
+
+206) Tests\Architecture\CommunicationDependencyScanTest::test_shared_alias_allowed
+app/Contexts/Communication/Domain/Newsletter/Fixture.php
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `App\Contexts\Shared\Domain\ValueObjects\TenantId` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:492
+
+207) Tests\Architecture\CommunicationDependencyScanTest::test_unqualified_name_in_legacy_namespace
+not detected: expected `rule 3: prohibited: `app\models\user`` for N13; reported: ["app/Contexts/Communication/Infrastructure/Fixture.php: rule 0: namespace: `App\\Models` does not match the path (expected `App\\Contexts\\Communication\\Infrastructure`)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:521
+
+208) Tests\Architecture\CommunicationDependencyScanTest::test_other_legacy_roots_denied
+not detected: expected `rule 5: default deny: `app\traits\ensuresvotermembership`` for N14 App\Traits\EnsuresVoterMembership; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:529
+
+209) Tests\Architecture\CommunicationDependencyScanTest::test_L4_no_governance_entry_before_g1
+not detected: expected `L4` for planted AuthorityAnswer entry; reported: ["consumer allowlist: L3: `App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\AuthorityAnswer` is not another context's Application contract (Q-C1-6)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:649
+
+FAILURES!
+Tests: 632, Assertions: 1366, Failures: 209.
+exit status: 1

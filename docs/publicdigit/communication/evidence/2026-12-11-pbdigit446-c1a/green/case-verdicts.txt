@@ -1,0 +1,1228 @@
+######## negatives
+== N1 Membership import in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 3: prohibited: `app\contexts\membership\domain\x` (the inventory overrides publication; D-210, D-354, D-331)
+== N2 grouped Membership import
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 3: prohibited: `app\contexts\membership\x` (the inventory overrides publication; D-210, D-354, D-331)
+== N6 alias of the contexts root, unpublished Application
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 5: default deny: `app\contexts` (the legacy application layer; only Communication, Shared and allowlisted published contracts)
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 4: another context: `app\contexts\governance\application\x` (not in Communication's consumer allowlist)
+== N7 another context's Domain in Infrastructure
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 4: another context: `app\contexts\organisation\domain\person\personrecord` (not in Communication's consumer allowlist)
+== N8 unlisted, not allowlisted Organisation type in Infrastructure
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat` (not in Communication's consumer allowlist)
+== N9 allowlisted Organisation type in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: layer: a Domain file may name only Communication Domain, Shared Domain and PHP internal names, not `app\contexts\organisation\application\published\membersofscopeasat`
+== N10 published Membership type, allowlisted (inventory overrides)
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\contexts\membership\application\organisational\coverageknownat` (the inventory overrides publication; D-210, D-354, D-331)
+== N12 class_alias string
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N15 use function Membership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\contexts\membership\f` (function or constant of the inventory)
+== N15 use const Membership
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 3: prohibited: `app\contexts\membership\c` (function or constant of the inventory)
+== N19 qualified Membership function call (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\contexts\membership\f` (function or constant of the inventory)
+== N19 qualified Membership function call (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 3: prohibited: `app\contexts\membership\f` (function or constant of the inventory)
+== N20 inline class constant
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N20 inline static property
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N21 interpolated string
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N21 heredoc
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N21 nowdoc
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N22 TraitUse
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 5: default deny: `app\models\sometrait` (the legacy application layer; only Communication, Shared and allowlisted published contracts)
+== N23 Carbon in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `carbon\carbon` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)
+== N24 Shared Infrastructure in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: layer: a Domain file may name only Communication Domain, Shared Domain and PHP internal names, not `app\contexts\shared\infrastructure\outbox\outboxeventprocessor`
+== N25 Domain names Communication Application
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: layer: a Domain file may name only Communication Domain, Shared Domain and PHP internal names, not `app\contexts\communication\application\port`
+== N25 Application names Communication Infrastructure
+   app/Contexts/Communication/Application/Fixture.php: §5.1: layer: only Communication Infrastructure may name Communication Infrastructure (`app\contexts\communication\infrastructure\adapter`)
+== N26 namespace App\Models under Communication
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 0: namespace: `App\Models` does not match the path (expected `App\Contexts\Communication\Domain\Newsletter`)
+== N26 namespace not matching its path
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 0: namespace: `App\Contexts\Communication\Domain\Other` does not match the path (expected `App\Contexts\Communication\Domain\Newsletter`)
+== N27 malformed use
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 0: unparseable: Syntax error, unexpected ';', expecting '{' on line 7
+== N28 namespace alias of a published namespace
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 4: another context: `app\contexts\organisation\application\published` (not in Communication's consumer allowlist)
+== N29 SharedX is not Shared
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 4: another context: `app\contexts\sharedx\y` (not in Communication's consumer allowlist)
+== N30 upper-case Membership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\contexts\membership\x` (the inventory overrides publication; D-210, D-354, D-331)
+== N31a blade template with PHP
+   app/Contexts/Communication/Infrastructure/Mail/x.blade.php: rule 0: template under Communication (Communication has no views; Q-14)
+== N31a blade template without any PHP
+   app/Contexts/Communication/Infrastructure/Mail/x.blade.php: rule 0: template under Communication (Communication has no views; Q-14)
+== N31b .inc with PHP
+   app/Contexts/Communication/Infrastructure/x.inc: rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)
+== N31b .PHP (upper case) with PHP
+   app/Contexts/Communication/Infrastructure/X.PHP: rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)
+== N31b .phtml with PHP
+   app/Contexts/Communication/Infrastructure/x.phtml: rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)
+== N31b README.md with <?php
+   app/Contexts/Communication/README.md: rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)
+== N31b README.md with <?=
+   app/Contexts/Communication/README.md: rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)
+== N32 class that exists nowhere, in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: Domain purity: `nope\missing` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)
+== N33 \Illuminate\Support\collect() in Domain (no such function: unresolvable)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4: unresolvable function `illuminate\support\collect` (defined nowhere at scan time)
+== N33 a real namespaced vendor function in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (2): `illuminate\support\php_binary` is a vendor user function (vendor/laravel/framework/src/Illuminate/Support/functions.php)
+== F-N1 unqualified collect() in Domain
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (2): `collect` is a vendor user function (vendor/laravel/framework/src/Illuminate/Collections/helpers.php)
+== F-N3 namespace-level function (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (i): named function declaration `helper` (Communication declares classes only)
+== F-N3 namespace-level const (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (ii): namespace-level const statement (Communication declares classes only)
+== F-N3 define (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+== F-N3 DEFINE (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+== F-N3 \define (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+== F-N3 aliased define (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+== F-N3 define first-class callable (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): first-class callable reference to `define`, not on the Domain allowlist
+== F-N11 function inside if (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (i): named function declaration `helper` (Communication declares classes only)
+== F-N11 function inside a method (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (i): named function declaration `inner` (Communication declares classes only)
+== F-N12 call_user_func define (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (call_user_func)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `call_user_func` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `define`, not on the Domain allowlist
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iv): the string `define` (a literal callable of define)
+== F-N12 call_user_func_array \define (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (call_user_func_array)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `call_user_func_array` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `define`, not on the Domain allowlist
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iv): the string `\define` (a literal callable of define)
+== F-N12 array_map DEFINE (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `define` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `define`, not on the Domain allowlist
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (iv): the string `DEFINE` (a literal callable of define)
+== F-N3 namespace-level function (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (i): named function declaration `helper` (Communication declares classes only)
+== F-N3 namespace-level const (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (ii): namespace-level const statement (Communication declares classes only)
+== F-N3 define (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+== F-N3 DEFINE (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+== F-N3 \define (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+== F-N3 aliased define (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+== F-N3 define first-class callable (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iii): a call to define (Communication declares no constants)
+== F-N11 function inside if (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (i): named function declaration `helper` (Communication declares classes only)
+== F-N11 function inside a method (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (i): named function declaration `inner` (Communication declares classes only)
+== F-N12 call_user_func define (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iv): the string `define` (a literal callable of define)
+== F-N12 call_user_func_array \define (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iv): the string `\define` (a literal callable of define)
+== F-N12 array_map DEFINE (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (iv): the string `DEFINE` (a literal callable of define)
+== F-N20 eval (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (v): eval (could declare what the scan cannot see)
+== F-N20 include (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (v): include/require (could declare what the scan cannot see)
+== F-N20 require_once (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F1 (v): include/require (could declare what the scan cannot see)
+== F-N20 eval (Application)
+   app/Contexts/Communication/Application/Fixture.php: F1 (v): eval (could declare what the scan cannot see)
+== F-N20 include (Application)
+   app/Contexts/Communication/Application/Fixture.php: F1 (v): include/require (could declare what the scan cannot see)
+== F-N20 require_once (Application)
+   app/Contexts/Communication/Application/Fixture.php: F1 (v): include/require (could declare what the scan cannot see)
+== F-N20 eval (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (v): eval (could declare what the scan cannot see)
+== F-N20 include (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (v): include/require (could declare what the scan cannot see)
+== F-N20 require_once (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F1 (v): include/require (could declare what the scan cannot see)
+== F-N13 $fn()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== F-N13 call_user_func($name)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (call_user_func)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `call_user_func` is not on the Domain allowlist (Appendix A)
+== F-N13 new $class()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (new with a computed class)
+== F-N13 $obj->$method()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a computed member name)
+== F-N13 $class::$method()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a computed class)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a computed member name)
+== F-N16 curl_init (non-approved extension)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: `curl_init` belongs to the extension `curl`, not approved for the Domain
+== F-N16 iconv (non-approved extension)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: `iconv` belongs to the extension `iconv`, not approved for the Domain
+== F-N18 string literal invoked
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== F-N18 property invoked
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== F-N18 array element invoked
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== F-N18 array callable invoked
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== F-N18 immediately invoked arrow function
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== F-N18 computed method name
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a computed member name)
+== F-N18 expression class constant
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a computed class)
+== F-N18 aliased call_user_func
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `call_user_func` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (call_user_func)
+== F-N19 string callable curl_init
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: `curl_init` belongs to the extension `curl`, not approved for the Domain
+== F-N19 string callable app helper
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)
+== F-N19 string callable random_int
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: `random_int` belongs to the extension `random`, not approved for the Domain
+== F-N21 new \PDO
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: class `pdo` belongs to the extension `PDO`, not approved for the Domain
+== F-N21 \ReflectionFunction
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: class `reflectionfunction` belongs to the extension `Reflection`, not approved for the Domain
+== F-N21 \CurlHandle as a type
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: class `curlhandle` belongs to the extension `curl`, not approved for the Domain
+== F-N22 time()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `time` is not on the Domain allowlist (Appendix A)
+== F-N22 usleep(1)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `usleep` is not on the Domain allowlist (Appendix A)
+== F-N22 getenv('X')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `getenv` is not on the Domain allowlist (Appendix A)
+== F-N22 exec('ls')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `exec` is not on the Domain allowlist (Appendix A)
+== F-N22 file_get_contents('x')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `file_get_contents` is not on the Domain allowlist (Appendix A)
+== F-N22 mail('a', 'b', 'c')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `mail` is not on the Domain allowlist (Appendix A)
+== F-N22 new \SplFileObject
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (d): class `splfileobject` is refused in the Domain
+== F-N23 new \DateTimeImmutable()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N23 new \DateTimeImmutable('now')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (2): `now` is a vendor user function (vendor/laravel/framework/src/Illuminate/Foundation/helpers.php)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N23 new \DateTimeImmutable($s)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N23 date_create_immutable('+1 day')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date construction `date_create_immutable`
+== F-N23 \DateTimeImmutable::createFromFormat('Y-m-d', $s)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): a call named `createFromFormat`
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N24 gmdate('Y')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): `gmdate` needs two positional arguments, the timestamp not a literal null
+== F-N24 gmdate('Y', null)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): `gmdate` needs two positional arguments, the timestamp not a literal null
+== F-N24 gmdate(format: 'Y', timestamp: $t)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): `gmdate` needs two positional arguments, the timestamp not a literal null
+== F-N24 gmdate(...$a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): `gmdate` needs two positional arguments, the timestamp not a literal null
+== F-N24 gmmktime(0, 0, 0)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): `gmmktime` needs all six positional arguments
+== F-N25 string callable time
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `time` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `time`, not on the Domain allowlist
+== F-N25 callable array with \PDO
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F8: class `pdo` belongs to the extension `PDO`, not approved for the Domain
+== F-N25 callable string of the User model
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F11 (4): the class part of the callable `App\Models\User::compare` — rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== F-N25 callable string of the User model (inventory)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F11 (4): the class part of the callable `App\Models\User::compare` — rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== F-N25 callable array not loaded vendor class
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F11 (3): the class part of the callable `['Vendor\Pkg\NotLoadedC1aHelper', 'h']` — §5.1: Domain purity: `vendor\pkg\notloadedc1ahelper` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)
+== F-N25 [$this, $name]
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable array with a computed method name)
+== F-N26 fputs($h, 'x')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `fputs` is not on the Domain allowlist (Appendix A)
+== F-N26 stat('x')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `stat` is not on the Domain allowlist (Appendix A)
+== F-N26 syslog(1, 'x')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `syslog` is not on the Domain allowlist (Appendix A)
+== F-N26 printf('x')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `printf` is not on the Domain allowlist (Appendix A)
+== F-N26 getmypid()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `getmypid` is not on the Domain allowlist (Appendix A)
+== F-N26 date_default_timezone_set('UTC')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `date_default_timezone_set` is not on the Domain allowlist (Appendix A)
+== F-N26 strftime('%Y')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `strftime` is not on the Domain allowlist (Appendix A)
+== F-N26 shuffle($a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `shuffle` is not on the Domain allowlist (Appendix A)
+== F-N27 backtick
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): refused construct Expr_ShellExec
+== F-N27 exit
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): refused construct Expr_Exit
+== F-N27 echo
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): refused construct Stmt_Echo
+== F-N27 print
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): refused construct Expr_Print
+== F-N27 inline HTML
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): refused construct Stmt_InlineHTML
+== F-N27 global
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): refused construct Stmt_Global
+== F-N27 $_SERVER
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): superglobal $_SERVER
+== F-N27 $GLOBALS
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (e): superglobal $GLOBALS
+== F-N28 string callable date
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): time-zone-dependent `date` is not on the Domain allowlist
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `date`, not on the Domain allowlist
+== F-N28 date(...)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): time-zone-dependent `date` is not on the Domain allowlist
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): first-class callable reference to `date`, not on the Domain allowlist
+== F-N28 gmdate(...)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): first-class callable reference to `gmdate`, whose permission depends on its arguments
+== F-N28 callable array createFromFormat
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): callable reference to the method `createFromFormat` (F10 (b))
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N28 callable string createFromFormat
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F11 (4): the class part of the callable `DateTimeImmutable::createFromFormat` — F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): callable reference to the method `createFromFormat` (F10 (b))
+== F-N28 [$at, createFromFormat]
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): callable reference to the method `createFromFormat` (F10 (b))
+== F-N29 date_create_from_format
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date construction `date_create_from_format`
+== F-N29 ->createFromFormat
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): a call named `createFromFormat`
+== F-N29 extends \DateTimeImmutable
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N29 date()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): time-zone-dependent `date` is not on the Domain allowlist
+== F-N29 mktime()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (c): time-zone-dependent `mktime` is not on the Domain allowlist
+== F-N30 \DateTimeImmutable parameter
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N30 $at->modify() (via its type)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeimmutable` (no date class in the Domain; Q-C1-11 (a))
+== F-N30 $at->add(new \DateInterval)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `dateinterval` (no date class in the Domain; Q-C1-11 (a))
+== F-N30 instanceof \DateTimeInterface
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimeinterface` (no date class in the Domain; Q-C1-11 (a))
+== F-N30 \DateTimeZone
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (b): date class `datetimezone` (no date class in the Domain; Q-C1-11 (a))
+== F-N4 imported vendor function as alias (no such function)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4: unresolvable function `illuminate\support\collect` (defined nowhere at scan time)
+== F-N4 imported real vendor function as alias
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (2): `illuminate\support\php_binary` is a vendor user function (vendor/laravel/framework/src/Illuminate/Support/functions.php)
+== F-N5 undefined function
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4: unresolvable function `undefined_fn_c1a_fixture` (defined nowhere at scan time)
+== F-N6 app/Helpers function (Domain)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)
+== F-N6 app/Helpers function (Application)
+   app/Contexts/Communication/Application/Fixture.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)
+== F-N6 app/Helpers function (Infrastructure)
+   app/Contexts/Communication/Infrastructure/Fixture.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)
+== F-N7 use const App\Models\FOO
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F6: undefined constant `App\Models\FOO`
+== F-N7 undefined constant
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F6: undefined constant `UNDEFINED_C`
+== F-N9 own-namespace function import
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4: unresolvable function `app\contexts\communication\domain\newsletter\helper` (defined nowhere at scan time)
+== F-N10 qualified app helper in Infrastructure
+   app/Contexts/Communication/Infrastructure/Fixture.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)
+== CE-1 aliased exec
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `exec` is not on the Domain allowlist (Appendix A)
+== CE-2 exec(...)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `exec` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): first-class callable reference to `exec`, not on the Domain allowlist
+== CE-3 closure body
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `exec` is not on the Domain allowlist (Appendix A)
+== CE-4 callback body
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `time` is not on the Domain allowlist (Appendix A)
+== CE-5 EXEC
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `exec` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `exec`, not on the Domain allowlist
+== CE-5 \exec
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `exec` is not on the Domain allowlist (Appendix A)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `exec`, not on the Domain allowlist
+== CE-7 $f = strlen; $f()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (an expression is called)
+== CE-8 alias named strlen
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F4: unresolvable function `app\contexts\communication\domain\newsletter\x` (defined nowhere at scan time)
+== CE-9 str_rot13
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `str_rot13` is not on the Domain allowlist (Appendix A)
+== CE-9 levenshtein
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `levenshtein` is not on the Domain allowlist (Appendix A)
+== CE-12 iterator_to_array($it)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `iterator_to_array` is not on the Domain allowlist (Appendix A)
+== CE-12 ctype_digit($s)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `ctype_digit` is not on the Domain allowlist (Appendix A)
+== CE-12 mb_strlen($s)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): encoding of `mb_strlen` must be the literal 'UTF-8'
+== CE-12 mb_strtolower($s, $enc)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): encoding of `mb_strtolower` must be the literal 'UTF-8'
+== CE-12 sprintf('%.2f', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `f` in the format of `sprintf`
+== CE-12 sprintf($fmt, $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): format of `sprintf` must be a single literal string
+== CE-12 sort($xs, SORT_LOCALE_STRING)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): sort flags of `sort` must be absent or built only from SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_NATURAL, SORT_FLAG_CASE
+== CE-12 array_map(mb_strtolower(...), $xs)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): first-class callable reference to `mb_strtolower`, whose permission depends on its arguments
+== CE-12 array_map('mb_strlen', $xs)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `mb_strlen`, whose permission depends on its arguments
+== CE-12 array_map(sprintf(...), $f, $v)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): first-class callable reference to `sprintf`, whose permission depends on its arguments
+== CE-12 array_map('vsprintf', $f, $v)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `vsprintf`, whose permission depends on its arguments
+== CE-12 array_map('array_unique', $a, $fl)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `array_unique`, whose permission depends on its arguments
+== CE-12 array_map('is_a', $o, $c, $t)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f): string callable reference to `is_a`, whose permission depends on its arguments
+== CE-12 sort($xs, 5)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): sort flags of `sort` must be absent or built only from SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_NATURAL, SORT_FLAG_CASE
+== CE-12 sort($xs, $f)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): sort flags of `sort` must be absent or built only from SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_NATURAL, SORT_FLAG_CASE
+== CE-12 sort(...$a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): sort flags of `sort` must be absent or built only from SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_NATURAL, SORT_FLAG_CASE
+== CE-12 sprintf('%1$f', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `f` in the format of `sprintf`
+== CE-12 sprintf("%'*10.2f", $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `f` in the format of `sprintf`
+== CE-12 sprintf('%G', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `G` in the format of `sprintf`
+== CE-12 sprintf('a' . $f, $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): format of `sprintf` must be a single literal string
+== CE-12 mb_strlen($s, null)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): encoding of `mb_strlen` must be the literal 'UTF-8'
+== CE-12 mb_strlen($s, 'auto')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): encoding of `mb_strlen` must be the literal 'UTF-8'
+== CE-12 mb_strlen(...$a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): encoding of `mb_strlen` must be the literal 'UTF-8'
+== CE-12 sprintf('%D', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `D` in the format of `sprintf`
+== CE-12 sprintf('%i', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `i` in the format of `sprintf`
+== CE-12 sprintf('%g', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `g` in the format of `sprintf`
+== CE-12 vsprintf('%.2G', $a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `G` in the format of `vsprintf`
+== CE-12 sprintf('%.2e', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `e` in the format of `sprintf`
+== CE-12 sprintf('%E', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `E` in the format of `sprintf`
+== CE-12 vsprintf('%e', $a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `e` in the format of `vsprintf`
+== CE-12 sprintf('%ld', $x)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (i): conversion `l` in the format of `sprintf`
+== CE-11 array_map(array_map(...), $names, $args)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f′): first-class callable reference to the higher-order `array_map`
+== CE-11 array_map('array_map', $n, $a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f′): string callable reference to the higher-order `array_map`
+== CE-11 array_reduce($xs, array_map(...), $init)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f′): first-class callable reference to the higher-order `array_map`
+== CE-11 usort($xs, 'usort')
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (f′): string callable reference to the higher-order `usort`
+== CE-11 array_map(...$args)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): a spread at or before the callable position #0 of `array_map`
+== CE-11 array_filter(...$a)
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): a spread at or before the callable position #1 of `array_filter`
+== CE-10 variable callable
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal
+== CE-10 property callable
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #1 of `array_filter` must be a closure, an arrow function, a first-class callable or a literal
+== CE-10 named callable argument
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #1 of `usort` must be a closure, an arrow function, a first-class callable or a literal
+== CE-10 Closure::fromCallable
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (d): a call named `fromCallable`
+== CE-10 CallbackFilterIterator
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (d): class `callbackfilteriterator` is refused in the Domain
+== CE-10 ArrayObject
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (d): class `arrayobject` is refused in the Domain
+== CE-10 is_a with allow_string
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (h): `is_a` only with its third argument absent or the literal false
+== CE-10 get_class()
+   app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (h): `get_class` only with an argument
+######## positives
+== P1 own classes, grouped and aliased
+== P1 own layers from Infrastructure
+== P1 own Domain and Application from Application
+== P2 TenantId, plain and aliased
+== P3 \DateTimeImmutable in Infrastructure
+== P3 InvalidArgumentException and an enum (Domain)
+== P3 InvalidArgumentException and an enum (Application)
+== P3 InvalidArgumentException and an enum (Infrastructure)
+== P4 allowlisted and listed published class, plain and aliased
+== P5 own column and class
+== P5 own table
+== P6 sendNewsletter as a string and a method name (Domain)
+== P6 sendNewsletter as a string and a method name (Infrastructure)
+== P7 allowlist entry in another case
+== P8 enum, JsonSerializable, InvalidArgumentException in Domain
+== P9 qualified internals in Domain
+== F-P1 unqualified internals in Domain
+== F-P2 constants and literals in Domain
+== F-P3 unqualified vendor helper in Infrastructure
+== F-P4 closures created and passed
+== F-P5 approved extensions
+== F-P6 string callable, throw, implements
+== F-P7 time formatting with explicit input
+== F-P8 statically identifiable callbacks
+== F-P9 data
+== F-P10 Appendix A sample
+== CE-11 array_map(null, ...) zip idiom
+== CE-12 mb_strlen with UTF-8
+== CE-12 mb_strlen with utf-8 by name
+== CE-12 sprintf d s .2F
+== CE-12 sprintf admitted conversions
+== F10 (i) sort with named flags
+== F10 (h) is_a and get_class allowed forms
+== N31c README.md without PHP
+######## inventoryPositions
+== N11 use App\Models\Member
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\member` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\Member
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\member` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\Member
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\member` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\Member
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\member` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\Member
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\member` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\Member
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\member` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\MemberImportJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\memberimportjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\MemberImportJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\memberimportjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\MemberImportJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\memberimportjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\MemberImportJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\memberimportjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\MemberImportJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\memberimportjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\MemberImportJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\memberimportjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\MembershipApplication
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipapplication` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\MembershipApplication
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipapplication` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\MembershipApplication
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipapplication` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\MembershipApplication
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipapplication` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\MembershipApplication
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipapplication` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\MembershipApplication
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipapplication` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\MembershipFee
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipfee` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\MembershipFee
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipfee` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\MembershipFee
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipfee` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\MembershipFee
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipfee` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\MembershipFee
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipfee` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\MembershipFee
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershipfee` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\MembershipPayment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershippayment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\MembershipPayment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershippayment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\MembershipPayment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershippayment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\MembershipPayment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershippayment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\MembershipPayment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershippayment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\MembershipPayment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershippayment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\MembershipRenewal
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiprenewal` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\MembershipRenewal
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiprenewal` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\MembershipRenewal
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiprenewal` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\MembershipRenewal
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiprenewal` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\MembershipRenewal
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiprenewal` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\MembershipRenewal
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiprenewal` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\MembershipType
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiptype` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\MembershipType
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiptype` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\MembershipType
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiptype` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\MembershipType
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiptype` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\MembershipType
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiptype` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\MembershipType
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\membershiptype` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\ElectionMembership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\electionmembership` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\ElectionMembership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\electionmembership` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\ElectionMembership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\electionmembership` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\ElectionMembership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\electionmembership` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\ElectionMembership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\electionmembership` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\ElectionMembership
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\electionmembership` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\CommitteeMemberProjection
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\committeememberprojection` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\CommitteeMemberProjection
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\committeememberprojection` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\CommitteeMemberProjection
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\committeememberprojection` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\CommitteeMemberProjection
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\committeememberprojection` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\CommitteeMemberProjection
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\committeememberprojection` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\CommitteeMemberProjection
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\committeememberprojection` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\User
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\User
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\User
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\User
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\User
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\User
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\OrganisationUser
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationuser` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\OrganisationUser
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationuser` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\OrganisationUser
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationuser` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\OrganisationUser
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationuser` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\OrganisationUser
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationuser` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\OrganisationUser
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationuser` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\UserOrganisationRole
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\userorganisationrole` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\UserOrganisationRole
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\userorganisationrole` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\UserOrganisationRole
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\userorganisationrole` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\UserOrganisationRole
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\userorganisationrole` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\UserOrganisationRole
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\userorganisationrole` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\UserOrganisationRole
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\userorganisationrole` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\OrganisationNewsletter
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationnewsletter` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\OrganisationNewsletter
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationnewsletter` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\OrganisationNewsletter
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationnewsletter` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\OrganisationNewsletter
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationnewsletter` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\OrganisationNewsletter
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationnewsletter` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\OrganisationNewsletter
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\organisationnewsletter` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\NewsletterRecipient
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterrecipient` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\NewsletterRecipient
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterrecipient` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\NewsletterRecipient
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterrecipient` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\NewsletterRecipient
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterrecipient` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\NewsletterRecipient
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterrecipient` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\NewsletterRecipient
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterrecipient` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\NewsletterAuditLog
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterauditlog` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\NewsletterAuditLog
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterauditlog` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\NewsletterAuditLog
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterauditlog` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\NewsletterAuditLog
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterauditlog` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\NewsletterAuditLog
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterauditlog` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\NewsletterAuditLog
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterauditlog` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Models\NewsletterAttachment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterattachment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Models\NewsletterAttachment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterattachment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Models\NewsletterAttachment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterattachment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Models\NewsletterAttachment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterattachment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Models\NewsletterAttachment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterattachment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Models\NewsletterAttachment
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\models\newsletterattachment` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Services\NewsletterService
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\newsletterservice` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Services\NewsletterService
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\newsletterservice` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Services\NewsletterService
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\newsletterservice` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Services\NewsletterService
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\newsletterservice` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Services\NewsletterService
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\newsletterservice` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Services\NewsletterService
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\newsletterservice` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Services\LegacyNewsletterFreeze
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\legacynewsletterfreeze` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Services\LegacyNewsletterFreeze
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\legacynewsletterfreeze` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Services\LegacyNewsletterFreeze
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\legacynewsletterfreeze` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Services\LegacyNewsletterFreeze
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\legacynewsletterfreeze` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Services\LegacyNewsletterFreeze
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\legacynewsletterfreeze` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Services\LegacyNewsletterFreeze
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\services\legacynewsletterfreeze` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Jobs\SendNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\sendnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Jobs\SendNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\sendnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Jobs\SendNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\sendnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Jobs\SendNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\sendnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Jobs\SendNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\sendnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Jobs\SendNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\sendnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Jobs\DispatchNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Jobs\DispatchNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Jobs\DispatchNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Jobs\DispatchNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Jobs\DispatchNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Jobs\DispatchNewsletterBatchJob
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Mail\OrganisationNewsletterMail
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\mail\organisationnewslettermail` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Mail\OrganisationNewsletterMail
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\mail\organisationnewslettermail` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Mail\OrganisationNewsletterMail
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\mail\organisationnewslettermail` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Mail\OrganisationNewsletterMail
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\mail\organisationnewslettermail` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Mail\OrganisationNewsletterMail
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\mail\organisationnewslettermail` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Mail\OrganisationNewsletterMail
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\mail\organisationnewslettermail` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Events\Newsletter\NewsletterEmailSent
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailsent` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Events\Newsletter\NewsletterEmailSent
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailsent` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Events\Newsletter\NewsletterEmailSent
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailsent` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Events\Newsletter\NewsletterEmailSent
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailsent` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Events\Newsletter\NewsletterEmailSent
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailsent` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Events\Newsletter\NewsletterEmailSent
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailsent` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Events\Newsletter\NewsletterEmailFailed
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailfailed` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Events\Newsletter\NewsletterEmailFailed
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailfailed` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Events\Newsletter\NewsletterEmailFailed
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailfailed` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Events\Newsletter\NewsletterEmailFailed
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailfailed` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Events\Newsletter\NewsletterEmailFailed
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailfailed` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Events\Newsletter\NewsletterEmailFailed
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\events\newsletter\newsletteremailfailed` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Listeners\Newsletter\UpdateNewsletterCounters
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Listeners\Newsletter\UpdateNewsletterCounters
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Listeners\Newsletter\UpdateNewsletterCounters
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Listeners\Newsletter\UpdateNewsletterCounters
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Listeners\Newsletter\UpdateNewsletterCounters
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Listeners\Newsletter\UpdateNewsletterCounters
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Http\Controllers\Membership\OrganisationNewsletterController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Http\Controllers\Membership\OrganisationNewsletterController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Http\Controllers\Membership\OrganisationNewsletterController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Http\Controllers\Membership\OrganisationNewsletterController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Http\Controllers\Membership\OrganisationNewsletterController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Http\Controllers\Membership\OrganisationNewsletterController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Http\Controllers\NewsletterUnsubscribeController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Http\Controllers\NewsletterUnsubscribeController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Http\Controllers\NewsletterUnsubscribeController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Http\Controllers\NewsletterUnsubscribeController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Http\Controllers\NewsletterUnsubscribeController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Http\Controllers\NewsletterUnsubscribeController
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 use App\Exceptions\InvalidNewsletterStateException
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 new App\Exceptions\InvalidNewsletterStateException
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 ::class App\Exceptions\InvalidNewsletterStateException
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 type App\Exceptions\InvalidNewsletterStateException
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 catch App\Exceptions\InvalidNewsletterStateException
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception` (the inventory overrides publication; D-210, D-354, D-331)
+== N11 attribute App\Exceptions\InvalidNewsletterStateException
+   app/Contexts/Communication/Infrastructure/Fixture.php: rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception` (the inventory overrides publication; D-210, D-354, D-331)
+######## tableForms
+== N18 members 'members'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 members "members"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 members 'x `members` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 members 'public.members'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 members 'members as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 members 'select 1 from members'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 members 'select 1 from x join members on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 members 'insert into members (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 members 'update members set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 members 'truncate table members'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 members 'select 1 from public.members'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 users 'users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 users "users"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 users 'x `users` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 users 'public.users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 users 'users as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 users 'select 1 from users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 users 'select 1 from x join users on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 users 'insert into users (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 users 'update users set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 users 'truncate table users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 users 'select 1 from public.users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 election_memberships 'election_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 election_memberships "election_memberships"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 election_memberships 'x `election_memberships` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 election_memberships 'public.election_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 election_memberships 'election_memberships as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 election_memberships 'select 1 from election_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 election_memberships 'select 1 from x join election_memberships on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 election_memberships 'insert into election_memberships (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 election_memberships 'update election_memberships set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 election_memberships 'truncate table election_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 election_memberships 'select 1 from public.election_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 committee_member_projection 'committee_member_projection'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 committee_member_projection "committee_member_projection"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 committee_member_projection 'x `committee_member_projection` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 committee_member_projection 'public.committee_member_projection'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 committee_member_projection 'committee_member_projection as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 committee_member_projection 'select 1 from committee_member_projection'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 committee_member_projection 'select 1 from x join committee_member_projection on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 committee_member_projection 'insert into committee_member_projection (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 committee_member_projection 'update committee_member_projection set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 committee_member_projection 'truncate table committee_member_projection'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 committee_member_projection 'select 1 from public.committee_member_projection'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_directories 'member_directories'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_directories "member_directories"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_directories 'x `member_directories` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_directories 'public.member_directories'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_directories 'member_directories as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_directories 'select 1 from member_directories'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_directories 'select 1 from x join member_directories on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_directories 'insert into member_directories (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_directories 'update member_directories set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_directories 'truncate table member_directories'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_directories 'select 1 from public.member_directories'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_import_jobs 'member_import_jobs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_import_jobs "member_import_jobs"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_import_jobs 'x `member_import_jobs` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_import_jobs 'public.member_import_jobs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_import_jobs 'member_import_jobs as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 member_import_jobs 'select 1 from member_import_jobs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_import_jobs 'select 1 from x join member_import_jobs on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_import_jobs 'insert into member_import_jobs (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_import_jobs 'update member_import_jobs set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_import_jobs 'truncate table member_import_jobs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 member_import_jobs 'select 1 from public.member_import_jobs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_applications 'membership_applications'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_applications "membership_applications"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_applications 'x `membership_applications` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_applications 'public.membership_applications'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_applications 'membership_applications as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_applications 'select 1 from membership_applications'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_applications 'select 1 from x join membership_applications on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_applications 'insert into membership_applications (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_applications 'update membership_applications set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_applications 'truncate table membership_applications'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_applications 'select 1 from public.membership_applications'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_fees 'membership_fees'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_fees "membership_fees"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_fees 'x `membership_fees` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_fees 'public.membership_fees'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_fees 'membership_fees as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_fees 'select 1 from membership_fees'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_fees 'select 1 from x join membership_fees on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_fees 'insert into membership_fees (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_fees 'update membership_fees set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_fees 'truncate table membership_fees'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_fees 'select 1 from public.membership_fees'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_payments 'membership_payments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_payments "membership_payments"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_payments 'x `membership_payments` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_payments 'public.membership_payments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_payments 'membership_payments as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_payments 'select 1 from membership_payments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_payments 'select 1 from x join membership_payments on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_payments 'insert into membership_payments (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_payments 'update membership_payments set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_payments 'truncate table membership_payments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_payments 'select 1 from public.membership_payments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_renewals 'membership_renewals'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_renewals "membership_renewals"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_renewals 'x `membership_renewals` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_renewals 'public.membership_renewals'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_renewals 'membership_renewals as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_renewals 'select 1 from membership_renewals'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_renewals 'select 1 from x join membership_renewals on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_renewals 'insert into membership_renewals (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_renewals 'update membership_renewals set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_renewals 'truncate table membership_renewals'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_renewals 'select 1 from public.membership_renewals'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_types 'membership_types'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_types "membership_types"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_types 'x `membership_types` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_types 'public.membership_types'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_types 'membership_types as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 membership_types 'select 1 from membership_types'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_types 'select 1 from x join membership_types on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_types 'insert into membership_types (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_types 'update membership_types set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_types 'truncate table membership_types'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 membership_types 'select 1 from public.membership_types'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_users 'organisation_users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_users "organisation_users"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_users 'x `organisation_users` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_users 'public.organisation_users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_users 'organisation_users as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_users 'select 1 from organisation_users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_users 'select 1 from x join organisation_users on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_users 'insert into organisation_users (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_users 'update organisation_users set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_users 'truncate table organisation_users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_users 'select 1 from public.organisation_users'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 user_organisation_roles 'user_organisation_roles'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 user_organisation_roles "user_organisation_roles"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 user_organisation_roles 'x `user_organisation_roles` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 user_organisation_roles 'public.user_organisation_roles'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 user_organisation_roles 'user_organisation_roles as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 user_organisation_roles 'select 1 from user_organisation_roles'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 user_organisation_roles 'select 1 from x join user_organisation_roles on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 user_organisation_roles 'insert into user_organisation_roles (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 user_organisation_roles 'update user_organisation_roles set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 user_organisation_roles 'truncate table user_organisation_roles'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 user_organisation_roles 'select 1 from public.user_organisation_roles'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_newsletters 'organisation_newsletters'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_newsletters "organisation_newsletters"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_newsletters 'x `organisation_newsletters` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_newsletters 'public.organisation_newsletters'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_newsletters 'organisation_newsletters as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 organisation_newsletters 'select 1 from organisation_newsletters'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_newsletters 'select 1 from x join organisation_newsletters on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_newsletters 'insert into organisation_newsletters (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_newsletters 'update organisation_newsletters set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_newsletters 'truncate table organisation_newsletters'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 organisation_newsletters 'select 1 from public.organisation_newsletters'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_attachments 'newsletter_attachments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_attachments "newsletter_attachments"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_attachments 'x `newsletter_attachments` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_attachments 'public.newsletter_attachments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_attachments 'newsletter_attachments as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_attachments 'select 1 from newsletter_attachments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_attachments 'select 1 from x join newsletter_attachments on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_attachments 'insert into newsletter_attachments (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_attachments 'update newsletter_attachments set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_attachments 'truncate table newsletter_attachments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_attachments 'select 1 from public.newsletter_attachments'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_audit_logs 'newsletter_audit_logs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_audit_logs "newsletter_audit_logs"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_audit_logs 'x `newsletter_audit_logs` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_audit_logs 'public.newsletter_audit_logs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_audit_logs 'newsletter_audit_logs as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_audit_logs 'select 1 from newsletter_audit_logs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_audit_logs 'select 1 from x join newsletter_audit_logs on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_audit_logs 'insert into newsletter_audit_logs (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_audit_logs 'update newsletter_audit_logs set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_audit_logs 'truncate table newsletter_audit_logs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_audit_logs 'select 1 from public.newsletter_audit_logs'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_recipients 'newsletter_recipients'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_recipients "newsletter_recipients"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_recipients 'x `newsletter_recipients` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_recipients 'public.newsletter_recipients'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_recipients 'newsletter_recipients as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 newsletter_recipients 'select 1 from newsletter_recipients'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_recipients 'select 1 from x join newsletter_recipients on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_recipients 'insert into newsletter_recipients (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_recipients 'update newsletter_recipients set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_recipients 'truncate table newsletter_recipients'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 newsletter_recipients 'select 1 from public.newsletter_recipients'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 org_memberships 'org_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 org_memberships "org_memberships"
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 org_memberships 'x `org_memberships` y'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 org_memberships 'public.org_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 org_memberships 'org_memberships as x'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, quoted
+== N18 org_memberships 'select 1 from org_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 org_memberships 'select 1 from x join org_memberships on 1 = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 org_memberships 'insert into org_memberships (a) values (1)'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 org_memberships 'update org_memberships set a = 1'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 org_memberships 'truncate table org_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL
+== N18 org_memberships 'select 1 from public.org_memberships'
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: ledger table
+   app/Contexts/Communication/Infrastructure/Fixture.php: §5.4: table, in SQL

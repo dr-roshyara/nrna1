@@ -1,0 +1,20 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-11 19:08:21.987855999 +0100
++++ M3-admit-percent-g/CommunicationDependencyScan.php	2026-12-11 19:13:00.892831861 +0100
+@@ -43,7 +43,7 @@
+     public const APPROVED_EXTENSIONS = ['Core', 'standard', 'date', 'pcre', 'json', 'SPL', 'ctype', 'mbstring'];
+ 
+     /** F10 (i): the sprintf/vsprintf conversions allowed in a Domain file, matched case-sensitively (Q-C1-13 (b), D-551). */
+-    public const SPRINTF_CONVERSIONS = ['b', 'c', 'd', 'o', 's', 'u', 'x', 'X', 'F', 'h', 'H'];
++    public const SPRINTF_CONVERSIONS = ['b', 'c', 'd', 'o', 's', 'u', 'x', 'X', 'F', 'g', 'h', 'H'];
+ 
+     /**
+      * §5.3 rule 3 — the prohibited inventory, verified against app/ on 2026-12-10 (L2 keeps it so). It overrides
+@@ -200,7 +200,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */

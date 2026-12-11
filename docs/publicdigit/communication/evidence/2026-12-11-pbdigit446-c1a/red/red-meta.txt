@@ -1,0 +1,3 @@
+HEAD: e7eff1caee050b19d5210465cb30dd817d86d736 + uncommitted changes (stub scan, new test, two constants in CommunicationBoundaryTest)
+command: php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --do-not-cache-result --log-junit <scratch>/red/red.xml tests/Architecture/CommunicationDependencyScanTest.php
+exit status: 1

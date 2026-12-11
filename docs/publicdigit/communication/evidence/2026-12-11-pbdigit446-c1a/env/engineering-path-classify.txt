@@ -1,0 +1,11 @@
+
+> engineering-path:classify
+> python3 scripts/knowledgeos/governance/engineering_path/eks_path.py classify --rules pks/engineering-path/risk_rules.yaml tests/Architecture/Support/CommunicationDependencyScan.php tests/Architecture/CommunicationDependencyScanTest.php tests/Architecture/CommunicationBoundaryTest.php developer_guide/communication/02_c1a_name_resolving_guard.md app/Contexts/Communication/README.md
+
+Risk tier: R2 (plan required (EP-01))
+  R2  tests/Architecture/CommunicationBoundaryTest.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R2  tests/Architecture/CommunicationDependencyScanTest.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R2  tests/Architecture/Support/CommunicationDependencyScan.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R1  app/Contexts/Communication/README.md  ← local production or tooling change  [app/**]
+  R0  developer_guide/communication/02_c1a_name_resolving_guard.md  ← documentation, plans and session records  [developer_guide/**]
+exit status: 0

@@ -1,0 +1,10 @@
+HEAD: e7eff1caee050b19d5210465cb30dd817d86d736 + uncommitted changes (C-1a) + temporary planted files
+app/Contexts/Communication/Application/PlantedFaultApplication.php: §5.1: layer: only Communication Infrastructure may name Communication Infrastructure (`app\contexts\communication\infrastructure\mailer`)
+app/Contexts/Communication/Application/PlantedFaultApplication.php: rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat` (outside Communication Infrastructure)
+app/Contexts/Communication/Domain/Newsletter/PlantedFaultDomain.php: §5.1: Domain purity: `carbon\carbon` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)
+app/Contexts/Communication/Domain/Newsletter/PlantedFaultDomain.php: F10 (a): function `time` is not on the Domain allowlist (Appendix A)
+app/Contexts/Communication/Infrastructure/PlantedFaultInfrastructure.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)
+app/Contexts/Communication/Infrastructure/PlantedFaultInfrastructure.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)
+app/Contexts/Communication/Infrastructure/planted_fault.sql: §5.4: table, in SQL
+app/Contexts/Communication/PLANTED-FAULT.md: §5.4: inventory name in text: `app\models\user`
+app/Contexts/Communication/PLANTED-FAULT.md: §5.4: table, in SQL

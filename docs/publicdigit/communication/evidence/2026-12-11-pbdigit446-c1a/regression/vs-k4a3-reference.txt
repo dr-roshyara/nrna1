@@ -1,0 +1,3 @@
+final run: 72 non-pass; 72 are listed verbatim in docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a3/arch/arch-failing.txt (72 lines)
+== not in that list (0)
+
