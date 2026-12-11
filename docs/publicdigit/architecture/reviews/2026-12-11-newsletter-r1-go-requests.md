@@ -97,6 +97,43 @@ The architectural rulings are D-551. **Common rules for every GO:**
   - observes the §7 stop conditions.
 - **Not authorised by (i):** any code or test.
 
+## 5a. Pre-implementation conditions raised by the Principal's review of `66e83a88d` (recorded 2026-12-11; no ruling made by Session A)
+The plans are **not** changed by this section, so the checksums in §1 still identify the plans submitted for acceptance.
+
+**(1) Q-450-5 — can a non-committee organ establish a series? Verified read-only at `66e83a88d`: YES. This is a discrepancy for the Principal; Session A has stopped on it and decides nothing.**
+- **The organisational record has no organ kind.** `Organ` (`app/Contexts/Governance/Domain/Organisational/Organ.php:30-38`) carries an id, the organisation, `establishedOn`, unit attachments and `endedOn`. There is no attribute saying "committee", "board" or "assembly" (no `kind` anywhere in the file).
+  - The "committee" classes under `app/Contexts/Governance/API/V1/` and `Application/Handlers/` (e.g. `GovernanceCommitteeController`, `RemoveCommitteeMemberHandler`) belong to the older committee-management API, not to the organisational record that resolutions use.
+- **The competence test is not an organ-kind test.** `CompetenceEvaluation::isAuthorising()` (`CompetenceEvaluation.php:71-74`) is true for `WorkedOut` or `Asserted`: a recorded evaluation that the deciding organ is competent under a cited provision.
+  - `Resolution::record` checks the organ's existence and activity (`Resolution.php:56-58`) and the evaluation's consistency, never its kind.
+  - So, under Q-450-5 (a), **any** organ whose part carries an authorising competence evaluation can establish a series. This is exactly how `designate-editor` (D-361) works today.
+- **The accepted texts differ in wording:**
+  - **D-58** (accepted, direct): "until **a competent Governance organ** designates an editor";
+  - **D-158**'s design (`2026-11-10-newsletter-and-forum-design-minimum-package.md:55`): "Exists only by a recorded **committee** decision (**D-58**)" — the invariant cites D-58 for its authority;
+  - D-158's narrative (`:27`): "a committee decides to publish a series".
+- **Session A's reading, not a ruling:** D-158 uses "committee" for D-58's "competent Governance organ". Under that reading Q-450-5 (a) is faithful, and no organ-kind rule exists to enforce. Under the stricter reading, a series needs an organ *of committee kind*; that is a new concept (an organ kind) which Governance does not model, so Q-450-5 (b) would be a new authority rule and a model change, outside PBDIGIT-450.
+- **Decision required (with Q-450-5):**
+  - **(i)** record that "committee" in D-158 means D-58's competent Governance organ, so the competence evaluation is the test → Q-450-5 (a) stands;
+  - **(ii)** require a committee-kind organ → a separate modelling story (organ kinds); PBDIGIT-450 is blocked until it is decided.
+
+  Session A recommends (i), because D-158's invariant itself cites D-58.
+
+**(2) The Step 0 skeleton and the TDD rule (before GO-4 (ii)).** Proposed wording for the plan, applied **after** GO-4 (i) as a revision that is reviewed again, never silently:
+- the T-1 … T-7 test files are authored first;
+- Step 0 adds only declarations: the enum case, the classes and signatures, the port method returning `[]` in every implementer, and the evaluation returning the `Unknown/skeleton` sentinel;
+- Step 0 carries no condition, no read and no validation;
+- every behaviour (validation, refusal, reading, verdicts, the boundary check) first appears in a GREEN that follows its recorded assertion RED;
+- this is a narrow, recorded exception for this slice only (a new aggregate-facing port and a new enum case would otherwise make the first RED a missing-class error); it does not change the TDD rule for any other slice.
+
+**(3) Organisation-wide poisoning made operationally visible (before GO-4 (ii)).** Proposed:
+- the reason `establishment-unreadable` stays distinct from every refusal reason (already planned);
+- in addition, the Infrastructure store logs one structured warning (organisation id, resolution id and part id; no content, no personal data) when it returns a non-string or absent `series`, so that monitoring sees it as corruption, not as an ordinary refusal;
+- one T-6 assertion covers the log entry;
+- an allowlist addition, so it is part of the same reviewed revision as (2).
+
+**(4) G-1 Rev 2.8 is conditional.** Accepting it applies only if Q-450-7 (c) is ruled. Under any other ruling, G-T12 and the `recordedSince` method are re-planned rather than implemented.
+
+**(5) After Organisation S4.** If `UnitsAsAt` or the root-unit reads become database-backed, the G-1a/G-1c consistency claim must be reviewed again before it is relied on (the Governance head re-check does not cover Organisation's reads).
+
 ## 6. Dependency and sequencing table
 | Slice | Depends on | Gate | State |
 |---|---|---|---|
@@ -104,7 +141,7 @@ The architectural rulings are D-551. **Common rules for every GO:**
 | C-1b | C-1a accepted | its own GO | **blocked** |
 | O-1 | D-551 | GO-2 | ready for GO |
 | G-1b | D-551 | GO-3 | ready for GO |
-| PBDIGIT-450 plan | D-551 | GO-4 (i): plan acceptance and Q-450-1 … 7 | Rev 1.4; Rev 1, 1.2 and 1.3 independently reviewed (REVISE, applied) and the Rev 1.4 changes re-checked (conditions applied); awaiting the Principal |
+| PBDIGIT-450 plan | D-551 | GO-4 (i): plan acceptance and Q-450-1 … 7, **including the Q-450-5 reading (§5a (1))** | Rev 1.4; Rev 1, 1.2 and 1.3 independently reviewed (REVISE, applied) and the Rev 1.4 changes re-checked (conditions applied); awaiting the Principal |
 | PBDIGIT-450 implementation | GO-4 (i) | GO-4 (ii) | **blocked** |
 | G-1a (send authority) | PBDIGIT-450 accepted; G-1 Rev 2.8 (head re-check, G-T12) reviewed and, under Q-450-7 (c), accepted | its own GO | **blocked** |
 | G-1c (editor designation; drafting) | PBDIGIT-450 accepted; G-1 Rev 2.8 (head re-check, G-T12) reviewed and, under Q-450-7 (c), accepted | its own GO | **blocked** |
