@@ -1,0 +1,129 @@
+# 02 · The name-resolving Communication guard (C-1a)
+
+## Purpose
+C-0's guard matched **import text** with regular expressions, and its re-check (C0b2R-1 … C0b2R-6) showed valid PHP that escaped it: whitespace around a group separator, a comment inside a `use`, a lower-case namespace on a case-sensitive file system, unqualified names inside `namespace App\Models;`. C-1a makes the guard reason about **resolved PHP names**, enforce **only published, explicitly consumed** contracts of other contexts, replace name families by an **exact inventory**, keep the **Domain pure** (only PHP internals from approved extensions and an exact list of 129 functions), and **fail closed** on anything it cannot parse or resolve. It is test code only: C-1a adds no file under `app/Contexts/Communication/` (the domain is C-1b).
+
+## Where it fits
+- `tests/Architecture/Support/CommunicationDependencyScan.php` — the scan (a new class; `MembershipSourceScan`, which other contexts' guards use, is unchanged — Q-C1-3). It holds the prohibited inventory, the tables, the approved extensions, the Domain function allowlist (Appendix A) and the admitted `sprintf` conversions.
+- `tests/Architecture/CommunicationDependencyScanTest.php` — the matrix of plan §7 (N1 … N33, N31a–c, F-N1 … F-N30, CE-1 … CE-12, P1 … P9, F-P1 … F-P10, L1 … L8) and the named closure tests of §6.
+- `tests/Architecture/CommunicationBoundaryTest.php` — the tree test (now on the scan), **`CONSUMER_ALLOWLIST`** (empty in C-1) and **`GOVERNANCE_ADMISSION`** (`null`), and C-0's 67 planted cases kept as regression.
+- `tests/Architecture/baselines/published-language.json` — the A-3 publication authority the allowlist is checked against (Q-C1-2). C-1a lists nothing in it.
+
+## Key rules (as committed)
+**Which files** (§5.2, PR-B), on the repository-relative path, in this order: `*.blade.php` (any case) → `rule 0: template under Communication`; `*.php` (exact, lower case) → parsed; any other file containing `<?php` or `<?=` (any case) → `rule 0: PHP outside a .php file`; every file also gets the text rules (tables; in non-PHP files also inventory names).
+
+**Classes, interfaces, traits, enums** (§5.3, default deny; order: rule 0 → rule 3 → layer and Domain purity → rules 1, 2, 4, 5, 6). Every `Node\Name` after resolution, lower-cased, in every position (`new`, static calls, class constants, static properties, `instanceof`, types, `extends`/`implements`, trait use, attributes, `catch`, `::class`, `use` items, group items expanded), plus `app\…` names inside strings:
+
+| verdict | when |
+|---|---|
+| `rule 0: unparseable` / `rule 0: namespace` | the file does not parse; its namespace is not the PSR-4 namespace of its path |
+| `rule 3: prohibited` | the name or a namespace prefix of it is in the inventory (the Membership namespace, 12 models, 15 legacy-newsletter classes) — **even if published** |
+| `§5.1: layer` | a Domain file names anything under `App\` other than Communication Domain or Shared Domain; a non-Infrastructure file names Communication Infrastructure |
+| `§5.1: Domain purity` | a Domain file names a non-`App` class that is not a loaded PHP internal class (vendor, or unresolvable — nothing is autoloaded) |
+| `F8` / `F10 (b)` / `F10 (d)` | a Domain file names an internal class of a non-approved extension; a date class; a refused class (`SplFileObject`, `ArrayObject`, `CallbackFilterIterator`, …) |
+| allowed (rules 1, 2) | Communication's own names (Application may not name Infrastructure); Shared (any layer outside the Domain) |
+| `rule 4: another context` | any other `App\Contexts\<X>\…`, unless the file is in `Infrastructure/` **and** the exact name is in `CONSUMER_ALLOWLIST` **and** in `published-language.json` |
+| `rule 5: default deny` | any other `App\…` name (`App\Models`, `App\Services`, `App\Traits`, `App\Observers`, `App\Console`, …) |
+| allowed (rule 6) | any other name, outside the Domain (framework rules for Application stay with A-2) |
+
+**Functions and constants** (§5.1a F1 … F11), decided only by these rules — never by rules 1, 2, 4, 5, 6 (C1P22-2):
+- **F1** (every layer): no named function declaration anywhere, no `const` statement, no call to `define` (any case, aliased, first-class), no string literal `define`, no `eval`/`include`/`require`.
+- **F2/F5**: an unqualified `f()` or `C` in namespace N is refused if `N\f` / `N\C` exists (shadowing); otherwise the global name is classified.
+- **F4** (origin, by `ReflectionFunction::getFileName()` canonicalised with `realpath()` against `realpath(<root>/vendor)` and `realpath(<root>/app)`, each **ending in the directory separator**): internal → F8/F10 in the Domain, allowed elsewhere; vendor → refused in the Domain only; `app/` (e.g. `app/Helpers`) → refused everywhere; unknown (eval, a temporary file, `tests/`) or undefined → refused everywhere.
+- **F6**: in the Domain only constants of an approved extension; outside the Domain internal and `user` constants are allowed; an undefined constant is refused.
+- **Domain only:** **F7** no dynamic invocation (`$f()`, `new $c`, `$o->$m()`, `$c::X`, `call_user_func*`, `forward_static_call*`); **F8** approved extensions `Core, standard, date, pcre, json, SPL, ctype, mbstring`; **F9** a string argument naming an existing function is that function; **F10** (a) the 129-function allowlist, (b) no date class or date construction, (c) `gmdate($f, $t)` with two positional arguments and `gmmktime` with six, (e) no backtick, `exit`, `echo`, `print`, inline HTML, `global`, superglobals, (f)/(f′) no callable reference to a non-allowlisted, argument-dependent or higher-order function, (g) only closures, arrow functions, first-class callables, literals or `null` in callable positions, no spread before them, (h) `is_a` without `allow_string`, `get_class` with an argument, (i) `mb_*` with the literal `'UTF-8'`, `sprintf`/`vsprintf` with one literal format whose conversions are exactly `b c d o s u x X F h H` (`e`, `E`, `f`, `g`, `G` and everything else refused — Q-C1-13 (b), D-551), sort flags only from `SORT_REGULAR|NUMERIC|STRING|NATURAL|FLAG_CASE`; **F11** callable arrays/strings whose class part looks like a class are classified like any class name.
+
+## Design decisions
+- **php-parser's `NameResolver`, not a hand-written tokenizer** (Q-C1-1, ruled): the repository's established mechanism (ES-005.4: consume, never a second); it is built on PHP's own tokenizer.
+- **A new scan class** rather than a change to `MembershipSourceScan` (Q-C1-3).
+- **`published-language.json` is the single publication authority; the consumer allowlist starts empty** (Q-C1-2; plan §2.3 (1)). The eleven Organisation types of ADR §2 item 2 are **pending admission** in C-2 after their A-3 listing; Platform's published Infrastructure types are not admitted (Q-C1-6, L3); no Governance type before G-1 (L4).
+- **The inventory overrides publication** (plan §2.3 (2); D-210, CR-02:37): published Membership types stay refused.
+- **The function allowlist, not a denylist** (Q-C1-10 (i), D-551): 129 functions, Appendix A = Appendix B; clock, I/O, process and output functions are refused by absence.
+- **No date class in the Domain** (Q-C1-11 (a), D-551): time enters as `int` epoch µs, the local date as a `Y-m-d` string.
+- **Locale and encoding** (Q-C1-12 (a), Q-C1-13 (b), D-551): no `iterator_to_array`, no `ctype_*`, literal `'UTF-8'`, a checked `sprintf` grammar; L8 re-proves at run time that `F`, `h`, `H` are locale-free.
+- **Every violation names its rule first** (`<path>: <rule>: <detail>`), so every negative test asserts the rule that fired (PR6-6).
+
+## How it works
+The file predicate and the text rules (`scanSource`):
+
+```php
+        // §5.2 file predicate (PR-B), in this order
+        $blade = $this->match('/\\.blade\\.php$/i', $path, 'the template predicate');
+        if ($blade === 1) {
+            $this->found[] = 'rule 0: template under Communication (Communication has no views; Q-14)';
+        } elseif (str_ends_with($path, '.php')) {
+            $this->scanPhp($path, $source);
+        } elseif (stripos($source, '<?php') !== false || stripos($source, '<?=') !== false) {
+            $this->found[] = 'rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)';
+        }
+```
+
+The class-name verdict starts with the inventory, then the Domain rule (`classVerdict`):
+
+```php
+        if (self::prohibited($l)) {
+            return "rule 3: prohibited: `$l` (the inventory overrides publication; D-210, D-354, D-331)";
+        }
+        if ($this->layer === self::DOMAIN) {
+            if (self::under($l, 'app\\contexts\\communication\\domain') && $l !== 'app\\contexts\\communication\\domain'
+                || self::under($l, 'app\\contexts\\shared\\domain') && $l !== 'app\\contexts\\shared\\domain') {
+                return null;
+            }
+```
+
+and rule 4 allows another context only in Infrastructure, only for an allowlisted **and** published name:
+
+```php
+        if (self::under($l, 'app\\contexts') && $l !== 'app\\contexts') {
+            if ($this->layer === self::INFRASTRUCTURE && isset($this->allowlist[$l], $this->published[$l])) {
+                return null;   // rule 4
+            }
+```
+
+A function's origin (F4) is decided by the canonical file path, never by a substring:
+
+```php
+            if ($real !== false && $this->appDir !== null && str_starts_with($real, $this->appDir)) {
+                $this->found[] = "F4 (3): `$g` is an application function (" . self::relative($real, $this->appDir, 'app') . '; the legacy application layer)';
+```
+
+PCRE errors are violations, never "no match" (C0b2R-5):
+
+```php
+        $result = @preg_match($pattern, $subject);
+        if ($result === false || preg_last_error() !== PREG_NO_ERROR) {
+            $this->found[] = '§5.4: PCRE error: ' . preg_last_error_msg() . " ($what)";
+```
+
+## How to use and extend
+- **Admit another context's contract (plan §5.3, the admission procedure):** (1) the providing context lists the type in `published-language.json` under its own decision (A-3); (2) a Communication slice adds the exact FQCN to `CommunicationBoundaryTest::CONSUMER_ALLOWLIST` **in the same commit as the adapter under `Infrastructure/` that needs it**, with a planted case (positive in Infrastructure, negative in Domain/Application); (3) review. L1 (listed), L3 (an `Application` contract) and L4 (no Governance entry while `GOVERNANCE_ADMISSION` is `null`) fail otherwise. Never allowlist a published Infrastructure type without the Principal's ruling (Q-C1-6).
+- **A new Domain need for an unlisted function** is an explicit, reviewed addition to `DOMAIN_FUNCTIONS` **and** to Appendix A/B of the plan, with an F-P case; L6 keeps the list equal to the test's Appendix B table and within the PHP floor (`^8.3`).
+- **A new banned legacy class** → add it to `PROHIBITED_INVENTORY` and to the test's `INVENTORY_CLASSES` (N11 plants it in six positions; L2 proves it exists in `app/`).
+- Use the scan directly: `(new CommunicationDependencyScan($root, $allowlist))->scanSource($path, $source)` — `$path` decides the layer, so give a virtual path such as `app/Contexts/Communication/Domain/Newsletter/X.php`.
+
+## Testing
+```bash
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationDependencyScanTest.php   # 632 tests
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationBoundaryTest.php       # 73 tests
+```
+Fixture functions and constants have unique fixture-only names guarded by `function_exists`/`defined`; fixture files live in the system temporary directory, never in the repository. L5 fails if an approved extension is missing; L8 fails (never skips) if the locale `de_DE.UTF-8` or `de_DE.ISO-8859-1` is missing — record `php -v`, `php -m` and `locale -a` with every evidence run. Evidence (RED-0, RED, GREEN, planted faults against the real tree, mutants of the scan, regression by test name): `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/`.
+
+## Pitfalls
+- **A string argument that equals an existing function name is that function in the Domain (F9).** The test process loads Laravel's helpers, so strings such as `'now'`, `'value'`, `'info'`, `'event'`, `'e'` passed to any call in a Domain file are classified as vendor functions and refused (F4 (2)) — rename the value or take it from a constant. A data value exactly `define` is refused everywhere (F1 (iv)).
+- **A computed callable in the Domain is refused even for an allowlisted function** (`$f = 'strlen'; $f('x')`, F7): take an interface instead; creating and passing closures is fine.
+- **Class names in comments are no longer flagged** (C1P-9 (a)), but **tables in comments still are** (text rule): "select from users" in a comment fails the guard, as in C-0.
+- **The namespace must match the path exactly** (rule 0) — a lower-case folder such as `domain/` is still treated as the Domain layer (fail closed), and its namespace must spell `domain` too.
+- **A namespace alias of a published namespace fails closed** (`use …\Application\Published as P;`, N28): import classes, not namespaces.
+- **Files directly under `app/Contexts/Communication/` or in a folder other than the three layers** get the non-Domain, non-Infrastructure rules (like Application).
+- Run tests in a worktree; restore `bootstrap/cache/services.php` after a suite that boots Laravel.
+
+## Stated limits (plan §5.1a, §7 "untested by design")
+- Names and callables **built at runtime outside the Domain** (concatenation, `class_alias` with computed strings, reflection on runtime strings) are invisible; in the Domain F7 refuses every computed call.
+- A namespaced function defined **outside Communication** and loaded after the bootstrap could shadow a global one at run time (F1 forbids such declarations inside Communication).
+- Outside the Domain, `user` constants are allowed whatever their origin — constants carry no file (C1P22-6).
+- Q-C1-11 (a) bans **naming** a date class, not **holding** a date object: `$x->modify()` on an untyped value is invisible (C-1b's D-20 narrows the route).
+- PCRE classes such as `\w` or `[[:alpha:]]` without `/u` may follow `LC_CTYPE`; the guard does not parse patterns.
+- Indirect execution through objects the Domain received (`jsonSerialize`, `__toString`, `Countable::count`, user iterators) belongs to those objects (FC1-7).
+- It is a source-architecture guard, not a runtime security boundary.
+
+**Traceability:** PBDIGIT-446 C-1a · plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11 §5, §6, §7, §10, §11 A1–A7, Appendices A/B · D-551 (Q-C1-10 (i), Q-C1-11 (a), Q-C1-12 (a), Q-C1-13 (b)) · D-552 (GO-1) · Q-C1-1 … Q-C1-6 · C0b2R-1 … C0b2R-6 · D-548 · ADR_20261210_1200 · D-210, D-354, D-331, D-408.
