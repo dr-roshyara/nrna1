@@ -211,5 +211,5 @@ Risk tier re-run for the new files (Rev 2.3): `Ports/OrganisationRootUnit.php` a
 | FG1-6 | G-T10 scans fully qualified Organisation references, with a planted fault |
 | FG1-7 | Q-G1-7: only empty/whitespace is malformed; values compared verbatim |
 | FG1-8 | §0 Rev 2.2 row |
-| FG1-9 | PBDIGIT-449 exists as `docs/publicdigit/backlog/PBDIGIT-449-governance-s3-1d-4-f2-f7-wording-remainder.md` (committed `5709b6648`); **before the GO: search for any other caller of the `ParticipationRuleAnswer` factories** (the review could not run a search) |
+| FG1-9 | PBDIGIT-449 exists as `docs/publicdigit/backlog/PBDIGIT-449-governance-s3-1d-4-f2-f7-wording-remainder.md` (committed `5709b6648`); **searched 2026-12-11: the only caller of `ParticipationRuleAnswer::answered`/`::refused` in `app/` and `tests/` is `ParticipationRuleAsAt.php`** (already on §8's allowlist) |
 | FG1-10 (major) | §2 D-158 :28/:55/:64; Q-G1-3: (a) an R1 reading of an accepted two-act design, (c) the faithful reading; the Principal rules |
