@@ -134,3 +134,29 @@
   - PR450-9: the skeleton step before the behavioural REDs.
   - PR450-10: planted faults.
   - PR450-11: guide number reserved.
+
+## The Principal's review of the GO requests and PBDIGIT-450 (2026-12-11), and the independent review of PBDIGIT-450 Rev 1.2: REVISE → Rev 1.3
+- **The Principal's review:**
+  - PR3-1: Q-450-6 was missing from GO-4 (it asked for Q-450-1 … 5).
+  - PR3-2: the temporal consistency of reading after the boundary close.
+  - PR3-3: Rev 1.1 was never independently reviewed.
+- **Session A's response:**
+  - Rev 1.2 verified the timing in code: `closedThrough` is a completeness bound, not a visibility bound, and K-5 is identical. Rev 1.1's soundness argument was withdrawn, and Q-450-7 and PBDIGIT-451 were added.
+  - GO-4 now lists all seven questions.
+- **Independent review of Rev 1.2, the first review of the revised plan: REVISE.** It confirmed A–E from the code:
+  - the read can include post-close evidence (`GovernanceDecisionLogCloser.php:170-181`; `PostgresGovernanceStore.php:234-262`; `gov_resolutions` has no recording time);
+  - `closedThrough` is caller-supplied metadata, a completeness bound only;
+  - a stored answer is never recomputed; a new question about a past day changes by design; window evidence can make an earlier-stamped answer Established;
+  - this is compatible with D-357, and K-5 is identical (`FunctionalOfficeAuthorityCheck.php:54, :61, :69, :98`).
+- **Findings, all applied in Rev 1.3:**
+  - R12-1: the window is testable → T-6c.
+  - R12-2: Q-450-7 needs a no-migration strict option (c), re-reading the head; the decision-log join is impossible.
+  - R12-3: PHP and SQL trim sets differ.
+  - R12-4: the witness and Ended rules were not existential.
+  - R12-5: GO-4 overclaimed the review.
+  - R12-6: a stale checksum.
+  - R12-7: `\z` in the regex.
+  - R12-8: the GB-4 asymmetry.
+  - R12-9: T-6b's RED.
+  - R12-10: source commit, question order, backlog revision.
+- **Rev 1.3 has not been re-reviewed.**
