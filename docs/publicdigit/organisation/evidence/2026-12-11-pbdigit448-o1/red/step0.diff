@@ -1,0 +1,17 @@
+diff --git a/app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php b/app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php
+index c627fcb4e..025bc5554 100644
+--- a/app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php
++++ b/app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php
+@@ -74,6 +74,12 @@ final class OrganisationCalendarQuery
+         return $this->localDateIn($stored, $now);
+     }
+ 
++    /** STEP 0 SCAFFOLD (declaration only; no read, no condition) — replaced in GREEN. */
++    public function now(TenantId $organisation): OrganisationNowAnswer
++    {
++        return OrganisationNowAnswer::at(0);
++    }
++
+     private function localDateIn(VersionedTimeZone $stored, Instant $instant): LocalDateAnswer
+     {
+         $setting = $stored->timeZone->settingAt($instant);

@@ -1,0 +1,17 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F.........                                                       11 / 11 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_history_side_not_routed_organisation_propagates_before_any_clock_read
+expected NotTheRoutedOrganisation
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:91
+
+FAILURES!
+Tests: 11, Assertions: 48, Failures: 1.
