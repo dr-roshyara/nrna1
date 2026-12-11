@@ -3,14 +3,14 @@
 - **Authority:** D-552, the Principal's GO-2 (O-1 only; no change to `today()`, `localDateAt()` or the publication list).
 - **Branch / worktree:** `organisation/pbdigit448-o1`, worktree `../nrna1-pbdigit448-o1`, base **`e7eff1cae`** (`base-commit.txt`; the D-552 records commit). Code commit **`b9d7223c3`**; this evidence follows as a paired docs commit. The main tree was never used for a run.
 - **Synthetic data only.** No `.env` read. PostgreSQL only through `scripts/testing/membership-pg.sh` (image `postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822`; throwaway cluster; identity gate). `bootstrap/cache/services.php` restored after every run.
-- **Redaction:** absolute paths → `<o1-worktree>`, `<scratch>`, `<main-tree>`, `<home>`, `<tmp>`. The harness's inner `SHA256SUMS` predate the redaction; the root `SHA256SUMS` covers every file except itself.
+- **Redaction:** absolute paths → `<o1-worktree>`, `<scratch>`, `<main-tree>`, `<home>`, `<tmp>` in text files; **in the JUnit XML files the tokens are `{o1-worktree}` etc., so the XML stays well-formed** (O-1 review O1R-2). The harness's inner `SHA256SUMS` predate the redaction; the root `SHA256SUMS` covers every file except itself.
 
 ## 1. Scope (`git diff e7eff1cae..b9d7223c3`)
 | Kind | Files |
 |---|---|
 | Production (R2) | `Application/Published/OrganisationCalendarQuery.php` (`now()`; docblock), `Application/Published/OrganisationNowAnswer.php` (new), `Application/Published/CalendarRefusal.php` (docblock only) |
 | Tests | `tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php` (new, 11 tests); `tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php` (+2 cases) |
-| Records | guide 15 + index; plan §12 progress; `PBDIGIT-448` status |
+| Records | guide 15 + index; **plan progress (§12 only; plans are living documents)**; `PBDIGIT-448` status |
 
 Not changed: `published-language.json` (Q-O1-2 (b)), any Communication or Governance file, any other Organisation file. Classifier at the GO paths: **R2** (three Application files), R0 (tests).
 
@@ -24,7 +24,7 @@ Not changed: `published-language.json` (Q-O1-2 (b)), any Communication or Govern
 ## 3. TDD sequence
 | Step | Result |
 |---|---|
-| **Pre-RED** (`pre-red/`): the 11 unit tests run before any production code | 11 **errors** (class/method missing). Recorded, **not counted** as a behavioural RED (D-552: a missing class is never a valid RED) |
+| **Pre-RED** (`pre-red/`): the 11 unit tests run before any production code | 11 **errors** (class/method missing). Recorded, **not counted** as a behavioural RED (D-552 requires a behavioural RED; a missing class or method is not one) |
 | **Step 0 scaffold** (`red/step0.diff`, `scaffold/`): declarations only — `now()` returning a placeholder, `OrganisationNowAnswer` with placeholder bodies; no read, no condition | — |
 | **RED, unit** (`red/run.txt`) | **11 tests, 11 failures, 0 errors** — every failure on a behaviour assertion (e.g. `null is identical to 541832767000000`; `expected NotTheRoutedOrganisation`; `0 is identical to 1`; the API set) |
 | **RED, PostgreSQL** O-T7, O-T7b (`red/pg/`) — written after the unit GREEN, run against the **scaffold copies loaded before the autoloader** (`scaffold/bootstrap.php`; worktree files unchanged, `scaffold/worktree-before.sha256`) | **2 tests, 2 failures** (`null is equal to … or greater`; `exception NotTheRoutedOrganisation is thrown` not met) |
@@ -45,4 +45,9 @@ Not changed: `published-language.json` (Q-O1-2 (b)), any Communication or Govern
 ## 5. Deviations and notes
 - **Step 0:** the O-1 plan has no declared Step 0. Its execution rule (no production code before the test was run and its failure recorded) is met by the pre-RED; the declaration-only scaffold was added so that the counted RED is a behavioural assertion failure (D-552). Recorded here for the reviewer.
 - **O-T7/O-T7b** were written after the unit GREEN; their RED is shown against the scaffold, as above.
-- The PostgreSQL GREEN ran before the two docblock-only edits; the final unit and Architecture runs ran after them.
+- The PostgreSQL GREEN **and the planted faults F1–F4** ran before the two docblock-only edits; `faults/query-before.sha256` is therefore the pre-docblock file. `git diff` between that version and the committed one is docblock-only (the comment block of the class); the final unit and Architecture runs ran after the edits (O1R-1).
+- **TDD cadence (O1R-3), a deviation for the Principal's acceptance:** plan §6 says "one behaviour at a time"; the 11 unit tests were written and run RED together, then made GREEN in one minimal step (the behaviours share one ten-line method). Each test still fails on its own behavioural assertion.
+- **Not applied (O1R-7, a nit):** a guard in `OrganisationNowAnswer::refused()` against `BeforeCalendar` would be a production change outside this fix-up; the class docblock already states that `now()` never answers `BeforeCalendar`.
+
+## 6. Independent review
+Read-only review of `e7eff1cae..30e5f169f`: **ACCEPT WITH CONDITIONS** (O1R-1 … O1R-7; contract, scope, TDD, faults, regression and evidence integrity verified; no code change required). O1R-1 … O1R-6 applied in this fix-up (O-1b); O1R-7 not applied (above).

@@ -1,6 +1,6 @@
 # 15. O-1: the organisation's published "now"
 
-**Story:** PBDIGIT-448 (O-1) · **Status:** implemented test-first on branch `organisation/pbdigit448-o1` (worktree `../nrna1-pbdigit448-o1`, base `e7eff1cae`) under the Principal's GO-2 (D-552). Awaiting independent review and the Principal's acceptance; not merged. · **Plan:** `docs/plans/20261210-1830-pbdigit448-o1-organisation-published-now-plan.md` Rev 1.5.2 (rulings D-551: Q-O1-1 YES, Q-O1-2 (b)). · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-11-pbdigit448-o1/`.
+**Story:** PBDIGIT-448 (O-1) · **Status:** implemented test-first on branch `organisation/pbdigit448-o1` (worktree `../nrna1-pbdigit448-o1`, base `e7eff1cae`) under the Principal's GO-2 (D-552). Independent review ACCEPT WITH CONDITIONS (evidence and record fixes only, applied in fix-up O-1b). Awaiting the Principal's acceptance; not merged. · **Plan:** `docs/plans/20261210-1830-pbdigit448-o1-organisation-published-now-plan.md` Rev 1.5.2 (rulings D-551: Q-O1-1 YES, Q-O1-2 (b)). · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-11-pbdigit448-o1/`.
 
 ## Purpose
 Newsletter R1 fixes **one instant τ** for a whole send, read from the organisation's own clock (D-548, S-7 Q-1 (d)). Organisation already published the organisation's local **date** (`today()`, `localDateAt()`), but not its **instant**. O-1 adds exactly that, so a consumer never reads a second clock: `OrganisationCalendarQuery::now()`.
@@ -56,6 +56,7 @@ public function now(TenantId $organisation): OrganisationNowAnswer
 $now = $calendar->now($organisation);
 if ($now->isRefused()) {
     // NotEstablished or Unavailable: refuse the operation, with that reason; never substitute another clock
+    return Refusal::because($now->refusal());   // illustrative: your own refusal path
 }
 $tau = $now->epochMicros();
 $date = $calendar->localDateAt($organisation, $tau);   // may refuse BeforeCalendar or Unavailable
