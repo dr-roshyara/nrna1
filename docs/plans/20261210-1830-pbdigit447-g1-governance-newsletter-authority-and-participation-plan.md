@@ -165,6 +165,8 @@ G-AC1: G-T1 … G-T7, G-T2b, G-T9 (ii), G-T10 **and, under Q-G1-3 (c), G-T11, an
 Communication's ports and adapters (C-2); **the series-establishment part type and its recording rules (PBDIGIT-450)**; Forum moderation; segmentation; any new authority rule, act or part type; writers of tenures and designations; S3-1d-3, T-1, S3-2; production.
 
 ## 12. Next actions
+**Progress (2026-12-11):** D-551 ruled Q-G1-1 … Q-G1-9; D-552 granted **GO-3 (G-1b)** and accepted Rev 2.8. **G-1b implemented test-first** on branch `governance/pbdigit447-g1b` (base `e7eff1cae`): G-T2 (`forDay`), G-T3, G-T4, G-T5 (G-1b part), G-T6 (K-7 per tenant) each with a recorded assertion RED (after a recorded pre-RED and a declaration-only Step 0); three PostgreSQL cases; four planted faults caught; F2/F3/F5/F6/F7 (the G-1b parts) closed; no regression by test name. Evidence `docs/publicdigit/governance/evidence/2026-12-11-pbdigit447-g1b/`; guide 27. **Next:** independent review → the Principal's acceptance. G-1a and G-1c stay blocked (PBDIGIT-450).
+
 1. The Principal's decisions Q-G1-1 … Q-G1-9 (with D-158's lines in front of them for Q-G1-3 and Q-G1-9). 2. **Under Q-G1-3 (c):** (i) **G-1b** (participation, F5/F6, Q-G1-5 (c)) may receive its own GO — it does not depend on the series; (ii) PBDIGIT-450 is planned (EP-01), independently reviewed and given its own GO; (iii) **G-1a/G-1c** (with the root-unit port and the (a1) extraction) receive their GO after PBDIGIT-450's acceptance. Under (a) (an explicit D-158 interpretation recorded): one G-1 GO as before. 3. Every slice strict TDD first; C-2 after G-1 (all parts) and O-1 are accepted.
 
 ## 13. Traceability

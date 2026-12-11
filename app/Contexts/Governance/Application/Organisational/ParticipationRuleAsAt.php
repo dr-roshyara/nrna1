@@ -29,9 +29,12 @@ final readonly class ParticipationRuleAsAt
     {
         $boundary = $this->knowledge->asKnownNow($organisation);
         if (!$boundary->isClosed()) {
-            return ParticipationRuleAnswer::refused($boundary->closedThrough, $boundary->state->value);
+            return ParticipationRuleAnswer::refused($boundary->closedThrough, $day->ordinal(), $boundary->state->value);
         }
+        $rule = ParticipationRule::platformDefault();
 
-        return ParticipationRuleAnswer::answered((int) $boundary->closedThrough, $day->ordinal(), ParticipationRule::platformDefault());
+        // The Domain rule is mapped to the published answer's primitives here (X-2; PBDIGIT-447 G-1b).
+        return ParticipationRuleAnswer::answered((int) $boundary->closedThrough, $day->ordinal(), $rule->source, $rule->label,
+            $rule->toReceiveNewsletters->value, $rule->toPost->value, $rule->toRead->value);
     }
 }
