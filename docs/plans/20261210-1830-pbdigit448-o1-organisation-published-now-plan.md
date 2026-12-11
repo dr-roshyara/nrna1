@@ -1,6 +1,6 @@
-# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.5.1
+# PBDIGIT-448 O-1: Organisation's published "now" for an organisation — EP-01 plan proposal, Rev 1.5.2
 
-- **Status:** **PROPOSED, Rev 1.5.1 — ready for the Principal's decision and a separate implementation GO** (final focused review of Rev 1.5: ACCEPT WITH CONDITIONS, FO1-1 … 5, applied). The Principal's reviewer's final review (2026-12-11): design sound; Q-O1-1 YES; **Q-O1-2 only with an explicit S-7/D-408 resolution** → the source wording checked (§10): **the accepted rule is first-importer listing, so the recommendation changes to (b)**. **Implementation, when authorised, is strict TDD first.**
+- **Status:** **PROPOSED, Rev 1.5.2 — RULED by D-551: Q-O1-1 YES (`NotEstablished` without a stored time zone; the clock is not read; no fallback); Q-O1-2 (b) (C-2 lists; O-1 lists nothing; D-408 and S-7 unchanged). Awaiting the separate O-1 implementation GO** (`docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`, GO-2). Earlier: **PROPOSED, Rev 1.5.1 — ready for the Principal's decision and a separate implementation GO** (final focused review of Rev 1.5: ACCEPT WITH CONDITIONS, FO1-1 … 5, applied). The Principal's reviewer's final review (2026-12-11): design sound; Q-O1-1 YES; **Q-O1-2 only with an explicit S-7/D-408 resolution** → the source wording checked (§10): **the accepted rule is first-importer listing, so the recommendation changes to (b)**. **Implementation, when authorised, is strict TDD first.**
 - **Owner:** Session A (Organisation context, PublicDigit).
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's review of C-1 Rev 2.4.1 (2026-12-10), Part B: "establish the published Organisation `now()` contract required by Newsletter R1, preserving Organisation's ownership of organisational time".
@@ -8,6 +8,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 1.5.2 | 2026-12-11 | D-551 recorded: Q-O1-1 YES, Q-O1-2 (b); no design change |
 | 1.5.1 | 2026-12-11 | Final review of Rev 1.5 (ACCEPT WITH CONDITIONS, FO1-1 … 5): (a) amends S-7 §8/Q-6, not D-408's text (D-408 covers Governance answer types); C-2 lists `OrganisationNowAnswer`; superseded rows annotated; `BeforeCalendar` reason corrected; classifier re-run at the GO on the decided option's paths (FO1-4) |
 | 1.5 | 2026-12-11 | The Principal's reviewer's final review: D-408, D-548 and S-7 Q-6/§8 quoted; **Q-O1-2 recommendation changed to (b)** — keep the accepted first-importer listing (C-2); `published-language.json` leaves O-1's allowlist unless (a) is decided as an amendment |
 | 1.4 | 2026-12-10 | Focused review of Rev 1.3 (ACCEPT WITH CONDITIONS): X-4 RED classes (O-T10 `now()` half; O-T11 regression), X-8 zone not yet in effect + validation sentence, X-9 Q-6 annotation, X-10 §12 |

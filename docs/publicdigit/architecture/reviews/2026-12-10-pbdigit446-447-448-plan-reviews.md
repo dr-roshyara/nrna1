@@ -115,3 +115,22 @@
   - RV6-10: flags listed; `l` refused.
   - RV6-11: notation `%.2<c>`.
   - RV6-12: the root-unit sentence matched to its evidence.
+
+## Independent read-only review of the PBDIGIT-450 plan Rev 1 (2026-12-11): REVISE → Rev 1.1
+- **Confirmed by the reviewer:**
+  - the business split is faithful to D-551 Q-G1-3 (c) and D-158;
+  - no implicit series creation, no publication or Communication, no migration;
+  - the allowlist covers all five `ResolutionRepository` implementers;
+  - `tryFrom` maps any part type, and no exhaustive `match` over `PartType` exists.
+- **Findings, all applied in Rev 1.1:**
+  - PR450-1: series matching versus the trim, and the superset narrowing.
+  - PR450-2: non-scalar content must fail closed.
+  - PR450-3: the canonical unit id; malformed input checked before reads.
+  - PR450-4: "Ended" only for a unit active on the effective day; `ActiveUnitsMismatch`.
+  - PR450-5: D-351 (3)/(5) root-only (Q-450-3 re-posed, (c)); Q-450-6 `create-office`.
+  - PR450-6: verdict precedence.
+  - PR450-7: the D-397 mis-citation.
+  - PR450-8: the read-after-close argument.
+  - PR450-9: the skeleton step before the behavioural REDs.
+  - PR450-10: planted faults.
+  - PR450-11: guide number reserved.
