@@ -1,0 +1,76 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 641 (  9%)
+............................................................... 126 / 641 ( 19%)
+............FFFFFFFFF.......................................... 189 / 641 ( 29%)
+............................................................... 252 / 641 ( 39%)
+............................................................... 315 / 641 ( 49%)
+............................................................... 378 / 641 ( 58%)
+............................................................... 441 / 641 ( 68%)
+............................................................... 504 / 641 ( 78%)
+............................................................... 567 / 641 ( 88%)
+............................................................... 630 / 641 ( 98%)
+...........                                                     641 / 641 (100%)
+
+Time: 00:00.279, Memory: 18.00 MB
+
+There were 9 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-1 keyed callable array, reversed keys" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-1 keyed callable array, ordered keys" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-1 keyed callable array, string keys" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-1 keyed callable array of a vendor class" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F11 (3)')
+not detected: expected `F11 (3)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-1 keyed callable array with a computed key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-5 callable string with a data-like class part" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-5 callable array with a data-like class part" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-4 PHP file in another folder" ('app/Contexts/Communication/Su.../H.php', '<?php\n\ndeclare(strict_types...H {}\n', 'rule 0: PHP file outside Doma...ucture')
+not detected: expected `rule 0: PHP file outside Domain, Application and Infrastructure`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "C1aR-4 PHP file at the context root" ('app/Contexts/Communication/H.php', '<?php\n\ndeclare(strict_types...H {}\n', 'rule 0: PHP file outside Doma...ucture')
+not detected: expected `rule 0: PHP file outside Domain, Application and Infrastructure`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:405
+
+FAILURES!
+Tests: 641, Assertions: 1385, Failures: 9.

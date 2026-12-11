@@ -286,6 +286,18 @@ final class CommunicationDependencyScanTest extends TestCase
         yield 'F-N28 callable array createFromFormat' => [$d, self::php($d, "array_map([\\DateTimeImmutable::class, 'createFromFormat'], \$xs);"), 'F10 (f)'];
         yield 'F-N28 callable string createFromFormat' => [$d, self::php($d, "array_map('DateTimeImmutable::createFromFormat', \$xs);"), 'F10 (f)'];
         yield 'F-N28 [$at, createFromFormat]' => [$d, self::php($d, "array_map([\$at, 'createFromFormat'], \$xs);"), 'F10 (f)'];
+        // C1aR-1 (independent review): a keyed 2-element array literal is the same callable to PHP (F11 (3))
+        yield 'C1aR-1 keyed callable array, reversed keys' => [$d, self::php($d, "array_map([1 => 'createFromFormat', 0 => 'DateTimeImmutable'], \$xs);"), 'F10 (f)'];
+        yield 'C1aR-1 keyed callable array, ordered keys' => [$d, self::php($d, "array_map([0 => 'DateTimeImmutable', 1 => 'createFromFormat'], \$xs);"), 'F10 (f)'];
+        yield 'C1aR-1 keyed callable array, string keys' => [$d, self::php($d, "array_map(['1' => 'createFromFormat', '0' => 'DateTimeImmutable'], \$xs);"), 'F10 (f)'];
+        yield 'C1aR-1 keyed callable array of a vendor class' => [$d, self::php($d, "usort(\$xs, [0 => 'Carbon\\\\Carbon', 1 => 'now']);"), 'F11 (3)'];
+        yield 'C1aR-1 keyed callable array with a computed key' => [$d, self::php($d, "array_map([\$k => 'DateTimeImmutable', 1 => 'createFromFormat'], \$xs);"), 'F7'];
+        // C1aR-5: a refused method name is refused whatever the class part looks like (F10 (f))
+        yield 'C1aR-5 callable string with a data-like class part' => [$d, self::php($d, "array_map('Date::createFromFormat', \$xs);"), 'F10 (f)'];
+        yield 'C1aR-5 callable array with a data-like class part' => [$d, self::php($d, "array_map(['Foo', 'fromCallable'], \$xs);"), 'F10 (f)'];
+        // C1aR-4: a PHP file outside Domain, Application and Infrastructure fails closed (rule 0)
+        yield 'C1aR-4 PHP file in another folder' => ['app/Contexts/Communication/Support/H.php', self::php('app/Contexts/Communication/Support/H.php', 'final class H {}'), 'rule 0: PHP file outside Domain, Application and Infrastructure'];
+        yield 'C1aR-4 PHP file at the context root' => ['app/Contexts/Communication/H.php', self::php('app/Contexts/Communication/H.php', 'final class H {}'), 'rule 0: PHP file outside Domain, Application and Infrastructure'];
         yield 'F-N29 date_create_from_format' => [$d, self::php($d, "\$x = date_create_from_format('Y', 'x');"), 'F10 (b)'];
         yield 'F-N29 ->createFromFormat' => [$d, self::php($d, "\$x = \$at->createFromFormat('Y', 'x');"), 'F10 (b)'];
         yield 'F-N29 extends \\DateTimeImmutable' => [$d, self::php($d, 'final class Instant extends \\DateTimeImmutable {}'), 'F10 (b)'];
@@ -700,6 +712,7 @@ final class CommunicationDependencyScanTest extends TestCase
         $this->assertSame(['b', 'c', 'd', 'o', 's', 'u', 'x', 'X', 'F', 'h', 'H'], CommunicationDependencyScan::SPRINTF_CONVERSIONS);
 
         $original = setlocale(LC_NUMERIC, '0');
+        $before = sprintf('%.2f', 1234.5);   // C1aR-6: compared with itself after the restore, whatever the starting locale
         try {
             $reference = [];
             foreach (['C', 'de_DE.UTF-8', 'de_DE.ISO-8859-1'] as $locale) {
@@ -719,7 +732,7 @@ final class CommunicationDependencyScanTest extends TestCase
         } finally {
             setlocale(LC_NUMERIC, $original === false ? 'C' : $original);
         }
-        $this->assertSame('1234.50', sprintf('%.2f', 1234.5), 'the original locale is restored');
+        $this->assertSame($before, sprintf('%.2f', 1234.5), 'the original locale is restored');
     }
 
     /** @return list<string> */

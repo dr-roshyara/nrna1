@@ -240,6 +240,9 @@ final class CommunicationDependencyScan
         if ($blade === 1) {
             $this->found[] = 'rule 0: template under Communication (Communication has no views; Q-14)';
         } elseif (str_ends_with($path, '.php')) {
+            if ($this->layer === self::UNLAYERED) {
+                $this->found[] = 'rule 0: PHP file outside Domain, Application and Infrastructure (fail closed; C1aR-4)';
+            }
             $this->scanPhp($path, $source);
         } elseif (stripos($source, '<?php') !== false || stripos($source, '<?=') !== false) {
             $this->found[] = 'rule 0: PHP outside a .php file (PHP examples belong in developer_guide/)';
@@ -744,7 +747,9 @@ final class CommunicationDependencyScan
             return self::isCallableString($value->value) || (self::isFunctionName($literal) && function_exists($literal));
         }
         if ($value instanceof Expr\Array_) {
-            return count($value->items) === 2 && ($value->items[1]?->value ?? null) instanceof Scalar\String_;
+            $items = self::callableItems($value);
+
+            return is_array($items) && $items[1] instanceof Scalar\String_;
         }
 
         return false;
@@ -767,12 +772,59 @@ final class CommunicationDependencyScan
                 } elseif (self::isFunctionName($literal) && function_exists($literal)) {
                     $this->functionReference($literal, null, 'string callable');
                 }
-            } elseif ($value instanceof Expr\Array_ && count($value->items) === 2
-                && $value->items[0] !== null && $value->items[1] !== null
-                && $value->items[0]->key === null && $value->items[1]->key === null) {
-                $this->callableArray($value->items[0]->value, $value->items[1]->value);
+            } elseif ($value instanceof Expr\Array_) {
+                $items = self::callableItems($value);
+                if ($items === false) {
+                    $this->found[] = 'F7: dynamic invocation (a callable-shaped array with a computed key)';
+                } elseif ($items !== null) {
+                    $this->callableArray($items[0], $items[1]);
+                }
             }
         }
+    }
+
+    /**
+     * C1aR-1: the items of a 2-element array literal in PHP's index order — PHP calls `[1 => 'm', 0 => 'X']` as `X::m`,
+     * so keys 0 and 1 (implicit, integer or decimal-string literals) are read in any order. Null: not callable-shaped
+     * (plain data). False: a computed key next to a string item — the guard cannot know the order, so it fails closed.
+     *
+     * @return array{Expr, Expr}|false|null
+     */
+    private static function callableItems(Expr\Array_ $array): array|false|null
+    {
+        if (count($array->items) !== 2) {
+            return null;
+        }
+        $byIndex = [];
+        $next = 0;
+        $computed = false;
+        $hasString = false;
+        foreach ($array->items as $item) {
+            if ($item === null || $item->unpack || $item->byRef) {
+                return null;
+            }
+            $hasString = $hasString || $item->value instanceof Scalar\String_;
+            $key = $item->key;
+            if ($key === null) {
+                $index = $next;
+            } elseif ($key instanceof Scalar\Int_) {
+                $index = $key->value;
+            } elseif ($key instanceof Scalar\String_ && ctype_digit($key->value) && ($key->value === '0' || $key->value[0] !== '0')) {
+                $index = (int) $key->value;
+            } elseif ($key instanceof Scalar\String_) {
+                return null;   // a non-integer string key: PHP does not call it; data
+            } else {
+                $computed = true;
+                continue;
+            }
+            $byIndex[$index] = $item->value;
+            $next = max($next, $index + 1);
+        }
+        if ($computed) {
+            return $hasString ? false : null;
+        }
+
+        return isset($byIndex[0], $byIndex[1]) ? [$byIndex[0], $byIndex[1]] : null;
     }
 
     /** F11 (3): a 2-element array literal in a call-argument position. */
@@ -799,6 +851,7 @@ final class CommunicationDependencyScan
     /** F11 (3), (4): the class part of a callable literal, when it looks like a class. */
     private function callableClassPart(string $class, string $method, string $rule, string $shown): void
     {
+        $this->refusedMethodReference($method);   // F10 (f), whatever the class part looks like (C1aR-5)
         $l = self::lower($class);
         if (!str_contains($l, '\\') && !self::classLikeLoaded($l) && !str_starts_with($l, 'app\\')) {
             return;   // F11 (6): plain data
@@ -807,7 +860,6 @@ final class CommunicationDependencyScan
         if ($verdict !== null) {
             $this->found[] = "$rule: the class part of the callable `$shown` — $verdict";
         }
-        $this->refusedMethodReference($method);
     }
 
     private function refusedMethodReference(string $method): void

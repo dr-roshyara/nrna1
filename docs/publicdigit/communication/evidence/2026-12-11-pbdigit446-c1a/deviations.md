@@ -14,7 +14,7 @@
 9. An **undefined function outside the Domain** is a violation (`F4: unresolvable`): F4's "elsewhere" column admits only origins (1) and (2).
 10. An **undefined constant outside the Domain** is a violation (`F6`): F6's "elsewhere" column admits internal, vendor and `user` constants only.
 11. **F2 / F5 shadowing** is a violation in every layer.
-12. A PHP file **directly under `app/Contexts/Communication/` or in a folder other than the three layers** gets the Application-like rules (no other context, no Communication Infrastructure). Layer folders are recognised case-insensitively (`domain/` is the Domain), so a case variant cannot escape the Domain rules.
+12. *(Superseded after the independent review, C1aR-4: this decision was not fail closed. A PHP file directly under `app/Contexts/Communication/` or in a folder other than the three layers is now a rule-0 violation; recorded for the Principal as an implementer decision on an open case.)* Originally: such a file got the Application-like rules (no other context, no Communication Infrastructure). Layer folders are recognised case-insensitively (`domain/` is the Domain), so a case variant cannot escape the Domain rules.
 13. In a **callable position**, a string literal that names no function and is not `X::m`-shaped is `F10 (g)`.
 14. Rule 0's namespace comparison is exact (case-sensitive), as PSR-4 autoloading on Linux is.
 15. `.blade.php` files (not parsed) also get the non-PHP inventory text scan.

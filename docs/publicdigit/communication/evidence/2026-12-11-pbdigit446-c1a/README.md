@@ -3,7 +3,7 @@
 **Authority:** GO-1 (D-552) for C-1a only; plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md`
 Rev 2.4.11 (§5, §6, §7, §10, §11 A1–A7, Appendices A/B); D-551 (Q-C1-10 (i), Q-C1-11 (a), Q-C1-12 (a), Q-C1-13 (b)).
 **Worktree / branch:** `<c1a-worktree>` on `communication/pbdigit446-c1a`, base `e7eff1caee050b19d5210465cb30dd817d86d736`.
-All runs are on the base plus **uncommitted** changes (nothing was committed by the implementer). Environment: `env/`
+All runs are on the base plus **uncommitted** changes. The implementer (a delegated agent) committed nothing; Session A verified the result and committed it unchanged as `eb6980f99` (code) and `b785caa3c` (evidence) — the committed content is the content that was run (C1aR-7). The review follow-up is §R at the end. Environment: `env/`
 (`php -v` = PHP 8.5.11 NTS; `php -m`; `locale -a` incl. `de_DE.utf8`, `de_DE.iso88591`; HEAD; the risk classifier: **R2**).
 No `.env` exists in the worktree and none was read or created; no database; `bootstrap/cache/services.php` restored after each
 suite run that booted Laravel.
@@ -51,3 +51,16 @@ N19–N21), interpretations of open cases (all fail closed), the F9 / Laravel-he
 
 Paths are redacted: `<c1a-worktree>`, `<scratch>`, `<home>` (in XML `{c1a-worktree}`, `{scratch}`, `{home}`). `SHA256SUMS`
 covers every file in this folder.
+
+## §R. Independent review (REVISE) and follow-up (`review-fixes/`, HEAD `b785caa3c` + uncommitted)
+| Finding | Action |
+|---|---|
+| **C1aR-1 (blocker)** keyed callable arrays (`[1 => 'createFromFormat', 0 => 'DateTimeImmutable']`) bypassed F11 (3) / F10 (b)(f) | **Fixed test-first.** Five negative cases added (reversed, ordered, decimal-string keys; a vendor class; a computed key → F7). `callableItems()` reads keys 0 and 1 in PHP's index order; `staticCallable()` uses it too |
+| C1aR-2 (condition) internal APIs invoking a received callable (`Fiber`, `RecursiveArrayIterator::uasort/uksort`, `Closure::__invoke/call/bind`) | **Not changed in code** — closing it amends F10 (d) (a plan change): **returned to the Principal**. Guide 02's overclaim ("F7 refuses every computed call") corrected; the routes listed as open limits |
+| C1aR-3 (condition) runtime class names in callables (`[$c, 'find']` with concatenated `$c`; facade aliases `'Date::now'`, `['DB', 'select']`) | **Not changed in code** — the plan admits these (F11 `[$var, 'm']`, F11 (6)): **Principal decision**. Recorded as limits in guide 02 |
+| **C1aR-4 (condition)** PHP outside the three layers got permissive rules | **Fixed test-first, fail closed:** rule 0 "PHP file outside Domain, Application and Infrastructure" (two negative cases). Deviation 12 annotated as superseded; **recorded for the Principal** as the resolution of an open case |
+| C1aR-5 (nit) refused method name missed when the class part looks like data | **Fixed test-first** (two negative cases): `refusedMethodReference()` runs before the F11 (6) data return |
+| C1aR-6 (nit) L8 restore assertion depended on the starting locale | The test compares with the output captured before the switch (a test-only change; passes) |
+| C1aR-7 (nit) README wording on commits | Corrected (line 6) |
+
+**RED** (`review-fixes/red.txt`): 641 tests, **9 failures** — exactly the nine new cases, each "not detected". **GREEN:** scan test OK (641), boundary test OK (73). **Architecture by name** (`review-fixes/architecture.xml` vs `baseline/architecture.xml`): 631 → 1272; 0 missing, 0 status changes, no new non-pass (the same 72 environmental errors).
