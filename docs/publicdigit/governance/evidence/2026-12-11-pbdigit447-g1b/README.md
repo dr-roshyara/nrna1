@@ -44,3 +44,16 @@ Not changed: `published-language.json` (Q-G1-6 (b)); `FunctionalOfficeAuthorityC
 - **Step 0** is not declared in the G-1 plan; it was added, declaration-only, so that the counted RED is behavioural (as for O-1).
 - **TDD cadence:** the 10 unit tests went RED together, then GREEN in one minimal step (one small entry and one answer).
 - The G-T5 test bug (above) was corrected before GREEN and is shown in the evidence.
+
+## 6. Independent review (ACCEPT WITH CONDITIONS) and follow-up (`review-fixes/`)
+| Finding | Action |
+|---|---|
+| **G1bR-1 (condition)** belonging attributed to Membership | **Fixed test-first.** G-T4 now requires "`belonging` = … Organisation's belonging" and `T-2`; RED recorded (`review-fixes/red-NewsletterParticipationRuleTest.txt`: 11 tests, 1 failure, exactly that assertion); docblock and guide 27 corrected (CH-32, I-6, D-161); GREEN 11/11 |
+| G1bR-2 (nit) inner harness checksums | The harness's inner `pg/SHA256SUMS` files **will report `suite.txt: FAILED`** because the paths were redacted after hashing. **The root `SHA256SUMS` is the authoritative checksum** |
+| G1bR-3 (nit) exemption broader than precedent | G-T5 now exempts `TenantId` exactly (as `GovernanceOrganisationalPurityTest`). A tightening: passes at once on the real code; a planted Shared-Domain leak (`review-fixes/fault-g1br3/`) is caught (1 failure) — the old prefix exemption would have let it through |
+| G1bR-4 (nit) factories validate standings only | **Recorded, not changed** (a production behaviour change outside the condition): the factories validate the standings only; `day`, `source`, `label` and `reason` are not validated. Their only producer is K-7 |
+| G1bR-5 (nit) `LAST_DAY` copy | New test `test_g1br5_the_entry_range_equals_the_governance_days_range` ties the entry's bound to `GovernanceDays::dateOf` (characterisation: passes at once, declared) |
+| G1bR-6 (nit) test strength and placement | G-T2 now asserts the entry's exact message (so `Day::of`'s own throw cannot pass it); unused `$asked` removed. The K-7 refusal-day case **stays** in the new test file (not moved into `ParticipationRuleAsAtTest`; declared) |
+| G1bR-7 (nit) process deviations | Recorded for acceptance: the evidence folder is named `…-g1b` (plan §8 says `…-g1`); the register, session log and CONTEXT entries are made in the main tree, not on this branch; Step 0 was not in the plan |
+
+Regression after the follow-up: Governance unit 809 → 820, no new non-pass and none missing by name (the same 13 boot-guard errors).

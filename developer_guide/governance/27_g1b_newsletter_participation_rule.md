@@ -12,7 +12,7 @@ G-1b fixes those and adds the Newsletter entry `NewsletterParticipationRule::for
 
 ## Where it fits
 - **Context and layer:** Governance, Application (`App\Contexts\Governance\Application\Organisational\`), plus two published-language types.
-- **Owner:** Governance owns the *rule* (which standing each act requires). **Membership** owns the standing *facts*; Organisation's K-4 forwards them; the consumer applies them. Governance computes no standing.
+- **Owner:** Governance owns the *rule* (which standing each act requires). The facts have two owners: **Membership** owns in force and suspension; **Organisation** owns belonging (T-2). Both travel through Organisation's K-4, which does not merge them (CH-32); the consumer applies them. Governance computes no standing.
 - **Not here:** send authority, editor designation, the root-unit port, any K-5 change (later slices).
 
 ## Key files
@@ -29,9 +29,9 @@ G-1b fixes those and adds the Newsletter entry `NewsletterParticipationRule::for
 ## Design decisions
 - **The verdict is explicit (F5).** `ParticipationRuleAnswer::$verdict` is `Answered` or `Refused`; `isAnswered()` reads it, never the nulls. A refusal keeps the `day` asked, so a consumer storing the answer can tell what it was refused for.
 - **Primitive-only factories (X-2, RC-8).** `answered(int $closedThrough, int $day, string $source, string $label, string $toReceiveNewsletters, string $toPost, string $toRead)` and `refused(?int $closedThrough, int $day, string $reason)`. Parameter names match the properties. Each standing is validated against `StandingRequirement`'s values inside the class; an unknown value throws (a programming error). PHP has no package visibility, so a Domain-typed factory could not stay internal: `ParticipationRuleAsAt` now maps the Domain `ParticipationRule` itself.
-- **The labels and Membership's facts (F6; D-551 Q-G1-2 (a)).** The labels stay D-161's:
-  - `in-force-and-not-suspended` = the consumer-computed `InForceUnrestricted`, from Membership's C1/C2 in-force and suspension intervals, through K-4 (`docs/publicdigit/architecture/publicdigit-principal-ddd-architecture-revision-1.3.md`, the membership-eligibility row);
-  - `belonging` = the person belongs on the day, including lapsed and suspended members (D-161).
+- **The labels and the facts they name (F6; D-551 Q-G1-2 (a)).** The labels stay D-161's:
+  - `in-force-and-not-suspended` = the consumer-computed `InForceUnrestricted`, from Membership's C1/C2 in-force and suspension intervals, forwarded unchanged by K-4 (`docs/publicdigit/architecture/publicdigit-principal-ddd-architecture-revision-1.3.md`, the membership-eligibility row);
+  - `belonging` = the person belongs to the unit on the day — **Organisation's** belonging fact (K-4/T-2), which counts only while a membership covers them (I-6), including lapsed and suspended members (D-161). Corrected after the independent review (G1bR-1): belonging is not a Membership fact (revision 1.3 §18.1, CH-32).
 
   **The rule carries standing only; for newsletters, belonging and scope are applied by the consumer through K-4's scope.**
 - **F7:** `history-not-kept` is no longer listed as a refusal reason: `asKnownNow` cannot produce it.

@@ -9,6 +9,7 @@ use App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery;
 use App\Contexts\Governance\Application\Organisational\NewsletterParticipationRule;
 use App\Contexts\Governance\Application\Organisational\ParticipationRuleAsAt;
 use App\Contexts\Governance\Application\Organisational\Ports\GovernanceKnowledge;
+use App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays;
 use App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationRuleAnswer;
 use App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict;
 use App\Contexts\Governance\Domain\Organisational\Day;
@@ -91,12 +92,7 @@ final class NewsletterParticipationRuleTest extends TestCase
     /** G-T3 (F5) on K-7 itself: ParticipationRuleAsAt keeps the day in its refusal (declared inverted behaviour: it was null). */
     public function test_g_t3_k7_keeps_the_day_in_its_own_refusal(): void
     {
-        $asked = [];
-        $knowledge = new class ($asked) implements GovernanceKnowledge {
-            public function __construct(private array &$asked)
-            {
-            }
-
+        $knowledge = new class () implements GovernanceKnowledge {
             public function closeThenRead(TenantId $organisation): BoundaryReading
             {
                 return new BoundaryReading(1_000, null);
@@ -132,6 +128,8 @@ final class NewsletterParticipationRuleTest extends TestCase
             $this->fail('expected \InvalidArgumentException');
         } catch (\InvalidArgumentException $e) {
             $this->assertStringNotContainsString((string) $day, $e->getMessage(), 'value-free message');
+            $this->assertSame('The day is outside the Governance day range.', $e->getMessage(),
+                "G1bR-6: the entry's own check, not Day::of's");
         }
         $this->assertSame([], $this->asked, 'no read before the input check');
     }
@@ -172,6 +170,21 @@ final class NewsletterParticipationRuleTest extends TestCase
         $this->assertStringContainsString('K-4', $doc, 'F6: belonging/scope is applied by the consumer through K-4');
         $this->assertMatchesRegularExpression('/standing only/i', $doc);
         $this->assertStringNotContainsString('history-not-kept', $doc, 'F7: that refusal cannot occur');
+        $this->assertMatchesRegularExpression("/`belonging` = [^\n]*Organisation's belonging/", $doc,
+            "G1bR-1 (CH-32): belonging is Organisation's fact (K-4/T-2), not a Membership fact");
+        $this->assertStringContainsString('T-2', $doc, 'G1bR-1: the belonging fact travels through K-4/T-2');
+    }
+
+    /** G1bR-5: the entry's last day is GovernanceDays' last day (the constant is private there, copied in the entry). */
+    public function test_g1br5_the_entry_range_equals_the_governance_days_range(): void
+    {
+        $this->assertSame([9999, 12, 31], GovernanceDays::dateOf(3_652_058));
+        try {
+            GovernanceDays::dateOf(3_652_059);
+            $this->fail('GovernanceDays must reject 3 652 059');
+        } catch (\InvalidArgumentException) {
+        }
+        $this->assertSame(3_652_058, $this->entry([self::a()->value() => new BoundaryReading(1_000, 1_005)])->forDay(self::a(), 3_652_058)->day);
     }
 
     /** F5/X-2: the published factories take primitives; an unknown standing is a programming error. */

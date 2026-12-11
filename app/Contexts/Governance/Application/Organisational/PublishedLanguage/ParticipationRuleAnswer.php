@@ -18,12 +18,12 @@ use App\Contexts\Governance\Domain\Organisational\StandingRequirement;
  * - `closedThrough`: the knowledge boundary read (epoch µs of the organisation database's clock), in both cases.
  *
  * **The standing labels and Membership's facts (D-368 F6; D-551 Q-G1-2 (a)).** The labels stay D-161's. They name a
- * requirement; Governance computes no standing. Membership owns the facts (in force, suspension, coverage); Organisation's
- * K-4 forwards them unchanged; the consumer computes:
+ * requirement; Governance computes no standing. Two owners' facts travel through one channel, Organisation's K-4, which
+ * does not merge them (revision 1.3 §18.1, CH-32); the consumer computes:
  * - `in-force-and-not-suspended` = the consumer-computed `InForceUnrestricted` (in force and not suspended on the day,
- *   from Membership's C1/C2 in-force and suspension intervals, through K-4);
- * - `belonging` = the person belongs on the day (any membership covering them, including lapsed and suspended — D-161:
- *   they can still read), through K-4.
+ *   from Membership's C1/C2 in-force and suspension intervals, forwarded unchanged by K-4);
+ * - `belonging` = the person belongs to the unit on the day — Organisation's belonging fact (K-4/T-2), which counts only
+ *   while a membership covers them (I-6), including lapsed and suspended members (D-161: they can still read).
  * **The rule carries standing only. For newsletters, belonging and scope (which unit's members) are applied by the
  * consumer through K-4's scope**, never by this answer.
  *

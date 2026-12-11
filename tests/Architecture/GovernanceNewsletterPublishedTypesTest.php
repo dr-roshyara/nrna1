@@ -18,13 +18,16 @@ use PHPUnit\Framework\TestCase;
  */
 final class GovernanceNewsletterPublishedTypesTest extends TestCase
 {
-    /** The shared kernel's TenantId is the organisation argument of every published entry (K-5, K-7); it is not a context's Domain type. */
-    private const SHARED_KERNEL = 'App\\Contexts\\Shared\\Domain\\';
+    /**
+     * The shared kernel's TenantId — exactly, as in GovernanceOrganisationalPurityTest (G1bR-3) — is the organisation
+     * argument of every published entry (K-5, K-7); it is not a context's Domain type.
+     */
+    private const SHARED_KERNEL_TENANT_ID = 'App\\Contexts\\Shared\\Domain\\ValueObjects\\TenantId';
 
     private static function leaks(string $type): bool
     {
         foreach (preg_split('/[|&?]/', ltrim($type, '?')) ?: [] as $part) {
-            if (str_contains($part, '\\Domain\\') && !str_starts_with($part, self::SHARED_KERNEL)) {
+            if (str_contains($part, '\\Domain\\') && $part !== self::SHARED_KERNEL_TENANT_ID) {
                 return true;
             }
         }
