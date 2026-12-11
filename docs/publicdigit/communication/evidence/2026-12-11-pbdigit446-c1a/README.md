@@ -64,3 +64,5 @@ covers every file in this folder.
 | C1aR-7 (nit) README wording on commits | Corrected (line 6) |
 
 **RED** (`review-fixes/red.txt`): 641 tests, **9 failures** — exactly the nine new cases, each "not detected". **GREEN:** scan test OK (641), boundary test OK (73). **Architecture by name** (`review-fixes/architecture.xml` vs `baseline/architecture.xml`): 631 → 1272; 0 missing, 0 status changes, no new non-pass (the same 72 environmental errors).
+
+**Focused re-check of `9892e0a48`: ACCEPT WITH CONDITIONS** (the conditions are C1aR-2 and C1aR-3, with the Principal). C1aR-1, -4, -5 verified fixed (incl. hex/octal/binary/`"0"` keys and `array(...)`; float, bool and constant-expression keys fail closed as F7). New nit **C1aR2-1** (3-item overwritten key, spread item, interpolated method name treated as data outside callable positions) — **recorded as a limit in guide 02 with C1aR-2/3 for the Principal; no code change.**
