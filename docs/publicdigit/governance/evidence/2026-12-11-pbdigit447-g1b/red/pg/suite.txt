@@ -1,0 +1,27 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <g1b-worktree>/phpunit.membership-pg.xml
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:13.604, Memory: 24.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresParticipationRuleTest::test_g1b_the_newsletter_entry_answers_k7s_rule_with_an_explicit_verdict
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict".
+
+<g1b-worktree>/tests/Feature/Contexts/Governance/Organisational/PostgresParticipationRuleTest.php:145
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresParticipationRuleTest::test_g1b_a_busy_boundary_is_refused_with_its_verdict_and_the_day_asked
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict".
+
+<g1b-worktree>/tests/Feature/Contexts/Governance/Organisational/PostgresParticipationRuleTest.php:163
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresParticipationRuleTest::test_g1b_the_newsletter_entry_for_another_organisation_is_refused
+Failed asserting that exception of type "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation" is thrown.
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3, Deprecations: 1.

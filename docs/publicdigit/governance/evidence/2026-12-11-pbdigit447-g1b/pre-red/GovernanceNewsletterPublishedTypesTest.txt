@@ -1,0 +1,39 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EFE                                                                 3 / 3 (100%)
+
+Time: 00:00.024, Memory: 14.00 MB
+
+There were 2 errors:
+
+1) Tests\Architecture\GovernanceNewsletterPublishedTypesTest::test_g_t5_no_domain_type_crosses_the_public_surface with data set "NewsletterParticipationRule" ('App\Contexts\Governance\Appli...onRule')
+ReflectionException: Class "App\Contexts\Governance\Application\Organisational\NewsletterParticipationRule" does not exist
+
+<g1b-worktree>/tests/Architecture/GovernanceNewsletterPublishedTypesTest.php:35
+
+2) Tests\Architecture\GovernanceNewsletterPublishedTypesTest::test_g_t5_no_domain_type_crosses_the_public_surface with data set "ParticipationVerdict" ('App\Contexts\Governance\Appli...erdict')
+ReflectionException: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict" does not exist
+
+<g1b-worktree>/tests/Architecture/GovernanceNewsletterPublishedTypesTest.php:35
+
+--
+
+There was 1 failure:
+
+1) Tests\Architecture\GovernanceNewsletterPublishedTypesTest::test_g_t5_no_domain_type_crosses_the_public_surface with data set "ParticipationRuleAnswer" ('App\Contexts\Governance\Appli...Answer')
+App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationRuleAnswer exposes a Domain type (D-408)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'answered: App\Contexts\Governance\Domain\Organisational\ParticipationRule',
++]
+
+<g1b-worktree>/tests/Architecture/GovernanceNewsletterPublishedTypesTest.php:58
+
+ERRORS!
+Tests: 3, Assertions: 1, Errors: 2, Failures: 1, PHPUnit Deprecations: 1.

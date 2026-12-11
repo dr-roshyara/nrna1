@@ -1,0 +1,94 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFFFFFF                                                        10 / 10 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There were 10 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t3_the_entry_answers_k7s_answer_for_the_day_with_an_explicit_verdict
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict".
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:67
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t3_a_refusal_states_its_verdict_and_keeps_the_day_asked
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict".
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:83
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t3_k7_keeps_the_day_in_its_own_refusal
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict".
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:108
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t2_a_malformed_day_throws_before_any_read_without_the_value with data set "negative" (-1)
+expected \InvalidArgumentException
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:132
+
+5) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t2_a_malformed_day_throws_before_any_read_without_the_value with data set "beyond 9999-12-31" (3652059)
+expected \InvalidArgumentException
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:132
+
+6) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t2_a_malformed_day_throws_before_any_read_without_the_value with data set "far beyond" (987654321)
+expected \InvalidArgumentException
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:132
+
+7) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t2_the_first_and_last_governance_days_are_well_formed
+Failed asserting that null is identical to 0.
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:144
+
+8) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t6_the_answer_and_the_refusal_are_per_tenant
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict Enum #2476 (Answered, 'answered'),
+-    1 => 1005,
++    0 => null,
++    1 => null,
+ ]
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:159
+
+9) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t4_labels_mapping_and_the_belonging_statement_are_documented
+F6: the mapping to the consumer-computed vocabulary
+Failed asserting that '/**\n
+ * S3-1d-4: Governance's published K-7 answer (M-TDD-01 rev 4 :64; D-216). Consumers (Communication for the newsletter\n
+ * audience, Deliberation for posting) store it as the rule they acted on.\n
+ *\n
+ * - Answered: `source` and `label` ("platform default (D-161)", D-168), and the standing each act requires, as strings\n
+ *   (`in-force-and-not-suspended` | `belonging`), for the `day` asked.\n
+ * - Refused: `reason` (boundary-not-closed | history-not-kept); no rule at all (GQ-2: never the default by absence).\n
+ * - `closedThrough`: the knowledge boundary read (epoch µs of the organisation database's clock), in both cases.\n
+ */' [UTF-8](length: 629) contains "InForceUnrestricted" [ASCII](length: 19).
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:171
+
+10) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_the_factories_take_primitives_and_validate_the_standings
+X-2/RC-8: primitives only; names match the properties
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'closedThrough:int',
+     1 => 'day:int',
+-    2 => 'source:string',
+-    3 => 'label:string',
+-    4 => 'toReceiveNewsletters:string',
+-    5 => 'toPost:string',
+-    6 => 'toRead:string',
++    2 => 'rule:App\Contexts\Governance\Domain\Organisational\ParticipationRule',
+ ]
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:184
+
+FAILURES!
+Tests: 10, Assertions: 12, Failures: 10.

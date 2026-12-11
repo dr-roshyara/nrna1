@@ -1,0 +1,1 @@
+membership-pg: suite exit 1; evidence in <scratch>/red/pg
