@@ -103,6 +103,33 @@ final class PostgresOrganisationCalendarQueryTest extends OrganisationCalendarPo
     }
 
     /**
+     * PBDIGIT-448 O-1, O-T7 (plan Rev 1.5.2 §6; O1P-1): end-to-end wiring only — now() through the real routed history
+     * and the real database clock lies between two `clock_timestamp()` readings. Both test databases share one cluster
+     * clock, so this cannot tell A from B or the application clock from the database's (O-T1 and O-T6 do that).
+     */
+    public function test_now_is_answered_from_the_organisation_database_clock(): void
+    {
+        (new RoutedOrganisationTimeZoneRepository($this->routing))->save(self::timeZone(self::A, 'UTC', '2000-01-01T00:00:00Z'), null);
+        $db = $this->db(self::A);
+        $sql = 'SELECT floor(extract(epoch FROM clock_timestamp()) * 1000000)::bigint AS us';
+
+        $t1 = (int) $db->selectOne($sql)->us;
+        $now = $this->query()->now(self::org(self::A));
+        $t2 = (int) $db->selectOne($sql)->us;
+
+        self::assertFalse($now->isRefused());
+        self::assertGreaterThanOrEqual($t1, $now->epochMicros());
+        self::assertLessThanOrEqual($t2, $now->epochMicros());
+    }
+
+    /** PBDIGIT-448 O-1, O-T7b (O1P-1, O1P-2): now(B) while routed to A is refused by the routed history read — the twin of the today() case. */
+    public function test_now_for_an_organisation_that_is_not_routed_is_refused(): void
+    {
+        $this->expectException(NotTheRoutedOrganisation::class);
+        $this->query()->now(self::org(self::B));
+    }
+
+    /**
      * Review P2-5 (plan §6 A, §7 P2-7; R2-3): a stored zone the installed tzdb no longer knows (written here as if a
      * tzdb upgrade had removed it) is `Unavailable`, with exactly ONE operator warning, through the real adapters.
      */

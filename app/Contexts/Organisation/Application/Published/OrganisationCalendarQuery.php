@@ -25,6 +25,11 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * PL-13 P2 (plan Rev 2.3 §3 P2, a named additive change to the published contract): `today()` answers the local date
  * at the organisation's own "now", its database's clock (D-418). A zone or date the installed rules cannot use
  * (`ZoneRulesUnusable`) is `Unavailable` (R2-3); `NotTheRoutedOrganisation` from a routed repository propagates (I-6).
+ *
+ * PL-13 O-1 (PBDIGIT-448; plan Rev 1.5.2; D-551, D-552 — a second named additive change to the published contract):
+ * `now()` answers the organisation's "now" as an instant (`OrganisationNowAnswer`, epoch microseconds), read from the
+ * same database clock, after the routed time-zone history read. `today()`, `localDateAt()` and
+ * `establishedExistence()` are unchanged.
  */
 final class OrganisationCalendarQuery
 {
@@ -72,6 +77,31 @@ final class OrganisationCalendarQuery
         }
 
         return $this->localDateIn($stored, $now);
+    }
+
+    /**
+     * PL-13 O-1 (PBDIGIT-448): the organisation's "now", its database's clock reading (D-418), as an instant. The
+     * time-zone history is read FIRST: it is the only thing that ties `$organisation` to the routed clock (O1P-2), so
+     * routing is checked before the clock is read; no stored zone → NotEstablished and the clock is NOT read (D-551
+     * Q-O1-1). The clock is read once. The zone itself is not consulted (an instant needs none): never BeforeCalendar.
+     */
+    public function now(TenantId $organisation): OrganisationNowAnswer
+    {
+        try {
+            $stored = $this->timeZones->find($organisation);
+        } catch (CalendarStoreUnavailable) {
+            return OrganisationNowAnswer::refused(CalendarRefusal::Unavailable);
+        }
+        if ($stored === null) {
+            return OrganisationNowAnswer::refused(CalendarRefusal::NotEstablished);
+        }
+        try {
+            $now = $this->clock->now();
+        } catch (CalendarStoreUnavailable) {
+            return OrganisationNowAnswer::refused(CalendarRefusal::Unavailable);
+        }
+
+        return OrganisationNowAnswer::at($now->epochMicros());
     }
 
     private function localDateIn(VersionedTimeZone $stored, Instant $instant): LocalDateAnswer
