@@ -1,0 +1,25 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_an_unreadable_history_is_unavailable_and_the_clock_is_not_read
+the history is read first
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'find',
+-]
++Array &0 []
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:127
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1.

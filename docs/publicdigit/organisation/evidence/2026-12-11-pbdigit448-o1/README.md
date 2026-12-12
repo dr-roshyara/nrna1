@@ -51,3 +51,19 @@ Not changed: `published-language.json` (Q-O1-2 (b)), any Communication or Govern
 
 ## 6. Independent review
 Read-only review of `e7eff1cae..30e5f169f`: **ACCEPT WITH CONDITIONS** (O1R-1 … O1R-7; contract, scope, TDD, faults, regression and evidence integrity verified; no code change required). O1R-1 … O1R-6 applied in this fix-up (O-1b); O1R-7 not applied (above).
+
+## 7. Per-test RED evidence for the Principal (D-553 (2), 2026-12-12; `per-test-red/`)
+**Asked:** that each behavioural test went RED genuinely before implementation; whether running the failing tests as one batch hid which behaviour failed; that Step 0 added no behaviour. **Production code unchanged** (D-553: not changed merely to eliminate the deviation).
+
+**Method.** At HEAD `206d9e988` (`per-test-red/head.txt`), each of the 11 unit tests of `OrganisationCalendarNowTest` was run **on its own** (`--filter '/::<test>$/'`) against the **recorded Step 0 copies** (`scaffold/OrganisationNowAnswer.php`, `scaffold/OrganisationCalendarQuery.php`), loaded before the autoloader (`per-test-red/bootstrap.php`). The worktree files were checksummed before and after (`per-test-red/worktree-before.sha256`: unchanged; `git status` clean).
+
+**Step 0 introduced no behaviour that a test could pass on.**
+- `scaffold/OrganisationCalendarQuery.php` differs from base `e7eff1cae` by exactly one method: `now()` returning `OrganisationNowAnswer::at(0)` — no read, no condition (the same hunk as `red/step0.diff`).
+- `scaffold/OrganisationNowAnswer.php` is the declared API with constant bodies (`isRefused()` false, `epochMicros()` and `refusal()` null), no state.
+- **No test passed against it:** 11 of 11 fail, alone or together.
+
+**Each test is RED on its own** (`per-test-red/per-test.tsv`): every run is `Tests: 1, Failures: 1`, **0 errors**, exit 1, failing on its own behavioural assertion (e.g. "Failed asserting that null is identical to 541832767000000"; "expected NotTheRoutedOrganisation, got an instant"; "the history is read first"; "the clock was read").
+
+**The batch hid nothing** (`per-test-red/batch-vs-single.tsv`): the 11 failing names in the batch RED (`red/run.txt`, 11 failures, 0 errors) are the same 11 names, and **each test's first failure reason is identical alone and in the batch (11/11 `True`)** — no test failed in the batch because of another test, and none was masked.
+
+**What the batch cadence does cost (stated, not hidden).** GREEN was one step for all 11 behaviours, so the record cannot attribute each production line to the single test that demanded it, and it does not show the intermediate "one test green, the rest red" states that one-behaviour-at-a-time TDD produces. The planted faults (§4: F1–F4, each caught) give the reverse evidence — removing each behaviour turns its tests RED. **The deviation stands as recorded; it is not rewritten as compliance.**

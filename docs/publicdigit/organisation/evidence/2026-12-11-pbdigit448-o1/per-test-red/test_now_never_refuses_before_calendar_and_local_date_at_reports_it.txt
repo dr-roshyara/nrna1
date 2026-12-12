@@ -1,0 +1,17 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.022, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_now_never_refuses_before_calendar_and_local_date_at_reports_it
+Failed asserting that null is identical to 541832767000000.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:221
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.

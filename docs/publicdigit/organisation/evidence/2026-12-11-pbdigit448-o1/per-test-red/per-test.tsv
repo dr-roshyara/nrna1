@@ -1,0 +1,11 @@
+test_now_answers_the_organisation_clock_reading_in_epoch_microseconds	1	Tests: 1, Assertions: 3, Failures: 1.	Failed asserting that null is identical to 541832767000000.
+test_a_history_side_not_routed_organisation_propagates_before_any_clock_read	1	Tests: 1, Assertions: 1, Failures: 1.	
+test_a_clock_side_not_routed_organisation_propagates_and_is_never_unavailable	1	Tests: 1, Assertions: 1, Failures: 1.	
+test_an_unreadable_history_is_unavailable_and_the_clock_is_not_read	1	Tests: 1, Assertions: 1, Failures: 1.	Failed asserting that two arrays are identical.
+test_an_unreadable_clock_is_unavailable	1	Tests: 1, Assertions: 1, Failures: 1.	Failed asserting that 0 is identical to 1.
+test_no_stored_time_zone_is_not_established_and_the_clock_is_not_read	1	Tests: 1, Assertions: 1, Failures: 1.	Failed asserting that two arrays are identical.
+test_the_clock_is_read_exactly_once_per_call	1	Tests: 1, Assertions: 1, Failures: 1.	Failed asserting that 0 is identical to 1.
+test_tenant_isolation_the_answer_depends_on_the_asked_organisation_history	1	Tests: 1, Assertions: 1, Failures: 1.	Failed asserting that null is identical to an object of class "App\Contexts\Organisation\Application\Published
+test_a_zone_the_installed_rules_cannot_use_does_not_stop_now_and_local_date_at_refuses_explicitly	1	Tests: 1, Assertions: 2, Failures: 1.	Failed asserting that null is identical to 541832767000000.
+test_now_never_refuses_before_calendar_and_local_date_at_reports_it	1	Tests: 1, Assertions: 2, Failures: 1.	Failed asserting that null is identical to 541832767000000.
+test_the_now_answer_is_a_published_type_exposing_no_domain_type_and_no_zone	1	Tests: 1, Assertions: 17, Failures: 1.	Failed asserting that two arrays are identical.
