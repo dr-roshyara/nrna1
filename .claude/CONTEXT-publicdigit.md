@@ -37,6 +37,20 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-12, night, Session A): **D-556 — Q-C1-19 (a); C-1a-f GO granted and in implementation (base `163d1779b`); DEVELOPMENT-STATUS reconciled**
+- **D-556:**
+  - (1) the new rule F10 (k′) refuses `X::__construct(…)` to IteratorIterator and its SPL subclasses;
+  - (2) GO for C-1a-f only;
+  - (3) the status record extends `docs/publicdigit/DEVELOPMENT-STATUS.md`.
+- **C-1a-f:** a delegated implementation agent is working in `nrna1-pbdigit446-c1a`, test-first (B1 → B1b → B2 → B3). A fresh independent review follows, then the Principal.
+- **DEVELOPMENT-STATUS reconciled with D-441 … D-556:**
+  - new tables "Implemented and accepted" and "Remaining to-dos";
+  - Membership: S-4, S-5 and PBDIGIT-445 merged; the MEM-07 application journey is not designed;
+  - Forum: no slice yet (D-423 amendment path);
+  - PBDIGIT-449 is non-blocking.
+- **Open decisions for the Principal:** PBDIGIT-450 GO-4 (i) (Q-450-1 … 7; Q-450-5 is a business interpretation); MEM-07 design; the Forum slice amendment; merges.
+- **Not authorised:** C-1b, PBDIGIT-450 implementation, G-1a, G-1c, C-2 … C-5, merges, push, cleanup, expanding the published-language allowlist.
+
 ## 📍 UPDATE (2026-12-12, evening, Session A): **D-555 — C1arR-1 CLOSE, I1/I2 NARROWED, P1/P2 recorded; C-1a acceptance WITHHELD; follow-up C-1a-f planned (C-1 Rev 2.4.15 §35), in independent review**
 - **D-555:**
   - (1) refuse Domain classes extending `IteratorIterator` or its internal descendants: new rule F10 (k), which also closes a fourth route Session A found and verified at runtime;

@@ -6,7 +6,7 @@
 | **Read first** | **every session (Session A and Session B) starts by reading this file and the register** (MEMORY rule, 2026-11-18). |
 | **Updating** | §0 is regenerated automatically (`.claude/scripts/development-status-sync.php`, Stop hook). **The other sections are written by hand at the end of every session**, following register §4. |
 | **Authority** | **none.** It decides nothing. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog and the evidence folders win where they differ. |
-| **Last updated** (manual sections) | 2026-11-30, Session A: §D S-5 row and Phase 2 checklist (S-5 steps, frozen order), remaining-slices table corrected (S-3, S-4 accepted); change log. (Before: 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced.) |
+| **Last updated** (manual sections) | 2026-12-12, Session A (D-556 (3)): §C rows Membership, Organisation, Newsletter, Forum; minimum capability tracker reconciled with D-441 … D-556; new "Implemented and accepted" and "Remaining to-dos" tables; Phases 2–4. (Before: 2026-11-30, Session A: §D S-5 row and Phase 2 checklist (S-5 steps, frozen order), remaining-slices table corrected (S-3, S-4 accepted); change log. (Before: 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced.)) |
 
 **Eight different states, never merged:**
 - architecture accepted;
@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `d6705f7e5` (2026-12-02): docs(eks): EKS-118 plan progress, risks, open questions and next actions synchronised with O-2 and P2-3 (EKS-118) |
-| Commits | 368 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 41 (count only) |
-| Next free decision number | D-470 |
-| Backlog items | 285: open 175 · done 71 · other 39 |
+| HEAD | `dfc8e6ca4` (2026-12-12): docs(governance): D-556 - Q-C1-19 (a); GO for the C-1a follow-up slice C-1a-f (base 163d1779b); status record extends DEVELOPMENT-STATUS (PBDIGIT-446) |
+| Commits | 2028 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 95 (count only) |
+| Next free decision number | D-557 |
+| Backlog items | 297: open 180 · done 71 · other 46 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -65,12 +65,12 @@
 |---|---|---|---|---|---|---|
 | **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented; **I-4 implemented, tested and merged 2026-11-26** (`b8f9ff667`; D-363, D-364) | **I-3 ACCEPTED (D-327)**; **I-4 ACCEPTED (D-365)**, both for development and test | **no** (D-244: dev/test only; PI-17b open) | ID-01 … ID-09 (I-5 … I-7, PI gates, recovery, verification); PBDIGIT-412 | next Identity step needs a plan and a go; consumers of R-1 (Membership M-S1) now possible |
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-14 (**roles: D-311, D-313 … D-315 decided; design rev 2, O-1 … O-7 open; not authorised**) | your production evidence |
-| **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
-| **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
+| **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done; **S-4 `RecordAttestedMembership` accepted (D-441) and merged (`60ce8d932`)**; **MEM-12 M-1 standing read accepted (D-537) and merged (D-538), PBDIGIT-445 closed (D-546)** *(2026-12-12)* | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
+| **Organisation** | partly (D-142, D-156, §49–§51) | *(2026-12-12)* **S-3 person record accepted (D-448), merged (`509256d3b`)**; **S-5 import accepted (D-531), merged (D-532, `b27fb50c8`)**; **K-4 `MembersOfScopeAsAt` (K-4a.1 … K-4a.3) accepted and merged, PBDIGIT-445 closed (D-546)**; **O-1 published "now" accepted (D-554), not merged** | — | no | ORG-01 … ORG-08 | S3 |
 | **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); **S3-1d-1 ACCEPTED (D-359)** (knowledge boundary); **S3-1d-2 ACCEPTED (D-362)** for development and test (AuthorityCheck for the root-unit newsletter editor; term basis stored; `90bc00b43` + correction `71e31b1e6`, D-360, D-361); **S3-1d-4 ACCEPTED (D-368)** for development and test (K-7 `ParticipationRuleAsAt`, the platform default D-161; `3659a0785`; GQ-3 read under D-366, its T-1 part open) | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340); S3-1d-1 yes (D-359); S3-1d-2 yes (D-362); S3-1d-4 yes (D-368) | no | GOV-01 … GOV-10 (PBDIGIT-389); PBDIGIT-410, 411 | S3-1d-3 and S3-1e need their own go; S3-2 constrained by D-367 |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
-| **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
-| **Newsletter (Communication)** | accepted (D-158, D-213) | new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
+| **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none. *(2026-12-12)* **No Forum slice in the master plan yet;** one must be added through D-423's amendment path (root level only; moderator coverage, Governance S3-1d-3, is a Forum-phase dependency, D-360) | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
+| **Newsletter (Communication)** | accepted (D-158, D-213) | *(2026-12-12)* new context: **C-0 closed (D-549) and merged (D-550, `d3c5c0671`)**; **C-1a implemented and reviewed, acceptance withheld (D-555); follow-up C-1a-f authorised (D-556), in implementation**; G-1b (D-553) and O-1 (D-554) accepted, not merged; no journey step complete. Earlier: new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
 | **Finance** | narrow scope ratified [DEF]; fee-rule split D-220; wider scope [AGR] | none (legacy fees live) | — | no | FIN-01 … FIN-03 | *A-7, D-132, F-1 … F-8* |
 | **Audit, security, quality** | BR-5 (scope open) | security fixes (D-279 … D-286) | partly | — | QA-01 … QA-09 | — |
 
@@ -102,7 +102,7 @@
 |---|---|
 | Architecture and decisions | advanced: the model, contexts and decisions are largely settled; **no new strategic discovery round** |
 | Implementation prerequisites | strong: S-1, S-2a-1, S-2a-2, PL-13 P1/P3a/P2 merged; DB-4 resolved (D-427, D-428) |
-| Minimum user journey | **incomplete:** founding (S-6), membership acquisition (S-3 … S-5), Newsletter (S-7) and the Forum are not built |
+| Minimum user journey | **incomplete (2026-12-12):** the membership ledger, attested recording (S-4), the import (S-5) and the in-force member list (PBDIGIT-445: MEM-12 M-1 + K-4) are accepted and merged, but **the person-facing application journey is not designed (MEM-07) and no route reaches the new ledger**; Newsletter R1: prerequisites only, none of its nine journey steps complete; the Forum has no slice. *(2026-11-27: founding (S-6), membership acquisition (S-3 … S-5), Newsletter (S-7) and the Forum were not built.)* |
 | Minimum product acceptance | **not reached:** no end-to-end journey runs yet. No percentage is claimed |
 
 **Phase 1: the founding prerequisites (S-6, story PBDIGIT-419)**
@@ -134,7 +134,7 @@
 - [x] **Membership dependency audit** done (D-438); GB-4 accepted (D-444); S-6e accepted (D-454); B0 accepted (D-456)
 - [x] S-3 (organisation person record, member number, contacts) **ACCEPTED (D-448)**, merged `509256d3b`
 - [x] S-4 (`RecordAttestedMembership`) **ACCEPTED (D-441)**, merged `60ce8d932`
-- [ ] **S-5 (import, PBDIGIT-433): in progress.** The order is the approved plan's (§13), frozen:
+- [x] **S-5 (import, PBDIGIT-433): ACCEPTED for development and test (D-531), merged (D-532, `b27fb50c8`), main-tree verified (evidence 58).** The order is the approved plan's (§13), frozen:
   - [x] design and plan Rev 2.1 (D-457)
   - [x] Step 1 (D-458) · Step 2 (D-459)
   - [x] Step 3.0 · Step 3.1 · Step 3.2 (D-460)
@@ -144,17 +144,28 @@
   - [x] Step 4: attestation reads and pre-checks (C-1, GB-4, dates). **The lock is taken BEFORE the pre-checks.** Plan Rev 2.3 approved (D-473); slice 4.1 done and **closed (D-475; evidence 18, 19)**; slice 4.2 **closed (D-478; evidence 20, 21)**; slice 4.3 (run inputs, migration 500500) implemented (D-479, `3b30d0fdf`, evidence 22), accepted with conditions (D-480), remediation `14d905870` (evidence 23) independently verified, **accepted and closed (D-481)**; slice 4.4 (command and handler) implemented (D-482, `930cfc2d2`, evidence 24), accepted with conditions (D-483), conditions F-1/F-2 met (`3a86e4116`, evidence 25) and independently verified, **accepted and closed (D-484)**; slice 4.5 (close-out) done (D-485, `c333484d0`, evidence 26); **Step 4 accepted with condition M-1 (D-486)**; M-1 corrected (evidence 27) and closed: **Step 4 accepted and closed (D-487)**
   - [x] Step 5 (ACCEPTED AND CLOSED, D-511): execution (rows a–d, write-ahead S-4 intents, mapping tables) and the cumulative report. Plan Rev 1 reviewed (ACCEPT WITH CONDITIONS); gates decided (D-489); Rev 1.1 checked (ACCEPT WITH CORRECTIONS); Rev 1.2 checked; D-490; Rev 1.3 checked; Rev 1.4 short-checked; Rev 1.4.1 (`779e0559f`) **APPROVED (D-491)**; **slice 5.1 implemented (`249dc48c1`, evidence 28), accepted with conditions (D-492), CLOSED (D-493)**; **slice 5.2 CLOSED (D-497)**; **slice 5.3 CLOSED (D-503)**; **slice 5.4 (handover and result) CLOSED (D-506; `337cbb7f9`, `e9e4a687b`, evidence 34, 35)**; **slice 5.5 (the report) CLOSED (D-509; `8e511e3a1`, `a8046746d`, evidence 36, 37; PBDIGIT-443 open)**; **slice 5.6 (close-out) done (D-510; `9a7367452`, evidence 38)**; whole-step review ACCEPT WITH CONDITIONS; evidence 39 (`b9fe033bf`); **Step 5 ACCEPTED AND CLOSED (D-511)**
   - [x] Steps 6 to 8: tripwires and guards; PostgreSQL end to end incl. races and crash recovery; faults, regression, guide, evidence. **Step 6 CLOSED (D-517), Step 7 CLOSED (D-521), Step 8 CLOSED (D-529);** evidence 40–56; the readiness matrix (evidence 54) is read only with evidence 55
-  - [ ] Step 9: independent implementation review **done (D-530)** → Principal acceptance **done (D-531, dev/test, named limits)** → merge **done (D-532, `b27fb50c8`)** → main-tree verification **done (evidence 58)**
-- [ ] Membership recording and acquisition verified (the end of S-5)
-- [ ] **MEM-12 standing read (A-9, Membership half):** tactical planning authorised (D-489 (5)); `docs/plans/20261203-1320-mem12-membership-standing-read-tactical-plan.md` Rev 1 reviewed REVISE (`0a314a15f`); the Principal's decisions (2026-12-03); Rev 2 reviewed (ACCEPT WITH CONDITIONS); D-490 (INV-K owned by Organisation; routed read-only check); Rev 2.1 reviewed (ACCEPT WITH CONDITIONS); Rev 2.2 short-checked; Rev 2.3 short-checked; **Rev 2.4 APPROVED (D-491; M1-T6 option A)**; M-1 waits for S-5; implementation NOT authorised
+  - [x] Step 9: independent implementation review **done (D-530)** → Principal acceptance **done (D-531, dev/test, named limits)** → merge **done (D-532, `b27fb50c8`)** → main-tree verification **done (evidence 58)**
+- [x] Membership recording by attestation and import verified (the end of S-5; D-531). **Not covered: acquisition by application** (below)
+- [x] **PBDIGIT-445 in-force members CLOSED (D-546):** MEM-12 M-1 (D-537, D-538) and Organisation's K-4 `MembersOfScopeAsAt` (K-4a.1 … K-4a.3; D-540 … D-545); merged
+- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **not designed; no route reaches the new ledger.** Needs strategic/tactical design, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
+- [x] *(superseded by PBDIGIT-445, D-546: M-1 implemented and merged)* **MEM-12 standing read (A-9, Membership half):** tactical planning authorised (D-489 (5)); `docs/plans/20261203-1320-mem12-membership-standing-read-tactical-plan.md` Rev 1 reviewed REVISE (`0a314a15f`); the Principal's decisions (2026-12-03); Rev 2 reviewed (ACCEPT WITH CONDITIONS); D-490 (INV-K owned by Organisation; routed read-only check); Rev 2.1 reviewed (ACCEPT WITH CONDITIONS); Rev 2.2 short-checked; Rev 2.3 short-checked; **Rev 2.4 APPROVED (D-491; M1-T6 option A)**; M-1 waits for S-5; implementation NOT authorised
 
 **Phase 3: the Newsletter (S-7, epic PBDIGIT-406; Communication context, new)**
-- [ ] R1 requirements frozen (member-targeted sending; no campaign or marketing suite) → EP-01 plan → approval
+- [x] R1 requirements frozen (member-targeted sending; no campaign or marketing suite) → EP-01 plans (PBDIGIT-446 story; C-1, G-1, O-1 plans) → approved per slice
+- [x] C-0 boundary guard: closed (D-549) and merged (D-550, `d3c5c0671`)
+- [x] G-1b participation answers (PBDIGIT-447): accepted (D-553), **not merged**
+- [x] O-1 Organisation's published "now" (PBDIGIT-448): accepted (D-554, two permanent deviations), **not merged**
+- [ ] C-1a name-resolving guard: implemented and reviewed; **acceptance withheld (D-555)**; follow-up **C-1a-f authorised (D-556), in implementation**
+- [ ] PBDIGIT-450 series establishment (Governance): plan Rev 1.4 reviewed; **GO-4 (i)** (plan + Q-450-1 … 7, incl. the Q-450-5 interpretation) and **GO-4 (ii)** (implementation) are separate, open
+- [ ] C-1b Communication domain · G-1a send authority · G-1c editor designation · C-2 use cases · C-3 delivery · C-4 opt-out · C-5 end to end — each its own plan/GO (see "Remaining to-dos")
+- [ ] Before Communication consumes K-4 or `PersonContactQuery`: both must be admitted to Communication's published-language list (A-3) with consumer-owned ports and architecture tests; **Communication never reads Membership** (D-210 §4)
 - [ ] Recipients and authority (`sendNewsletter`), sending, failures, audit → verified
 - [ ] Membership → Newsletter verified end to end
 
 **Phase 4: the root-level Forum (Deliberation, epic PBDIGIT-405; read-only first, recommended)**
+- [ ] **Add the Forum slice to the master plan through D-423's amendment path** (no slice exists yet)
 - [ ] Minimum requirements frozen (root level only; FOR-03 widening excluded) → EP-01 plan → approval
+- [ ] Moderator coverage (Governance S3-1d-3, deferred to the Forum phase by D-360) planned with the Forum slice
 - [ ] Membership-based reading and posting authority (K-7 / the default rule), publishing → verified
 - [ ] Membership → Forum verified
 
@@ -171,6 +182,39 @@
 3. **GB-1 is on S-6's critical path** (S-6c needs it) and was missing from the chain.
 4. **S-4's dependency "PL-13 P3 delivered" (D-406)** needs a check in the audit. P3a delivers the day conversion and P3b is deferred (D-426), so the dependency may already be met, but that is not decided.
 5. **The Forum has no slice in the master plan yet.** Its owner is Deliberation (FOR-01, epic PBDIGIT-405), and its slice needs to be added through D-423's amendment path.
+
+### Minimum capability: implemented and accepted (added 2026-12-12, D-556 (3); kept after every implementation, review, acceptance, merge or new blocker)
+*States are never merged: implemented · tested · independently reviewed · accepted · merged · released. Nothing below is released or production-ready.*
+
+| Slice (story) | Capability | Commit(s) / branch | Tests and evidence | Independent review | Acceptance | Merge |
+|---|---|---|---|---|---|---|
+| S-3 (PBDIGIT-427) | Organisation person record: member number, contact e-mail, published contact read | `organisation/s3-person-record` at `a91736398` | `docs/publicdigit/organisation/evidence/2026-11-28-pbdigit427-s3/` | plan APPROVE WITH CHANGES; implementation ACCEPT WITH CHANGES (S3I-1 … 9) | D-448 (dev/test) | merged `509256d3b` |
+| S-4 (PBDIGIT-401) | Membership `RecordAttestedMembership` | `membership/s4-record-attested-membership` at `db4c0d0c1` | `docs/publicdigit/membership/evidence/2026-11-27-pbdigit401-s4/` | ACCEPT WITH CHANGES | D-441 (dev/test) | merged `60ce8d932` |
+| S-5 (PBDIGIT-433) | Organisation import coordinator (thin scope D-455) | `organisation/s5-thin-import-coordinator` at `75f84d1f2` | `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/` (evidence 01–58) | Step 9: ACCEPT WITH CONDITIONS (D-530) | D-531 (dev/test, named limits) | merged `b27fb50c8` (D-532) |
+| PBDIGIT-445 | In-force members: MEM-12 M-1 (Membership standing read) + K-4 `MembersOfScopeAsAt` (Organisation) | M-1, K-4a.1, K-4a.2, K-4a.3 branches | `docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`, `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a{1,2,3}/` | close-out ACCEPT WITH CONDITIONS | D-546 (closed, dev/test) | merged (D-538, D-541, D-544) |
+| C-0 (PBDIGIT-446) | Communication boundary guard and context skeleton | — | `docs/publicdigit/communication/evidence/2026-12-10-pbdigit446-c0*/` | see D-549 | **D-549 (closed, dev/test)** | merged `d3c5c0671` (D-550) |
+| G-1b (PBDIGIT-447) | Governance participation answers (published primitives) | `governance/pbdigit447-g1b`: `851aba3b7`, `4cbb16d38`, `49d6ca4d1` | branch: `docs/publicdigit/governance/evidence/2026-12-11-pbdigit447-g1b/` | ACCEPT WITH CONDITIONS (G1bR-1 … 7) | **D-553**, limitations kept: G1bR-4 (factories validate standings only), G1bR-7 (process deviations) | **not merged** |
+| O-1 (PBDIGIT-448) | Organisation's published "now" | `organisation/pbdigit448-o1`: `b9d7223c3`, `30e5f169f`, `206d9e988`, `c0ed33a18` | branch: `docs/publicdigit/organisation/evidence/2026-12-11-pbdigit448-o1/` (§7: per-test RED) | ACCEPT WITH CONDITIONS (O1R-1 … 7) | **D-554**, two permanent deviations: Step 0 not in the plan; batch RED | **not merged** |
+| C-1a (PBDIGIT-446) | Name-resolving Communication Domain guard | `communication/pbdigit446-c1a`: … `8700caeff`, `330fe0499`, `6c568ffaf`, `163d1779b` | branch: `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/` | C-1a-r: ACCEPT WITH CONDITIONS (C1arR-1 … 6) | **withheld (D-555)**; P1/P2 permanent deviations; follow-up C-1a-f GO (D-556) | **not merged** |
+
+**What consumes what (traceability of the accepted Newsletter prerequisites):** G-1b → G-1a/G-1c and C-2 (participation answers, journey step 3); O-1 → C-2 (the audience moment, step 2); K-4 → C-2 (audience; Communication reads standing only through K-4, never Membership); C-0/C-1a → every Communication slice (step 9 and Domain purity).
+
+### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
+| # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
+|---|---|---|---|---|---|---|
+| 1 | C-1a-f (guard follow-up) | — | **GO (D-556)** | Session A | implement test-first, fresh independent review | the Principal accepts C-1a as a whole |
+| 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
+| 3 | **MEM-07 membership application journey** | design missing; no route to the ledger | none | the Principal, then Session A | decide to open design (strategic → tactical → plan) | a person applies, the organisation decides, the membership is recorded authoritatively |
+| 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
+| 5 | G-1a send authority · G-1c editor designation | PBDIGIT-450 accepted; G-1 Rev 2.8 accepted | none | Session A | after item 2 | G-1 plan |
+| 6 | A-3 admission of K-4 and `PersonContactQuery` for Communication | Principal approval of the published-language list | none | the Principal | decide with C-2/C-3 planning | consumer-owned ports and architecture tests |
+| 7 | C-2 use cases (establishment by decision, drafting, send with frozen audience) | O-1, G-1a, G-1b, G-1c, PBDIGIT-450 accepted | none | Session A | own plan and GO | journey steps 1–3, 5, 6 |
+| 8 | C-3 delivery · C-4 opt-out · C-5 end to end | C-2 | none (no detailed plans yet) | Session A | own plans and GOs | steps 4, 7, 8, 9; Newsletter R1 end to end |
+| 9 | Merges of accepted branches (G-1b, O-1; C-1a after acceptance) | acceptance | none | the Principal | one merge decision each, fresh regression baseline | merged and main-tree verified |
+| 10 | Forum slice | added via D-423's amendment path | none | the Principal, then Session A | amendment, then plan | root-level read/post by eligible members; moderator coverage |
+| 11 | End-to-end Membership → Newsletter → Forum | items 1–10 | none | all | — | the Principal declares minimum capability acceptance |
+
+**Not blocking the minimum capability:** PBDIGIT-449 (open backlog: remaining F2/F7 wording of the S3-1d-4 review); PBDIGIT-451 (Governance-wide strict evidence bound; Q-450-7 (c) limits the fix to G-1a/G-1c). **Newsletter R1 completing (C-5) does not by itself complete the minimum capability** (Membership application and Forum remain).
 
 ### Phase 1 minimum working capability tracker (D-411; added 2026-11-27)
 **The working progress view for the first working journey** (master plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, rev 4, D-411):
