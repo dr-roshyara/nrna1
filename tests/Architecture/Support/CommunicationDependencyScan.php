@@ -121,15 +121,29 @@ final class CommunicationDependencyScan
     /** F10 (c): the time-zone-dependent date functions (refused by absence; reported under (c)). */
     private const TIME_ZONE_FUNCTIONS = ['date', 'mktime', 'strtotime', 'getdate', 'localtime', 'idate'];
 
-    /** F10 (d): classes refused although their extension is admitted. */
+    /** F10 (d): classes refused although their extension is admitted — and, by ancestry, their subclasses (C1aR-2). */
     private const REFUSED_CLASSES = [
         'splfileobject', 'splfileinfo', 'spltempfileobject', 'directoryiterator', 'filesystemiterator',
         'recursivedirectoryiterator', 'globiterator', 'directory', 'callbackfilteriterator',
         'recursivecallbackfilteriterator', 'arrayobject', 'arrayiterator',
+        // C1aR-2 (Q-C1-14 (a), D-554): runs a callable it was given
+        'fiber',
+        // R2412-1 (Q-C1-18 (a), D-554): legacy unserialize() autoloads a class named in data and runs its __wakeup
+        'spldoublylinkedlist', 'splobjectstorage',
     ];
 
-    /** F10 (b), (d), (f): method names refused in any call and in any callable reference. */
-    private const REFUSED_METHODS = ['createfromformat' => 'F10 (b)', 'fromcallable' => 'F10 (d)'];
+    /**
+     * F10 (b), (d), (f), (j): method names refused in any call — instance, nullsafe or static, whatever the receiver — and
+     * in any callable reference. F10 (j) (C1aR-2, Q-C1-14 (a), D-554) refuses calling a method by these names even when it
+     * is the Domain's own method: an intentional restriction of the guard, not a PHP requirement. Declaring one is allowed.
+     */
+    private const REFUSED_METHODS = [
+        'createfromformat' => 'F10 (b)', 'fromcallable' => 'F10 (d)',
+        '__invoke' => 'F10 (j)', 'call' => 'F10 (j)', 'bind' => 'F10 (j)', 'bindto' => 'F10 (j)', 'uasort' => 'F10 (j)',
+        'uksort' => 'F10 (j)',
+        // R2412-1 (Q-C1-18 (a), D-554): serialisation entry points
+        'unserialize' => 'F10 (j)', '__unserialize' => 'F10 (j)', '__wakeup' => 'F10 (j)',
+    ];
 
     /** F10 (f): allowlisted functions whose permission depends on their arguments — never callables (FC1-1). */
     private const ARGUMENT_DEPENDENT = [
@@ -439,6 +453,56 @@ final class CommunicationDependencyScan
             && !$node->isFirstClassCallable()) {
             $this->callArguments($node->getArgs());
         }
+        if ($node instanceof Expr\New_ && $node->class instanceof Name && !$node->class->isSpecialClassName()) {
+            $this->classNameArguments($node->class->toString(), $node->getArgs());
+        }
+    }
+
+    /**
+     * F10 (h′) (R2412-2; Q-C1-18 (a), D-554): the argument of an internal constructor's parameter named `class` or ending in
+     * `Class` whose type admits string (found by Reflection; today `IteratorIterator::__construct`'s `?string $class`
+     * outside already-refused classes) is allowed only when absent or an allowed `X::class` — a runtime class name would be
+     * autoloaded. A string, a variable, a named or a spread argument there is a violation.
+     *
+     * @param array<Node\Arg> $args
+     */
+    private function classNameArguments(string $class, array $args): void
+    {
+        if (!self::classLikeLoaded($class)) {
+            return;
+        }
+        $reflection = new \ReflectionClass($class);
+        $constructor = $reflection->getConstructor();
+        if (!$reflection->isInternal() || $constructor === null) {
+            return;
+        }
+        foreach ($constructor->getParameters() as $p) {
+            if (!self::isClassNameParameter($p)) {
+                continue;
+            }
+            $named = array_filter($args, static fn (Node\Arg $a): bool => $a->name !== null && $a->name->toString() === $p->getName());
+            [$state, $value] = self::argument($args, $p->getPosition(), "\0positional only");
+            if ($named !== [] || $state === 'spread' || $state === 'value' && !($value instanceof Expr && self::isClassConstant($value))) {
+                $this->found[] = "F10 (h′): the class-name argument `\${$p->getName()}` of `{$reflection->getName()}::__construct` must be absent or an allowed X::class (a runtime class name is autoloaded)";
+            }
+        }
+    }
+
+    /** F10 (h′), L9 (ii): a parameter named `class` or ending in `Class` whose type admits string (plain, nullable or union). */
+    public static function isClassNameParameter(\ReflectionParameter $p): bool
+    {
+        if ($p->getName() !== 'class' && !str_ends_with($p->getName(), 'Class')) {
+            return false;
+        }
+        $type = $p->getType();
+        $types = $type instanceof \ReflectionUnionType ? $type->getTypes() : ($type === null ? [] : [$type]);
+        foreach ($types as $t) {
+            if ($t instanceof \ReflectionNamedType && in_array($t->getName(), ['string', 'mixed'], true)) {
+                return true;
+            }
+        }
+
+        return $type === null;   // untyped admits a string
     }
 
     private function leave(Node $node): void
@@ -550,8 +614,30 @@ final class CommunicationDependencyScan
         if (in_array($l, self::DATE_CLASSES, true)) {
             return "F10 (b): date class `$l` (no date class in the Domain; Q-C1-11 (a))";
         }
-        if (in_array($l, self::REFUSED_CLASSES, true)) {
-            return "F10 (d): class `$l` is refused in the Domain";
+        $refused = self::refusedAncestor($l);
+        if ($refused !== null) {
+            return "F10 (d): class `$l` is refused in the Domain" . ($refused === $l ? '' : " (its ancestor or interface `$refused`; C1aR-2)");
+        }
+
+        return null;
+    }
+
+    /**
+     * F10 (d) by ancestry (C1aR-2, D-554): the class itself, or the first of its ancestors and interfaces, that is refused.
+     * Only for an already-loaded class; class_parents/class_implements never autoload here.
+     */
+    private static function refusedAncestor(string $l): ?string
+    {
+        $chain = [$l];
+        if (self::classLikeLoaded($l)) {
+            foreach ([...(class_parents($l, false) ?: []), ...(class_implements($l, false) ?: [])] as $ancestor) {
+                $chain[] = strtolower($ancestor);
+            }
+        }
+        foreach ($chain as $class) {
+            if (in_array($class, self::REFUSED_CLASSES, true)) {
+                return $class;
+            }
         }
 
         return null;
@@ -725,8 +811,68 @@ final class CommunicationDependencyScan
                 $this->found[] = "F10 (g): a spread at or before the callable position #$position of `$g`";
             } elseif ($state === 'value' && !$this->staticCallable($value)) {
                 $this->found[] = "F10 (g): the callable argument #$position of `$g` must be a closure, an arrow function, a first-class callable or a literal";
+            } elseif ($state === 'value') {
+                $this->callablePositionClassPart($value, $position, $g);
             }
         }
+    }
+
+    /**
+     * C1aR-3 (§34.3, R2412-4 (a)–(c); Q-C1-15 (a), D-554): in a callable position the class part of a callable array or
+     * `'X::m'` string must be `$this`, `self::class`, `static::class`, `parent::class`, an allowed `X::class` (X itself is
+     * classified like any name) or a string the namespace classification allows (classVerdict, not class existence).
+     * Every other shape — another variable, a property fetch, a `new`, a call result, an alias-like or unresolvable
+     * string — is refused. Outside callable positions F11 (6) is unchanged.
+     */
+    private function callablePositionClassPart(Expr $value, int $position, string $g): void
+    {
+        $must = "in the callable position #$position of `$g` must be \$this, self::class, static::class, parent::class, an allowed X::class or a string naming an allowed class";
+        if ($value instanceof Scalar\String_ && self::isCallableString($value->value)) {
+            $verdict = $this->classVerdict(self::lower(explode('::', ltrim($value->value, '\\'), 2)[0]));
+            if ($verdict !== null) {
+                $this->found[] = "C1aR-3: the class part of the callable `{$value->value}` $must — $verdict";
+            }
+
+            return;
+        }
+        if (!$value instanceof Expr\Array_) {
+            return;
+        }
+        $items = self::callableItems($value);
+        if (!is_array($items)) {
+            return;
+        }
+        $first = $items[0];
+        if ($first instanceof Expr\Variable && $first->name === 'this' || self::isClassConstant($first)) {
+            return;
+        }
+        if ($first instanceof Scalar\String_) {
+            $verdict = $this->classVerdict(self::lower($first->value));
+            if ($verdict !== null) {
+                $this->found[] = "C1aR-3: the class part of the callable array ['{$first->value}', …] $must — $verdict";
+            }
+
+            return;
+        }
+        $this->found[] = 'C1aR-3: the class part of the callable array [' . self::shape($first) . ", …] $must";
+    }
+
+    /** `X::class`, `self::class`, `static::class`, `parent::class` with a written class name. */
+    private static function isClassConstant(Expr $e): bool
+    {
+        return $e instanceof Expr\ClassConstFetch && $e->class instanceof Name
+            && $e->name instanceof Node\Identifier && $e->name->toLowerString() === 'class';
+    }
+
+    private static function shape(Expr $e): string
+    {
+        return $e instanceof Expr\Variable && is_string($e->name) ? '$' . $e->name : $e->getType();
+    }
+
+    /** R2412-4 (e): the method part of a callable literal is a plain identifier. */
+    private static function isIdentifier(string $s): bool
+    {
+        return preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $s) === 1;
     }
 
     /** F10 (g): what may stand in a callable position. */
@@ -773,6 +919,7 @@ final class CommunicationDependencyScan
                     $this->functionReference($literal, null, 'string callable');
                 }
             } elseif ($value instanceof Expr\Array_) {
+                $this->callableShapedData($value);
                 $items = self::callableItems($value);
                 if ($items === false) {
                     $this->found[] = 'F7: dynamic invocation (a callable-shaped array with a computed key)';
@@ -804,19 +951,15 @@ final class CommunicationDependencyScan
                 return null;
             }
             $hasString = $hasString || $item->value instanceof Scalar\String_;
-            $key = $item->key;
-            if ($key === null) {
-                $index = $next;
-            } elseif ($key instanceof Scalar\Int_) {
-                $index = $key->value;
-            } elseif ($key instanceof Scalar\String_ && ctype_digit($key->value) && ($key->value === '0' || $key->value[0] !== '0')) {
-                $index = (int) $key->value;
-            } elseif ($key instanceof Scalar\String_) {
-                return null;   // a non-integer string key: PHP does not call it; data
-            } else {
-                $computed = true;
+            $key = $item->key === null ? $next : self::normalisedKey($item->key);
+            if ($key === false) {
+                $computed = true;   // a constant expression or any other computed key (F7; R2413-2)
                 continue;
             }
+            if (is_string($key)) {
+                return null;   // a non-integer string key: PHP does not call it; data
+            }
+            $index = $key;
             $byIndex[$index] = $item->value;
             $next = max($next, $index + 1);
         }
@@ -827,25 +970,156 @@ final class CommunicationDependencyScan
         return isset($byIndex[0], $byIndex[1]) ? [$byIndex[0], $byIndex[1]] : null;
     }
 
-    /** F11 (3): a 2-element array literal in a call-argument position. */
+    /**
+     * PHP's normalisation of a literal array key (R2412-5, R2413-2): int literals; decimal-integer strings → int;
+     * `true`/`false` → 1/0; float literals → truncated int; `null` → "". False: a computed key (a constant expression, a
+     * variable, any other expression) — not normalised; it stays F7 where it matters.
+     */
+    private static function normalisedKey(Expr $key): int|string|false
+    {
+        if ($key instanceof Scalar\Int_) {
+            return $key->value;
+        }
+        if ($key instanceof Scalar\String_) {
+            $v = $key->value;
+            if (preg_match('/^(0|-?[1-9][0-9]*)$/', $v) === 1 && (string) (int) $v === $v) {
+                return (int) $v;
+            }
+
+            return $v;
+        }
+        if ($key instanceof Scalar\Float_) {
+            return is_finite($key->value) ? (int) $key->value : false;
+        }
+        if ($key instanceof Expr\ConstFetch) {
+            return match (strtolower(ltrim($key->name->toString(), '\\'))) {
+                'true' => 1,
+                'false' => 0,
+                'null' => '',
+                default => false,
+            };
+        }
+
+        return false;
+    }
+
+    /**
+     * C1aR2-1 (§34.4, R2412-5; Q-C1-16 (a), D-554): a call-argument array literal containing a class-like string item —
+     * contains `\`, names a loaded class-like, starts with `App\`, or is alias-like (a capitalised identifier without a
+     * backslash, e.g. `'DB'`) — and a duplicate key after PHP's normalisation, a spread item, or an interpolated or
+     * concatenated string item. Defence in depth: PHP can still call such an array, and the scan cannot read it as a
+     * 2-element literal. Stated limit: only array literals written as call arguments are seen.
+     */
+    private function callableShapedData(Expr\Array_ $array): void
+    {
+        $classLike = false;
+        $spread = false;
+        $built = false;
+        $duplicate = null;
+        $keys = [];
+        $next = 0;
+        $seenInt = false;
+        $known = true;   // implicit keys are known until a computed key or a spread
+        $pending = [$array];
+        $top = true;
+        while ($pending !== []) {
+            $current = array_shift($pending);
+            foreach ($current->items as $item) {
+                if ($item === null) {
+                    continue;
+                }
+                $value = $item->value;
+                if ($value instanceof Scalar\String_ && (self::classLike($value->value) || preg_match('/^[A-Z][A-Za-z0-9_]*$/', $value->value) === 1)) {
+                    $classLike = true;
+                }
+                if (!$top) {
+                    continue;   // a spread array literal contributes its class-like items only
+                }
+                if ($item->unpack) {
+                    $spread = true;
+                    $known = false;
+                    if ($value instanceof Expr\Array_) {
+                        $pending[] = $value;
+                    }
+                    continue;
+                }
+                if ($value instanceof Scalar\InterpolatedString || $value instanceof Expr\BinaryOp\Concat) {
+                    $built = true;
+                }
+                if ($item->key === null) {
+                    if (!$known) {
+                        continue;
+                    }
+                    $key = $next;
+                } else {
+                    $key = self::normalisedKey($item->key);
+                    if ($key === false) {
+                        $known = false;
+                        continue;
+                    }
+                }
+                if (isset($keys[$key]) && $duplicate === null) {
+                    $duplicate = (string) $key;
+                }
+                $keys[$key] = true;
+                if (is_int($key)) {
+                    $next = $seenInt ? max($next, $key + 1) : $key + 1;   // PHP >= 8.3, also for negative keys
+                    $seenInt = true;
+                }
+            }
+            $top = false;
+        }
+        if (!$classLike) {
+            return;
+        }
+        $what = 'C1aR2-1: a call-argument array with a class-like string item and';
+        if ($duplicate !== null) {
+            $this->found[] = "$what a duplicate key `$duplicate` (after PHP's key normalisation; PHP may still call it)";
+        }
+        if ($spread) {
+            $this->found[] = "$what a spread item";
+        }
+        if ($built) {
+            $this->found[] = "$what an interpolated or concatenated string item";
+        }
+    }
+
+    /**
+     * F11 (3): a 2-element array literal in a call-argument position. The refused names (F10 (f), (j)) are checked for
+     * every first-element shape, in plain arguments as in callable positions (R2412-4 (d)); the method part must be a plain
+     * identifier when the first element is an object or class expression or a class-like string (R2412-4 (e)).
+     */
     private function callableArray(Expr $first, Expr $second): void
     {
         $method = $second instanceof Scalar\String_ ? $second->value : null;
-        $classRef = $first instanceof Expr\ClassConstFetch && $first->class instanceof Name
-            && $first->name instanceof Node\Identifier && $first->name->toLowerString() === 'class';
+        $classRef = self::isClassConstant($first);
         $this_ = $first instanceof Expr\Variable && $first->name === 'this';
-        if ($classRef || $this_) {
-            // the class part X::class is classified as a name like any other; $this, self, static are allowed
-            if ($method === null) {
+        if ($method === null) {
+            if ($classRef || $this_) {
                 $this->found[] = 'F7: dynamic invocation (a callable array with a computed method name)';
-            } else {
-                $this->refusedMethodReference($method);
             }
-        } elseif ($first instanceof Scalar\String_ && $method !== null) {
-            $this->callableClassPart($first->value, $method, 'F11 (3)', "['{$first->value}', '$method']");
-        } elseif ($first instanceof Expr\Variable && $method !== null) {
-            $this->refusedMethodReference($method);
+
+            return;
         }
+        if ($first instanceof Scalar\String_) {
+            $this->callableClassPart($first->value, $method, 'F11 (3)', "['{$first->value}', '$method']");
+            $objectOrClass = self::classLike($first->value);
+        } else {
+            // the class part X::class is classified as a name like any other; $this, self, static, parent are allowed
+            $this->refusedMethodReference($method);
+            $objectOrClass = !$first instanceof Scalar && !$first instanceof Expr\Array_ && !$first instanceof Expr\ConstFetch;
+        }
+        if ($objectOrClass && !self::isIdentifier($method)) {
+            $this->found[] = "C1aR-3: the method part `$method` of a callable array must be a plain identifier (R2412-4 (e))";
+        }
+    }
+
+    /** F11 (6): a string looks like a class when it contains `\`, names a loaded class-like, or starts with `App\`. */
+    private static function classLike(string $s): bool
+    {
+        $l = self::lower($s);
+
+        return str_contains($l, '\\') || self::classLikeLoaded($l) || str_starts_with($l, 'app\\');
     }
 
     /** F11 (3), (4): the class part of a callable literal, when it looks like a class. */
@@ -853,7 +1127,7 @@ final class CommunicationDependencyScan
     {
         $this->refusedMethodReference($method);   // F10 (f), whatever the class part looks like (C1aR-5)
         $l = self::lower($class);
-        if (!str_contains($l, '\\') && !self::classLikeLoaded($l) && !str_starts_with($l, 'app\\')) {
+        if (!self::classLike($class)) {
             return;   // F11 (6): plain data
         }
         $verdict = $this->classVerdict($l);
@@ -864,8 +1138,11 @@ final class CommunicationDependencyScan
 
     private function refusedMethodReference(string $method): void
     {
-        if (isset(self::REFUSED_METHODS[strtolower($method)])) {
-            $this->found[] = "F10 (f): callable reference to the method `$method` (" . self::REFUSED_METHODS[strtolower($method)] . ')';
+        $rule = self::REFUSED_METHODS[strtolower($method)] ?? null;
+        if ($rule === 'F10 (j)') {
+            $this->found[] = "F10 (j): callable reference to the method `$method`";
+        } elseif ($rule !== null) {
+            $this->found[] = "F10 (f): callable reference to the method `$method` ($rule)";
         }
     }
 

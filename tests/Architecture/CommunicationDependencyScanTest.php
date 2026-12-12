@@ -363,6 +363,90 @@ final class CommunicationDependencyScanTest extends TestCase
         yield 'CE-10 ArrayObject' => [$d, self::php($d, '$o = new \\ArrayObject($a);'), 'F10 (d)'];
         yield 'CE-10 is_a with allow_string' => [$d, self::php($d, '$b = is_a($x, $cls, true);'), 'F10 (h)'];
         yield 'CE-10 get_class()' => [$d, self::php($d, '$c = get_class();'), 'F10 (h)'];
+
+        // C-1a-r (D-554; plan §34.2, §34.8, §34.9) — one behaviour at a time, in the order of §34.8 R2412-8
+        // (1) F10 (d) by ancestry: a class whose ancestor or interface is refused is refused (CE-13)
+        yield 'CE-13 RecursiveArrayIterator (ancestor ArrayIterator), uasort' => [$d, self::php($d, '(new \\RecursiveArrayIterator($a))->uasort($f);'), 'F10 (d): class `recursivearrayiterator`'];
+        yield 'CE-13 RecursiveArrayIterator as a type' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\RecursiveArrayIterator \$it): void\n    {\n    }\n}"), 'F10 (d): class `recursivearrayiterator`'];
+        yield 'CE-13 RecursiveArrayIterator::class' => [$d, self::php($d, '$c = \\RecursiveArrayIterator::class;'), 'F10 (d): class `recursivearrayiterator`'];
+        // (2) Fiber in F10 (d)
+        yield 'CE-13 new \\Fiber($f)' => [$d, self::php($d, '$fb = new \\Fiber($f);'), 'F10 (d): class `fiber`'];
+        yield 'CE-13 a received \\Fiber, started' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\Fiber \$fb): void\n    {\n        \$fb->start();\n    }\n}"), 'F10 (d): class `fiber`'];
+        // (3) F10 (j): calls named __invoke, call, bind, bindTo, uasort, uksort — whatever the receiver — and callable references
+        yield 'CE-13 RecursiveArrayIterator uasort (by name)' => [$d, self::php($d, '(new \\RecursiveArrayIterator($a))->uasort($f);'), 'F10 (j): a call named `uasort`'];
+        yield 'CE-13 $it->uksort($f), untyped' => [$d, self::php($d, '$it->uksort($f);'), 'F10 (j): a call named `uksort`'];
+        yield 'CE-13 $x?->uasort($f), nullsafe' => [$d, self::php($d, '$x?->uasort($f);'), 'F10 (j): a call named `uasort`'];
+        yield 'CE-13 $f->__invoke(1)' => [$d, self::php($d, '$r = $f->__invoke(1);'), 'F10 (j): a call named `__invoke`'];
+        yield 'CE-13 $f->call($this)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\Closure \$f): mixed\n    {\n        return \$f->call(\$this);\n    }\n}"), 'F10 (j): a call named `call`'];
+        yield 'CE-13 \\Closure::bind($f, null)' => [$d, self::php($d, '$g = \\Closure::bind($f, null);'), 'F10 (j): a call named `bind`'];
+        yield 'CE-13 $f->bindTo($o)' => [$d, self::php($d, '$g = $f->bindTo($o);'), 'F10 (j): a call named `bindTo`'];
+        yield 'CE-13 $f->BINDTO($o), any case' => [$d, self::php($d, '$g = $f->BINDTO($o);'), 'F10 (j): a call named `BINDTO`'];
+        yield 'CE-13 $f->call(...), first-class callable' => [$d, self::php($d, '$g = $f->call(...);'), 'F10 (j): a call named `call`'];
+        yield 'CE-13 own method named call' => [$d, self::php($d, "final class Fixture\n{\n    public function call(): int\n    {\n        return 1;\n    }\n\n    public function m(): int\n    {\n        return \$this->call();\n    }\n}"), 'F10 (j): a call named `call`'];
+        yield 'CE-13 [$f, \'__invoke\'] in a callable position' => [$d, self::php($d, "array_map([\$f, '__invoke'], \$xs);"), 'F10 (j): callable reference to the method `__invoke`'];
+        yield 'CE-13 \'Closure::bind\' in a callable position' => [$d, self::php($d, "array_map('Closure::bind', \$xs);"), 'F10 (j): callable reference to the method `bind`'];
+        yield 'CE-13 [self::class, \'uasort\'] in a callable position' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        usort(\$xs, [self::class, 'uasort']);\n    }\n}"), 'F10 (j): callable reference to the method `uasort`'];
+        yield 'CE-13 [$f, \'call\'] as a plain argument' => [$d, self::php($d, "\$o->run([\$f, 'call']);"), 'F10 (j): callable reference to the method `call`'];
+        yield 'CE-13 \'Closure::bind\' as a plain argument' => [$d, self::php($d, "\$o->run('Closure::bind');"), 'F10 (j): callable reference to the method `bind`'];
+        // (4) C1aR-3 (§34.3, R2412-4): in a callable position the class part is $this, self/static/parent::class, an allowed
+        // X::class or a string the namespace classification allows; every other shape is refused (CE-14)
+        $c1ar3 = 'C1aR-3: the class part';
+        yield 'CE-14 [$c, \'find\'] with $c concatenated' => [$d, self::php($d, "\$c = 'App\\\\Contexts\\\\X' . \$y;\narray_map([\$c, 'find'], \$xs);"), $c1ar3];
+        yield 'CE-14 \'Date::now\' (alias-like)' => [$d, self::php($d, "array_map('Date::now', \$xs);"), $c1ar3];
+        yield 'CE-14 [\'DB\', \'select\'] (alias-like)' => [$d, self::php($d, "array_map(['DB', 'select'], \$xs);"), $c1ar3];
+        yield 'CE-14 usort \'Str::upper\' (alias-like)' => [$d, self::php($d, "usort(\$xs, 'Str::upper');"), $c1ar3];
+        yield 'CE-14 [$obj, \'m\']' => [$d, self::php($d, "array_map([\$obj, 'm'], \$xs);"), $c1ar3];
+        yield 'CE-14 [$obj, \'m\'] as a named callable argument' => [$d, self::php($d, "usort(\$xs, callback: [\$obj, 'm']);"), $c1ar3];
+        yield 'CE-14 [$this->repo, \'find\'] (property fetch)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        array_map([\$this->repo, 'find'], \$xs);\n    }\n}"), $c1ar3];
+        yield 'CE-14 [new Issue(), \'find\'] (new expression)' => [$d, self::php($d, "array_map([new Issue(), 'find'], \$xs);"), $c1ar3];
+        yield 'CE-14 [$this->repo(), \'find\'] (method-call result)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        array_map([\$this->repo(), 'find'], \$xs);\n    }\n}"), $c1ar3];
+        yield 'CE-14 [Issue::make(), \'find\'] (static-call result)' => [$d, self::php($d, "array_map([Issue::make(), 'find'], \$xs);"), $c1ar3];
+        yield 'CE-14 unresolvable class string in a callable array' => [$d, self::php($d, "array_map(['Nope\\\\MissingC1aR', 'm'], \$xs);"), $c1ar3];
+        // R2412-4 (d): the refused names apply to the method part of every first-element shape, in plain arguments too
+        yield 'CE-14 $o->run([$this->c, \'__invoke\'])' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->run([\$this->c, '__invoke']);\n    }\n}"), 'F10 (j): callable reference to the method `__invoke`'];
+        yield 'CE-14 $o->run([new Issue(), \'createFromFormat\'])' => [$d, self::php($d, "\$o->run([new Issue(), 'createFromFormat']);"), 'F10 (f): callable reference to the method `createFromFormat`'];
+        yield 'CE-14 $o->run([$this->f(), \'bind\'])' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->run([\$this->f(), 'bind']);\n    }\n}"), 'F10 (j): callable reference to the method `bind`'];
+        // R2412-4 (e): the method part is a plain identifier
+        yield 'CE-14 [$this, \'parent::m\'] in a callable position' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        array_map([\$this, 'parent::m'], \$xs);\n    }\n}"), 'C1aR-3: the method part `parent::m`'];
+        yield 'CE-14 [$this, \'parent::m\'] as a plain argument' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->run([\$this, 'parent::m']);\n    }\n}"), 'C1aR-3: the method part `parent::m`'];
+        yield 'CE-14 [self::class, \'a b\'] in a callable position' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        usort(\$xs, [self::class, 'a b']);\n    }\n}"), 'C1aR-3: the method part `a b`'];
+        // (5) C1aR2-1 (§34.4, R2412-5, R2413-2): a call-argument array with a class-like string item and a duplicate key
+        // (after PHP's key normalisation), a spread item, or an interpolated or concatenated string item (CE-15)
+        $dup = 'C1aR2-1: a call-argument array with a class-like string item and a duplicate key';
+        yield 'CE-15 overwritten key 0' => [$d, self::php($d, "\$o->run([0 => 'x', 0 => 'DateTimeImmutable', 1 => 'createFromFormat']);"), $dup];
+        yield 'CE-15 overwritten key 0, alias-like DB' => [$d, self::php($d, "\$o->run([0 => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
+        yield 'CE-15 false and 0 are the same key' => [$d, self::php($d, "\$o->run([false => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
+        yield 'CE-15 \'1\' and 1 are the same key' => [$d, self::php($d, "\$o->run([1 => 'x', '1' => 'Carbon\\\\Carbon', 0 => 'now']);"), $dup];
+        yield 'CE-15 0.9 and 0 are the same key' => [$d, self::php($d, "\$o->run([0.9 => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
+        yield 'CE-15 null and \'\' are the same key' => [$d, self::php($d, "\$o->run([null => 'x', '' => 'DB', 1 => 'select']);"), $dup];
+        yield 'CE-15 implicit key 0 overwritten' => [$d, self::php($d, "\$o->run(['x', 0 => 'DateTimeImmutable', 1 => 'createFromFormat']);"), $dup];
+        yield 'CE-15 spread item' => [$d, self::php($d, "\$o->run([...['DateTimeImmutable'], 'createFromFormat']);"), 'C1aR2-1: a call-argument array with a class-like string item and a spread item'];
+        yield 'CE-15 interpolated item' => [$d, self::php($d, "\$o->run(['DateTimeImmutable', \"create{\$y}\"]);"), 'C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item'];
+        yield 'CE-15 concatenated item' => [$d, self::php($d, "\$o->run(['DateTimeImmutable', 'create' . \$y]);"), 'C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item'];
+        // CE-18 (R2413-2): bool and float keys are normalised and classified by F11 (3); constant-expression keys stay F7
+        yield 'CE-18 [false => …, true => …]' => [$d, self::php($d, "array_map([false => 'DateTimeImmutable', true => 'createFromFormat'], \$xs);"), 'F10 (f)'];
+        yield 'CE-18 [0.0 => …, 1.0 => …]' => [$d, self::php($d, "array_map([0.0 => 'DateTimeImmutable', 1.0 => 'createFromFormat'], \$xs);"), 'F10 (f)'];
+        yield 'CE-18 [FALSE => vendor class, TRUE => …]' => [$d, self::php($d, "usort(\$xs, [FALSE => 'Carbon\\\\Carbon', TRUE => 'now']);"), 'F11 (3)'];
+        yield 'CE-18 [self::K => …, 1 => …] stays F7' => [$d, self::php($d, "array_map([self::K => 'DateTimeImmutable', 1 => 'createFromFormat'], \$xs);"), 'F7'];
+        yield 'CE-18 [\\PHP_INT_SIZE - 8 => …, 1 => …] stays F7' => [$d, self::php($d, "array_map([\\PHP_INT_SIZE - 8 => 'DateTimeImmutable', 1 => 'createFromFormat'], \$xs);"), 'F7'];
+        // (6) R2412-1 (Q-C1-18 (a)): SPL unserialize — SplDoublyLinkedList, SplObjectStorage (and by ancestry SplQueue,
+        // SplStack) in F10 (d); unserialize, __unserialize, __wakeup in F10 (j) (CE-16)
+        yield 'CE-16 new \\SplDoublyLinkedList()' => [$d, self::php($d, '$l = new \\SplDoublyLinkedList();'), 'F10 (d): class `spldoublylinkedlist`'];
+        yield 'CE-16 new \\SplObjectStorage()' => [$d, self::php($d, '$s = new \\SplObjectStorage();'), 'F10 (d): class `splobjectstorage`'];
+        yield 'CE-16 new \\SplQueue() (ancestor SplDoublyLinkedList)' => [$d, self::php($d, '$q = new \\SplQueue();'), 'F10 (d): class `splqueue`'];
+        yield 'CE-16 \\SplStack::class (ancestor SplDoublyLinkedList)' => [$d, self::php($d, '$c = \\SplStack::class;'), 'F10 (d): class `splstack`'];
+        yield 'CE-16 $x->unserialize($d), untyped' => [$d, self::php($d, '$x->unserialize($d);'), 'F10 (j): a call named `unserialize`'];
+        yield 'CE-16 $x->__wakeup()' => [$d, self::php($d, '$x->__wakeup();'), 'F10 (j): a call named `__wakeup`'];
+        yield 'CE-16 $x->__unserialize($a)' => [$d, self::php($d, '$x->__unserialize($a);'), 'F10 (j): a call named `__unserialize`'];
+        yield 'CE-16 the reviewer\'s probe p7 (unserialize on a SplDoublyLinkedList)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(string \$data): int\n    {\n        \$l = new \\SplDoublyLinkedList();\n        \$l->unserialize(\$data);\n\n        return \\count(\$l);\n    }\n}"), 'F10 (j): a call named `unserialize`'];
+        yield 'CE-16 [$x, \'unserialize\'] in a callable position' => [$d, self::php($d, "array_map([\$x, 'unserialize'], \$xs);"), 'F10 (j): callable reference to the method `unserialize`'];
+        yield 'CE-16 \'SplObjectStorage::unserialize\' as a plain argument' => [$d, self::php($d, "\$o->run('SplObjectStorage::unserialize');"), 'F10 (j): callable reference to the method `unserialize`'];
+        // (7) R2412-2 F10 (h′): the class-name argument of an internal constructor (IteratorIterator) is absent or X::class (CE-17)
+        $hPrime = 'F10 (h′): the class-name argument `$class` of `IteratorIterator::__construct`';
+        yield 'CE-17 new \\IteratorIterator($this, \'X\\Y\')' => [$d, self::php($d, "final class Fixture implements \\IteratorAggregate\n{\n    public function getIterator(): \\Iterator\n    {\n        return new \\IteratorIterator(\$this, 'X\\\\Y');\n    }\n}"), $hPrime];
+        yield 'CE-17 new \\IteratorIterator($this, $c)' => [$d, self::php($d, "final class Fixture implements \\IteratorAggregate\n{\n    public function __construct(private string \$c)\n    {\n    }\n\n    public function getIterator(): \\Iterator\n    {\n        return new \\IteratorIterator(\$this, \$this->c);\n    }\n}"), $hPrime];
+        yield 'CE-17 new \\IteratorIterator(...$a)' => [$d, self::php($d, '$i = new \\IteratorIterator(...$a);'), $hPrime];
+        yield 'CE-17 new \\IteratorIterator($it, class: Issue::class) (named)' => [$d, self::php($d, '$i = new \\IteratorIterator($it, class: Issue::class);'), $hPrime];
     }
 
     /** @return iterable<string, array{string, string, string}> N11: every inventory class in every position */
@@ -449,6 +533,15 @@ final class CommunicationDependencyScanTest extends TestCase
         yield 'F10 (i) sort with named flags' => [$d, self::php($d, "sort(\$xs);\nsort(\$xs, SORT_STRING | SORT_FLAG_CASE);\n\$u = array_unique(\$xs, \\SORT_REGULAR);")];
         yield 'F10 (h) is_a and get_class allowed forms' => [$d, self::php($d, "\$a = is_a(\$x, Issue::class);\n\$b = is_a(\$x, Issue::class, false);\n\$c = get_class(\$x);")];
         yield 'N31c README.md without PHP' => ['app/Contexts/Communication/README.md', "# Communication\n\nOwns newsletter series and issues.\n"];
+
+        // C-1a-r controls
+        yield 'C1aR-2 (1) control: internal classes without a refused ancestor' => [$d, self::php($d, "\$e = new \\LogicException('x');\n\$r = \\RecursiveIteratorIterator::class;")];
+        yield 'C1aR-2 (3) control: declaring (not calling) methods named __invoke and call' => [$d, self::php($d, "final class Fixture\n{\n    public function __invoke(): int\n    {\n        return 1;\n    }\n\n    public function call(): int\n    {\n        return 2;\n    }\n}")];
+        yield 'C1aR-2 (3) control: array_map with an arrow function' => [$d, self::php($d, '$r = array_map(fn ($x) => $x, $xs);')];
+        yield 'C1aR-3 (c) control: [parent::class, \'cmp\'] and [static::class, \'cmp\']' => [$d, self::php($d, "final class Fixture extends Base\n{\n    public function m(array \$xs): void\n    {\n        usort(\$xs, [parent::class, 'cmp']);\n        usort(\$xs, [static::class, 'cmp']);\n    }\n}")];
+        yield 'C1aR-3 control: plain-argument data keeps F11 (6)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->label(['Date', 'now']);\n        \$this->o->run([\$this->repo, 'find']);\n        \$this->o->send('Str::upper');\n    }\n}")];
+        yield 'C1aR2-1 control: spreads and data without a class-like item' => [$d, self::php($d, "\$o->run([...\$a, ...\$b]);\n\$r = in_array(\$x, ['a', 'b']);\n\$o->run([0 => 'a', 0 => 'b']);\n\$o->run(['draft', ...\$more]);\n\$o->run(['state', \"draft{\$n}\"]);")];
+        yield 'F10 (h′) control: new \\IteratorIterator($it) and with an allowed X::class' => [$d, self::php($d, "\$i = new \\IteratorIterator(\$it);\n\$j = new \\IteratorIterator(\$it, Issue::class);")];
     }
 
     /** @param list<string> $allowlist */
@@ -625,6 +718,30 @@ final class CommunicationDependencyScanTest extends TestCase
         self::assertFlagged(self::scan(self::D, self::php(self::D, "array_map(['Illuminate\\\\Support\\\\Str', 'lower'], \$xs);")), 'F11 (3)', 'F-N25 loaded');
     }
 
+    /**
+     * C1aR-1 with R2412-5 / R2413-2: the scan reads a 2-element array literal as a callable exactly when PHP's own array is
+     * the list [class, method] — PHP's key normalisation (bool → 0/1, float → truncated int, decimal-integer string → int,
+     * null → ""), overwritten keys and implicit keys included. Each literal is evaluated by PHP and compared with the scan.
+     */
+    public function test_C1aR2_1_key_normalisation_follows_php_array_semantics(): void
+    {
+        $c = "'DateTimeImmutable'";
+        $m = "'createFromFormat'";
+        $literals = [
+            "[false => $c, true => $m]", "[true => $m, false => $c]", "[0.0 => $c, 1.0 => $m]", "[1.0 => $m, 0 => $c]",
+            "['0' => $c, '1' => $m]", "[1 => $m, 0 => $c]", "[$c, $m]", "[0 => $c, $m]", "[FALSE => $c, \\true => $m]",
+            "['00' => $c, 1 => $m]", "['1.0' => $m, 0 => $c]", "[false => $c, 0 => $m]",
+            "[true => $c, 1 => $m]", "[1 => $c, 2 => $m]", "['' => $c, 1 => $m]",
+        ];
+        foreach ($literals as $literal) {
+            $array = eval("return $literal;");
+            $phpCallable = count($array) === 2 && ($array[0] ?? null) === 'DateTimeImmutable' && ($array[1] ?? null) === 'createFromFormat';
+            $violations = self::scan(self::D, self::php(self::D, "\$o->run($literal);"));
+            $scanCallable = (bool) array_filter($violations, static fn (string $v): bool => str_contains($v, ': F10 (f): callable reference to the method `createFromFormat`'));
+            $this->assertSame($phpCallable, $scanCallable, ($phpCallable ? 'not detected: PHP calls ' : 'PHP does not call ') . "$literal; reported: " . json_encode($violations, JSON_UNESCAPED_SLASHES));
+        }
+    }
+
     // ------------------------------------------------------------------ L1 … L8
 
     public function test_L1_every_consumer_allowlist_entry_is_published(): void
@@ -733,6 +850,132 @@ final class CommunicationDependencyScanTest extends TestCase
             setlocale(LC_NUMERIC, $original === false ? 'C' : $original);
         }
         $this->assertSame($before, sprintf('%.2f', 1234.5), 'the original locale is restored');
+    }
+
+    /**
+     * L9 (plan §34.2, §34.8 R2412-3 as amended by §34.9 R2413-1, R2413-3): the pinned hit set — every method (inherited
+     * included) of a class or interface of the F8-approved extensions with (i) a parameter typed `callable` or `Closure`,
+     * (ii) a parameter named `class` or ending in `Class` whose type admits string, (iii) the name `unserialize`,
+     * `__unserialize` or `__wakeup`. Generated by Reflection on PHP 8.5.11 (every Exception/Error class declares
+     * `__wakeup`: accepted, R2413-3). A new PHP version that adds a hit fails L9, naming it.
+     */
+    private const L9_PINNED_HITS = [
+        'ArgumentCountError::__wakeup (iii)', 'ArithmeticError::__wakeup (iii)', 'ArrayIterator::__unserialize (iii)',
+        'ArrayIterator::uasort (i)', 'ArrayIterator::uksort (i)', 'ArrayIterator::unserialize (iii)',
+        'ArrayObject::__construct (ii)', 'ArrayObject::__unserialize (iii)', 'ArrayObject::setIteratorClass (ii)',
+        'ArrayObject::uasort (i)', 'ArrayObject::uksort (i)', 'ArrayObject::unserialize (iii)',
+        'AssertionError::__wakeup (iii)', 'BadFunctionCallException::__wakeup (iii)', 'BadMethodCallException::__wakeup (iii)',
+        'CallbackFilterIterator::__construct (i)', 'ClosedGeneratorException::__wakeup (iii)', 'Closure::bind (i)',
+        'Closure::fromCallable (i)', 'CompileError::__wakeup (iii)', 'DateError::__wakeup (iii)',
+        'DateException::__wakeup (iii)', 'DateInterval::__unserialize (iii)', 'DateInterval::__wakeup (iii)',
+        'DateInvalidOperationException::__wakeup (iii)', 'DateInvalidTimeZoneException::__wakeup (iii)', 'DateMalformedIntervalStringException::__wakeup (iii)',
+        'DateMalformedPeriodStringException::__wakeup (iii)', 'DateMalformedStringException::__wakeup (iii)', 'DateObjectError::__wakeup (iii)',
+        'DatePeriod::__unserialize (iii)', 'DatePeriod::__wakeup (iii)', 'DateRangeError::__wakeup (iii)',
+        'DateTime::__unserialize (iii)', 'DateTime::__wakeup (iii)', 'DateTimeImmutable::__unserialize (iii)',
+        'DateTimeImmutable::__wakeup (iii)', 'DateTimeInterface::__unserialize (iii)', 'DateTimeInterface::__wakeup (iii)',
+        'DateTimeZone::__unserialize (iii)', 'DateTimeZone::__wakeup (iii)', 'DirectoryIterator::getFileInfo (ii)',
+        'DirectoryIterator::getPathInfo (ii)', 'DirectoryIterator::setFileClass (ii)', 'DirectoryIterator::setInfoClass (ii)',
+        'DivisionByZeroError::__wakeup (iii)', 'DomainException::__wakeup (iii)', 'Error::__wakeup (iii)',
+        'ErrorException::__wakeup (iii)', 'Exception::__wakeup (iii)', 'Fiber::__construct (i)',
+        'FiberError::__wakeup (iii)', 'FilesystemIterator::getFileInfo (ii)', 'FilesystemIterator::getPathInfo (ii)',
+        'FilesystemIterator::setFileClass (ii)', 'FilesystemIterator::setInfoClass (ii)', 'GlobIterator::getFileInfo (ii)',
+        'GlobIterator::getPathInfo (ii)', 'GlobIterator::setFileClass (ii)', 'GlobIterator::setInfoClass (ii)',
+        'InvalidArgumentException::__wakeup (iii)', 'IteratorIterator::__construct (ii)', 'JsonException::__wakeup (iii)',
+        'LengthException::__wakeup (iii)', 'LogicException::__wakeup (iii)', 'OutOfBoundsException::__wakeup (iii)',
+        'OutOfRangeException::__wakeup (iii)', 'OverflowException::__wakeup (iii)', 'ParseError::__wakeup (iii)',
+        'RangeException::__wakeup (iii)', 'RecursiveArrayIterator::__unserialize (iii)', 'RecursiveArrayIterator::uasort (i)',
+        'RecursiveArrayIterator::uksort (i)', 'RecursiveArrayIterator::unserialize (iii)', 'RecursiveCallbackFilterIterator::__construct (i)',
+        'RecursiveDirectoryIterator::getFileInfo (ii)', 'RecursiveDirectoryIterator::getPathInfo (ii)', 'RecursiveDirectoryIterator::setFileClass (ii)',
+        'RecursiveDirectoryIterator::setInfoClass (ii)', 'RequestParseBodyException::__wakeup (iii)', 'RuntimeException::__wakeup (iii)',
+        'Serializable::unserialize (iii)', 'SplDoublyLinkedList::__unserialize (iii)', 'SplDoublyLinkedList::unserialize (iii)',
+        'SplFileInfo::getFileInfo (ii)', 'SplFileInfo::getPathInfo (ii)', 'SplFileInfo::setFileClass (ii)',
+        'SplFileInfo::setInfoClass (ii)', 'SplFileObject::getFileInfo (ii)', 'SplFileObject::getPathInfo (ii)',
+        'SplFileObject::setFileClass (ii)', 'SplFileObject::setInfoClass (ii)', 'SplFixedArray::__unserialize (iii)',
+        'SplFixedArray::__wakeup (iii)', 'SplHeap::__unserialize (iii)', 'SplMaxHeap::__unserialize (iii)',
+        'SplMinHeap::__unserialize (iii)', 'SplObjectStorage::__unserialize (iii)', 'SplObjectStorage::unserialize (iii)',
+        'SplPriorityQueue::__unserialize (iii)', 'SplQueue::__unserialize (iii)', 'SplQueue::unserialize (iii)',
+        'SplStack::__unserialize (iii)', 'SplStack::unserialize (iii)', 'SplTempFileObject::getFileInfo (ii)',
+        'SplTempFileObject::getPathInfo (ii)', 'SplTempFileObject::setFileClass (ii)', 'SplTempFileObject::setInfoClass (ii)',
+        'TypeError::__wakeup (iii)', 'UnderflowException::__wakeup (iii)', 'UnexpectedValueException::__wakeup (iii)',
+        'UnhandledMatchError::__wakeup (iii)', 'ValueError::__wakeup (iii)',
+    ];
+
+    /**
+     * L9: the inventory of internal routes to a callable or a runtime class name cannot drift. Hits are computed by
+     * Reflection and compared with the pinned set; each hit must be COVERED — computed by running the scan itself on a
+     * probe, so a removed coverage entry fails naming the method: the class (or an ancestor/interface) is refused by
+     * F10 (d), or a call by the method's name is refused (F10 (j), or F10 (b)/(d)'s refused names), or it is the
+     * F10 (h′) constructor. Stated limit: untyped callbacks and class names are not seen by Reflection.
+     */
+    public function test_L9_internal_callable_and_class_name_routes_are_covered(): void
+    {
+        $hits = [];
+        foreach (array_merge(get_declared_classes(), get_declared_interfaces()) as $name) {
+            $class = new \ReflectionClass($name);
+            if (!$class->isInternal() || !in_array($class->getExtensionName(), CommunicationDependencyScan::APPROVED_EXTENSIONS, true)) {
+                continue;
+            }
+            foreach ($class->getMethods() as $method) {
+                foreach ($method->getParameters() as $p) {
+                    $type = strtolower((string) $p->getType());
+                    if (str_contains($type, 'callable') || str_contains($type, 'closure')) {
+                        $hits[$class->getName() . '::' . $method->getName() . ' (i)'] = [$class, $method, $p];
+                    }
+                    if (CommunicationDependencyScan::isClassNameParameter($p)) {
+                        $hits[$class->getName() . '::' . $method->getName() . ' (ii)'] = [$class, $method, $p];
+                    }
+                }
+                if (in_array(strtolower($method->getName()), ['unserialize', '__unserialize', '__wakeup'], true)) {
+                    $hits[$class->getName() . '::' . $method->getName() . ' (iii)'] = [$class, $method, null];
+                }
+            }
+        }
+        $computed = array_keys($hits);
+        $new = array_values(array_diff($computed, self::L9_PINNED_HITS));
+        $gone = array_values(array_diff(self::L9_PINNED_HITS, $computed));
+        $this->assertSame([], $new, 'not detected: L9 hits not in the pinned set (a new route; cover it and pin it): ' . implode(', ', $new));
+        $this->assertSame([], $gone, 'L9 pinned hits no longer present in this PHP: ' . implode(', ', $gone));
+
+        $uncovered = [];
+        foreach ($hits as $hit => [$class, $method, $parameter]) {
+            if (!$this->l9Covered($class, $method, $parameter, str_ends_with($hit, ' (ii)'))) {
+                $uncovered[] = $hit;
+            }
+        }
+        $this->assertSame([], $uncovered, 'not detected: L9 hits not covered by F10 (d), (j)/(f) or (h′): ' . implode(', ', $uncovered));
+    }
+
+    private function l9Covered(\ReflectionClass $class, \ReflectionMethod $method, ?\ReflectionParameter $parameter, bool $classNameHit): bool
+    {
+        $d = self::D;
+        $l = strtolower($class->getName());
+        if (self::reported(self::scan($d, self::php($d, "\$r = \\{$class->getName()}::class;")), "F10 (d): class `$l`")) {
+            return true;
+        }
+        $name = $method->getName();
+        if (self::reportedPattern(self::scan($d, self::php($d, "\$r = \$x->$name();")), '/: F10 \([bdj]\): a call named `' . preg_quote($name, '/') . '`/')) {
+            return true;
+        }
+        if ($classNameHit && $name === '__construct' && $parameter !== null) {
+            $args = implode(', ', array_merge(array_fill(0, $parameter->getPosition(), '$a'), ["'X\\\\Y'"]));
+            if (self::reported(self::scan($d, self::php($d, "\$r = new \\{$class->getName()}($args);")), 'F10 (h′)')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @param list<string> $violations */
+    private static function reported(array $violations, string $rule): bool
+    {
+        return array_filter($violations, static fn (string $v): bool => str_contains($v, ': ' . $rule)) !== [];
+    }
+
+    /** @param list<string> $violations */
+    private static function reportedPattern(array $violations, string $pattern): bool
+    {
+        return array_filter($violations, static fn (string $v): bool => preg_match($pattern, $v) === 1) !== [];
     }
 
     /** @return list<string> */
