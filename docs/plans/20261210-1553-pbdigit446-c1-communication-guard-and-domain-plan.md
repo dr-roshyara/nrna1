@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.12
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.13
 
-- **Status:** **PROPOSED, Rev 2.4.12 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET).** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposes the amendment; it awaits independent review, then the Principal's rulings Q-C1-14 … Q-C1-17 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
+- **Status:** **PROPOSED, Rev 2.4.13 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET); Rev 2.4.12's independent review (REVISE, R2412-1 … 8) applied (§34.8); for a focused re-check.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposes the amendment; it awaits independent review, then the Principal's rulings Q-C1-14 … Q-C1-17 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.4.13 | 2026-12-12 | Independent review of Rev 2.4.12 (REVISE; §34.8): **R2412-1** SPL `unserialize` (F10 (d) + F10 (j) additions, CE-16); **R2412-2** `IteratorIterator`'s class-name argument (F10 (h′), CE-17); L9 redefined as a computed, pinned predicate (R2412-3); §34.3/§34.4 made precise (R2412-4/-5; §34.4 is defence in depth with a stated limit); residual limits completed (R2412-6); case names and formats aligned with the branch (R2412-7); §34.7 one recorded RED per behaviour, more faults, a declaration control (R2412-8); Q-C1-14 (a) explicit; new Q-C1-18 |
 | 2.4.12 | 2026-12-12 | **D-553 (C-1a not accepted yet):** §34 — C1aR-2 (F10 (d) by ancestry + `Fiber`; new F10 (j) closure/sort method names; L9 Reflection inventory), C1aR-3 (class part of a callable in a callable position must resolve to an allowed class; `[$var, 'm']` refused there), C1aR2-1 (callable-shaped arrays with a duplicate key, spread or interpolated item), rule 0 for PHP outside the three layers (C1aR-4, implemented) and keyed callable arrays (C1aR-1, implemented) recorded; **corrections:** P9/F-P1 use a literal format (F10 (i) stands); N33/F-N4 name the real vendor function `Illuminate\Support\php_binary` (the non-existent `collect` stays as an unresolvable case). Q-C1-14 … Q-C1-17 |
 | 2.4.11 | 2026-12-11 | **D-551 recorded:** Q-C1-10 … Q-C1-13 ruled; **Q-C1-13 (b) — `%e`/`%E` refused**: F10 (i) conversion set, L8's admitted set (`F`, `h`, `H`), CE-12 and the freeze clause made unconditional |
 | 2.4.10 | 2026-12-11 | The Principal's review of the decision package (§33): `sprintf` conversions as an exact case-sensitive set, unknown conversions refused, `e`/`E` admitted **only under Q-C1-13 (a)** (probe under `C`, `de_DE.UTF-8`, `de_DE.ISO-8859-1`); L8 runtime locale check; D-20: no public `array`/`iterable` parameter or property in the Domain — collections enter as typed variadics |
@@ -200,7 +201,7 @@ For each collected name N:
 | N31b | `x.inc`, `X.PHP`, `x.phtml`, `README.md` each containing `<?php` (and one with `<?=`) | violation "PHP outside a `.php` file" (step 3) |
 | N31c | `README.md` without PHP | allowed by the predicate (text rules only) |
 | N32 | a Domain file naming a class that exists nowhere (`\Nope\Missing`) | violation: unresolvable (C1P2-1) |
-| N33 | `\Illuminate\Support\php_binary()` (a vendor function; **Rev 2.4.12**: the earlier `\Illuminate\Support\collect()` does not exist in `laravel/framework` 12 — kept as N33b, "F4: unresolvable") in a Domain file | violation (C1P2-1; F4 (2)) |
+| N33 | two cases, both named N33 (as on the branch): `\Illuminate\Support\php_binary()` — a real vendor function → "F4 (2)"; and `\Illuminate\Support\collect([])` — **does not exist in `laravel/framework` 12** (Rev 2.4.12/13) → "F4" unresolvable — in a Domain file | violation (C1P2-1) |
 | F-N1 | Domain: unqualified `collect([])` in `namespace App\Contexts\Communication\Domain\Newsletter;` (global `\collect` is a vendor user function) | violation (F2 → F4) |
 | F-N2 | Domain: unqualified `sprintf()` in a **fixture-only namespace** `App\Contexts\Communication\Domain\FixtureShadow` (virtual Domain path), where the fixture defines `App\Contexts\Communication\Domain\FixtureShadow\sprintf` (shadowing). PHP cannot undefine a function, so the shadow lives in a namespace no other test or real file uses (C1P22-3) | violation (F2) |
 | F-N3 | a Communication file declaring `function helper() {}` or `const LIMIT = 3;` at namespace level, or calling `define('X', 1)`, `DEFINE('X', 1)`, `\define('X', 1)`, or `use function define as d; d('X', 1);` | violation (F1) |
@@ -238,7 +239,7 @@ For each collected name N:
 | CE-10 | Domain: `$f = 'exec'; array_map($f, $xs)`, `array_filter($xs, $this->cb)`, `usort($xs, callback: $c)` (named), `\Closure::fromCallable($n)`, `new \CallbackFilterIterator($it, $cb)`, `new \ArrayObject($a)`, `is_a($x, $cls, true)`, `get_class()` | violation (F10 (g), (d), (h); C1P245-2, -8) |
 | F-N9 | Domain: `use function App\Contexts\Communication\Domain\Newsletter\helper; helper();` (an own-namespace function import) | violation (F1 forbids the declaration; F3 → F4 unresolvable) — not allowed by §5.3 rule 1 (C1P22-2) |
 | F-N10 | Infrastructure: a **qualified** call to a global helper from `app/Helpers` (e.g. `\current_organisation_id()`, taken by name at RED) | violation (F4 decides, not rule 6; C1P22-2) |
-| F-N4 | Domain: `use function Illuminate\Support\php_binary as c; c();` (**Rev 2.4.12**; the `collect` form kept as F-N4b, unresolvable) | violation (F3 → F4) |
+| F-N4 | two cases, both named F-N4: `use function Illuminate\Support\php_binary as c; c();` → "F4 (2)"; `use function Illuminate\Support\collect as c; c();` → "F4" unresolvable (Rev 2.4.12/13) | violation (F3 → F4) |
 | F-N5 | Domain: unqualified `undefined_fn()` (exists nowhere) | violation "unresolvable" (F4) |
 | F-N6 | any layer: a global function defined in `app/Helpers/*.php` (taken from the bootstrap at RED, by name) | violation (F4, legacy `app/`) |
 | F-N7 | Domain: `use const App\Models\FOO;` and an unqualified constant `UNDEFINED_C` | violation (F3/F6, F5/F6) |
@@ -251,8 +252,8 @@ For each collected name N:
 | P6 | `FunctionalAct::sendNewsletter` as a **string or method name** | allowed (not a class reference) |
 | P7 | a fixture allowlist entry written in different case from `published-language.json` | allowed (lower-cased comparison, C1P-9 (d)) |
 | P8 | a backed enum, `\JsonSerializable`, `\InvalidArgumentException` in a Domain file | allowed (internal; **no date class**, F10 (b) — `\DateTimeImmutable` removed from this case in Rev 2.4.6, C1P245-1) |
-| P9 | `\sprintf('%d', 1)` (**Rev 2.4.12**: a literal format — an argument-less `\sprintf()` is refused by F10 (i)), `use function sprintf;`, `\count($xs)`, `\PHP_EOL`, `\PHP_INT_MAX` in a Domain file | allowed (internal function or constant, C1P2-1) |
-| F-P1 | Domain: **unqualified** `sprintf('%s', $x)` (**Rev 2.4.12**, literal format), `count($xs)`, `strlen($s)` with no namespaced definition | allowed (F2 → F4 internal) |
+| P9 | `\sprintf('%s', $x)` (**Rev 2.4.12/13**, as on the branch: a literal format — an argument-less `\sprintf()` is refused by F10 (i)), `use function sprintf;`, `\count($xs)`, `\PHP_EOL`, `\PHP_INT_MAX` in a Domain file | allowed (internal function or constant, C1P2-1) |
+| F-P1 | Domain: **unqualified** `sprintf('%d', 1)` (**Rev 2.4.12/13**, literal format, as on the branch), `count($xs)`, `strlen($s)` with no namespaced definition | allowed (F2 → F4 internal) |
 | F-P2 | Domain: unqualified `PHP_EOL`, `PHP_INT_MAX`, `true`, `NULL`, and fully qualified `\true`, `\FALSE`, `\null` | allowed (F5 literals; F6 internal; C1P22-4) |
 | F-P3 | Infrastructure: unqualified `collect()` (a vendor helper) | allowed outside the Domain (F4) |
 | F-P4 | Domain: a closure created and passed (`array_map(fn ($x) => $x, $xs)`, `usort($xs, function ($a, $b) {…})`) | allowed (closures are not declarations, finding 1; passing is not invoking, F7) |
@@ -636,7 +637,7 @@ PHP can still call such an array (e.g. `[0 => 'x', 0 => 'X', 1 => 'm']`, verifie
 
 **34.5 Corrections of fact (no ruling needed).**
 - **P9 / F-P1** listed `\sprintf()` without arguments as allowed, while F10 (i) requires a literal format. **F10 (i) stands;** the positive cases use a literal format.
-- **N33 / F-N4** named `Illuminate\Support\collect`, which does not exist in `laravel/framework` 12. They now name `Illuminate\Support\php_binary` (vendor origin, F4 (2)). The non-existent name stays as N33b / F-N4b ("F4: unresolvable").
+- **N33 / F-N4** named `Illuminate\Support\collect`, which does not exist in `laravel/framework` 12 (the global `collect` does). Each ID now has **two cases under the same name, as on the branch**: `Illuminate\Support\php_binary` (vendor origin, "F4 (2)") and the non-existent `collect` ("F4", unresolvable).
 
 **34.6 Questions for the Principal.**
 - **Q-C1-14 (C1aR-2):** (a) adopt §34.2 — **recommended**; (b) adopt F10 (d) by ancestry and `Fiber` only, recording the method-name routes as limits; (c) record all of them as limits.
@@ -650,6 +651,70 @@ PHP can still call such an array (e.g. `[0 => 'x', 0 => 'X', 1 => 'm']`, verifie
 - **TDD:** strict, under PR-D. Record a RED of the CE-13 … CE-15 cases and L9 against `8700caeff` (expected: each "not detected"), then the minimum GREEN. The 641 existing cases and the 73 boundary cases are kept and compared by name. Faults are planted in scratch copies (e.g. drop the ancestry walk; drop one F10 (j) name; restore `[$var, 'm']`). Then the Architecture suite is compared by name with the baseline.
 - **Closure:** an independent review, then the Principal's acceptance of C-1a as a whole (D-553 (3)).
 - **Out of scope:** C-1b and every other slice.
+
+
+**34.8 Rev 2.4.13 — the independent review of Rev 2.4.12 (REVISE, R2412-1 … 8), applied.** The reviewer's facts were verified by its probes (PHP 8.5.11, against the branch at `8700caeff`). Agreed in full, no disagreement. **These amendments supersede §34.2 … §34.7 where they differ.**
+- **R2412-1 (blocker) — SPL `unserialize` (Q-C1-18).** `(new \SplDoublyLinkedList())->unserialize($data)` and `SplObjectStorage::unserialize` (legacy `x:` format; inherited by `SplQueue`/`SplStack` through `SplDoublyLinkedList`) autoload a class named in data and run its `__wakeup`. The branch scan allows this today; the `unserialize()` function is refused only because it is absent from Appendix A. **Proposed (both, defence in depth):**
+  - add `SplDoublyLinkedList` and `SplObjectStorage` to F10 (d); the ancestry walk extends this to `SplQueue`, `SplStack` and future subclasses;
+  - add `unserialize`, `__unserialize` and `__wakeup` to F10 (j) (method calls by name, whatever the receiver; callable references too).
+
+  **Effect on legitimate code:** C-1b uses none of these classes or methods.
+  **Cases (CE-16):**
+  - `new \SplDoublyLinkedList()`, `new \SplObjectStorage()`, `new \SplQueue()` → F10 (d);
+  - `$x->unserialize($d)` on an untyped `$x`, `$x->__wakeup()` → F10 (j).
+- **R2412-2 — `IteratorIterator`'s class-name argument (Q-C1-18).** `new \IteratorIterator($aggregate, 'Some\Runtime\Klass')` autoloads the named class (the F10 (h) capability, C1P245-8). **Proposed F10 (h′):** in a Domain file, the second argument of `new \IteratorIterator(...)` (and of any internal constructor whose parameter, found by Reflection, is named `class` or ends in `Class` — today only this one outside already-refused classes) is allowed only when **absent** or an allowed `X::class`. A string, a variable, a named or spread argument there is a violation. **Cases (CE-17):**
+  - `new \IteratorIterator($this, 'X\Y')`, `new \IteratorIterator($this, $c)`, `new \IteratorIterator(...$a)` → violations;
+  - `new \IteratorIterator($it)` → allowed.
+- **R2412-3 — L9 redefined (computed, pinned).** L9 enumerates **every class and interface of the F8-approved extensions, including inherited methods**, and collects the methods that have:
+  - (i) a parameter typed `callable` or `Closure`;
+  - (ii) a `string` parameter named `class` or ending in `Class`;
+  - (iii) the name `unserialize`/`__unserialize`, on a class implementing `Serializable`, or `__wakeup`.
+
+  For each hit, **covered** is the computed predicate below; it is true when any one of its parts holds:
+  - the class, an ancestor or an interface is in F10 (d);
+  - the method name is in F10 (j) or in the refused names of F10 (f) (`createFromFormat`, `fromCallable`);
+  - it is the F10 (h′) constructor.
+
+  Every hit must be covered; **the expected hit set is pinned in the test**. A new hit fails L9 and names itself, and so does a removed coverage entry. **Stated limit:** L9 cannot see callbacks or class names that Reflection does not type (untyped parameters); the reviewer's heuristic found none today.
+- **R2412-4 — §34.3 made precise.**
+  - (a) "Resolves to an allowed class" is decided by the **existing namespace classification** (`classVerdict`: Communication Domain, Shared Domain (A-6), F8-approved internal not refused by F10 (d)), **not by class existence**. F-P8's `…\Newsletter\Issue::compare` therefore stays allowed before C-1b exists.
+  - (b) **Every other first-element shape is a violation in a callable position**: a property fetch (`[$this->repo, 'find']`), a `new` expression (`[new Issue(), 'find']`), a method-call result, a variable other than `$this`. Each is a named case (CE-14).
+  - (c) `parent::class` is **allowed** (it names an ancestor; the ancestry rule applies) — stated, with a case.
+  - (d) The F10 (f)/(j) refused-name check applies to the method part **of every first-element shape, and in plain arguments as well as callable positions**: `$o->run([$this->c, '__invoke'])` is a violation.
+  - (e) The method part must be a **plain identifier** (`^[A-Za-z_][A-Za-z0-9_]*$`). `[$this, 'parent::m']`, which PHP 8.5 still dispatches, is a violation.
+- **R2412-5 — §34.4 made precise; it is defence in depth, not "fail closed".**
+  - "Duplicate key" means duplicate **after PHP's key normalisation**: int literals; decimal-integer strings → int; `true`/`false` → 1/0; float literals → truncated int; `null` → `""`. So `[false => …, true => …]` is read as keys 0 and 1, and C1aR-1's index reading uses the same normalisation (a callable array, classified by F11 (3)).
+  - "Class-like" includes **alias-like strings** (no backslash, e.g. `'DB'`), consistent with §34.3: `[0 => 'x', 0 => 'DB', 1 => 'select']` is a violation.
+  - **Stated limit:** the rule sees array **literals written as call arguments** only. An array held in a variable or constant and passed later is not seen; running it still needs a callable position (refused by §34.3) or a C1aR-2 route (refused by §34.2 and §34.8).
+- **R2412-6 — residual limits completed (recorded, not closed):**
+  - **untyped received objects:** a refused-class object received *untyped* (e.g. an untyped `$fb` that is a `Fiber`, calling `->start()`) is not seen. That is FC1-7, indirect execution through received objects; only the typed form is refused.
+  - **dispatch outside the Domain:** `[static::class, …]` and `$this` may dispatch to subclasses defined outside the Domain. C-1b's Domain classes are `final` (Rule 10, already required by §8), which closes this for Communication-owned classes.
+  - **Shared Domain:** Shared Domain classes are not walked for ancestry (A-6 governs Shared).
+- **R2412-7 — corrections aligned with the branch:** the N33/F-N4 rows and §34.5 now describe the branch's two-cases-per-ID form. P9 uses `\sprintf('%s', $x)` and F-P1 `sprintf('%d', 1)`, as on the branch.
+- **R2412-8 — §34.7 tightened (supersedes its TDD paragraph).** The revision slice C-1a-r records **one RED per behaviour, in this order, each run and recorded before its GREEN** (PR-D; mindful of D-553 (2)):
+  1. the F10 (d) ancestry walk;
+  2. `Fiber`;
+  3. the F10 (j) names (C1aR-2);
+  4. §34.3 (C1aR-3, R2412-4);
+  5. §34.4 (C1aR2-1, R2412-5);
+  6. R2412-1 (SPL `unserialize`);
+  7. R2412-2 (F10 (h′));
+  8. L9.
+
+  **Planted faults** (scratch copies only):
+  - drop the ancestry walk;
+  - drop one F10 (j) name;
+  - restore `[$var, 'm']`;
+  - drop the §34.4 key normalisation;
+  - drop one L9 coverage entry (L9 must fail, naming the method).
+
+  **Positive controls:** declaring a method named `__invoke` or `call` in a Domain class is allowed (only calling is refused); `new \IteratorIterator($it)` is allowed.
+
+  **RED record:** **no existing assertion is inverted.** No positive case asserts `[$var, 'm']` (verified by the reviewer).
+- **§34.6 updated:**
+  - **Q-C1-14 (a)** now says explicitly that **the Principal accepts F10 (j) refusing calls to the Domain's own methods named `__invoke`, `call`, `bind`, `bindTo`, `uasort`, `uksort`** (and, under Q-C1-18, `unserialize`, `__unserialize`, `__wakeup`).
+  - **New Q-C1-18 (R2412-1, R2412-2):** (a) adopt the SPL additions to F10 (d) and F10 (j), and F10 (h′) — **recommended**; (b) adopt F10 (d) only; (c) record both routes as limits.
+  - **Recommendations:** Q-C1-14 (a), Q-C1-15 (a), Q-C1-16 (a), Q-C1-17 ratify, Q-C1-18 (a).
 
 ## Appendix B. Extension and first PHP version of every Appendix A function (**129 since Rev 2.4.8**; 138 in Rev 2.4.6–2.4.7; generated by Reflection on PHP 8.5.11, versions hand-checked; the project floor is `^8.3`)
 | Function | Extension | Since PHP |
