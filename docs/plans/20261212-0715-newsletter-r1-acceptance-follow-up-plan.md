@@ -33,14 +33,14 @@ Docs and evidence only (`docs/plans/`, `docs/publicdigit/**`, the evidence folde
   - **The `collect` reference:** N33 and F-N4 name a real namespaced vendor function (`Illuminate\Support\php_binary`). The non-existent `collect` case stays as an "unresolvable" case.
 
 ## Task checklist
-- [ ] D-553 recorded (register §11.350); CONTEXT; session log
-- [ ] O-1 per-test RED evidence plus the Step 0 diff (O-1 worktree evidence addendum, committed on its branch)
-- [ ] C-1 plan Rev 2.4.12 (revision history, §5.1a, §7 matrix, the §19+ traceability)
+- [x] D-553 recorded (register §11.350, `7e82d9894`); CONTEXT; session log
+- [x] O-1 per-test RED evidence plus the Step 0 diff — `c0ed33a18` on `organisation/pbdigit448-o1` (README §7): 11/11 RED alone, 0 errors, reasons identical to the batch; Step 0 = one constant-bodied `now()` + the declared API, no test passes on it
+- [x] C-1 plan Rev 2.4.12 (§34; corrected rows N33, F-N4, P9, F-P1) — `3a6f2a742`
 - [ ] Independent review of Rev 2.4.12; findings applied
 - [ ] Report to the Principal: the O-1 evidence (for acceptance) and the reviewed revision (for a GO)
 
 ## Progress
-- 2026-12-12: plan written; D-553 being recorded.
+- 2026-12-12: plan written; D-553 recorded; O-1 evidence committed; Rev 2.4.12 written; its independent review running.
 
 ## Risks
 - **O-1:** the Step 0 copies differ from the Step 0 state that was actually run. Mitigation: compare them with the RED record and with `red/step0.diff`, if present.
