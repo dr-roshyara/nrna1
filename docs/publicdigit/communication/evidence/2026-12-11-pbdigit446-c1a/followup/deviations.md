@@ -27,6 +27,10 @@ Authority: C-1 plan Rev 2.4.16, §35 as amended by §35.12; D-555, D-556. Engine
 - **I-1 F10 (k′) resolves `self`/`static`/`parent`** through the enclosing class; `parent::__construct(…)` in a class
   that extends a member of S_k is therefore reported by both F10 (k) and F10 (k′). A first-class callable
   `\IteratorIterator::__construct(...)` is a static call too and is refused.
+  **Correction after the independent review (C1afR-1):** the resolution works only where the declaring class is
+  known. Inside a trait (`[trait, null]` on the class stack) or a closure/arrow function (runtime-bound scope),
+  `parent::`/`self::`/`static::__construct($i, $c)` resolves to nothing and is **not** refused; it autoloads `$c`
+  at runtime when bound to an `IteratorIterator` subclass. Open for the Principal.
 - **I-2 Two method-part messages.** Outside callable positions: `C1aR-3: the method part … must not be scope-qualified`
   (any first element). In callable positions the unchanged rule reports `… must be a plain identifier`; a `::` method
   part there reports both.

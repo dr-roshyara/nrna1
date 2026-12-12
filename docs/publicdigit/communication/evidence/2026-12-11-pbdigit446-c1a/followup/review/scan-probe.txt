@@ -1,0 +1,3 @@
+trait parent: 0
+closure parent: 0
+trait explicit: 1

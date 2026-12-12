@@ -181,3 +181,14 @@ the earlier behaviours had already covered its hits. Its RED evidence is a run a
 `8700caeff` (72 uncovered hits) and the planted fault F5. It is not claimed that all eight behaviours had an individual RED
 against the working implementation." Engineering supplies evidence; acceptance of C-1a as a whole is the Principal's after a
 fresh independent review (D-555 (5), D-556 (2)).
+
+### §F-R. Fresh independent review of C-1a-f (`34ab47b24`, `17760b5f6`): ACCEPT WITH CONDITIONS
+| Finding | Disposition |
+|---|---|
+| **C1afR-1 (condition)** `parent::`/`self::`/`static::__construct($i, $c)` inside a Domain trait, closure or arrow function scans clean (the scope is bound at runtime), yet autoloads `$c` when bound to an `IteratorIterator` subclass; guide 02 and I-1 claimed the variant closed | **Claims corrected** (guide 02 F10 (k′) and L-a; `followup/deviations.md` I-1). Code: **open for the Principal** — (a) fail closed on `parent|self|static::__construct(…)` inside traits/closures/arrow functions (a small follow-up with its own GO) or (b) record as a limit. Probes: `followup/review/scan-probe.*`, `followup/review/runtime-probe.txt`, `rt2.php`, `rt3.php` |
+| C1afR-2 (note) `config/app.php` fail-closed is lazy (I-5) | disclosed; reported only when a Domain call-argument array consults the predicate |
+| C1afR-3 (note) unreadable `installed.json` branch has no test (I-6) | disclosed; a row in a later authorised slice, or accept |
+| C1afR-4 (note) DV-3 replaced the first fault/regression outputs after a comment-only change | disclosed (same kind as P1); the reviewer's re-runs reproduce the results |
+| C1afR-5 (note) DV-1, DV-2, I-2 … I-7 | acceptable; DV-2 substantiated by the reviewer's base run (`followup/review/base-run.txt`: 19 failures, 0 errors, exactly the RED rows) |
+
+The reviewer re-ran the scan test (755) and the boundary test (73), verified SHA256SUMS (238/238) and the scope, and found no personal paths.
