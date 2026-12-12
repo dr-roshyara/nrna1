@@ -1,0 +1,17 @@
+label: B3 I2 GREEN
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /I2-[0-9]|I2_6|I2_12/ tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:28:47Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.............                                                     13 / 13 (100%)
+
+Time: 00:00.055, Memory: 18.00 MB
+
+OK (13 tests, 19 assertions)
+
+exit status: 0
+== failing/erroring tests:

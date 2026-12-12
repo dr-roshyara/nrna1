@@ -1,0 +1,6 @@
+base commit: 163d1779bbee575e20dc620a0c183bc1028e2d2b
+branch: communication/pbdigit446-c1a
+git status --short (empty = clean):
+?? docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup/
+(end)
+note: the only entry above is this evidence folder, created to hold this file; the status was verified empty before it was created (first command of the session: HEAD 163d1779b, git status --short empty).

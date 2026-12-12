@@ -1,0 +1,20 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 15:32:48.111055172 +0100
++++ <scratch>/faults/FI-1-drop-scope-check-in-plain-arguments/CommunicationDependencyScan.php	2026-12-12 15:33:03.161958864 +0100
+@@ -215,7 +215,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -1162,7 +1162,7 @@
+         }
+         // I1 narrowed (D-555 (2), R2415-7): outside callable positions only a scope-qualified method part, whatever the
+         // first element; callable positions keep the plain-identifier rule (callablePositionClassPart)
+-        if (str_contains($method, '::')) {
++        if (false && str_contains($method, '::')) {
+             $this->found[] = "C1aR-3: the method part `$method` of a callable array must not be scope-qualified (`::`; D-555 (2))";
+         }
+     }

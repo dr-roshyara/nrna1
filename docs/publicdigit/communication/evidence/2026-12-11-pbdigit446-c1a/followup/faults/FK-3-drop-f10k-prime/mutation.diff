@@ -1,0 +1,20 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 15:32:48.111055172 +0100
++++ <scratch>/faults/FK-3-drop-f10k-prime/CommunicationDependencyScan.php	2026-12-12 15:33:03.159229615 +0100
+@@ -215,7 +215,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -463,7 +463,7 @@
+                 . '`, an internal class whose constructor takes a class name (a runtime class name would be autoloaded)';
+         }
+         if ($node instanceof Expr\StaticCall && $node->class instanceof Name && $node->name instanceof Node\Identifier
+-            && $node->name->toLowerString() === '__construct') {
++            && false && $node->name->toLowerString() === '__construct') {
+             $target = $this->resolvedClass($node->class);
+             if ($target !== null && $this->inClassNameConstructorFamily($target)) {
+                 $this->found[] = "F10 (k′): a static call `$target::__construct(…)` to an internal class whose constructor takes a class name (a runtime class name would be autoloaded; a trait or closure reaches it from a subclass outside the Domain)";

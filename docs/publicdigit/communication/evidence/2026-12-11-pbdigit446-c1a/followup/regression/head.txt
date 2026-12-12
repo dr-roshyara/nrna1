@@ -1,0 +1,7 @@
+HEAD at the regression runs: 163d1779bbee575e20dc620a0c183bc1028e2d2b + the uncommitted C-1a-f changes (c1a-f.diff)
+git status --short:
+ M developer_guide/communication/00_index.md
+ M developer_guide/communication/02_c1a_name_resolving_guard.md
+ M tests/Architecture/CommunicationDependencyScanTest.php
+ M tests/Architecture/Support/CommunicationDependencyScan.php
+?? docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup/

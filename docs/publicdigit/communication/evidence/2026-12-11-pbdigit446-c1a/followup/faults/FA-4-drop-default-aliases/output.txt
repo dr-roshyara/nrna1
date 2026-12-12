@@ -1,0 +1,38 @@
+label: planted fault FA-4-drop-default-aliases (scratch copy loaded before the autoloader)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/faults/FA-4-drop-default-aliases/bootstrap.php tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:33:11Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 755 (  8%)
+............................................................... 126 / 755 ( 16%)
+............................................................... 189 / 755 ( 25%)
+............................................................... 252 / 755 ( 33%)
+.........................................................F..... 315 / 755 ( 41%)
+............................................................... 378 / 755 ( 50%)
+............................................................... 441 / 755 ( 58%)
+............................................................... 504 / 755 ( 66%)
+............................................................... 567 / 755 ( 75%)
+............................................................... 630 / 755 ( 83%)
+............................................................... 693 / 755 ( 91%)
+..............................................................  755 / 755 (100%)
+
+Time: 00:00.345, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-11 $o->run(['Vite', ...$m]) (defaultAliases() only)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...m]);\n', 'C1aR2-1: a call-argument arra...d item')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item`; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+FAILURES!
+Tests: 755, Assertions: 1523, Failures: 1.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-11 $o->run(['Vite', ...$m]) (defaultAliases() only)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...m]);\n', 'C1aR2-1: a call-argument arra...d item')

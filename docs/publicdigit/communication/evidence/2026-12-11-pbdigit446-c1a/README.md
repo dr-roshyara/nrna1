@@ -121,3 +121,63 @@ No bypass of a rule the rulings intend to close was found except C1arR-1. The re
 | C1arR-4 (nit) I2 alias-like rule broad | Guide pitfall added (verified workaround); listed for the Principal with I1 |
 | C1arR-5 (nit) nested array literals not checked | Stated in the limit wording |
 | C1arR-6 (nit) L9 pinned to PHP 8.5.11 | Guide states the Architecture suite must run on PHP 8.5.x (a ratchet; re-pin only in a reviewed change) |
+
+## §F. The follow-up C-1a-f (`followup/`, base `163d1779b` + uncommitted, then committed)
+**Authority:** D-556 (2) GO; C-1 plan Rev 2.4.16 §35 as amended by §35.12 (R2415-1 … 9); D-555 (1)–(4); Q-C1-19 (a).
+Delegated implementer. PHP 8.5.11 NTS (`followup/baseline/php-v.txt`, `php-m.txt`); base and clean status recorded first
+(`followup/baseline/head.txt`). Files changed (`followup/c1a-f.diff`, `c1a-f.diffstat`): the scan, the scan test, guide 02
+and its `00_index.md` row — nothing else. Edits to `tests/` with the editor tools only. Runner: `followup/run.sh`
+(records the command, full output and exit status, restores `bootstrap/cache/services.php`, replaces personal paths by
+`<worktree>`/`<scratch>`/`<home>`; in JUnit XML by `{worktree}`/`{home}` so the XML stays well-formed).
+**Assertion changes:** none — the scan test gained 156 lines and lost none; no existing assertion was changed, inverted or
+removed (the reviewer of Rev 2.4.15 had confirmed no negative test depended on the old I1/I2 breadth).
+
+**Baseline** (`followup/baseline/`): scan OK 716; boundary OK 73; Architecture suite 1347 tests, 72 errors (all
+`fe_sendauth`, no `.env` in the worktree — environmental, **not green**), 1 skipped; identical by name to `revision/architecture.xml`.
+
+**One RED, then GREEN, per behaviour, in the order B1 → B1b → B2 → B3** (filtered scan test; every RED is assertion
+failures "not detected …" or `assertSame([], …)`, **0 errors**):
+
+| # | behaviour | RED (`followup/<dir>/red.txt`) | GREEN (`green.txt`) | full scan after |
+|---|---|---|---|---|
+| B1 | F10 (k), `b1-f10k/` | 12 tests, **8 failures**: K-1 … K-6, K-9, K-P (KC-1 … KC-4 pass) | OK 12 | OK 728 |
+| B1b | F10 (k′), `b1b-f10k-prime/` | 6 tests, **2 failures**: K-7, K-8 (K′C-1 … K′C-4 pass) | OK 6 | OK 734 |
+| B2 | I1 narrowed, `b2-i1/` | 8 tests, **3 failures**: I1-1, I1-2, I1-8 (pins I1-3 … I1-7 pass) | OK 8 | OK 742 |
+| B3 | I2 narrowed, `b3-i2/` | 13 tests, **6 failures**: I2-1, I2-2, I2-6, I2-7, I2-8, **I2-12** (pins I2-3 … I2-5, I2-6P, I2-9 … I2-11 pass) | OK 13 | OK 755 |
+
+Filters: `'/K-[0-9P]|KC-|K_P/'`, `'/K-[78]|K′C-/'`, `'/I1-[0-9]/'`, `'/I2-[0-9]|I2_6|I2_12/'`. The base scan's own verdict on
+every row: `followup/base-verdicts.txt` (a scratch copy of `163d1779b`'s scan; `base-verdicts.php`, `rows.php`).
+The F11 (6) sentinel "C1aR-3 control: plain-argument data keeps F11 (6)" (`['Date', 'now']`) stayed green throughout.
+
+**Planted faults** (`followup/faults/`, scratch copies of the final scan loaded before the autoloader; `make-faults.py`,
+per fault `mutation.diff`, `output.txt`; harness: `repositoryRoot()` only; the real file was never edited):
+
+| fault | caught by |
+|---|---|
+| F0 control | — (OK 755) |
+| FK-1 F10 (k) checks only the direct `IteratorIterator` | K-4, K-6, K-P (3) |
+| FK-2 anonymous classes skipped | K-3 (1) |
+| FK-3 drop F10 (k′) | K-7, K-8 (2) |
+| FI-1 drop the `::` check in plain arguments | I1-3, I1-4, I1-5, I1-8, CE-14 `[$this, 'parent::m']` as a plain argument (5) |
+| FA-1 drop the `installed.json` alias source | I2-5 (1) |
+| FA-2 drop the `findFile()` source | I2-6, I2-6P (2) |
+| FA-3 drop the `config/app.php` source | I2-10 (1) |
+| FA-4 drop `Facade::defaultAliases()` | I2-11 (1) |
+
+**Regression** (`followup/regression/`, on the final files): scan test **OK (755)**, boundary test **OK (73)**; Architecture
+suite 1386 tests, 72 errors, 1 skipped. **By name** (`by-name-comparison.txt`) vs `followup/baseline/architecture.xml` and vs
+`revision/architecture.xml`: **0 missing, 0 status changes, 39 new tests, all pass**; the 72 errors identical by name and all
+`fe_sendauth` (baseline, not green).
+
+**Deviations and interpretations** (`followup/deviations.md`): DV-1 I2-12 is a RED, not a pin (recorded, not relabelled);
+DV-2 REDs after B1 ran against the working scan in sequence (base verdicts recorded separately); DV-3 faults and regression
+re-run after a comment-only docblock fix (outputs are the re-runs); interpretations I-1 … I-7 (incl. I-6: an unreadable
+`installed.json` fails closed — not in the plan's rows, no RED).
+
+**P1/P2 (D-555 (4)) — permanent process deviations of C-1a-r**, in the wording of plan §35.9: **P1** "After the passing run
+of behaviour 5, a test literal with a `null` key was removed from an eval test; the output of the first passing run was not
+retained. The later passing run is the evidence." **P2** "Behaviour 8 (L9) produced no RED against the working scan, because
+the earlier behaviours had already covered its hits. Its RED evidence is a run against a scratch copy of the base scan
+`8700caeff` (72 uncovered hits) and the planted fault F5. It is not claimed that all eight behaviours had an individual RED
+against the working implementation." Engineering supplies evidence; acceptance of C-1a as a whole is the Principal's after a
+fresh independent review (D-555 (5), D-556 (2)).

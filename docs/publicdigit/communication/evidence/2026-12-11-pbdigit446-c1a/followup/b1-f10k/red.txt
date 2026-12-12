@@ -1,0 +1,94 @@
+label: B1 F10 (k) RED (tests only; scan unchanged at base)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /K-[0-9P]|KC-|K_P/ tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:26:08Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFFF....F                                                      12 / 12 (100%)
+
+Time: 00:00.061, Memory: 18.00 MB
+
+There were 8 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-1 final class P extends \IteratorIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-2 extends \IteratorIterator with parent::__construct($i, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-3 new class($i, $c) extends \IteratorIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `class@anonymo...rator`')
+not detected: expected `F10 (k): class `class@anonymous` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-4 extends \FilterIterator calling \IteratorIterator::__construct($i, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `filteriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-5 use IteratorIterator as It; extends It" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-6 final class P extends \LimitIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `limititerator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-9 final class P extends \iteratoriterator {} (lower case)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:500
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_K_P_s_k_is_pinned_and_every_member_is_refused_as_a_parent
+not detected: F10 (k) does not refuse extending: appenditerator, cachingiterator, filteriterator, infiniteiterator, iteratoriterator, limititerator, norewinditerator, parentiterator, recursivecachingiterator, recursivefilteriterator, recursiveregexiterator, regexiterator
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'appenditerator',
++    1 => 'cachingiterator',
++    2 => 'filteriterator',
++    3 => 'infiniteiterator',
++    4 => 'iteratoriterator',
++    5 => 'limititerator',
++    6 => 'norewinditerator',
++    7 => 'parentiterator',
++    8 => 'recursivecachingiterator',
++    9 => 'recursivefilteriterator',
++    10 => 'recursiveregexiterator',
++    11 => 'regexiterator',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:816
+
+FAILURES!
+Tests: 12, Assertions: 14, Failures: 8.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-1 final class P extends \IteratorIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-2 extends \IteratorIterator with parent::__construct($i, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `app\contexts\...rator`')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-3 new class($i, $c) extends \IteratorIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `class@anonymo...rator`')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-4 extends \FilterIterator calling \IteratorIterator::__construct($i, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `app\contexts\...rator`')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-5 use IteratorIterator as It; extends It" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-6 final class P extends \LimitIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+  7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-9 final class P extends \iteratoriterator {} (lower case)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+  8) Tests\Architecture\CommunicationDependencyScanTest::test_K_P_s_k_is_pinned_and_every_member_is_refused_as_a_parent

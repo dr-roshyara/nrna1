@@ -1,0 +1,45 @@
+label: planted fault FK-3-drop-f10k-prime (scratch copy loaded before the autoloader)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/faults/FK-3-drop-f10k-prime/bootstrap.php tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:33:13Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 755 (  8%)
+............................................................... 126 / 755 ( 16%)
+............................................................... 189 / 755 ( 25%)
+............................................................... 252 / 755 ( 33%)
+...........................................FF.................. 315 / 755 ( 41%)
+............................................................... 378 / 755 ( 50%)
+............................................................... 441 / 755 ( 58%)
+............................................................... 504 / 755 ( 66%)
+............................................................... 567 / 755 ( 75%)
+............................................................... 630 / 755 ( 83%)
+............................................................... 693 / 755 ( 91%)
+..............................................................  755 / 755 (100%)
+
+Time: 00:00.347, Memory: 18.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-7 \IteratorIterator::__construct($i, $c) in a trait" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k′): a static call `iter...ct(…)`')
+not detected: expected `F10 (k′): a static call `iteratoriterator::__construct(…)``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-8 \IteratorIterator::__construct($i, $c) in a closure" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...\n};\n', 'F10 (k′): a static call `iter...ct(…)`')
+not detected: expected `F10 (k′): a static call `iteratoriterator::__construct(…)``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+FAILURES!
+Tests: 755, Assertions: 1523, Failures: 2.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-7 \IteratorIterator::__construct($i, $c) in a trait" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k′): a static call `iter...ct(…)`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-8 \IteratorIterator::__construct($i, $c) in a closure" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...\n};\n', 'F10 (k′): a static call `iter...ct(…)`')

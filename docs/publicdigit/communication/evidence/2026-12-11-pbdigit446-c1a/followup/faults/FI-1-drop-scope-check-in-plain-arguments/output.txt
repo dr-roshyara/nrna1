@@ -1,0 +1,66 @@
+label: planted fault FI-1-drop-scope-check-in-plain-arguments (scratch copy loaded before the autoloader)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/faults/FI-1-drop-scope-check-in-plain-arguments/bootstrap.php tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:33:12Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 755 (  8%)
+............................................................... 126 / 755 ( 16%)
+............................................................... 189 / 755 ( 25%)
+............................................................... 252 / 755 ( 33%)
+.....F.......................................FFF..F............ 315 / 755 ( 41%)
+............................................................... 378 / 755 ( 50%)
+............................................................... 441 / 755 ( 58%)
+............................................................... 504 / 755 ( 66%)
+............................................................... 567 / 755 ( 75%)
+............................................................... 630 / 755 ( 83%)
+............................................................... 693 / 755 ( 91%)
+..............................................................  755 / 755 (100%)
+
+Time: 00:00.349, Memory: 18.00 MB
+
+There were 5 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this, 'parent::m'] as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `parent::m`')
+not detected: expected `C1aR-3: the method part `parent::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-3 $o->run([$this, 'parent::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `parent::m`')
+not detected: expected `C1aR-3: the method part `parent::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-4 $o->run([$this, 'Other\X::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other\X::m`')
+not detected: expected `C1aR-3: the method part `Other\X::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-5 $o->run([1 => 'parent::m', 0 => $this])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...s]);\n', 'C1aR-3: the method part `parent::m`')
+not detected: expected `C1aR-3: the method part `parent::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-8 $o->run(['DB', 'Other::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other::m`')
+not detected: expected `C1aR-3: the method part `Other::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+FAILURES!
+Tests: 755, Assertions: 1523, Failures: 5.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this, 'parent::m'] as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `parent::m`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-3 $o->run([$this, 'parent::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `parent::m`')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-4 $o->run([$this, 'Other\X::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other\X::m`')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-5 $o->run([1 => 'parent::m', 0 => $this])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...s]);\n', 'C1aR-3: the method part `parent::m`')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-8 $o->run(['DB', 'Other::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other::m`')

@@ -1,0 +1,20 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 15:32:48.111055172 +0100
++++ <scratch>/faults/FA-4-drop-default-aliases/CommunicationDependencyScan.php	2026-12-12 15:33:03.168250552 +0100
+@@ -215,7 +215,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -1217,7 +1217,7 @@
+         }
+         $names = [];
+         // (i) Laravel's default aliases
+-        foreach (array_keys(\Illuminate\Support\Facades\Facade::defaultAliases()->all()) as $alias) {
++        foreach ([] as $alias) {
+             $names[strtolower($alias)] = true;
+         }
+         // (ii) the literal keys of config/app.php `aliases`, parsed and never executed
