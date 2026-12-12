@@ -37,7 +37,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-12, latest, Session A): **D-553 — G-1b ACCEPTED; O-1 pending evidence (supplied); C-1a NOT ACCEPTED YET (Rev 2.4.12 in review)**
+## 📍 UPDATE (2026-12-12, later, Session A): **D-554 — O-1 ACCEPTED (two permanent deviations); Q-C1-14 … 18 ruled (a); GO for C-1a-r granted; C-1a revision in progress**
+- **O-1 accepted** (`b9d7223c3` … `c0ed33a18`); deviations: Step 0 not in the plan; batch RED. Not merged.
+- **C-1a-r** on `communication/pbdigit446-c1a` from `8700caeff`: eight behaviours, one recorded RED each, in the §34.8 R2412-8 order; then faults, regression by name, independent review, back to the Principal. **C-1a not accepted yet.**
+- Accepted so far: G-1b (D-553), O-1 (D-554). Not authorised: merges, push, cleanup, C-1b, other slices, PBDIGIT-450/451 implementation.
+
+## 📍 UPDATE (2026-12-12, Session A): **D-553 — G-1b ACCEPTED; O-1 pending evidence (supplied); C-1a NOT ACCEPTED YET (Rev 2.4.12 in review)**
 - **G-1b (PBDIGIT-447): accepted** with limitations (factories validate standings only; process deviations). Not merged (needs its own GO).
 - **O-1 (PBDIGIT-448):** per-test RED evidence committed `c0ed33a18` (README §7): each of 11 tests RED alone against Step 0, 0 errors, reasons identical to the batch; Step 0 adds no passing behaviour; the batch's cost stated. **Awaiting the Principal's acceptance.**
 - **C-1a (PBDIGIT-446):** C-1 plan **Rev 2.4.14** (`2e1da014d`; §34, §34.8, §34.9): reviewed (Rev 2.4.12 REVISE — incl. blocker R2412-1 SPL `unserialize`) and re-checked (ACCEPT WITH CONDITIONS, applied). **Ready for the Principal's rulings Q-C1-14 … Q-C1-18**, then a separate GO for the revision slice C-1a-r.
