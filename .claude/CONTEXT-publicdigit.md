@@ -39,7 +39,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 ## 📍 UPDATE (2026-12-12, later, Session A): **D-554 — O-1 ACCEPTED (two permanent deviations); Q-C1-14 … 18 ruled (a); GO for C-1a-r granted; C-1a revision in progress**
 - **O-1 accepted** (`b9d7223c3` … `c0ed33a18`); deviations: Step 0 not in the plan; batch RED. Not merged.
-- **C-1a-r** on `communication/pbdigit446-c1a` from `8700caeff`: eight behaviours, one recorded RED each, in the §34.8 R2412-8 order; then faults, regression by name, independent review, back to the Principal. **C-1a not accepted yet.**
+- **C-1a-r done** on `communication/pbdigit446-c1a`: `330fe0499` (code), `6c568ffaf` (evidence), `163d1779b` (review follow-up, docs only). Review ACCEPT WITH CONDITIONS. **Awaiting the Principal:** C1arR-1 (IteratorIterator subclass routes: close or accept L-a), I1/I2, P1/P2 deviations, acceptance of C-1a. **C-1a not accepted yet.**
 - Accepted so far: G-1b (D-553), O-1 (D-554). Not authorised: merges, push, cleanup, C-1b, other slices, PBDIGIT-450/451 implementation.
 
 ## 📍 UPDATE (2026-12-12, Session A): **D-553 — G-1b ACCEPTED; O-1 pending evidence (supplied); C-1a NOT ACCEPTED YET (Rev 2.4.12 in review)**
