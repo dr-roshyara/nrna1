@@ -110,3 +110,14 @@ P2 L9 has no RED against the working scan (evidence as above); P3 L9's coverage 
 interpretations I1–I6 ((e) in plain arguments, "alias-like", spread contents, `null` in F10 (h′), `mixed`/untyped in L9 (ii),
 `'self::m'` strings); residual limit L-a (`parent::__construct` of an `IteratorIterator` subclass). Engineering supplies
 evidence; acceptance of C-1a as a whole is the Principal's (D-553 (3)) after an independent review.
+
+### §REV-R. Independent review of C-1a-r (`330fe0499`, `6c568ffaf`): ACCEPT WITH CONDITIONS
+No bypass of a rule the rulings intend to close was found except C1arR-1. The reviewer verified: scan 716 / boundary 73 OK; `SHA256SUMS` 164 OK; `revision/c1a-r.diff` identical to `330fe0499`; files within §34.7; every RED assertion-only with 0 errors; faults F1–F5 caught; by-name regression 0 missing / 0 changes.
+| Finding | Action (Session A) |
+|---|---|
+| **C1arR-1 (condition)** F10 (h′) subclass routes (`parent::__construct`, a named subclass inheriting the constructor, an anonymous subclass) — wider than L-a; guide overclaimed "closed" | **Guide corrected** (L-a widened to all three forms; "closed" restricted to `new \IteratorIterator(…)`). **Code not changed** — closing it is outside the Rev 2.4.14 GO wording: **for the Principal** (close by refusing such subclasses, or accept L-a) |
+| **C1arR-2 (condition)** interpretation I1 refuses ordinary data (`implode(' ', [$this->first, 'von Neumann'])`); the guide said F11 (6) unchanged | **Guide corrected** (the statement and a pitfall with the workaround, verified: `revision/review/guide-workaround-probe.txt` — inline refused, local variable allowed). **I1 stands or is narrowed: for the Principal** |
+| **C1arR-3 (condition)** L9's RED out of sequence (P2) | Disclosed in `revision/deviations.md` P2; **for the Principal to record as a permanent process deviation, with P1** (a test literal removed after GREEN; first run not kept) — O-1 precedent, D-554 (1) |
+| C1arR-4 (nit) I2 alias-like rule broad | Guide pitfall added (verified workaround); listed for the Principal with I1 |
+| C1arR-5 (nit) nested array literals not checked | Stated in the limit wording |
+| C1arR-6 (nit) L9 pinned to PHP 8.5.11 | Guide states the Architecture suite must run on PHP 8.5.x (a ratchet; re-pin only in a reviewed change) |

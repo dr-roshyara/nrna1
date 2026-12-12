@@ -1,0 +1,4 @@
+I1 inline (expected refused)             => REFUSED: app/Contexts/Communication/Domain/Newsletter/Probe.php: C1aR-3: the method part `von Neumann` of a callable array must b
+I1 local variable (expected allowed)     => ALLOWED
+I2 inline (expected refused)             => REFUSED: app/Contexts/Communication/Domain/Newsletter/Probe.php: C1aR2-1: a call-argument array with a class-like string item and
+I2 local variable (expected allowed)     => ALLOWED
