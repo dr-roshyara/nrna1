@@ -1,0 +1,52 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r; scan = scratch copy F5-drop-l9-coverage-fiber
+command: php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/faults/F5-drop-l9-coverage-fiber/bootstrap.php --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 716 (  8%)
+............................................................... 126 / 716 ( 17%)
+............................................................... 189 / 716 ( 26%)
+....................................FF......................... 252 / 716 ( 35%)
+............................................................... 315 / 716 ( 43%)
+............................................................... 378 / 716 ( 52%)
+............................................................... 441 / 716 ( 61%)
+............................................................... 504 / 716 ( 70%)
+............................................................... 567 / 716 ( 79%)
+............................................................... 630 / 716 ( 87%)
+............................................................... 693 / 716 ( 96%)
+......................F                                         716 / 716 (100%)
+
+Time: 00:00.327, Memory: 14.00 MB
+
+There were 3 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 new \Fiber($f)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (d): class `fiber`')
+not detected: expected `F10 (d): class `fiber``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 a received \Fiber, started" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (d): class `fiber`')
+not detected: expected `F10 (d): class `fiber``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_L9_internal_callable_and_class_name_routes_are_covered
+not detected: L9 hits not covered by F10 (d), (j)/(f) or (h′): Fiber::__construct (i)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'Fiber::__construct (i)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:945
+
+FAILURES!
+Tests: 716, Assertions: 1476, Failures: 3.
+exit status: 1

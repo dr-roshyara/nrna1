@@ -66,3 +66,47 @@ covers every file in this folder.
 **RED** (`review-fixes/red.txt`): 641 tests, **9 failures** — exactly the nine new cases, each "not detected". **GREEN:** scan test OK (641), boundary test OK (73). **Architecture by name** (`review-fixes/architecture.xml` vs `baseline/architecture.xml`): 631 → 1272; 0 missing, 0 status changes, no new non-pass (the same 72 environmental errors).
 
 **Focused re-check of `9892e0a48`: ACCEPT WITH CONDITIONS** (the conditions are C1aR-2 and C1aR-3, with the Principal). C1aR-1, -4, -5 verified fixed (incl. hex/octal/binary/`"0"` keys and `array(...)`; float, bool and constant-expression keys fail closed as F7). New nit **C1aR2-1** (3-item overwritten key, spread item, interpolated method name treated as data outside callable positions) — **recorded as a limit in guide 02 with C1aR-2/3 for the Principal; no code change.**
+
+## §REV. The revision C-1a-r (`revision/`, HEAD `8700caeff` + uncommitted)
+**Authority:** D-554 (3) GO; plan Rev 2.4.14 §34 (34.1–34.7) as amended by §34.8 (R2412-1 … 8) and §34.9 (R2413-1 … 4);
+Q-C1-14 … Q-C1-18 all (a). Delegated implementer; nothing committed, staged or stashed. PHP 8.5.11 NTS (`revision/regression/php-v.txt`,
+`php-m.txt`). Files changed (`revision/c1a-r.diff`, `c1a-r.diffstat`): the scan, the scan test, guide 02 and its `00_index.md`
+row — nothing else. Edits to `tests/` were made with the editor tools only (no scripts). Runner: `revision/run.sh`.
+
+**Assertion changes** (`revision/assertion-changes.md`, written before the first scan change): none inverted, none remapped,
+none removed; one **declared relaxation** — a bool/float key next to a string item is normalised and classified by F11 (3)
+instead of failing closed as F7 (R2413-2, CE-18); constant-expression keys stay F7.
+
+**One RED, then GREEN, per behaviour, in the order of R2412-8** (scan test; every RED failure is an assertion "not detected …", 0 errors):
+
+| # | behaviour | RED (`revision/<n>/red.txt`) | GREEN (`green.txt`) |
+|---|---|---|---|
+| 1 | F10 (d) ancestry walk | 645 tests, 3 failures (CE-13 `RecursiveArrayIterator` ×3) | OK 645 |
+| 2 | `Fiber` in F10 (d) | 647, 2 (CE-13 `new \Fiber`, typed `\Fiber`) | OK 647 |
+| 3 | F10 (j) `__invoke`, `call`, `bind`, `bindTo`, `uasort`, `uksort` | 664, 15 (CE-13 calls and callable references) | OK 664 |
+| 4 | C1aR-3 with R2412-4 (a)–(e) | 683, 17 (CE-14: 11 class-part shapes, 3 refused names in plain args, 3 method-part) | OK 683 |
+| 5 | C1aR2-1, key normalisation | 700, 14 (CE-15 ×10, CE-18 bool/float ×3, the PHP-semantics test); CE-18 constant-expression keys passed (kept F7) | OK 700 |
+| 6 | SPL `unserialize` (R2412-1) | 710, 10 (CE-16) | OK 710 |
+| 7 | F10 (h′) (R2412-2) | 715, 4 (CE-17) | OK 715 |
+| 8 | L9 (R2412-3, R2413-1/3) | passes against the working scan (coverage came from 1–7; `l9-written-against-current-scan.txt`); against the `8700caeff` scan copy: **1 failure, 0 errors**, naming 72 uncovered hits (`red-against-8700caeff-scan.txt`) | OK 716 (no scan change) |
+
+Controls added (all pass): declaring `__invoke`/`call`; `array_map(fn ($x) => $x, $xs)`; `new \IteratorIterator($it)` and with
+`Issue::class`; `[parent::class, …]`, `[static::class, …]`; plain-argument data (`['Date', 'now']`, `[$this->repo, 'find']`,
+`'Str::upper'`); spreads/data without a class-like item; internal classes without a refused ancestor. F-P8 unchanged and passing.
+
+**Planted faults** (`revision/faults/`, scratch copies loaded before the autoloader; `make-faults.py`, per fault `mutation.diff`,
+`output.txt`; harness: `repositoryRoot()` only): F0 control OK 716 · F1 drop the ancestry walk → 5 failures (CE-13 ×3, CE-16
+`SplQueue`, `SplStack`) · F2 drop `bindTo` from F10 (j) → 2 · F3 restore `[$var, 'm']` → 3 (CE-14 `[$c, …]`, `[$obj, …]` ×2) ·
+F4 drop the key normalisation → 7 (CE-15 ×3, CE-18 ×3, the semantics test) · F5 drop the coverage entry `fiber` → 3, incl. **L9:
+"not detected: L9 hits not covered …: Fiber::__construct (i)"**. All caught.
+
+**Regression:** boundary test standalone **OK (73)**, scan test standalone **OK (716)** (`revision/regression/`). Architecture suite
+(`revision/architecture.{txt,xml}`, `bootstrap/cache/services.php` restored): 1347 tests, 72 errors, 1 skipped; **by name vs
+`baseline/architecture.xml`** (`revision/by-name-comparison.txt`): 0 missing, 0 status changes, 716 new tests all pass, the 72
+errors identical by name and all `fe_sendauth`; vs the C-1a final run (`review-fixes/architecture.xml`): 75 new, all pass, 0 changes.
+
+**Deviations** (`revision/deviations.md`): P1 a null-key literal removed from the new semantics test after a PHP 8.5 deprecation;
+P2 L9 has no RED against the working scan (evidence as above); P3 L9's coverage is computed by running the scan on probes;
+interpretations I1–I6 ((e) in plain arguments, "alias-like", spread contents, `null` in F10 (h′), `mixed`/untyped in L9 (ii),
+`'self::m'` strings); residual limit L-a (`parent::__construct` of an `IteratorIterator` subclass). Engineering supplies
+evidence; acceptance of C-1a as a whole is the Principal's (D-553 (3)) after an independent review.

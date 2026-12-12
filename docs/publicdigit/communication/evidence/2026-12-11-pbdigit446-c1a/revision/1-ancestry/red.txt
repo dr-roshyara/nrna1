@@ -1,0 +1,51 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:44:44Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 645 (  9%)
+............................................................... 126 / 645 ( 19%)
+............................................................... 189 / 645 ( 29%)
+.................................FFF........................... 252 / 645 ( 39%)
+............................................................... 315 / 645 ( 48%)
+............................................................... 378 / 645 ( 58%)
+............................................................... 441 / 645 ( 68%)
+............................................................... 504 / 645 ( 78%)
+............................................................... 567 / 645 ( 87%)
+............................................................... 630 / 645 ( 97%)
+...............                                                 645 / 645 (100%)
+
+Time: 00:00.247, Memory: 14.00 MB
+
+There were 3 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator (ancestor ArrayIterator), uasort" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (d): class `recursivearra...rator`')
+not detected: expected `F10 (d): class `recursivearrayiterator``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:411
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator as a type" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (d): class `recursivearra...rator`')
+not detected: expected `F10 (d): class `recursivearrayiterator``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:411
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator::class" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'F10 (d): class `recursivearra...rator`')
+not detected: expected `F10 (d): class `recursivearrayiterator``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:411
+
+FAILURES!
+Tests: 645, Assertions: 1389, Failures: 3.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator (ancestor ArrayIterator), uasort" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (d): class `recursivearra...rator`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator as a type" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (d): class `recursivearra...rator`')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator::class" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'F10 (d): class `recursivearra...rator`')

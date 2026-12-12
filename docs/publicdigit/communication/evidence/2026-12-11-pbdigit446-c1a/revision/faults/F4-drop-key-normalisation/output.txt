@@ -1,0 +1,69 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r; scan = scratch copy F4-drop-key-normalisation
+command: php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/faults/F4-drop-key-normalisation/bootstrap.php --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 716 (  8%)
+............................................................... 126 / 716 ( 17%)
+............................................................... 189 / 716 ( 26%)
+............................................................... 252 / 716 ( 35%)
+.........F.FF....FFF........................................... 315 / 716 ( 43%)
+............................................................... 378 / 716 ( 52%)
+............................................................... 441 / 716 ( 61%)
+............................................................... 504 / 716 ( 70%)
+............................................................... 567 / 716 ( 79%)
+............................................................... 630 / 716 ( 87%)
+............................................................... 693 / 716 ( 96%)
+.............F.........                                         716 / 716 (100%)
+
+Time: 00:00.320, Memory: 14.00 MB
+
+There were 7 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 false and 0 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 0.9 and 0 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 null and '' are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [false => …, true => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal","app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [0.0 => …, 1.0 => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal","app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [FALSE => vendor class, TRUE => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F11 (3)')
+not detected: expected `F11 (3)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #1 of `usort` must be a closure, an arrow function, a first-class callable or a literal","app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_C1aR2_1_key_normalisation_follows_php_array_semantics
+not detected: PHP calls [false => 'DateTimeImmutable', true => 'createFromFormat']; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+Failed asserting that false is identical to true.
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:741
+
+FAILURES!
+Tests: 716, Assertions: 1462, Failures: 7.
+exit status: 1

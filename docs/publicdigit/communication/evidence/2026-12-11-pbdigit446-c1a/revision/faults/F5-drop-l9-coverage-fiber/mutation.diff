@@ -1,0 +1,19 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 11:50:19.525860206 +0100
++++ <scratch>/faults/F5-drop-l9-coverage-fiber/CommunicationDependencyScan.php	2026-12-12 12:00:21.754285392 +0100
+@@ -127,7 +127,6 @@
+         'recursivedirectoryiterator', 'globiterator', 'directory', 'callbackfilteriterator',
+         'recursivecallbackfilteriterator', 'arrayobject', 'arrayiterator',
+         // C1aR-2 (Q-C1-14 (a), D-554): runs a callable it was given
+-        'fiber',
+         // R2412-1 (Q-C1-18 (a), D-554): legacy unserialize() autoloads a class named in data and runs its __wakeup
+         'spldoublylinkedlist', 'splobjectstorage',
+     ];
+@@ -214,7 +213,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */

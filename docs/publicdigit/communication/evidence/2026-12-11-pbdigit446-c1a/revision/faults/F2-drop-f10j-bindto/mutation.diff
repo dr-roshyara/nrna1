@@ -1,0 +1,20 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 11:50:19.525860206 +0100
++++ <scratch>/faults/F2-drop-f10j-bindto/CommunicationDependencyScan.php	2026-12-12 12:00:21.749753211 +0100
+@@ -139,7 +139,7 @@
+      */
+     private const REFUSED_METHODS = [
+         'createfromformat' => 'F10 (b)', 'fromcallable' => 'F10 (d)',
+-        '__invoke' => 'F10 (j)', 'call' => 'F10 (j)', 'bind' => 'F10 (j)', 'bindto' => 'F10 (j)', 'uasort' => 'F10 (j)',
++        '__invoke' => 'F10 (j)', 'call' => 'F10 (j)', 'bind' => 'F10 (j)', 'uasort' => 'F10 (j)',
+         'uksort' => 'F10 (j)',
+         // R2412-1 (Q-C1-18 (a), D-554): serialisation entry points
+         'unserialize' => 'F10 (j)', '__unserialize' => 'F10 (j)', '__wakeup' => 'F10 (j)',
+@@ -214,7 +214,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */

@@ -1,0 +1,5 @@
+ developer_guide/communication/00_index.md          |   2 +-
+ .../communication/02_c1a_name_resolving_guard.md   |  35 ++-
+ .../CommunicationDependencyScanTest.php            | 243 +++++++++++++++
+ .../Support/CommunicationDependencyScan.php        | 335 +++++++++++++++++++--
+ 4 files changed, 574 insertions(+), 41 deletions(-)

@@ -1,0 +1,129 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:48:17Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 700 (  9%)
+............................................................... 126 / 700 ( 18%)
+............................................................... 189 / 700 ( 27%)
+............................................................... 252 / 700 ( 36%)
+.......FFFFFFFFFFFFF........................................... 315 / 700 ( 45%)
+............................................................... 378 / 700 ( 54%)
+............................................................... 441 / 700 ( 63%)
+............................................................... 504 / 700 ( 72%)
+............................................................... 567 / 700 ( 81%)
+............................................................... 630 / 700 ( 90%)
+.............................................................F. 693 / 700 ( 99%)
+.......                                                         700 / 700 (100%)
+
+Time: 00:00.272, Memory: 14.00 MB
+
+There were 14 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 overwritten key 0" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 overwritten key 0, alias-like DB" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 false and 0 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 '1' and 1 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 0.9 and 0 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 null and '' are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 implicit key 0 overwritten" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a duplicate key`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 spread item" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...d item')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 interpolated item" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types..."]);\n', 'C1aR2-1: a call-argument arra...g item')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 concatenated item" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...y]);\n', 'C1aR2-1: a call-argument arra...g item')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [false => …, true => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal","app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [0.0 => …, 1.0 => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+not detected: expected `F10 (f)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal","app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [FALSE => vendor class, TRUE => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F11 (3)')
+not detected: expected `F11 (3)`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #1 of `usort` must be a closure, an arrow function, a first-class callable or a literal","app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:471
+
+14) Tests\Architecture\CommunicationDependencyScanTest::test_C1aR2_1_key_normalisation_follows_php_array_semantics
+not detected: PHP calls [false => 'DateTimeImmutable', true => 'createFromFormat']; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F7: dynamic invocation (a callable-shaped array with a computed key)"]
+Failed asserting that false is identical to true.
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:722
+
+FAILURES!
+Tests: 700, Assertions: 1444, Failures: 14.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 overwritten key 0" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 overwritten key 0, alias-like DB" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 false and 0 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 '1' and 1 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 0.9 and 0 are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 null and '' are the same key" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 implicit key 0 overwritten" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...te key')
+  8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 spread item" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR2-1: a call-argument arra...d item')
+  9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 interpolated item" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types..."]);\n', 'C1aR2-1: a call-argument arra...g item')
+  10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-15 concatenated item" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...y]);\n', 'C1aR2-1: a call-argument arra...g item')
+  11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [false => …, true => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+  12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [0.0 => …, 1.0 => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (f)')
+  13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-18 [FALSE => vendor class, TRUE => …]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F11 (3)')
+  14) Tests\Architecture\CommunicationDependencyScanTest::test_C1aR2_1_key_normalisation_follows_php_array_semantics

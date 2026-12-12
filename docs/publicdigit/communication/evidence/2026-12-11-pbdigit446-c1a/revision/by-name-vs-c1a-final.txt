@@ -1,0 +1,18 @@
+baseline: 1272 tests {'pass': 1199, 'error': 72, 'skipped': 1}
+after:    1347 tests {'pass': 1274, 'error': 72, 'skipped': 1}
+missing after: 0
+new tests: 75 (non-pass among them: 0)
+status changes: 0
+errors identical by name: True; fe_sendauth in every error: True
+
+== missing
+
+
+== status changes
+
+
+== new non-pass
+
+
+== new tests by class
+75	Tests\Architecture\CommunicationDependencyScanTest

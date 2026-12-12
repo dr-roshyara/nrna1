@@ -1,0 +1,44 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:45:04Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 647 (  9%)
+............................................................... 126 / 647 ( 19%)
+............................................................... 189 / 647 ( 29%)
+....................................FF......................... 252 / 647 ( 38%)
+............................................................... 315 / 647 ( 48%)
+............................................................... 378 / 647 ( 58%)
+............................................................... 441 / 647 ( 68%)
+............................................................... 504 / 647 ( 77%)
+............................................................... 567 / 647 ( 87%)
+............................................................... 630 / 647 ( 97%)
+.................                                               647 / 647 (100%)
+
+Time: 00:00.268, Memory: 14.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 new \Fiber($f)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (d): class `fiber`')
+not detected: expected `F10 (d): class `fiber``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:414
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 a received \Fiber, started" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (d): class `fiber`')
+not detected: expected `F10 (d): class `fiber``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:414
+
+FAILURES!
+Tests: 647, Assertions: 1391, Failures: 2.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 new \Fiber($f)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (d): class `fiber`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 a received \Fiber, started" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (d): class `fiber`')
