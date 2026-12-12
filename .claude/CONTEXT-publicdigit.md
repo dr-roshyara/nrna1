@@ -42,7 +42,10 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - (1) the new rule F10 (k′) refuses `X::__construct(…)` to IteratorIterator and its SPL subclasses;
   - (2) GO for C-1a-f only;
   - (3) the status record extends `docs/publicdigit/DEVELOPMENT-STATUS.md`.
-- **C-1a-f:** a delegated implementation agent is working in `nrna1-pbdigit446-c1a`, test-first (B1 → B1b → B2 → B3). A fresh independent review follows, then the Principal.
+- **C-1a-f DONE:** implemented test-first (`34ab47b24` code, `17760b5f6` evidence).
+  - Each behaviour had an assertion-only RED before its GREEN; the 9 planted faults were caught; scan 755, boundary 73; Architecture by name: 0 missing, 0 changes.
+  - The fresh review: **ACCEPT WITH CONDITIONS**. **C1afR-1:** `parent::`/`self::`/`static::__construct($i, $c)` inside a Domain trait, closure or arrow function is still open; the claims were corrected in `825ad2dba`.
+  - **Awaiting the Principal:** C1afR-1, either (a) a small follow-up with its own GO or (b) a limit; then C-1a acceptance.
 - **DEVELOPMENT-STATUS reconciled with D-441 … D-556:**
   - new tables "Implemented and accepted" and "Remaining to-dos";
   - Membership: S-4, S-5 and PBDIGIT-445 merged; the MEM-07 application journey is not designed;

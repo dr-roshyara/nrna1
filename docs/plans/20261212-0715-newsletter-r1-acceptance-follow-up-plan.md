@@ -41,7 +41,9 @@ Docs and evidence only (`docs/plans/`, `docs/publicdigit/**`, the evidence folde
 - [x] C-1a-r implemented and reviewed (`330fe0499`, `6c568ffaf`, `163d1779b`)
 - [x] D-555 recorded (register §11.352); C-1 plan Rev 2.4.15 (§35, follow-up slice C-1a-f)
 - [x] Independent review of Rev 2.4.15: ACCEPT WITH CONDITIONS (R2415-1 … 9) → Rev 2.4.16 (§35.12)
-- [ ] The Principal: Q-C1-19 and the separate GO for C-1a-f
+- [x] The Principal: Q-C1-19 (a) and the GO for C-1a-f (D-556)
+- [x] C-1a-f implemented test-first (`34ab47b24`, `17760b5f6`); fresh review ACCEPT WITH CONDITIONS; claims corrected (`825ad2dba`)
+- [ ] The Principal: C1afR-1 (close the trait/closure `parent::` variant, or limit) and C-1a acceptance
 
 ## Progress
 - 2026-12-12: plan written; D-553 recorded; O-1 evidence committed; Rev 2.4.12 written; reviewed twice; Rev 2.4.14 ready for the Principal's rulings Q-C1-14 … Q-C1-18.

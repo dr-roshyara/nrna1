@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `dfc8e6ca4` (2026-12-12): docs(governance): D-556 - Q-C1-19 (a); GO for the C-1a follow-up slice C-1a-f (base 163d1779b); status record extends DEVELOPMENT-STATUS (PBDIGIT-446) |
-| Commits | 2028 ahead of `origin/election-flow-updated` |
+| HEAD | `899c8dca5` (2026-12-12): docs(publicdigit): DEVELOPMENT-STATUS reconciled with D-441..D-556 - implemented/accepted and remaining-todo tables, Membership MEM-07 gap, Forum slice needed; records for D-556 (PBDIGIT-446) |
+| Commits | 2029 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 95 (count only) |
 | Next free decision number | D-557 |
 | Backlog items | 297: open 180 · done 71 · other 46 |
@@ -195,14 +195,14 @@
 | C-0 (PBDIGIT-446) | Communication boundary guard and context skeleton | — | `docs/publicdigit/communication/evidence/2026-12-10-pbdigit446-c0*/` | see D-549 | **D-549 (closed, dev/test)** | merged `d3c5c0671` (D-550) |
 | G-1b (PBDIGIT-447) | Governance participation answers (published primitives) | `governance/pbdigit447-g1b`: `851aba3b7`, `4cbb16d38`, `49d6ca4d1` | branch: `docs/publicdigit/governance/evidence/2026-12-11-pbdigit447-g1b/` | ACCEPT WITH CONDITIONS (G1bR-1 … 7) | **D-553**, limitations kept: G1bR-4 (factories validate standings only), G1bR-7 (process deviations) | **not merged** |
 | O-1 (PBDIGIT-448) | Organisation's published "now" | `organisation/pbdigit448-o1`: `b9d7223c3`, `30e5f169f`, `206d9e988`, `c0ed33a18` | branch: `docs/publicdigit/organisation/evidence/2026-12-11-pbdigit448-o1/` (§7: per-test RED) | ACCEPT WITH CONDITIONS (O1R-1 … 7) | **D-554**, two permanent deviations: Step 0 not in the plan; batch RED | **not merged** |
-| C-1a (PBDIGIT-446) | Name-resolving Communication Domain guard | `communication/pbdigit446-c1a`: … `8700caeff`, `330fe0499`, `6c568ffaf`, `163d1779b` | branch: `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/` | C-1a-r: ACCEPT WITH CONDITIONS (C1arR-1 … 6) | **withheld (D-555)**; P1/P2 permanent deviations; follow-up C-1a-f GO (D-556) | **not merged** |
+| C-1a (PBDIGIT-446) | Name-resolving Communication Domain guard | `communication/pbdigit446-c1a`: … `8700caeff`, `330fe0499`, `6c568ffaf`, `163d1779b` | branch: `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/` | C-1a-r: ACCEPT WITH CONDITIONS (C1arR-1 … 6) | **withheld (D-555)**; P1/P2 permanent deviations; C-1a-f (D-556) implemented `34ab47b24`, `17760b5f6`, `825ad2dba`; fresh review ACCEPT WITH CONDITIONS (C1afR-1 open) | **not merged** |
 
 **What consumes what (traceability of the accepted Newsletter prerequisites):** G-1b → G-1a/G-1c and C-2 (participation answers, journey step 3); O-1 → C-2 (the audience moment, step 2); K-4 → C-2 (audience; Communication reads standing only through K-4, never Membership); C-0/C-1a → every Communication slice (step 9 and Domain purity).
 
 ### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
 | # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
 |---|---|---|---|---|---|---|
-| 1 | C-1a-f (guard follow-up) | — | **GO (D-556)** | Session A | implement test-first, fresh independent review | the Principal accepts C-1a as a whole |
+| 1 | C-1a-f (guard follow-up) | C1afR-1 ruling | GO (D-556) used: implemented and reviewed (ACCEPT WITH CONDITIONS) | the Principal | rule C1afR-1 ((a) small follow-up GO, or (b) limit); decide C-1a acceptance | the Principal accepts C-1a as a whole |
 | 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
 | 3 | **MEM-07 membership application journey** | design missing; no route to the ledger | none | the Principal, then Session A | decide to open design (strategic → tactical → plan) | a person applies, the organisation decides, the membership is recorded authoritatively |
 | 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
