@@ -27,7 +27,8 @@ use PhpParser\ParserFactory;
  * the 129 functions of Appendix A (F10 (a)), under the argument conditions of F10 (c), (h), (i), (g).
  *
  * Fails closed: an unparseable file, a PCRE error, an unresolvable name in the Domain and a function of unknown origin
- * are violations. Executes nothing and never autoloads a class (class_exists(…, false)). A source-architecture guard,
+ * are violations. Executes nothing and never autoloads a scanned name (class_exists(…, false); the only class it loads
+ * itself are Laravel's Facade and the Collection it returns, for the default aliases — C-1a-f, D-555 (3)). A source-architecture guard,
  * not a runtime security boundary: names built at runtime outside the Domain stay invisible (plan §7, untested by design).
  *
  * Every violation reads "<path>: <rule>: <detail>", the rule first, so a test can assert the rule that fired (PR6-6).
@@ -456,6 +457,52 @@ final class CommunicationDependencyScan
         if ($node instanceof Expr\New_ && $node->class instanceof Name && !$node->class->isSpecialClassName()) {
             $this->classNameArguments($node->class->toString(), $node->getArgs());
         }
+        if ($node instanceof Stmt\Class_ && $node->extends !== null && $this->inClassNameConstructorFamily(self::lower($node->extends->toString()))) {
+            $declared = $node->namespacedName === null ? 'class@anonymous' : self::lower($node->namespacedName->toString());
+            $this->found[] = "F10 (k): class `$declared` extends `" . self::lower($node->extends->toString())
+                . '`, an internal class whose constructor takes a class name (a runtime class name would be autoloaded)';
+        }
+        if ($node instanceof Expr\StaticCall && $node->class instanceof Name && $node->name instanceof Node\Identifier
+            && $node->name->toLowerString() === '__construct') {
+            $target = $this->resolvedClass($node->class);
+            if ($target !== null && $this->inClassNameConstructorFamily($target)) {
+                $this->found[] = "F10 (k′): a static call `$target::__construct(…)` to an internal class whose constructor takes a class name (a runtime class name would be autoloaded; a trait or closure reaches it from a subclass outside the Domain)";
+            }
+        }
+    }
+
+    /** The lower-cased class a written name stands for; self/static/parent through the enclosing class (null if unknown). */
+    private function resolvedClass(Name $name): ?string
+    {
+        if (!$name->isSpecialClassName()) {
+            return self::lower($name->toString());
+        }
+        $enclosing = end($this->classes) ?: [null, null];
+        $class = $name->toLowerString() === 'parent' ? $enclosing[1] : $enclosing[0];
+
+        return $class === null ? null : self::lower($class);
+    }
+
+    /**
+     * F10 (k) (C1arR-1; D-555 (1)): S_k membership — a class the Domain may name (an allowed internal class) that is, or
+     * descends from, an internal class whose OWN constructor has a parameter satisfying isClassNameParameter (today
+     * IteratorIterator and its twelve allowed descendants; pinned by K-P). By Reflection on loaded classes only.
+     */
+    private function inClassNameConstructorFamily(string $l): bool
+    {
+        if (!self::classLikeLoaded($l) || $this->domainExternalClass($l) !== null) {
+            return false;
+        }
+        foreach ([$l, ...(class_parents($l, false) ?: [])] as $class) {
+            $reflection = new \ReflectionClass($class);
+            $constructor = $reflection->getConstructor();
+            if ($reflection->isInternal() && $constructor !== null && $constructor->getDeclaringClass()->getName() === $reflection->getName()
+                && array_filter($constructor->getParameters(), self::isClassNameParameter(...)) !== []) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -822,7 +869,8 @@ final class CommunicationDependencyScan
      * `'X::m'` string must be `$this`, `self::class`, `static::class`, `parent::class`, an allowed `X::class` (X itself is
      * classified like any name) or a string the namespace classification allows (classVerdict, not class existence).
      * Every other shape — another variable, a property fetch, a `new`, a call result, an alias-like or unresolvable
-     * string — is refused. Outside callable positions F11 (6) is unchanged.
+     * string — is refused. The method part of a callable array must be a plain identifier when the first element is an
+     * object or class expression or a class-like string (R2412-4 (e); outside callable positions only `::` is refused).
      */
     private function callablePositionClassPart(Expr $value, int $position, string $g): void
     {
@@ -843,6 +891,9 @@ final class CommunicationDependencyScan
             return;
         }
         $first = $items[0];
+        if ($items[1] instanceof Scalar\String_ && self::objectOrClass($first) && !self::isIdentifier($items[1]->value)) {
+            $this->found[] = "C1aR-3: the method part `{$items[1]->value}` of a callable array must be a plain identifier (R2412-4 (e))";
+        }
         if ($first instanceof Expr\Variable && $first->name === 'this' || self::isClassConstant($first)) {
             return;
         }
@@ -1005,8 +1056,9 @@ final class CommunicationDependencyScan
 
     /**
      * C1aR2-1 (§34.4, R2412-5; Q-C1-16 (a), D-554): a call-argument array literal containing a class-like string item —
-     * contains `\`, names a loaded class-like, starts with `App\`, or is alias-like (a capitalised identifier without a
-     * backslash, e.g. `'DB'`) — and a duplicate key after PHP's normalisation, a spread item, or an interpolated or
+     * contains `\`, names a loaded class-like, starts with `App\`, or is resolvable (C-1a-f, D-555 (3): a registered
+     * alias or a name a Composer loader locates; capitalisation alone is no evidence) — and a duplicate key after
+     * PHP's normalisation, a spread item, or an interpolated or
      * concatenated string item. Defence in depth: PHP can still call such an array, and the scan cannot read it as a
      * 2-element literal. Stated limit: only array literals written as call arguments are seen.
      */
@@ -1029,7 +1081,7 @@ final class CommunicationDependencyScan
                     continue;
                 }
                 $value = $item->value;
-                if ($value instanceof Scalar\String_ && (self::classLike($value->value) || preg_match('/^[A-Z][A-Za-z0-9_]*$/', $value->value) === 1)) {
+                if ($value instanceof Scalar\String_ && (self::classLike($value->value) || $this->resolvable($value->value))) {
                     $classLike = true;
                 }
                 if (!$top) {
@@ -1086,8 +1138,9 @@ final class CommunicationDependencyScan
 
     /**
      * F11 (3): a 2-element array literal in a call-argument position. The refused names (F10 (f), (j)) are checked for
-     * every first-element shape, in plain arguments as in callable positions (R2412-4 (d)); the method part must be a plain
-     * identifier when the first element is an object or class expression or a class-like string (R2412-4 (e)).
+     * every first-element shape, in plain arguments as in callable positions (R2412-4 (d)). A scope-qualified method
+     * part (`::`) is refused for every first element (I1 narrowed, D-555 (2), R2415-7); the stricter plain-identifier
+     * rule (R2412-4 (e)) applies in callable positions only (callablePositionClassPart).
      */
     private function callableArray(Expr $first, Expr $second): void
     {
@@ -1103,18 +1156,149 @@ final class CommunicationDependencyScan
         }
         if ($first instanceof Scalar\String_) {
             $this->callableClassPart($first->value, $method, 'F11 (3)', "['{$first->value}', '$method']");
-            $objectOrClass = self::classLike($first->value);
         } else {
             // the class part X::class is classified as a name like any other; $this, self, static, parent are allowed
             $this->refusedMethodReference($method);
-            $objectOrClass = !$first instanceof Scalar && !$first instanceof Expr\Array_ && !$first instanceof Expr\ConstFetch;
         }
-        if ($objectOrClass && !self::isIdentifier($method)) {
-            $this->found[] = "C1aR-3: the method part `$method` of a callable array must be a plain identifier (R2412-4 (e))";
+        // I1 narrowed (D-555 (2), R2415-7): outside callable positions only a scope-qualified method part, whatever the
+        // first element; callable positions keep the plain-identifier rule (callablePositionClassPart)
+        if (str_contains($method, '::')) {
+            $this->found[] = "C1aR-3: the method part `$method` of a callable array must not be scope-qualified (`::`; D-555 (2))";
         }
     }
 
-    /** F11 (6): a string looks like a class when it contains `\`, names a loaded class-like, or starts with `App\`. */
+    /** R2412-4 (e): the first elements for which a callable position requires a plain-identifier method part. */
+    private static function objectOrClass(Expr $first): bool
+    {
+        if ($first instanceof Scalar\String_) {
+            return self::classLike($first->value);
+        }
+
+        return !$first instanceof Scalar && !$first instanceof Expr\Array_ && !$first instanceof Expr\ConstFetch;
+    }
+
+    /**
+     * I2 narrowed (D-555 (3); plan §35.3, R2415-3/5/6): for C1aR2-1 only — classLike() (F11 (6)) is unchanged — a name
+     * is resolvable when it is, case-insensitively, a registered alias (Laravel's default aliases, a literal `aliases`
+     * key of the scan root's config/app.php, an `extra.laravel.aliases` key of its vendor/composer/installed.json), or
+     * when a registered Composer loader's findFile() locates it (case-sensitive, as Composer; nothing is included or
+     * autoloaded; findFile may record a miss in the loader). An alias source the scan cannot read fails closed.
+     */
+    private function resolvable(string $s): bool
+    {
+        if (preg_match('/^\\\\?[A-Za-z_]\\w*(\\\\[A-Za-z_]\\w*)*$/', $s) !== 1) {
+            return false;
+        }
+        $name = ltrim($s, '\\');
+        $aliases = self::aliases($this->root);
+        if (is_string($aliases)) {
+            $this->found[] = $aliases;
+
+            return true;   // fail closed
+        }
+        if (isset($aliases[strtolower($name)])) {
+            return true;
+        }
+        foreach (\Composer\Autoload\ClassLoader::getRegisteredLoaders() as $loader) {
+            if ($loader->findFile($name) !== false) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @return array<string, true>|string the lower-cased alias names of a scan root, or the violation if a source is unreadable */
+    private static function aliases(string $root): array|string
+    {
+        static $cache = [];
+        if (isset($cache[$root])) {
+            return $cache[$root];
+        }
+        $names = [];
+        // (i) Laravel's default aliases
+        foreach (array_keys(\Illuminate\Support\Facades\Facade::defaultAliases()->all()) as $alias) {
+            $names[strtolower($alias)] = true;
+        }
+        // (ii) the literal keys of config/app.php `aliases`, parsed and never executed
+        $config = self::configAliases("$root/config/app.php");
+        if (is_string($config)) {
+            return $cache[$root] = $config;
+        }
+        $names += $config;
+        // (iii) the extra.laravel.aliases of the installed packages
+        $installed = self::packageAliases("$root/vendor/composer/installed.json");
+        if (is_string($installed)) {
+            return $cache[$root] = $installed;
+        }
+        $names += $installed;
+
+        return $cache[$root] = $names;
+    }
+
+    /** @return array<string, true>|string */
+    private static function configAliases(string $file): array|string
+    {
+        if (!is_file($file)) {
+            return [];
+        }
+        $problem = 'I2: config/app.php aliases is not a literal array (fail closed; R2415-3)';
+        try {
+            $ast = (new ParserFactory())->createForNewestSupportedVersion()->parse((string) file_get_contents($file)) ?? [];
+        } catch (Error) {
+            return $problem;
+        }
+        $return = null;
+        foreach ($ast as $stmt) {
+            if ($stmt instanceof Stmt\Return_) {
+                $return = $stmt->expr;
+            }
+        }
+        if (!$return instanceof Expr\Array_) {
+            return $problem;
+        }
+        foreach ($return->items as $item) {
+            if (!$item?->key instanceof Scalar\String_ || $item->key->value !== 'aliases') {
+                continue;
+            }
+            if (!$item->value instanceof Expr\Array_) {
+                return $problem;
+            }
+            $names = [];
+            foreach ($item->value->items as $alias) {
+                if ($alias === null || $alias->unpack || !$alias->key instanceof Scalar\String_) {
+                    return $problem;
+                }
+                $names[strtolower($alias->key->value)] = true;
+            }
+
+            return $names;
+        }
+
+        return [];
+    }
+
+    /** @return array<string, true>|string */
+    private static function packageAliases(string $file): array|string
+    {
+        if (!is_file($file)) {
+            return [];
+        }
+        $json = json_decode((string) file_get_contents($file), true);
+        if (!is_array($json)) {
+            return 'I2: vendor/composer/installed.json is not readable JSON (fail closed)';
+        }
+        $names = [];
+        foreach ($json['packages'] ?? $json as $package) {
+            foreach (array_keys($package['extra']['laravel']['aliases'] ?? []) as $alias) {
+                $names[strtolower((string) $alias)] = true;
+            }
+        }
+
+        return $names;
+    }
+
+    /** F11 (6): a string looks like a class when it contains `\`, names a loaded class-like, or starts with `App\` (unchanged by C-1a-f). */
     private static function classLike(string $s): bool
     {
         $l = self::lower($s);

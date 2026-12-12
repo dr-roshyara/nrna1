@@ -447,6 +447,39 @@ final class CommunicationDependencyScanTest extends TestCase
         yield 'CE-17 new \\IteratorIterator($this, $c)' => [$d, self::php($d, "final class Fixture implements \\IteratorAggregate\n{\n    public function __construct(private string \$c)\n    {\n    }\n\n    public function getIterator(): \\Iterator\n    {\n        return new \\IteratorIterator(\$this, \$this->c);\n    }\n}"), $hPrime];
         yield 'CE-17 new \\IteratorIterator(...$a)' => [$d, self::php($d, '$i = new \\IteratorIterator(...$a);'), $hPrime];
         yield 'CE-17 new \\IteratorIterator($it, class: Issue::class) (named)' => [$d, self::php($d, '$i = new \\IteratorIterator($it, class: Issue::class);'), $hPrime];
+
+        // C-1a-f (plan §35, §35.12; D-555, D-556). B1 — F10 (k): a Domain class (named or anonymous) whose resolved,
+        // lower-cased `extends` is in S_k (IteratorIterator and its scan-allowed internal descendants) is refused
+        $k = 'F10 (k): class `app\\contexts\\communication\\domain\\newsletter\\p` extends ';
+        yield 'K-1 final class P extends \\IteratorIterator {}' => [$d, self::php($d, "final class P extends \\IteratorIterator\n{\n}"), $k . '`iteratoriterator`'];
+        yield 'K-2 extends \\IteratorIterator with parent::__construct($i, $c)' => [$d, self::php($d, "final class P extends \\IteratorIterator\n{\n    public function __construct(\\Iterator \$i, string \$c)\n    {\n        parent::__construct(\$i, \$c);\n    }\n}"), $k . '`iteratoriterator`'];
+        yield 'K-3 new class($i, $c) extends \\IteratorIterator {}' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\Iterator \$i, string \$c): \\Iterator\n    {\n        return new class (\$i, \$c) extends \\IteratorIterator {\n        };\n    }\n}"), 'F10 (k): class `class@anonymous` extends `iteratoriterator`'];
+        yield 'K-4 extends \\FilterIterator calling \\IteratorIterator::__construct($i, $c)' => [$d, self::php($d, "final class P extends \\FilterIterator\n{\n    public function __construct(\\Iterator \$i, string \$c)\n    {\n        \\IteratorIterator::__construct(\$i, \$c);\n    }\n\n    public function accept(): bool\n    {\n        return true;\n    }\n}"), $k . '`filteriterator`'];
+        yield 'K-5 use IteratorIterator as It; extends It' => [$d, self::php($d, "use IteratorIterator as It;\n\nfinal class P extends It\n{\n}"), $k . '`iteratoriterator`'];
+        yield 'K-6 final class P extends \\LimitIterator {}' => [$d, self::php($d, "final class P extends \\LimitIterator\n{\n}"), $k . '`limititerator`'];
+        yield 'K-9 final class P extends \\iteratoriterator {} (lower case)' => [$d, self::php($d, "final class P extends \\iteratoriterator\n{\n}"), $k . '`iteratoriterator`'];
+        // B1b — F10 (k′) (Q-C1-19 (a), D-556): a static call X::__construct(…) whose X resolves to a member of S_k
+        $kPrime = 'F10 (k′): a static call `iteratoriterator::__construct(…)`';
+        yield 'K-7 \\IteratorIterator::__construct($i, $c) in a trait' => [$d, self::php($d, "trait T\n{\n    public function init(\\Iterator \$i, string \$c): void\n    {\n        \\IteratorIterator::__construct(\$i, \$c);\n    }\n}"), $kPrime];
+        yield 'K-8 \\IteratorIterator::__construct($i, $c) in a closure' => [$d, self::php($d, "\$f = function (\\Iterator \$i, string \$c): void {\n    \\IteratorIterator::__construct(\$i, \$c);\n};"), $kPrime];
+        // B2 — I1 narrowed (D-555 (2), R2415-7): outside callable positions the method part is refused only when it
+        // contains `::`, for every first element; callable positions stay strict (plain identifier)
+        yield 'I1-3 $o->run([$this, \'parent::m\'])' => [$d, self::php($d, "\$o->run([\$this, 'parent::m']);"), 'C1aR-3: the method part `parent::m`'];
+        yield 'I1-4 $o->run([$this, \'Other\\X::m\'])' => [$d, self::php($d, "\$o->run([\$this, 'Other\\\\X::m']);"), 'C1aR-3: the method part `Other\\X::m`'];
+        yield 'I1-5 $o->run([1 => \'parent::m\', 0 => $this])' => [$d, self::php($d, "\$o->run([1 => 'parent::m', 0 => \$this]);"), 'C1aR-3: the method part `parent::m`'];
+        yield 'I1-6 array_map([$this, \'von Neumann\'], $xs) (callable position)' => [$d, self::php($d, "\$r = array_map([\$this, 'von Neumann'], \$xs);"), 'C1aR-3: the method part `von Neumann`'];
+        yield 'I1-7 $o->run([$this, \'call\'])' => [$d, self::php($d, "\$o->run([\$this, 'call']);"), 'F10 (j): callable reference to the method `call`'];
+        yield 'I1-8 $o->run([\'DB\', \'Other::m\'])' => [$d, self::php($d, "\$o->run(['DB', 'Other::m']);"), 'C1aR-3: the method part `Other::m`'];
+        // B3 — I2 narrowed (D-555 (3), R2415-3/5/6): in C1aR2-1 a string is class-like only if it can resolve to a class
+        $spread = 'C1aR2-1: a call-argument array with a class-like string item and a spread item';
+        $built = 'C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item';
+        yield 'I2-3 $o->run([\'DB\', ...$more])' => [$d, self::php($d, "\$o->run(['DB', ...\$more]);"), $spread];
+        yield 'I2-4 $o->run([\'DB\', "{$n}"])' => [$d, self::php($d, "\$o->run(['DB', \"{\$n}\"]);"), $built];
+        yield 'I2-5 $o->run([\'Excel\', ...$m]) (installed.json alias)' => [$d, self::php($d, "\$o->run(['Excel', ...\$m]);"), $spread];
+        yield 'I2-7 $o->run([\'db\', ...$m]) (lower-case alias)' => [$d, self::php($d, "\$o->run(['db', ...\$m]);"), $spread];
+        yield 'I2-9 $o->run([0 => \'x\', 0 => \'DB\', 1 => \'select\'])' => [$d, self::php($d, "\$o->run([0 => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
+        yield 'I2-10 $o->run([\'GeoLocation\', ...$m]) (config/app.php alias only)' => [$d, self::php($d, "\$o->run(['GeoLocation', ...\$m]);"), $spread];
+        yield 'I2-11 $o->run([\'Vite\', ...$m]) (defaultAliases() only)' => [$d, self::php($d, "\$o->run(['Vite', ...\$m]);"), $spread];
     }
 
     /** @return iterable<string, array{string, string, string}> N11: every inventory class in every position */
@@ -542,6 +575,22 @@ final class CommunicationDependencyScanTest extends TestCase
         yield 'C1aR-3 control: plain-argument data keeps F11 (6)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->label(['Date', 'now']);\n        \$this->o->run([\$this->repo, 'find']);\n        \$this->o->send('Str::upper');\n    }\n}")];
         yield 'C1aR2-1 control: spreads and data without a class-like item' => [$d, self::php($d, "\$o->run([...\$a, ...\$b]);\n\$r = in_array(\$x, ['a', 'b']);\n\$o->run([0 => 'a', 0 => 'b']);\n\$o->run(['draft', ...\$more]);\n\$o->run(['state', \"draft{\$n}\"]);")];
         yield 'F10 (h′) control: new \\IteratorIterator($it) and with an allowed X::class' => [$d, self::php($d, "\$i = new \\IteratorIterator(\$it);\n\$j = new \\IteratorIterator(\$it, Issue::class);")];
+
+        // C-1a-f controls (plan §35.4, §35.12)
+        yield 'KC-1 new \\IteratorIterator($it)' => [$d, self::php($d, '$i = new \\IteratorIterator($it);')];
+        yield 'KC-2 new \\LimitIterator($it, 0, 5)' => [$d, self::php($d, '$l = new \\LimitIterator($it, 0, 5);')];
+        yield 'KC-3 final class P extends Base {} (own Domain class)' => [$d, self::php($d, "final class P extends Base\n{\n}")];
+        yield 'KC-4 final class P implements \\IteratorAggregate' => [$d, self::php($d, "final class P implements \\IteratorAggregate\n{\n    public function getIterator(): \\Iterator\n    {\n        return new \\EmptyIterator();\n    }\n}")];
+        // F10 (k′) stays narrow (D-556 (1)): other __construct calls, parent::__construct to a non-S_k parent, new of S_k
+        yield 'K′C-1 parent::__construct($m) to a non-S_k internal parent' => [$d, self::php($d, "final class E extends \\InvalidArgumentException\n{\n    public function __construct(string \$m)\n    {\n        parent::__construct(\$m);\n    }\n}")];
+        yield 'K′C-2 Base::__construct() and parent::__construct() of an own Domain class' => [$d, self::php($d, "final class P extends Base\n{\n    public function __construct()\n    {\n        parent::__construct();\n        Base::__construct();\n    }\n}")];
+        yield 'K′C-3 \\Exception::__construct($m) in a trait' => [$d, self::php($d, "trait T\n{\n    public function init(string \$m): void\n    {\n        \\Exception::__construct(\$m);\n    }\n}")];
+        yield 'K′C-4 new of S_k members in a closure' => [$d, self::php($d, "\$f = function (\\Iterator \$i): \\Iterator {\n    return new \\LimitIterator(new \\IteratorIterator(\$i), 0, 5);\n};")];
+        yield 'I1-1 implode(\' \', [$this->first, \'von Neumann\'])' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): string\n    {\n        return implode(' ', [\$this->first, 'von Neumann']);\n    }\n}")];
+        yield 'I1-2 in_array($x, [$a, \'n/a\'], true)' => [$d, self::php($d, "\$r = in_array(\$x, [\$a, 'n/a'], true);")];
+        yield 'I2-1 $o->run([\'Draft\', ...$more])' => [$d, self::php($d, "\$o->run(['Draft', ...\$more]);")];
+        yield 'I2-2 $o->run([\'Issue\', "sent {$n}"])' => [$d, self::php($d, "\$o->run(['Issue', \"sent {\$n}\"]);")];
+        yield 'I2-8 $o->run([0 => \'x\', 0 => \'Draft\', 1 => \'select\'])' => [$d, self::php($d, "\$o->run([0 => 'x', 0 => 'Draft', 1 => 'select']);")];
     }
 
     /** @param list<string> $allowlist */
@@ -740,6 +789,113 @@ final class CommunicationDependencyScanTest extends TestCase
             $scanCallable = (bool) array_filter($violations, static fn (string $v): bool => str_contains($v, ': F10 (f): callable reference to the method `createFromFormat`'));
             $this->assertSame($phpCallable, $scanCallable, ($phpCallable ? 'not detected: PHP calls ' : 'PHP does not call ') . "$literal; reported: " . json_encode($violations, JSON_UNESCAPED_SLASHES));
         }
+    }
+
+    /**
+     * I2-6 / I2-6P (plan §35.12 R2415-1, R2415-6): a name that a registered Composer loader locates is resolvable. A
+     * test-local ClassLoader with a non-null vendor directory (so getRegisteredLoaders() lists it) maps `probe_global`
+     * and `ProbeGlobal` to files that do not exist; nothing is ever loaded; it is unregistered in `finally`.
+     */
+    private function withProbeLoader(callable $check): void
+    {
+        $root = self::tempRoot('i2-6');
+        $vendor = $root . '/vendor';
+        $loader = new \Composer\Autoload\ClassLoader($vendor);
+        $loader->addClassMap(['probe_global' => "$vendor/never/probe_global.php", 'ProbeGlobal' => "$vendor/never/ProbeGlobal.php"]);
+        $loader->register();
+        try {
+            $this->assertArrayHasKey($vendor, \Composer\Autoload\ClassLoader::getRegisteredLoaders(), 'the test-local loader is registered');
+            $check();
+            $this->assertFalse(class_exists('probe_global', false) || class_exists('ProbeGlobal', false), 'the classmap entries are never loaded');
+        } finally {
+            $loader->unregister();
+            self::removeTree($root);
+        }
+        $this->assertArrayNotHasKey($vendor, \Composer\Autoload\ClassLoader::getRegisteredLoaders(), 'the test-local loader is unregistered');
+    }
+
+    public function test_I2_6_a_composer_classmap_key_is_resolvable(): void
+    {
+        $this->withProbeLoader(static function (): void {
+            self::assertFlagged(self::scan(self::D, self::php(self::D, "\$o->run(['probe_global', ...\$m]);")), 'C1aR2-1: a call-argument array with a class-like string item and a spread item', 'I2-6');
+        });
+    }
+
+    public function test_I2_6P_a_capitalised_composer_classmap_key_stays_refused(): void
+    {
+        $this->withProbeLoader(static function (): void {
+            self::assertFlagged(self::scan(self::D, self::php(self::D, "\$o->run(['ProbeGlobal', ...\$m]);")), 'C1aR2-1: a call-argument array with a class-like string item and a spread item', 'I2-6P');
+        });
+    }
+
+    /** I2-12 (plan §35.12 R2415-3): a non-literal `aliases` in the scan root's config/app.php fails closed (never executed). */
+    public function test_I2_12_non_literal_config_aliases_fail_closed(): void
+    {
+        $root = self::tempRoot('i2-12');
+        try {
+            mkdir("$root/config");
+            file_put_contents("$root/config/app.php", "<?php\n\nuse Illuminate\\Support\\Facades\\Facade;\n\nreturn [\n    'aliases' => Facade::defaultAliases()->merge([\n        'Probe' => \\stdClass::class,\n    ])->toArray(),\n];\n");
+            self::assertFlagged(self::scan(self::D, self::php(self::D, "\$o->run(['Draft', ...\$m]);"), [], $root), 'I2: config/app.php aliases is not a literal array', 'I2-12');
+        } finally {
+            self::removeTree($root);
+        }
+    }
+
+    /** F10 (k), plan §35.3: S_k pinned on PHP 8.5.11 (a ratchet, like L9; re-pin only in a reviewed change). */
+    private const S_K_PINNED = [
+        'appenditerator', 'cachingiterator', 'filteriterator', 'infiniteiterator', 'iteratoriterator', 'limititerator',
+        'norewinditerator', 'parentiterator', 'recursivecachingiterator', 'recursivefilteriterator', 'recursiveregexiterator',
+        'regexiterator',
+    ];
+
+    /**
+     * K-P (plan §35.12 R2415-2): S_k is computed here by Reflection — the internal classes the scan allows (`\X::class`
+     * scans clean) that are, or descend from, an internal class whose OWN constructor has a parameter satisfying
+     * isClassNameParameter — and compared with the pinned list; then every member is planted as `extends` and must be
+     * refused by F10 (k). Calls no scan accessor beyond scanSource.
+     */
+    public function test_K_P_s_k_is_pinned_and_every_member_is_refused_as_a_parent(): void
+    {
+        $d = self::D;
+        $roots = [];
+        foreach (get_declared_classes() as $name) {
+            $class = new \ReflectionClass($name);
+            $constructor = $class->getConstructor();
+            if ($class->isInternal() && $constructor !== null && $constructor->getDeclaringClass()->getName() === $class->getName()) {
+                foreach ($constructor->getParameters() as $p) {
+                    if (CommunicationDependencyScan::isClassNameParameter($p)) {
+                        $roots[strtolower($name)] = true;
+                    }
+                }
+            }
+        }
+        $computed = [];
+        foreach (get_declared_classes() as $name) {
+            if (!(new \ReflectionClass($name))->isInternal()) {
+                continue;
+            }
+            $chain = array_map('strtolower', [$name, ...(class_parents($name, false) ?: [])]);
+            if (array_filter($chain, static fn (string $c): bool => isset($roots[$c])) === []) {
+                continue;
+            }
+            if (self::scan($d, self::php($d, "\$r = \\$name::class;")) === []) {
+                $computed[] = strtolower($name);
+            }
+        }
+        sort($computed);
+        $new = array_values(array_diff($computed, self::S_K_PINNED));
+        $missing = array_values(array_diff(self::S_K_PINNED, $computed));
+        $this->assertSame([], $new, 'S_k members not in the pinned list (cover and pin them): ' . implode(', ', $new));
+        $this->assertSame([], $missing, 'pinned S_k members no longer computed in this PHP: ' . implode(', ', $missing));
+
+        $notRefused = [];
+        foreach ($computed as $member) {
+            $violations = self::scan($d, self::php($d, "final class P extends \\$member\n{\n}"));
+            if (!self::reported($violations, "F10 (k): class `app\\contexts\\communication\\domain\\newsletter\\p` extends `$member`")) {
+                $notRefused[] = $member;
+            }
+        }
+        $this->assertSame([], $notRefused, 'not detected: F10 (k) does not refuse extending: ' . implode(', ', $notRefused));
     }
 
     // ------------------------------------------------------------------ L1 … L8
