@@ -442,6 +442,8 @@ The capability this story delivers is **the minimum root-level Newsletter R1 jou
 - [ ] The Principal's decision round; C-1a GO · implementation (strict TDD first) · review · acceptance
 - [ ] C-1b GO · implementation · review · acceptance
 
+- **2026-12-12 — C-1a-r implemented under D-554 (3)** on `communication/pbdigit446-c1a`: `330fe0499` (scan, tests, guide 02), `6c568ffaf` (evidence `revision/`, README §REV). Eight behaviours, each RED (assertion failures, 0 errors) then GREEN: 3, 2, 15, 17, 14, 10, 4 failures; **L9 had no RED against the working scan** (behaviours 1–7 already supplied its coverage) — its failing evidence is a run against the `8700caeff` scan (72 uncovered hits) and planted fault F5 (deviation P2). Scan test 716, boundary 73; Architecture by name: 0 missing, 0 changes. One declared relaxation (bool/float keys → F11 (3)). Interpretations I1–I6 and new limit L-a recorded. Independent review running. **C-1a not yet accepted.**
+
 ## 18. Traceability
 D-548 · D-549 (+ addendum) · D-550 · S-7 plan Rev 2.4.1 §4, §4.2–§4.4, §8, §9, §10 · ADR_20261210_1200 · M-TDD-01 rev 4 :185 · S7R2-2, S7P-13, S7R23-1/2/3/5, S7R24-3/4/5 · C0b2R-1 … 6 · A-1/A-2/A-3/A-6 · ES-005.4 · EP-01, EP-03, EKS-77 · PBDIGIT-446, PBDIGIT-406, PBDIGIT-444, PBDIGIT-398.
 
