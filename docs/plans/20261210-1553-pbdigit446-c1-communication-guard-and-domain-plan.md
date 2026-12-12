@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.14
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.15
 
-- **Status:** **D-554 (2026-12-12): Q-C1-14 … Q-C1-18 RULED (a) — the F10 (j) restriction is intentional and applies to the Domain's own methods too; callable arrays follow PHP's key normalisation (CE-18 tests the resulting semantics); stated limits remain limits. GO granted for C-1a-r (base `8700caeff`); C-1a not yet accepted.** Previously: **PROPOSED, Rev 2.4.14 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET). Rev 2.4.12 reviewed (REVISE, R2412-1 … 8) → Rev 2.4.13 (§34.8) → focused re-check ACCEPT WITH CONDITIONS (R2413-1 … 4) → applied editorially in Rev 2.4.14 (§34.9). Ready for the Principal's rulings Q-C1-14 … Q-C1-18, then a separate GO for C-1a-r.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposed the amendment; after review and re-check it awaits the Principal's rulings Q-C1-14 … Q-C1-18 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
+- **Status:** **D-555 (2026-12-12): C1arR-1 CLOSE (F10 (k), all four routes), I1 and I2 NARROWED, P1/P2 recorded permanently; C-1a acceptance WITHHELD. Rev 2.4.15 (§35) proposes the follow-up slice C-1a-f for independent review; no implementation GO.** Previously: **D-554 (2026-12-12): Q-C1-14 … Q-C1-18 RULED (a) — the F10 (j) restriction is intentional and applies to the Domain's own methods too; callable arrays follow PHP's key normalisation (CE-18 tests the resulting semantics); stated limits remain limits. GO granted for C-1a-r (base `8700caeff`); C-1a not yet accepted.** Previously: **PROPOSED, Rev 2.4.14 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET). Rev 2.4.12 reviewed (REVISE, R2412-1 … 8) → Rev 2.4.13 (§34.8) → focused re-check ACCEPT WITH CONDITIONS (R2413-1 … 4) → applied editorially in Rev 2.4.14 (§34.9). Ready for the Principal's rulings Q-C1-14 … Q-C1-18, then a separate GO for C-1a-r.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposed the amendment; after review and re-check it awaits the Principal's rulings Q-C1-14 … Q-C1-18 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.4.15 | 2026-12-12 | After C-1a-r and its review (ACCEPT WITH CONDITIONS) and D-555: follow-up slice C-1a-f (§35) — F10 (k) refuses Domain classes extending `IteratorIterator` or its internal descendants (four routes); I1 narrowed to `::` method parts outside callable positions; I2 narrowed to resolvable names; P1/P2 wording; limits L-b, L-c; test matrix, faults, allowlist, acceptance criteria |
 | 2.4.14 | 2026-12-12 | Focused re-check of Rev 2.4.13: ACCEPT WITH CONDITIONS (R2413-1 … 4), applied editorially (§34.9): L9 (ii) admits `?string`/unions, pinned hits named; L9 (iii) = the F10 (j) serialisation names; the bool/float-key relaxation declared (Q-C1-16), constant-expression keys stay F7; status names Q-C1-18; Q-C1-15 states its C1aR-5 / plain-argument tightening |
 | 2.4.13 | 2026-12-12 | Independent review of Rev 2.4.12 (REVISE; §34.8): **R2412-1** SPL `unserialize` (F10 (d) + F10 (j) additions, CE-16); **R2412-2** `IteratorIterator`'s class-name argument (F10 (h′), CE-17); L9 redefined as a computed, pinned predicate (R2412-3); §34.3/§34.4 made precise (R2412-4/-5; §34.4 is defence in depth with a stated limit); residual limits completed (R2412-6); case names and formats aligned with the branch (R2412-7); §34.7 one recorded RED per behaviour, more faults, a declaration control (R2412-8); Q-C1-14 (a) explicit; new Q-C1-18 |
 | 2.4.12 | 2026-12-12 | **D-553 (C-1a not accepted yet):** §34 — C1aR-2 (F10 (d) by ancestry + `Fiber`; new F10 (j) closure/sort method names; L9 Reflection inventory), C1aR-3 (class part of a callable in a callable position must resolve to an allowed class; `[$var, 'm']` refused there), C1aR2-1 (callable-shaped arrays with a duplicate key, spread or interpolated item), rule 0 for PHP outside the three layers (C1aR-4, implemented) and keyed callable arrays (C1aR-1, implemented) recorded; **corrections:** P9/F-P1 use a literal format (F10 (i) stands); N33/F-N4 name the real vendor function `Illuminate\Support\php_binary` (the non-existent `collect` stays as an unresolvable case). Q-C1-14 … Q-C1-17 |
@@ -742,6 +743,184 @@ PHP can still call such an array (e.g. `[0 => 'x', 0 => 'X', 1 => 'm']`, verifie
     - the method part must be a plain identifier.
   - **Q-C1-16 (a)** includes the key-normalisation relaxation and CE-18.
   - Together, Q-C1-14 … Q-C1-18 cover every decision the Principal must make (the reviewer).
+
+## 35. Rev 2.4.15 — the follow-up slice C-1a-f after D-555 (proposed; planning only)
+
+**Status of this section:** PROPOSED for independent review. D-555 ruled the dispositions. **No implementation is authorised:** C-1a-f needs its own GO. C-1a stays **not accepted** (D-555 (5)).
+
+**35.1 Baseline (verified read-only, 2026-12-12).**
+- **Branch:** `communication/pbdigit446-c1a` at `163d1779b`.
+- **Base implementation:** C-1a-r `330fe0499`, `6c568ffaf`.
+- **Test baseline:** scan test OK 716; boundary OK 73; Architecture suite 1347 tests, 72 environmental `fe_sendauth` errors, 1 skipped. That is a baseline, **not a clean full suite**.
+- **PHP:** 8.5.11.
+- **Current verdicts,** probed with `scanSource` on a virtual Domain path (`app/Contexts/Communication/Domain/Newsletter/Probe.php`):
+
+| Probe | Today |
+|---|---|
+| `final class P extends \IteratorIterator {}` | allowed (0) |
+| `… extends \IteratorIterator` with `parent::__construct($i, $c)` | allowed (0) |
+| `new class($i, $c) extends \IteratorIterator {}` | allowed (0) |
+| `… extends \FilterIterator` calling `\IteratorIterator::__construct($i, $c)` | allowed (0) — **fourth route; at runtime it autoloads `$c`** (verified: the autoloader was asked for `Some\Runtime\Name`) |
+| `implode(' ', [$this->first, 'von Neumann'])` | refused (C1aR-3 method part) |
+| `$o->run([$this, 'parent::m'])` | refused (C1aR-3 method part) |
+| `$o->run(['Draft', ...$more])`, `$o->run(['Issue', "sent {$n}"])` | refused (C1aR2-1) |
+| `$o->run(['DB', ...$more])`, `$o->run(['DB', "{$n}"])` | refused (C1aR2-1) |
+| `new \ReflectionClass($c)` | refused (F8, F10 (h′)) |
+
+**35.2 Disagreement with the reviewer's wording (recorded; the Principal ruled per D-555).**
+- **I1:** "restrict to callable positions" would drop the plain-argument check. A Domain array passed as a plain argument can still be invoked by a caller outside the Domain, which is the reason C1aR-5 checks plain arguments. D-555 (2) therefore narrows by **content**: refuse `::` only. That is the "explicitly justified class/method-resolution form" the reviewer allows.
+- **I2:** the reviewer's own examples cannot be separated from the alias risk (`['DB', ...$m]`) by **position**. They are separated by **resolvability**: D-555 (3).
+- **C1arR-1:** the reviewer listed three routes; a fourth exists (35.1). Closing only three would leave it open, so D-555 (1) refuses `extends` of the whole set.
+
+**35.3 Rules (exact Domain syntax refused, and why).**
+- **F10 (k) — new (C1arR-1).**
+  - **Refused:** a `Stmt\Class_` in the Domain (named, or anonymous via `new class(…) extends X`) whose resolved `extends` name, lower-cased, is in **S_k**.
+  - **S_k** = the internal classes that are allowed by the scan today and that are, or descend from, an internal class whose **own** constructor has a parameter satisfying `isClassNameParameter` (F10 (h′)'s predicate). S_k is computed by Reflection and **pinned** (a ratchet, like L9).
+  - **Today S_k** = `IteratorIterator`, `AppendIterator`, `CachingIterator`, `FilterIterator`, `InfiniteIterator`, `LimitIterator`, `NoRewindIterator`, `ParentIterator`, `RecursiveCachingIterator`, `RecursiveFilterIterator`, `RecursiveRegexIterator`, `RegexIterator`.
+  - **Already refused, so not in S_k:**
+    - by F10 (d): `CallbackFilterIterator`, `RecursiveCallbackFilterIterator`, `ArrayObject`;
+    - by F8: the `Reflection*` classes.
+  - **Why the whole set:** any subclass can call `\IteratorIterator::__construct(…)` on itself, and an inheriting subclass exposes the constructor to every caller.
+  - **Not refused:** `new` of these classes. That stays governed by F10 (h′): `new \LimitIterator($it, 0, 5)` and `new \IteratorIterator($it)` remain allowed. Implementing interfaces such as `\IteratorAggregate` also stays allowed.
+  - **Message:** `F10 (k): class `<name>` extends `<parent>`, an internal class whose constructor takes a class name (a runtime class name would be autoloaded)`.
+- **I1 narrowed (C1aR-3 method part, plain arguments).**
+  - **Outside callable positions:** for an object, class or class-like first element, the method part is refused only if it contains `::`.
+  - **Callable positions (F10 (g)):** unchanged — the method part must be a plain identifier.
+  - **Unchanged:** F10 (f) and F10 (j) refused names (D-554), F11 (3), and key normalisation (§34.4, CE-18).
+- **I2 narrowed (C1aR2-1 "class-like").**
+  - **Before:** the alias-like criterion was "a capitalised identifier without a backslash".
+  - **After:** it becomes **resolvable**. Case-insensitively, the string is any of:
+    - (i) a key of `Illuminate\Support\Facades\Facade::defaultAliases()`;
+    - (ii) a literal key of the `aliases` array in `config/app.php`, read by php-parser and **never executed**;
+    - (iii) a key of `extra.laravel.aliases` in `vendor/composer/installed.json` (today `Socialite`, `Excel`);
+    - (iv) a name that the registered Composer `ClassLoader::findFile()` locates (no include, no autoload).
+  - **Still class-like:** the existing `classLike()` criteria — `\`, a loaded class-like, `App\`.
+  - **Tightening:** lower-case alias spellings (`'db'`) were allowed before and are refused after.
+
+**35.4 Test matrix (new tests in `CommunicationDependencyScanTest`; ✗ = refused, ✓ = allowed; "RED" = fails on `163d1779b` by assertion, 0 errors).**
+
+| ID | Domain source | Expect | On base |
+|---|---|---|---|
+| K-1 | `final class P extends \IteratorIterator {}` | ✗ F10 (k) | RED |
+| K-2 | `… extends \IteratorIterator { __construct(\Iterator $i, string $c) { parent::__construct($i, $c); } }` | ✗ F10 (k) | RED |
+| K-3 | `return new class($i, $c) extends \IteratorIterator {};` | ✗ F10 (k) | RED |
+| K-4 | `… extends \FilterIterator { … \IteratorIterator::__construct($i, $c); … }` | ✗ F10 (k) | RED |
+| K-5 | `use IteratorIterator as It; final class P extends It {}` | ✗ F10 (k) | RED |
+| K-6 | `final class P extends \LimitIterator {}` | ✗ F10 (k) | RED |
+| K-P | the computed S_k equals the pinned list (PHP 8.5.11); new and missing names are reported | pinned | RED (rule absent) |
+| KC-1 | `new \IteratorIterator($it)` | ✓ | pass (control) |
+| KC-2 | `new \LimitIterator($it, 0, 5)` | ✓ | pass (control) |
+| KC-3 | `final class P extends Base {}` (own Domain abstract class) | ✓ | pass (control) |
+| KC-4 | `final class P implements \IteratorAggregate { … }` | ✓ | pass (control) |
+| I1-1 | `implode(' ', [$this->first, 'von Neumann'])` | ✓ | RED |
+| I1-2 | `in_array($x, [$a, 'n/a'], true)` | ✓ | RED |
+| I1-3 | `$o->run([$this, 'parent::m'])` | ✗ C1aR-3 | pass (pin) |
+| I1-4 | `$o->run([$this, 'Other\X::m'])` | ✗ C1aR-3 | pass (pin) |
+| I1-5 | `$o->run([1 => 'parent::m', 0 => $this])` | ✗ C1aR-3 | pass (pin) |
+| I1-6 | `array_map([$this, 'von Neumann'], $xs)` (callable position) | ✗ | pass (pin) |
+| I1-7 | `$o->run([$this, 'call'])` | ✗ F10 (j) (D-554) | pass (pin) |
+| I2-1 | `$o->run(['Draft', ...$more])` | ✓ | RED |
+| I2-2 | `$o->run(['Issue', "sent {$n}"])` | ✓ | RED |
+| I2-3 | `$o->run(['DB', ...$more])` | ✗ C1aR2-1 | pass (pin) |
+| I2-4 | `$o->run(['DB', "{$n}"])` | ✗ C1aR2-1 | pass (pin) |
+| I2-5 | `$o->run(['Excel', ...$m])` (package alias) | ✗ C1aR2-1 | pass (pin) |
+| I2-6 | `$o->run(['ProbeGlobal', ...$m])`, with a test-local Composer `ClassLoader` classmap entry (never loaded) | ✗ C1aR2-1 | RED |
+| I2-7 | `$o->run(['db', ...$m])` (lower-case alias) | ✗ C1aR2-1 | RED (tightening) |
+| I2-8 | `$o->run([0 => 'x', 0 => 'Draft', 1 => 'select'])` | ✓ (not resolvable) | RED |
+| I2-9 | `$o->run([0 => 'x', 0 => 'DB', 1 => 'select'])` (existing §34.4 case) | ✗ | pass (existing) |
+
+- **"pin" rows:** characterisation tests written before the change. They pass on the base and must keep passing. **They are not counted as REDs.**
+- **Changed assertions:** any existing test that asserts the old I1/I2 refusals for ordinary data is listed in the RED record **before** it is changed. No assertion is inverted silently.
+
+**35.5 Implementation sequence (strict TDD, one RED per behaviour, in this order, each recorded before its GREEN).**
+1. **B1 — F10 (k):** K-1 … K-6 and K-P RED → GREEN; KC-1 … KC-4 stay green.
+2. **B2 — I1:** I1-1 and I1-2 RED → GREEN; I1-3 … I1-7 stay green.
+3. **B3 — I2:** I2-1, I2-2, I2-6, I2-7 and I2-8 RED → GREEN; I2-3, I2-4, I2-5 and I2-9 stay green.
+
+**For each RED, record:**
+- the exact command — `php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter '<regex>' tests/Architecture/CommunicationDependencyScanTest.php`;
+- the full output and the exit code;
+- the base commit;
+- `Failures: n, Errors: 0`.
+
+**What does not count as a behavioural RED:** a runner, fixture, import or environment failure. Then the minimum GREEN, with the output and exit code recorded.
+
+**Planted faults (scratch copies only, loaded before the autoloader):**
+
+| Fault | Expected failure |
+|---|---|
+| FK-1: F10 (k) checks only the direct `IteratorIterator` | K-4, K-6 |
+| FK-2: anonymous classes skipped | K-3 |
+| FI-1: drop the `::` check in plain arguments | I1-3, I1-4, I1-5 |
+| FA-1: drop the `installed.json` alias source | I2-5 |
+| FA-2: drop the `findFile()` source | I2-6 |
+| F0 | control, passes |
+
+**Regression:**
+- the full scan test;
+- the boundary test (73);
+- the Architecture suite compared **by test name** with the C-1a-r baseline: 0 missing; changes only the listed ones;
+- the 72 environmental errors reported as baseline, not as green.
+
+**35.6 File allowlist (worktree `nrna1-pbdigit446-c1a`, branch `communication/pbdigit446-c1a`, base `163d1779b`).**
+
+**May change:**
+- `tests/Architecture/Support/CommunicationDependencyScan.php`;
+- `tests/Architecture/CommunicationDependencyScanTest.php`;
+- `developer_guide/communication/02_c1a_name_resolving_guard.md`;
+- `developer_guide/communication/00_index.md` (status only);
+- new `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup/**`, plus a new README section and SHA256SUMS lines in that evidence folder.
+
+**Excluded:**
+- `app/**`, `routes/**`, `database/**`, `config/**` (read only, for aliases), `composer.*`, `vendor/**`;
+- `tests/Architecture/CommunicationBoundaryTest.php` and every other test;
+- `bootstrap/cache/services.php` (restored after runs);
+- the main tree.
+
+**Edits are deliberate** (Edit tool), with no rewrite scripts.
+
+**35.7 Dependencies.**
+- PHP 8.5.11, for the pinned S_k and L9.
+- Laravel's `Facade::defaultAliases()`, which exists: 46 aliases.
+- Composer's `ClassLoader::getRegisteredLoaders()` and `findFile()`.
+- php-parser, already used.
+- No new package. No database.
+
+**35.8 Limitations register (updated).**
+- **L-a — CLOSED by F10 (k) once C-1a-f lands.** Until then it stays open.
+- **L-b — new:** a parent class outside the Domain is not walked for F10 (k) (A-6 governs Shared; same position as R2412-6). An example is an allowed Shared class that extends a member of S_k.
+- **L-c — new:**
+  - aliases made by `class_alias()` at runtime in arbitrary code, and autoloaders other than Composer's, are not seen by I2's resolvability test;
+  - `findFile()` sees only the loaders registered at scan time.
+- **I1 residual:** a data string containing `::` next to an object item in a plain argument stays refused. This is rare, and building the array in a local variable remains the workaround.
+- **Pinned to PHP 8.5.x:** L9 and S_k.
+- **Unchanged limits:** nested arrays (C1arR-5) and arrays held in variables.
+- **Observation, no change:** F10 (j) still refuses `[$x, 'call']`-shaped data in plain arguments. That is the same data/callable tension, but it was ruled by D-554 (Q-C1-14 (a)) and is outside this slice. The Principal may open a backlog item.
+
+**35.9 P1/P2 wording (for the evidence README and the guide; D-555 (4)).**
+- **P1:** "After the passing run of behaviour 5, a test literal with a `null` key was removed from an eval test; the output of the first passing run was not retained. The later passing run is the evidence."
+- **P2:** "Behaviour 8 (L9) produced no RED against the working scan, because the earlier behaviours had already covered its hits. Its RED evidence is a run against a scratch copy of the base scan `8700caeff` (72 uncovered hits) and the planted fault F5. It is not claimed that all eight behaviours had an individual RED against the working implementation."
+
+**35.10 Acceptance criteria (C-1a-f).**
+- **AC-1:** every row of 35.4 holds, on PHP 8.5.11.
+- **AC-2:** each of B1–B3 has a recorded behavioural RED (assertion failures, 0 errors, base `163d1779b`) before its GREEN.
+- **AC-3:** FK-1, FK-2, FI-1, FA-1 and FA-2 are caught, and F0 passes.
+- **AC-4:** the scan and boundary suites pass; the Architecture suite by name has 0 missing tests and changes only those listed; the 72 environmental errors are reported as such.
+- **AC-5:** only the 35.6 files change; SHA256SUMS verify; there are no personal paths in the evidence.
+- **AC-6:** the guide states F10 (k), the narrowed I1/I2, L-b, L-c and P1/P2; L-a is marked closed.
+- **AC-7:** independent review, then the Principal's acceptance of C-1a as a whole (D-555 (5)).
+
+**35.11 Traceability.**
+
+| Finding | Requirement | Tests |
+|---|---|---|
+| C1arR-1 (three routes) and the fourth route (35.1) | F10 (k) | K-1 … K-6, K-P, KC-1 … 4, FK-1/2 |
+| C1arR-2 (I1 over-broad) | I1 narrowed by `::` | I1-1 … 7, FI-1 |
+| C1arR-4 (I2 over-broad) | I2 narrowed by resolvability | I2-1 … 9, FA-1/2 |
+| C1arR-3 (P1/P2) | permanent deviations | 35.9; no test |
+| C1arR-5, C1arR-6 | unchanged limits | 35.8 |
+
+D-555 rules all of these.
 
 ## Appendix B. Extension and first PHP version of every Appendix A function (**129 since Rev 2.4.8**; 138 in Rev 2.4.6–2.4.7; generated by Reflection on PHP 8.5.11, versions hand-checked; the project floor is `^8.3`)
 | Function | Extension | Since PHP |

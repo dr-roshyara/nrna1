@@ -37,6 +37,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-12, evening, Session A): **D-555 — C1arR-1 CLOSE, I1/I2 NARROWED, P1/P2 recorded; C-1a acceptance WITHHELD; follow-up C-1a-f planned (C-1 Rev 2.4.15 §35), in independent review**
+- **D-555:**
+  - (1) refuse Domain classes extending `IteratorIterator` or its internal descendants: new rule F10 (k), which also closes a fourth route Session A found and verified at runtime;
+  - (2) I1 refuses only `::` method parts outside callable positions;
+  - (3) I2 counts a string as class-like only if it is resolvable (alias registry or Composer `findFile`), not merely capitalised;
+  - (4) P1/P2 are permanent deviations;
+  - (5) C-1a stays not accepted until C-1a-f is done;
+  - (6) planning only; documentation commits authorised.
+- **Next:** independent plan review → the Principal's separate GO for C-1a-f (base `163d1779b`) → strict-TDD implementation → review → C-1a acceptance.
+- **Not authorised:** C-1a-f implementation, merges, push, cleanup, C-1b, other slices, PBDIGIT-450/451 implementation.
+
 ## 📍 UPDATE (2026-12-12, later, Session A): **D-554 — O-1 ACCEPTED (two permanent deviations); Q-C1-14 … 18 ruled (a); GO for C-1a-r granted; C-1a revision in progress**
 - **O-1 accepted** (`b9d7223c3` … `c0ed33a18`); deviations: Step 0 not in the plan; batch RED. Not merged.
 - **C-1a-r done** on `communication/pbdigit446-c1a`: `330fe0499` (code), `6c568ffaf` (evidence), `163d1779b` (review follow-up, docs only). Review ACCEPT WITH CONDITIONS. **Awaiting the Principal:** C1arR-1 (IteratorIterator subclass routes: close or accept L-a), I1/I2, P1/P2 deviations, acceptance of C-1a. **C-1a not accepted yet.**
