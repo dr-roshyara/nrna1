@@ -40,7 +40,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 ## 📍 UPDATE (2026-12-12, latest, Session A): **D-553 — G-1b ACCEPTED; O-1 pending evidence (supplied); C-1a NOT ACCEPTED YET (Rev 2.4.12 in review)**
 - **G-1b (PBDIGIT-447): accepted** with limitations (factories validate standings only; process deviations). Not merged (needs its own GO).
 - **O-1 (PBDIGIT-448):** per-test RED evidence committed `c0ed33a18` (README §7): each of 11 tests RED alone against Step 0, 0 errors, reasons identical to the batch; Step 0 adds no passing behaviour; the batch's cost stated. **Awaiting the Principal's acceptance.**
-- **C-1a (PBDIGIT-446):** C-1 plan **Rev 2.4.12** (`3a6f2a742`, §34): C1aR-2 (F10 (d) by ancestry + `Fiber`; F10 (j); L9), C1aR-3, C1aR2-1, two corrections; Q-C1-14 … 17. **Independent review running**; then the Principal's rulings and a separate GO for the revision slice C-1a-r.
+- **C-1a (PBDIGIT-446):** C-1 plan **Rev 2.4.14** (`2e1da014d`; §34, §34.8, §34.9): reviewed (Rev 2.4.12 REVISE — incl. blocker R2412-1 SPL `unserialize`) and re-checked (ACCEPT WITH CONDITIONS, applied). **Ready for the Principal's rulings Q-C1-14 … Q-C1-18**, then a separate GO for the revision slice C-1a-r.
 - Plan: `docs/plans/20261212-0715-newsletter-r1-acceptance-follow-up-plan.md`. Not authorised: merges, cleanup, C-1b, G-1a, G-1c, C-2, PBDIGIT-450 implementation, PBDIGIT-451.
 
 ## 📍 UPDATE (2026-12-11, Session A): **GO-1/2/3 slices implemented test-first (D-552); none accepted, none merged**
