@@ -45,7 +45,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - (4) P1/P2 are permanent deviations;
   - (5) C-1a stays not accepted until C-1a-f is done;
   - (6) planning only; documentation commits authorised.
-- **Next:** independent plan review → the Principal's separate GO for C-1a-f (base `163d1779b`) → strict-TDD implementation → review → C-1a acceptance.
+- **Plan review:** the independent review of Rev 2.4.15 returned ACCEPT WITH CONDITIONS (R2415-1 … 9). The conditions are applied as **Rev 2.4.16** (§35.12).
+- **Next:** the Principal rules **Q-C1-19** (the trait/closure variant of route 4: (a) refuse `X::__construct` to S_k, recommended; or (b) record it as a limit) and gives or withholds the separate GO for C-1a-f (base `163d1779b`) → strict-TDD implementation → review → C-1a acceptance.
 - **Not authorised:** C-1a-f implementation, merges, push, cleanup, C-1b, other slices, PBDIGIT-450/451 implementation.
 
 ## 📍 UPDATE (2026-12-12, later, Session A): **D-554 — O-1 ACCEPTED (two permanent deviations); Q-C1-14 … 18 ruled (a); GO for C-1a-r granted; C-1a revision in progress**

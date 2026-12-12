@@ -40,7 +40,8 @@ Docs and evidence only (`docs/plans/`, `docs/publicdigit/**`, the evidence folde
 - [x] Report to the Principal: the O-1 evidence (for acceptance) and the reviewed revision (for a GO) — D-554
 - [x] C-1a-r implemented and reviewed (`330fe0499`, `6c568ffaf`, `163d1779b`)
 - [x] D-555 recorded (register §11.352); C-1 plan Rev 2.4.15 (§35, follow-up slice C-1a-f)
-- [ ] Independent review of Rev 2.4.15 → the Principal → separate GO for C-1a-f
+- [x] Independent review of Rev 2.4.15: ACCEPT WITH CONDITIONS (R2415-1 … 9) → Rev 2.4.16 (§35.12)
+- [ ] The Principal: Q-C1-19 and the separate GO for C-1a-f
 
 ## Progress
 - 2026-12-12: plan written; D-553 recorded; O-1 evidence committed; Rev 2.4.12 written; reviewed twice; Rev 2.4.14 ready for the Principal's rulings Q-C1-14 … Q-C1-18.

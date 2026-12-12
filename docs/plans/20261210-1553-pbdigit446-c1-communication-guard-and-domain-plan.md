@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.15
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.16
 
-- **Status:** **D-555 (2026-12-12): C1arR-1 CLOSE (F10 (k), all four routes), I1 and I2 NARROWED, P1/P2 recorded permanently; C-1a acceptance WITHHELD. Rev 2.4.15 (§35) proposes the follow-up slice C-1a-f for independent review; no implementation GO.** Previously: **D-554 (2026-12-12): Q-C1-14 … Q-C1-18 RULED (a) — the F10 (j) restriction is intentional and applies to the Domain's own methods too; callable arrays follow PHP's key normalisation (CE-18 tests the resulting semantics); stated limits remain limits. GO granted for C-1a-r (base `8700caeff`); C-1a not yet accepted.** Previously: **PROPOSED, Rev 2.4.14 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET). Rev 2.4.12 reviewed (REVISE, R2412-1 … 8) → Rev 2.4.13 (§34.8) → focused re-check ACCEPT WITH CONDITIONS (R2413-1 … 4) → applied editorially in Rev 2.4.14 (§34.9). Ready for the Principal's rulings Q-C1-14 … Q-C1-18, then a separate GO for C-1a-r.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposed the amendment; after review and re-check it awaits the Principal's rulings Q-C1-14 … Q-C1-18 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
+- **Status:** **D-555 (2026-12-12): C1arR-1 CLOSE (F10 (k), all four routes), I1 and I2 NARROWED, P1/P2 recorded permanently; C-1a acceptance WITHHELD. Rev 2.4.15 (§35) proposes the follow-up slice C-1a-f; independent review ACCEPT WITH CONDITIONS (R2415-1 … 9) applied as Rev 2.4.16 (§35.12). Awaiting the Principal: Q-C1-19 (trait/closure variant: (a) refuse `X::__construct` to S_k, recommended; (b) limit) and the separate GO for C-1a-f; no implementation GO.** Previously: **D-554 (2026-12-12): Q-C1-14 … Q-C1-18 RULED (a) — the F10 (j) restriction is intentional and applies to the Domain's own methods too; callable arrays follow PHP's key normalisation (CE-18 tests the resulting semantics); stated limits remain limits. GO granted for C-1a-r (base `8700caeff`); C-1a not yet accepted.** Previously: **PROPOSED, Rev 2.4.14 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET). Rev 2.4.12 reviewed (REVISE, R2412-1 … 8) → Rev 2.4.13 (§34.8) → focused re-check ACCEPT WITH CONDITIONS (R2413-1 … 4) → applied editorially in Rev 2.4.14 (§34.9). Ready for the Principal's rulings Q-C1-14 … Q-C1-18, then a separate GO for C-1a-r.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposed the amendment; after review and re-check it awaits the Principal's rulings Q-C1-14 … Q-C1-18 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.4.16 | 2026-12-12 | Independent review of Rev 2.4.15: ACCEPT WITH CONDITIONS (R2415-1 … 9) applied (§35.12): I2-6 made a genuine RED (`probe_global`), K-P self-contained, rows/faults for every alias source (FA-3/FA-4), fail-closed non-literal `aliases`, Q-C1-19 (trait/closure `\IteratorIterator::__construct` variant; F10 (k′) proposed), predicate scoped to `callableShapedData()` with the F11 (6) sentinel, `findFile()` notes, I1 `::` for every first element (I1-8), lower-case K-9, risk tier R2 restated |
 | 2.4.15 | 2026-12-12 | After C-1a-r and its review (ACCEPT WITH CONDITIONS) and D-555: follow-up slice C-1a-f (§35) — F10 (k) refuses Domain classes extending `IteratorIterator` or its internal descendants (four routes); I1 narrowed to `::` method parts outside callable positions; I2 narrowed to resolvable names; P1/P2 wording; limits L-b, L-c; test matrix, faults, allowlist, acceptance criteria |
 | 2.4.14 | 2026-12-12 | Focused re-check of Rev 2.4.13: ACCEPT WITH CONDITIONS (R2413-1 … 4), applied editorially (§34.9): L9 (ii) admits `?string`/unions, pinned hits named; L9 (iii) = the F10 (j) serialisation names; the bool/float-key relaxation declared (Q-C1-16), constant-expression keys stay F7; status names Q-C1-18; Q-C1-15 states its C1aR-5 / plain-argument tightening |
 | 2.4.13 | 2026-12-12 | Independent review of Rev 2.4.12 (REVISE; §34.8): **R2412-1** SPL `unserialize` (F10 (d) + F10 (j) additions, CE-16); **R2412-2** `IteratorIterator`'s class-name argument (F10 (h′), CE-17); L9 redefined as a computed, pinned predicate (R2412-3); §34.3/§34.4 made precise (R2412-4/-5; §34.4 is defence in depth with a stated limit); residual limits completed (R2412-6); case names and formats aligned with the branch (R2412-7); §34.7 one recorded RED per behaviour, more faults, a declaration control (R2412-8); Q-C1-14 (a) explicit; new Q-C1-18 |
@@ -921,6 +922,77 @@ PHP can still call such an array (e.g. `[0 => 'x', 0 => 'X', 1 => 'm']`, verifie
 | C1arR-5, C1arR-6 | unchanged limits | 35.8 |
 
 D-555 rules all of these.
+
+**35.12 Rev 2.4.16 — the independent review of Rev 2.4.15 (ACCEPT WITH CONDITIONS, R2415-1 … 9), applied.**
+- **Precedence:** these amendments **supersede §35.1 – 35.11 where they differ.**
+- **What the reviewer confirmed by probe** (on `163d1779b`, PHP 8.5.11):
+  - S_k is exact;
+  - all four routes autoload at runtime;
+  - calling `__construct` again on a built object throws before any class lookup;
+  - the other class-name parameters are already covered (F10 (d), F8, unapproved extensions);
+  - `::` is PHP's only scoped-callable marker;
+  - no existing negative test depends on the old I1/I2 breadth.
+- **R2415-1 — I2-6 reclassified.**
+  - **Problem:** on base, `['ProbeGlobal', …]` is already refused (capitalised), so it is not a RED.
+  - **New I2-6:** `$o->run(['probe_global', ...$m])`, with a test-local Composer classmap key `probe_global` (never loaded). On base it is allowed, so it is a genuine RED.
+  - **Pin I2-6P:** `['ProbeGlobal', ...$m]`, refused before and after.
+  - **Fault:** FA-2 must catch I2-6.
+- **R2415-2 — K-P is self-contained.**
+  - K-P computes S_k by Reflection **inside the test** and compares it with the pinned list.
+  - For each member X it scans `final class P extends \X {}` and expects `F10 (k)`.
+  - On base it therefore fails by assertion, with 0 errors. It calls no new scan accessor.
+- **R2415-3 — every alias source has a row and a fault.**
+  - **New rows:**
+    - I2-10 `['GeoLocation', ...$m]`, an alias only in `config/app.php`: ✗, pin;
+    - I2-11 `['Vite', ...$m]`, an alias only in `defaultAliases()`: ✗, pin.
+  - **New faults:**
+    - FA-3: drop the `config/app.php` source; must catch I2-10;
+    - FA-4: drop `defaultAliases()`; must catch I2-11.
+  - **Where the files are read:** `config/app.php` and `vendor/composer/installed.json` are read **from the scan root**, not from the current directory.
+  - **Fail closed:** if `aliases` is not a literal array (for example a future `Facade::defaultAliases()->merge([...])`), the scan reports `I2: config/app.php aliases is not a literal array` (row I2-12, scanning a synthetic root).
+- **R2415-4 — the trait and closure variant of route 4. Q-C1-19 for the Principal.**
+  - **The variant:** a Domain trait or closure that calls `\IteratorIterator::__construct($i, $c)` scans clean today. It autoloads `$c` when a class outside the Domain that extends `IteratorIterator` uses the trait, or binds the closure.
+  - **Proposed: Q-C1-19 (a), recommended.** In the Domain, refuse a static call `X::__construct(…)` whose X resolves to a member of S_k: **F10 (k′)**.
+    - Behaviour **B1b**, recorded after B1: rows K-7 (trait) and K-8 (closure), both ✗ F10 (k′) and RED.
+    - Fault **FK-3** (drop F10 (k′)) must catch them.
+    - `parent::__construct` in a Domain class is already refused by F10 (k) through its `extends`.
+  - **Option (b):** record the variant under L-b, and correct D-555 (1)'s "all four routes" to state the open variant.
+  - **Until the Principal rules,** the plan carries (a).
+- **R2415-5 — the predicate to change is named.**
+  - The resolvability predicate feeds **only `callableShapedData()`** (C1aR2-1).
+  - **`classLike()` (F11 (6)), used by `callableArray()` and `callableClassPart()`, is unchanged.**
+  - **Sentinel:** the existing control "C1aR-3 control: plain-argument data keeps F11 (6)" contains `['Date', 'now']`, and `Date` is a default alias. It must stay green.
+- **R2415-6 — `findFile()`.**
+  - **What it does:** it never includes or autoloads. It does write `missingClasses[...]` on the loader, and an APCu entry if APCu is enabled. This is accepted and stated in L-c.
+  - **Case:** the lookup is case-sensitive, matching Composer at runtime. A classmap class loaded later under a different spelling is an L-c residual.
+  - **Loaders:** the scan iterates **all** registered loaders, not only the first.
+  - **I2-6's test-local `ClassLoader`:** it is created with a non-null vendor directory, so `getRegisteredLoaders()` lists it, and it is unregistered in `finally`.
+  - **Environment:** today there is one loader with no PSR-0/PSR-4 fallback directories; it has 38 global classmap keys (polyfills, TCPDF). This is deterministic.
+- **R2415-7 — I1 for every first element.** Outside callable positions, `::` in the method part of a two-item callable-shaped array is refused **whatever the first element is**.
+  - Consistent with D-555 (2), whose text does not restrict the first element.
+  - **New pin I1-8:** `$o->run(['DB', 'Other::m'])` ✗ C1aR-3. Today it is allowed, so it is a **RED**, added to B2.
+  - **Data impact:** `['a', 'x::y']` is refused; this is negligible and stated as the I1 residual.
+- **R2415-8 — the lower-case row.**
+  - F10 (k) compares **lower-cased resolved names**.
+  - **New row K-9:** `final class P extends \iteratoriterator {}` ✗ F10 (k), RED.
+  - The breadth of F10 (k) (for example `AppendIterator`, `CachingIterator`) is stated and accepted. A pure Domain has no need to subclass them.
+- **R2415-9 — the deliverables are completed.**
+  - **Risk tier:** **R2** (§9). The paths are unchanged: the scan, the scan test, the guide and the evidence.
+  - **C1arR numbering:** checked against the review record. C1arR-3 is the P1/P2 finding (35.11 stands).
+  - **Review request:** this section answers the review of Rev 2.4.15. **No further review is needed** if the Principal rules Q-C1-19 (a) or (b) within these remedies.
+  - **Manifest:** the plan's revision commits and SHA-256 are recorded in the session log and the CONTEXT entry, never inside the plan itself.
+- **Updated sequence and acceptance:**
+
+  | Behaviour | RED rows |
+  |---|---|
+  | B1 | K-1 … K-6, K-9, K-P |
+  | B1b (if Q-C1-19 (a)) | K-7, K-8 |
+  | B2 | I1-1, I1-2, I1-8 |
+  | B3 | I2-1, I2-2, I2-6, I2-7, I2-8 |
+
+  - **Pins:** I1-3 … I1-7, I2-3, I2-4, I2-5, I2-6P, I2-9, I2-10, I2-11 and the F11 (6) sentinel.
+  - **Faults:** FK-1, FK-2, FK-3, FI-1, FA-1, FA-2, FA-3, FA-4, and the control F0.
+  - **Acceptance:** AC-2 and AC-3 read accordingly.
 
 ## Appendix B. Extension and first PHP version of every Appendix A function (**129 since Rev 2.4.8**; 138 in Rev 2.4.6–2.4.7; generated by Reflection on PHP 8.5.11, versions hand-checked; the project floor is `^8.3`)
 | Function | Extension | Since PHP |
