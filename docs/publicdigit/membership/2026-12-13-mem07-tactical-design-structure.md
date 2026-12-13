@@ -107,6 +107,25 @@ Until it is answered, the loop is modelled as **unbounded**, and that is recorde
 
 ---
 
+## E8 — recommendation (PROPOSED, not decided)
+
+**The question:** how many times may an application be returned and resubmitted?
+
+| Option | Trade-off |
+|---|---|
+| A · Unbounded | a queue that can never drain; applications cycle forever and never reach a decision |
+| **B · A fixed number — two returns — then the application closes** | simple, testable, no configuration; a third failure ends it and the person may start a **new** application |
+| C · Time-bounded — the application lapses after N days | adds expiry, which is **O3** (recorded, undecided) and needs a scheduler |
+| D · Configurable per organisation | that is **MEM-08**, which *depends on* MEM-07 — it cannot be R1's rule |
+
+**Recommendation: B — two returns, then the application closes.**
+
+**And a structural consequence that must be seen before it is chosen:** B adds a **terminal state**. Today's model has five states and one loop; `Closed after returns` would be a sixth. **That is a change to Decision 3**, and it is the kind the review is being asked to catch — so it is recorded here rather than introduced quietly.
+
+*(Answering E8 is a business rule. This section records a recommendation; the Principal decides.)*
+
+---
+
 ## What this part does not settle
 
 | # | Deferred | Consequence |

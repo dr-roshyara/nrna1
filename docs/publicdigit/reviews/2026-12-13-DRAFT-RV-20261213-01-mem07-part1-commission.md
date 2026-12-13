@@ -1,4 +1,16 @@
+# ✅ APPROVED AND ISSUED — `RV-20261213-01`
+
+> **Approval act — the Principal, 2026-12-13, verbatim:** *"approve the commission and answer E8"*
+>
+> **This approval is the act that issues the commission** (Rule A). It approves the four-artefact manifest (§2) and the eight questions (§3) as drafted.
+> **Hashes are frozen from this moment.** PDGE will modify none of the four artefacts until the review returns.
+> **Remaining step, which PDGE cannot perform:** the Principal opens a new top-level session and invokes `/role-pd-reviewer` with this commission (RB-17 step 3).
+> **The DRAFT status below is superseded and preserved as history.**
+
+---
+
 # DRAFT — AWAITING PRINCIPAL APPROVAL. NOT A COMMISSION. NO REVIEW MAY START.
+*(superseded by the approval above; preserved as history)*
 
 **Proposal:** review `RV-20261213-01` — MEM-07 tactical design, part 1 (structure)
 **Prepared by:** PDGE, under Rule A — **PDGE may only draft; the Principal approves and issues.**
