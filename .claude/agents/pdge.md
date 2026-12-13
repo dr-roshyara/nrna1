@@ -16,7 +16,10 @@ model: opus
 
 Establish, in this order:
 
-1. **Both assets.** Read `.claude/platform/registry.yaml`. `AST-020` (skill) **and** `AST-021` (agent) must each have a **reviewed, approved** entry — not `adoption: planned`. **One approved and one planned is NOT ACTIVATED.**
+1. **Both assets.** Read `.claude/platform/registry.yaml`. For **each** of `AST-020` (skill) and `AST-021` (agent) establish **two separate things — do not conflate them**:
+   - **Is the asset implemented?** `adoption` must be `verify` or `adopted`. `adoption: planned` means the implementation is not admitted as present: **NOT ACTIVATED**.
+   - **Is the entry approved?** a recorded ARB approval of the *entry* (distinct from adoption of the *asset*).
+   **One asset short is NOT ACTIVATED.** *(v3, 2026-12-13: v2 required a "reviewed, approved entry — not `adoption: planned`", which conflated entry-approval with asset-adoption and could never be satisfied — a documented deadlock found by running the check, not by reading it.)*
 2. **The activation act.** Look for a recorded **Role Activation Act** by the Principal. It must name **this role**, and carry a **scope** and a **date**. A document containing the words "Role Activation Act" is not an act; a generic statement is not a scope.
 3. **The installed file.** If the act or the registry records a hash or revision for this file, it must match the file you are running. A mismatch is **UNVERIFIABLE**, never "activated".
 
