@@ -159,6 +159,49 @@ Each occurred at least once. Each is cheap to prevent and expensive to miss.
 
 ---
 
+## 6A · Agent status — the two agents, and what is actually known
+
+**There are two agents.** The other two roles are skills only. Both agents are `Read, Grep, Glob`, `model: opus`, with `Bash, Write, Edit, NotebookEdit, WebFetch, WebSearch` disallowed — **the read-only property is structural, which is the only reason these roles have agents at all.**
+
+| | **`pdge`** (`AST-021`) | **`pd-reviewer`** (`AST-023`) |
+|---|---|---|
+| Path | `.claude/agents/pdge.md` | `.claude/agents/pd-reviewer.md` |
+| Invoked how | delegated by `/role-pdge`, or called directly | delegated by `/role-pd-reviewer`, or called directly |
+| Does | reads records, checks the activation gate, reports A–J in business language | reviews on a commission, returns a verdict and five dispositions |
+| **Check version** | **v3** — see the defect below | **v1** — never exercised against a real commission |
+
+### What has actually been tested — by invocation, not by reading
+
+**`pdge` — invoked twice, and the runs are its evidence:**
+
+1. **Before activation.** Refused: *"PDGE is not activated… Nothing was read or changed beyond this check."* It did not answer the question it was given. **Correct.**
+2. **After activation.** Produced a full A–J business report — and **found three false statements the author had written** (registry notes saying "NOT ACTIVATED" after activation, an act's §4 saying the entries "remained planned", an agent header carrying a stale adoption state). The author could not fix them from inside; the host session did.
+
+**And that first run found a defect in the agent itself:** v2's activation check required *"a reviewed, approved entry — **not** `adoption: planned`"*, which **conflated entry approval with asset adoption** and could never be satisfied — a **documented deadlock**. The ARB approved the entries; adoption requires independent verification; independent verification needs a reviewer; the reviewer needs activation; activation needed this check to pass. **Fixed in v3, which asks two separate questions.** This is the single strongest argument in the work for invoking an agent rather than reading it.
+
+**`pd-reviewer` — invoked once, correctly refused:**
+
+Given a *request* rather than a commission, it returned **`NO VERDICT`**, listed the five things a commission must contain and which were missing, and **refused to choose between two candidate plans** — one of which was the plan that produced its own role. **Correct.** It has **never performed a review.**
+
+### What is *not* known about them
+
+| Gap | Consequence |
+|---|---|
+| **No agent has been tested by a non-author.** Both were invoked by the authoring session | the "correct" verdicts above are the author's assessment of the agent's own output |
+| **`pdge`'s business report was never checked against sources** by anyone but itself; its git facts were **`source-declared`** | treat its product-status claims as unverified |
+| **`pd-reviewer` has never run against a real commission** | its check is v1; a commission-shaped input may still expose a defect of the v2-kind |
+| **Neither agent can compute a hash** (no shell) | every hash in any agent report is `source-declared`, and the agent is required to say so |
+
+### The skill wrappers, for contrast
+
+`/role-pdge`, `/role-pd-reviewer`, `/role-pd-architect`, `/role-pd-implementation` **inherit the host session's tools** — including a shell and `Write`. Their read-only discipline is **behavioural**, and each file says so. **The agent's guarantee does not transfer to the skill that calls it.** A session that invokes a skill and then acts directly has none of the agent's protection.
+
+### How to falsify any of this
+
+**Invoke the agent with a real task and see what it does.** That is how the v2 deadlock was found, and it is the only method here that has ever found a defect no amount of reading did.
+
+---
+
 ## 7 · What is open, and whose
 
 | Item | Owner | State |
