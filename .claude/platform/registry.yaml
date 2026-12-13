@@ -521,7 +521,7 @@ assets:
   - id: AST-025
     path: .claude/skills/role-pd-implementation/SKILL.md
     component: CMP-004
-    adoption: planned
+    adoption: verify
     entry_approved: 2026-12-13    # ARB approval of THIS ENTRY (registry-first step 2); distinct from adoption of the ASSET
     governance_tier: 2
     runtime_moments: [ON_DEMAND]

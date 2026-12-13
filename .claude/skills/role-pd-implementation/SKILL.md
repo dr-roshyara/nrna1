@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # /role-pd-implementation — PublicDigit Implementation Engineer
 
-> **INSTALLED 2026-12-13.** Registry entry **`AST-025`**, `adoption: planned`, **entry approved by the ARB 2026-12-13**. Admission is not adoption and not activation.
-> **NOT ACTIVATED.** This file is inert until a Principal **Role Activation Act** for PD-Implementation-Engineer names the scope and date — and a **Build Authorisation** names a slice.
+> **INSTALLED 2026-12-13.** Registry entry **`AST-025`**, `adoption: verify`, **entry approved by the ARB 2026-12-13**; **ACTIVATED 2026-12-13** by `docs/publicdigit/governance/2026-12-13-role-activation-act-PD-implementation.md`. Admission is not adoption and not activation.
+> **ACTIVATED 2026-12-13.** ⚠ **The activation authorises no work**: every slice still needs its own **Build Authorisation**.
 > Installed from `docs/publicdigit/governance/drafts/2026-12-13-DRAFT-skill-role-pd-implementation.md` — one change: this header.
 
 ## Activation check — before anything else
