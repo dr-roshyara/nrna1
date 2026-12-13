@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `7b69f10cc` (2026-12-13): docs(governance): D-560 - GO for C-1a-g after plan Rev 2.4.20 (PBDIGIT-446) |
-| Commits | 2071 ahead of `origin/election-flow-updated` |
+| HEAD | `1e440e75f` (2026-12-13): docs(communication): C-1a-g built on the branch (36d56f126, 585a99c29); records updated; fresh implementation review pending (PBDIGIT-446) |
+| Commits | 2072 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 96 (count only) |
 | Next free decision number | D-561 |
 | Backlog items | 298: open 180 · done 71 · other 47 |
@@ -70,7 +70,7 @@
 | **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); **S3-1d-1 ACCEPTED (D-359)** (knowledge boundary); **S3-1d-2 ACCEPTED (D-362)** for development and test (AuthorityCheck for the root-unit newsletter editor; term basis stored; `90bc00b43` + correction `71e31b1e6`, D-360, D-361); **S3-1d-4 ACCEPTED (D-368)** for development and test (K-7 `ParticipationRuleAsAt`, the platform default D-161; `3659a0785`; GQ-3 read under D-366, its T-1 part open) | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340); S3-1d-1 yes (D-359); S3-1d-2 yes (D-362); S3-1d-4 yes (D-368) | no | GOV-01 … GOV-10 (PBDIGIT-389); PBDIGIT-410, 411 | S3-1d-3 and S3-1e need their own go; S3-2 constrained by D-367 |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none. *(2026-12-12)* **No Forum slice in the master plan yet;** one must be added through D-423's amendment path (root level only; moderator coverage, Governance S3-1d-3, is a Forum-phase dependency, D-360) | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
-| **Newsletter (Communication)** | accepted (D-158, D-213) | *(2026-12-12)* new context: **C-0 closed (D-549) and merged (D-550, `d3c5c0671`)**; **C-1a implemented and reviewed, acceptance withheld (D-555); follow-up C-1a-f authorised (D-556), in implementation**; G-1b (D-553) and O-1 (D-554) accepted, not merged; no journey step complete. Earlier: new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
+| **Newsletter (Communication)** | accepted (D-158, D-213) | *(2026-12-12)* new context: **C-0 closed (D-549) and merged (D-550, `d3c5c0671`)**; **C-1a accepted for development and test (D-561), after C-1a-f and C-1a-g; not merged; next C-1b plan**; G-1b (D-553) and O-1 (D-554) accepted, not merged; no journey step complete. Earlier: new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
 | **Finance** | narrow scope ratified [DEF]; fee-rule split D-220; wider scope [AGR] | none (legacy fees live) | — | no | FIN-01 … FIN-03 | *A-7, D-132, F-1 … F-8* |
 | **Audit, security, quality** | BR-5 (scope open) | security fixes (D-279 … D-286) | partly | — | QA-01 … QA-09 | — |
 
@@ -155,7 +155,7 @@
 - [x] C-0 boundary guard: closed (D-549) and merged (D-550, `d3c5c0671`)
 - [x] G-1b participation answers (PBDIGIT-447): accepted (D-553), **not merged**
 - [x] O-1 Organisation's published "now" (PBDIGIT-448): accepted (D-554, two permanent deviations), **not merged**
-- [ ] C-1a name-resolving guard: implemented and reviewed; **acceptance withheld (D-555)**; follow-up **C-1a-f authorised (D-556), in implementation**
+- [x] C-1a name-resolving guard: **accepted for development and test (D-561)** after C-1a-f and C-1a-g; limits L-b … L-f stated; not merged (PBDIGIT-452 first)
 - [ ] PBDIGIT-450 series establishment (Governance): plan Rev 1.4 reviewed; **GO-4 (i)** (plan + Q-450-1 … 7, incl. the Q-450-5 interpretation) and **GO-4 (ii)** (implementation) are separate, open
 - [ ] C-1b Communication domain · G-1a send authority · G-1c editor designation · C-2 use cases · C-3 delivery · C-4 opt-out · C-5 end to end — each its own plan/GO (see "Remaining to-dos")
 - [ ] Before Communication consumes K-4 or `PersonContactQuery`: both must be admitted to Communication's published-language list (A-3) with consumer-owned ports and architecture tests; **Communication never reads Membership** (D-210 §4)
@@ -195,14 +195,14 @@
 | C-0 (PBDIGIT-446) | Communication boundary guard and context skeleton | — | `docs/publicdigit/communication/evidence/2026-12-10-pbdigit446-c0*/` | see D-549 | **D-549 (closed, dev/test)** | merged `d3c5c0671` (D-550) |
 | G-1b (PBDIGIT-447) | Governance participation answers (published primitives) | `governance/pbdigit447-g1b`: `851aba3b7`, `4cbb16d38`, `49d6ca4d1` | branch: `docs/publicdigit/governance/evidence/2026-12-11-pbdigit447-g1b/` | ACCEPT WITH CONDITIONS (G1bR-1 … 7) | **D-553**, limitations kept: G1bR-4 (factories validate standings only), G1bR-7 (process deviations) | **not merged** |
 | O-1 (PBDIGIT-448) | Organisation's published "now" | `organisation/pbdigit448-o1`: `b9d7223c3`, `30e5f169f`, `206d9e988`, `c0ed33a18` | branch: `docs/publicdigit/organisation/evidence/2026-12-11-pbdigit448-o1/` (§7: per-test RED) | ACCEPT WITH CONDITIONS (O1R-1 … 7) | **D-554**, two permanent deviations: Step 0 not in the plan; batch RED | **not merged** |
-| C-1a (PBDIGIT-446) | Name-resolving Communication Domain guard | `communication/pbdigit446-c1a`: … `8700caeff`, `330fe0499`, `6c568ffaf`, `163d1779b` | branch: `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/` | C-1a-r: ACCEPT WITH CONDITIONS (C1arR-1 … 6) | **withheld (D-555)**; P1/P2 permanent deviations; C-1a-f (D-556) implemented `34ab47b24`, `17760b5f6`, `825ad2dba`; fresh review ACCEPT WITH CONDITIONS (C1afR-1 open) | **not merged** |
+| C-1a (PBDIGIT-446) | Name-resolving Communication Domain guard | `communication/pbdigit446-c1a`: … `8700caeff`, `330fe0499`, `6c568ffaf`, `163d1779b` | branch: `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/` | C-1a-r: ACCEPT WITH CONDITIONS (C1arR-1 … 6) | **accepted (D-561)** after C-1a-f (`34ab47b24`, `17760b5f6`, `825ad2dba`) and C-1a-g (D-560: `36d56f126`, `585a99c29`, `d75dbe391`; review ACCEPT WITH CONDITIONS, C1agR-1 → limit L-f); P1/P2 permanent deviations | **not merged** (merge decision; PBDIGIT-452) |
 
 **What consumes what (traceability of the accepted Newsletter prerequisites):** G-1b → G-1a/G-1c and C-2 (participation answers, journey step 3); O-1 → C-2 (the audience moment, step 2); K-4 → C-2 (audience; Communication reads standing only through K-4, never Membership); C-0/C-1a → every Communication slice (step 9 and Domain purity).
 
 ### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
 | # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
 |---|---|---|---|---|---|---|
-| 1 | C-1a-g (last guard gap) built on the branch (`36d56f126`, `585a99c29`; scan 795, boundary 73, faults caught, regression by name clean) | fresh independent implementation review | GO (D-560) used | independent reviewer, then the Principal | review verdict; then the Principal decides C-1a as a whole | the Principal accepts C-1a; merge needs its own decision (and PBDIGIT-452) |
+| 1 | C-1b plan (the newsletter's own domain foundation); C-1a **accepted** (D-561) | C-1a accepted | planning only (D-561 (3)) | Session A, then a reviewer, then the Principal | plan → fresh plan review → GO | C-1b plan reviewed and the GO granted |
 | 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
 | 3 | **MEM-07 membership application journey** | design missing; no route to the ledger | none | the Principal, then Session A | decide to open design (strategic → tactical → plan) | a person applies, the organisation decides, the membership is recorded authoritatively |
 | 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |

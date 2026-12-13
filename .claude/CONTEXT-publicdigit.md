@@ -37,6 +37,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-13, Session A): **D-561 — C-1a ACCEPTED for development and test; C1agR-1 → limit L-f; next: plan C-1b**
+- **The C-1a-g implementation review:** ACCEPT WITH CONDITIONS. Branch commits `36d56f126`, `585a99c29`, plus the L-f guide correction `d75dbe391`.
+- **D-561:**
+  - (1) limit L-f: a by-reference or spread first item in a `'__construct'` callable array is not refused;
+  - (2) **C-1a accepted as a whole** (development and test);
+  - (3) Session A may plan C-1b. That plan needs a fresh review and a GO.
+- **Not merged:** a merge needs its own decision, and PBDIGIT-452 must be settled first.
+- **Next free decision: D-562.**
+- **Critical path in parallel:** the MEM-07 part 1 review (RV-20261213-01).
+
 ## 📍 UPDATE (2026-12-13, Session A): **D-557/D-558 — C-1a-g widened after a plan review REVISE; plan Rev 2.4.18 in fresh review; implementation needs a separate GO; role transition PDGE → Session A recorded**
 - **D-557:** C1afR-1 (a).
 - **Rev 2.4.17:** its plan review returned REVISE (R2417-1 … 7).
@@ -50,7 +60,6 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **D-560:** GO for C-1a-g. Built test-first on the branch: `36d56f126` (code, tests, guide) and `585a99c29` (evidence `followup-g/`).
   - Session A checked it: allowlist, 0 test lines removed, SUMS OK, scan 795, boundary 73, and the original loophole probes now refused.
   - **Next:** the fresh implementation review, then the Principal's C-1a acceptance decision.
-- **Next free decision: D-561.**
 - **PBDIGIT-452** (backlog): CI PHP 8.3/8.2 against pins specific to PHP 8.5.11.
 - The MEM-07 decision paper's "D-557" is stale.
 - **Critical path for the product:** the Principal opens the MEM-07 part 1 reviewer session (RV-20261213-01).
