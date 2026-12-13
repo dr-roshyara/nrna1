@@ -500,7 +500,7 @@ assets:
   - id: AST-024
     path: .claude/skills/role-pd-architect/SKILL.md
     component: CMP-007
-    adoption: planned
+    adoption: verify
     entry_approved: 2026-12-13    # ARB approval of THIS ENTRY (registry-first step 2); distinct from adoption of the ASSET
     governance_tier: 2
     runtime_moments: [ON_DEMAND]
@@ -511,3 +511,24 @@ assets:
       decision: KOS-OPERATING-MODEL-001
       adr: ADR-AIP-01
     notes: "WHAT THIS IS. State is recorded in `adoption:`, `entry_approved:` and the dated Role Activation Acts; it is deliberately not restated here. The user-invoked entry point for PD-Architect (/role-pd-architect): requirements engineering and DDD design for the PublicDigit product. Component CMP-007 drafting_studio, capability CAP-12 Decision & Capability Drafting - a clean fit, not a compromise: CAP-12 names exactly what the role does (draft ADRs with at least two options, a convergence note) and states APPROVED unreachable internally, which IS the role's cannot-approve-its-own-design; CMP-007 is adopted-by-reference and creates no parallel copies, which is the role's relationship to the frozen templates. SKILL ONLY, NO AGENT, deliberately: an architect must produce designs, and an agent is tool-restricted not to write. Consequence disclosed: this is the one PublicDigit role with NO structural read-only guarantee; its Stage 1 discipline is behavioural. It hands the Principal options with trade-offs, never a decision; it may not invent a bounded context; every design names its own review requirement so it can be commissioned under the RB-17 procedure. Sources: docs/publicdigit/roles/pd-architect.md; docs/plans/20261213-0640-pd-architect-role-plan.md; docs/publicdigit/governance/drafts/2026-12-13-DRAFT-skill-role-pd-architect.md."
+
+  # ---------------------------------------------------------------------------
+  # PublicDigit lane — PD-Implementation-Engineer (Role 4 of four).
+  # STATE IS NOT RECORDED HERE: see `adoption:` and `entry_approved:` above, and
+  # the dated Role Activation Acts under docs/publicdigit/governance/.
+  # ---------------------------------------------------------------------------
+
+  - id: AST-025
+    path: .claude/skills/role-pd-implementation/SKILL.md
+    component: CMP-004
+    adoption: planned
+    entry_approved: 2026-12-13    # ARB approval of THIS ENTRY (registry-first step 2); distinct from adoption of the ASSET
+    governance_tier: 2
+    runtime_moments: [ON_DEMAND]
+    trace:
+      capability: CAP-05
+      context: implementation-guidance
+      principle: AIP-12
+      decision: KOS-OPERATING-MODEL-001
+      adr: ADR-AIP-01
+    notes: "WHAT THIS IS. State is recorded in `adoption:`, `entry_approved:` and the dated Role Activation Acts; it is deliberately not restated here. The user-invoked entry point for PD-Implementation-Engineer (/role-pd-implementation): turns an authorised, specified slice into tested production code and stops at the boundary of what it was authorised to do. SKILL ONLY, NO AGENT - emphatically: an agent with Read, Grep and Glob could not implement anything, and the same restriction that protects the reviewer would paralyse this role. Consequence disclosed: this is the role with NO structural guarantee of any kind - not read-only, not scope-bounded, not design-conforming; every boundary it keeps is kept by instruction and by review. Its controls are external by design: an approved plan, a Build Authorisation naming the slice, an accepted design, an RB-17 review, and the test suite. TRACE WEAKNESS, stated rather than hidden: CMP-004 / CAP-05 Implementation Planning & Progress Derivation covers planning and progress derivation, NOT writing code; the capability catalogue has no entry for software construction, and the ARB ruled this the nearest fit rather than bending a neighbouring capability silently. Sources: docs/publicdigit/roles/pd-implementation-engineer.md; docs/plans/20261213-0642-pd-implementation-engineer-role-plan.md."

@@ -110,13 +110,19 @@ final class PdArchitectContractTest extends TestCase
         $this->assertMatchesRegularExpression('/does not block/i', $body, 'optional items are not stated as non-blocking');
     }
 
-    // ── A8 · Stage 1 read-only, and the guarantee is BEHAVIOURAL ──────────
+    // ── A8 · no structural guarantee, disclosed — and no imported stage model ──
+    //
+    // Corrected 2026-12-13. The original A8 asserted "Stage 1 read and report and
+    // write nothing", which encoded an import of PDGE's stage model into a role
+    // whose document defines no stages — and which would have forbidden the
+    // Architect from designing. The requirement was wrong, so the check changed.
     public function test_a8_the_absence_of_a_structural_guarantee_is_disclosed(): void
     {
         $body = $this->read(self::SKILL);
-        $this->assertMatchesRegularExpression('/Stage 1 you read and report and write nothing/i', $body, 'Stage 1 read-only is not stated');
-        $this->assertMatchesRegularExpression('/behavioural/i', $body, 'the skill does not use the word the other two roles use for the weaker guarantee');
+        $this->assertMatchesRegularExpression('/behavioural/i', $body, 'the skill does not use the family\'s term for the weaker guarantee');
         $this->assertMatchesRegularExpression('/not a limit the harness imposes|no structural/i', $body, 'the skill does not disclose that no structural guarantee exists');
+        $this->assertMatchesRegularExpression('/investigate · analyse · specify · design/i', $body, 'the role-document authority is not stated');
+        $this->assertDoesNotMatchRegularExpression('/Stage 1 is the default/i', $body, 'PDGE\'s stage model has been imported into a role that defines no stages');
     }
 
     // ── A9 · the registry maps the asset to CMP-007 / CAP-12 ──────────────

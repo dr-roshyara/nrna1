@@ -1,7 +1,9 @@
 # Plan — PD-Implementation-Engineer runtime (Role 4 of four)
 
 **Plan:** `docs/plans/20261213-0642-pd-implementation-engineer-role-plan.md`
-**Status: PROPOSED — awaiting the Principal's approval (EP-01).** Prepared under PDGE Stage 2, which permits preparing proposals.
+**Status: ✅ PLAN APPROVED — the Principal, 2026-12-13, verbatim: *"approve the implementation plan and rule AST-025"*.**
+**What it permits:** proposing `AST-025`, drafting the skill, and — after the ARB entry approval, which was given in the same act — installing it and running the contract properties.
+**What it does not permit:** role activation (Rule B, a separate act), or **any implementation**. Build Authorisation for a named slice remains a separate Principal act. Prepared under PDGE Stage 2, which permits preparing proposals.
 **Role document:** `docs/publicdigit/roles/pd-implementation-engineer.md` — **ACCEPTED AS A DOCUMENT** (2026-12-13).
 
 **Risk tier: R2 — EP-01 plan required.** Verbatim from one execution (exit 0):
@@ -138,8 +140,8 @@ Beyond the role document, which already holds the stack, layering, TDD and datab
 
 | # | Decision | Owner | Blocking |
 |---|---|---|---|
-| **D-1** | Approve this plan (EP-01) | **Principal** | Yes |
-| **D-2** | `AST-025` → `CMP-004` / `CAP-05`, **or** rule that no capability fits and one is needed | **ARB** | Before admission |
+| **D-1** | Approve this plan (EP-01) | **Principal** | ✅ **CLOSED 2026-12-13** — *"approve the implementation plan"* |
+| **D-2** | `AST-025` → `CMP-004` / `CAP-05` | **ARB** | ✅ **RULED 2026-12-13** — the nearest fit, with the trace weakness recorded in the entry rather than hidden |
 | **D-3** | Confirm **Stage 1 only** at activation — activation is not permission to implement | **Principal** | Before activation |
 
 ## 10 · What this plan does not do
