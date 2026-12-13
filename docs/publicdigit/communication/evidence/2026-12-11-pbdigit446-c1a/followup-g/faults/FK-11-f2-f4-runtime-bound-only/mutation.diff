@@ -1,0 +1,29 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-13 11:53:19.906419741 +0100
++++ <scratch>/faults/FK-11-f2-f4-runtime-bound-only/CommunicationDependencyScan.php	2026-12-13 11:54:02.896980170 +0100
+@@ -225,7 +225,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -497,7 +497,7 @@
+             $this->kDoublePrime('new ' . $node->class->toLowerString() . '(…)', $bound);
+         }
+         // F2 in every Domain position (D-559): an explicit instance `__construct` call, first-class callable included
+-        if (($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall)
++        if ($bound !== null && ($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall)
+             && $node->name instanceof Node\Identifier && $node->name->toLowerString() === '__construct') {
+             $this->kDoublePrime('->__construct(…)', $bound ?? 'in the Domain');
+         }
+@@ -509,7 +509,7 @@
+             $construct = is_array($items)
+                 ? self::isConstructLiteral($items[1])
+                 : $items === false && array_filter($node->items, static fn (?Node\ArrayItem $i): bool => $i !== null && self::isConstructLiteral($i->value)) !== [];
+-            if ($construct) {
++            if ($bound !== null && $construct) {
+                 $this->kDoublePrime("[…, '__construct']", $bound ?? 'in the Domain');
+             }
+         }

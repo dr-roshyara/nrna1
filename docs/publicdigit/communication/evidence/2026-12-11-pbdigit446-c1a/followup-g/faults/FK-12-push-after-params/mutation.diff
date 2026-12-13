@@ -1,0 +1,40 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-13 11:53:19.906419741 +0100
++++ <scratch>/faults/FK-12-push-after-params/CommunicationDependencyScan.php	2026-12-13 11:54:02.898302394 +0100
+@@ -225,7 +225,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -393,7 +393,12 @@
+         $domain = $this->layer === self::DOMAIN;
+ 
+         if (self::isFunctionLike($node)) {
+-            $this->functionLikes[] = $this->runtimeBoundPosition($node);
++            $params = $node->getParams();
++            if ($params === []) {
++                $this->functionLikes[] = $this->runtimeBoundPosition($node);
++            } else {
++                $this->deferredPush[spl_object_id(end($params))] = $this->runtimeBoundPosition($node);
++            }
+         }
+ 
+         if ($node instanceof Stmt\Namespace_) {
+@@ -638,8 +643,14 @@
+         return $type === null;   // untyped admits a string
+     }
+ 
++    private array $deferredPush = [];
++
+     private function leave(Node $node): void
+     {
++        if ($node instanceof Node\Param && array_key_exists(spl_object_id($node), $this->deferredPush)) {
++            $this->functionLikes[] = $this->deferredPush[spl_object_id($node)];
++            unset($this->deferredPush[spl_object_id($node)]);
++        }
+         if ($node instanceof Stmt\ClassLike) {
+             array_pop($this->classes);
+         }

@@ -1,0 +1,20 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-13 11:53:19.906419741 +0100
++++ <scratch>/faults/FK-9-drop-f2/CommunicationDependencyScan.php	2026-12-13 11:54:02.894365124 +0100
+@@ -225,7 +225,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -497,7 +497,7 @@
+             $this->kDoublePrime('new ' . $node->class->toLowerString() . '(…)', $bound);
+         }
+         // F2 in every Domain position (D-559): an explicit instance `__construct` call, first-class callable included
+-        if (($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall)
++        if (false && ($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall)
+             && $node->name instanceof Node\Identifier && $node->name->toLowerString() === '__construct') {
+             $this->kDoublePrime('->__construct(…)', $bound ?? 'in the Domain');
+         }

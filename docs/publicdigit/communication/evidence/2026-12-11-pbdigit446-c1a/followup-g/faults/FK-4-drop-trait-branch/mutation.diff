@@ -1,0 +1,24 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-13 11:53:19.906419741 +0100
++++ <scratch>/faults/FK-4-drop-trait-branch/CommunicationDependencyScan.php	2026-12-13 11:54:02.886516003 +0100
+@@ -225,7 +225,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -541,10 +541,10 @@
+             return 'inside an arrow function';
+         }
+         $owner = end($this->classes) ?: [null, null, false];
+-        if ($owner[2] && $node instanceof Stmt\ClassMethod) {
++        if (false && $owner[2] && $node instanceof Stmt\ClassMethod) {
+             return 'inside a trait method';
+         }
+-        if ($owner[2] && $node instanceof Node\PropertyHook) {
++        if (false && $owner[2] && $node instanceof Node\PropertyHook) {
+             return 'inside a trait property hook';
+         }
+ 

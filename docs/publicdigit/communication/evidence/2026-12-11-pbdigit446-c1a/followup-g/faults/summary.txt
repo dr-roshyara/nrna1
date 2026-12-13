@@ -1,0 +1,90 @@
+planted faults: expected catches (plan §35.14.6 "trait rows"/"closure and arrow rows" for FK-4/FK-5; §35.15.4; §35.16.3/4) vs caught
+each fault: full scan test with the scratch copy loaded before the autoloader (faults/<fault>/output.txt)
+
+F0-control: PASSES (control)
+  result:   OK (795 tests, 1563 assertions)
+  expected: (nothing)
+  caught:   (nothing)
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-4-drop-trait-branch: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 11.
+  expected: K-10 K-11 K-12 K-18 K-19 K-20 K-22 K-25 K-27 K-28 K-35
+  caught:   K-10 K-11 K-12 K-18 K-19 K-20 K-22 K-25 K-27 K-28 K-35
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-5-drop-closure-arrow-branch: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 9.
+  expected: K-13 K-14 K-15 K-16 K-17 K-21 K-23 K-24 K-26
+  caught:   K-13 K-14 K-15 K-16 K-17 K-21 K-23 K-24 K-26
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-6a-any-enclosing-closure: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 1.
+  expected: K″C-2
+  caught:   K″C-2
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-6b-outermost-owner: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 2.
+  expected: K″C-8 K″C-14
+  caught:   K″C-14 K″C-8
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-7-hook-not-pushed: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 2.
+  expected: K-19 K-28
+  caught:   K-19 K-28
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-8-drop-f3: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 4.
+  expected: K-22 K-23 K-24 K-35
+  caught:   K-22 K-23 K-24 K-35
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-9-drop-f2: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 6.
+  expected: K-20 K-21 K-27 K-29 K-30 K-32
+  caught:   K-20 K-21 K-27 K-29 K-30 K-32
+  missed:   -
+  beyond the planned list: -
+  errors: 0
+
+FK-10-drop-f4: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 6.
+  expected: K-25 K-26 K-31 K-33 K-34
+  caught:   K-25 K-26 K-31 K-33 K-34 K-36
+  missed:   -
+  beyond the planned list: K-36
+  errors: 0
+
+FK-11-f2-f4-runtime-bound-only: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 7.
+  expected: K-29 K-30 K-31 K-32 K-33 K-34
+  caught:   K-29 K-30 K-31 K-32 K-33 K-34 K-36
+  missed:   -
+  beyond the planned list: K-36
+  errors: 0
+
+FK-12-push-after-params: CAUGHT
+  result:   Tests: 795, Assertions: 1563, Failures: 1.
+  expected: K-35
+  caught:   K-35
+  missed:   -
+  beyond the planned list: -
+  errors: 0

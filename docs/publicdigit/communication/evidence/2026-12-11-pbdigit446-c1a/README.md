@@ -192,3 +192,65 @@ fresh independent review (D-555 (5), D-556 (2)).
 | C1afR-5 (note) DV-1, DV-2, I-2 … I-7 | acceptable; DV-2 substantiated by the reviewer's base run (`followup/review/base-run.txt`: 19 failures, 0 errors, exactly the RED rows) |
 
 The reviewer re-ran the scan test (755) and the boundary test (73), verified SHA256SUMS (238/238) and the scope, and found no personal paths.
+
+## §G. The follow-up C-1a-g (`followup-g/`, base `825ad2dba`; code commit `36d56f126`)
+**Authority:** D-560 GO; C-1 plan Rev 2.4.20 §35.13 – §35.16 (§35.16 supersedes); D-557, D-558, D-559. Delegated
+implementer. PHP 8.5.11 NTS, nikic/php-parser v5.9.0 (`followup-g/baseline/php-v.txt`, `php-m.txt`); base and clean status
+recorded first (`followup-g/baseline/head.txt`). Files changed (`followup-g/c1a-g.diff`, `c1a-g.diffstat`): the scan, the
+scan test, guide 02 and the status column of its `00_index.md` row — nothing else. Edits to `tests/` with the editor tools
+only. Runner: `followup-g/run.sh` (as `followup/run.sh`; `W`/`S` from the environment; personal paths replaced by
+`<worktree>`/`<scratch>`/`<home>`, in JUnit XML by `{worktree}`/`{home}`).
+**Assertion changes:** none — the scan test gained 486 lines and lost none.
+
+**Baseline** (`followup-g/baseline/`): scan OK 755; boundary OK 73; Architecture suite 1386 tests, 72 errors (all
+`fe_sendauth`, no `.env` in the worktree — environmental, **not green**), 1 skipped — as the plan's §35.13.1.
+
+**Rows** (`followup-g/rows.php`, generated from the test's providers by `dump-rows.php`): K-10 … K-36 (27) and controls
+K″C-1 … K″C-12, K″C-14 (13; K″C-13 dropped, §35.16.7). `php -l`: 40/40 (`rows-lint.txt`). On the base scan (scratch copy of
+`825ad2dba`, `base-verdicts.txt`): **all 40 rows give 0 findings**; the controls pass on the base (`controls-base.txt`, OK 13).
+After: every K-row reports exactly its one F10 (k″) message, every control 0 findings (`final-verdicts.txt`).
+
+**One RED, then GREEN, per behaviour, in the order B4a → B4b → B4c → B4d** (filtered scan test; every RED is assertion
+failures `assertSame`, **0 errors**, exit status 1):
+
+| # | behaviour | RED (`followup-g/<dir>/red.txt`) | GREEN (`green.txt`) | full scan after |
+|---|---|---|---|---|
+| B4a | positions + F1, `b4a-positions-f1/` | 11 tests, **11 failures**: K-10 … K-19, K-28 | OK 11 | 795, 16 failures (B4b … B4d rows) |
+| B4b | F2 everywhere, `b4b-f2/` | 6 tests, **6 failures**: K-20, K-21, K-27, K-29, K-30, K-32 | OK 6 | 795, 10 failures (B4c, B4d rows) |
+| B4c | F3, `b4c-f3/` | 4 tests, **4 failures**: K-22, K-23, K-24, K-35 | OK 4 | 795, 6 failures (B4d rows) |
+| B4d | F4 everywhere, `b4d-f4/` | 6 tests, **6 failures**: K-25, K-26, K-31, K-33, K-34, K-36 | OK 6 | **OK 795** |
+
+Filters: `'/test_F10_k_double_prime_refuses.*"K-(1[0-9]|28) /'`, `'…"K-(2[017]|29|30|32) /'`, `'…"K-(2[234]|35) /'`,
+`'…"K-(2[56]|31|33|34|36) /'`.
+
+**Planted faults** (`followup-g/faults/`, scratch copies of the final scan loaded before the autoloader; `make-faults.py`,
+per fault `mutation.diff`, `output.txt`; `summary.txt`: expected vs caught; every fault: failures only, 0 errors):
+
+| fault | caught by |
+|---|---|
+| F0 control | — (OK 795) |
+| FK-4 trait branch removed | K-10, K-11, K-12, K-18, K-19, K-20, K-22, K-25, K-27, K-28, K-35 (11) |
+| FK-5 closure/arrow branch removed | K-13 … K-17, K-21, K-23, K-24, K-26 (9) |
+| FK-6a any enclosing closure instead of the nearest | K″C-2 (1) |
+| FK-6b owner from the outermost class-like | K″C-8, K″C-14 (2) |
+| FK-7 `PropertyHook` not pushed | K-19 (no finding), K-28 (`inside a trait method`) (2) |
+| FK-8 F3 removed | K-22, K-23, K-24, K-35 (4) |
+| FK-9 F2 removed | K-20, K-21, K-27, K-29, K-30, K-32 (6) |
+| FK-10 F4 removed | K-25, K-26, K-31, K-33, K-34 + K-36 (6) |
+| FK-11 F2/F4 limited to runtime-bound positions | K-29 … K-34 + K-36 (7) |
+| FK-12 push after the parameters | K-35 (1) |
+
+**Regression** (`followup-g/regression/`, on the final files): scan test **OK (795)**, boundary test **OK (73)**;
+Architecture suite 1426 tests, 72 errors, 1 skipped. **By name** (`by-name-comparison.txt`) vs
+`followup-g/baseline/architecture.xml`: **0 missing, 0 status changes, 40 new tests (all in
+`CommunicationDependencyScanTest`), all pass**; the 72 errors identical by name and all `fe_sendauth` (baseline, not green).
+
+**Deviations and interpretations** (`followup-g/deviations.md`): DV-g1 the REDs after B4a ran against the working scan in
+sequence (base verdicts recorded separately); DV-g2 FK-10/FK-11 also catch K-36 (added after their lists); DV-g3 FK-4/FK-5
+row lists derived from "the trait rows"/"the closure and arrow rows"; interpretations I-g1 … I-g8 (row sources written from
+the plan's descriptions except the fixed K-28 and K″C-7; the stack; `Function_`; layers; F4's computed key; test form;
+K″C-13; a cosmetic padding).
+
+Guide 02 states F10 (k″) (forms F1–F4, the four positions, `in the Domain`), the controls, the residuals and workarounds,
+**L-a CLOSED only for the stated forms and positions**, L-d and L-e precisely, and PBDIGIT-452. Engineering supplies
+evidence; the fresh independent review and the Principal's decision on C-1a as a whole follow (AC-g7, D-560).

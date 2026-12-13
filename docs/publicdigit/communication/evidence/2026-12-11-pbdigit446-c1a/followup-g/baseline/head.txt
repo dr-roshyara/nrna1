@@ -1,0 +1,5 @@
+base commit: 825ad2dbabfd34b963b1e2ce947d049863964cc2
+branch: communication/pbdigit446-c1a
+git status --short (only this evidence folder, created by this session):
+?? docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup-g/
+(end)
