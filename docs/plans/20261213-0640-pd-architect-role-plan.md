@@ -1,7 +1,9 @@
 # Plan — PD-Architect runtime (Role 2 of four)
 
 **Plan:** `docs/plans/20261213-0640-pd-architect-role-plan.md`
-**Status: PROPOSED — awaiting the Principal's approval (EP-01).** Prepared under PDGE Stage 2, which permits preparing proposals and not approving them.
+**Status: ✅ PLAN APPROVED — the Principal, 2026-12-13, verbatim: *"approve the plan and build the architect"*.**
+**What it permits:** proposing the registry entry, drafting the skill, and (after the ARB approves the entry) installing it and running the contract properties.
+**What it does not permit:** role activation (Rule B, a separate act), or any design being relied on before it is reviewed under the RB-17 procedure. Prepared under PDGE Stage 2, which permits preparing proposals and not approving them.
 **Role document:** `docs/publicdigit/roles/pd-architect.md` — **ACCEPTED AS A DOCUMENT** (2026-12-13). This plan turns it into a runtime asset; it does not change the role.
 
 **Risk tier: R2 — EP-01 plan required.** Verbatim from one execution (exit 0):
@@ -147,7 +149,7 @@ From the accepted role document, unchanged: no implementation · no self-approva
 
 | # | Decision | Owner | Blocking |
 |---|---|---|---|
-| **D-1** | Approve this plan (EP-01) | **Principal** | Yes |
+| **D-1** | Approve this plan (EP-01) | **Principal** | ✅ **CLOSED 2026-12-13** — *"approve the plan and build the architect"* |
 | **D-2** | `AST-024` → `CMP-007` / `CAP-12`, context `design-decision-support` | **ARB** | Before admission |
 | **D-3** | Confirm **one asset** (skill only, no agent) for this role | **Principal** | Before drafting |
 | **D-4** | Commit to commissioning the MEM-07 design once this role is active | **Principal** | Not blocking, but the role has no purpose without it |

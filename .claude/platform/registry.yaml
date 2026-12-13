@@ -491,5 +491,22 @@ assets:
       adr: ADR-AIP-01
     notes: "WHAT THIS IS. State is recorded in `adoption:` and in the dated Role Activation Acts; it is deliberately not restated here. The structurally read-only reviewer: tools Read, Grep, Glob only; no shell, no write tools, no repair - the asset that makes the reviewer's restraint structural rather than promised. Capability cost disclosed: with no shell it cannot compute the hashes in a commission, so every hash in its report is SOURCE-DECLARED. Reviews only on a Principal-issued commission naming exact paths and full hashes, scope, questions and author; it may not select artefacts, set scope, or choose itself. Verdicts ACCEPT / ACCEPT WITH FINDINGS / REVISE AND RESUBMIT / NO VERDICT; house severities; exactly five correction dispositions. Independence is self-reported and cannot be proven by the document."
 
+  # ---------------------------------------------------------------------------
+  # PublicDigit lane — PD-Architect (Role 2 of four).
+  # STATE IS NOT RECORDED HERE: see `adoption:` and `entry_approved:` above, and
+  # the dated Role Activation Acts under docs/publicdigit/governance/.
+  # ---------------------------------------------------------------------------
 
-
+  - id: AST-024
+    path: .claude/skills/role-pd-architect/SKILL.md
+    component: CMP-007
+    adoption: planned
+    governance_tier: 2
+    runtime_moments: [ON_DEMAND]
+    trace:
+      capability: CAP-12
+      context: design-decision-support
+      principle: AIP-12
+      decision: KOS-OPERATING-MODEL-001
+      adr: ADR-AIP-01
+    notes: "WHAT THIS IS. State is recorded in `adoption:`, `entry_approved:` and the dated Role Activation Acts; it is deliberately not restated here. The user-invoked entry point for PD-Architect (/role-pd-architect): requirements engineering and DDD design for the PublicDigit product. Component CMP-007 drafting_studio, capability CAP-12 Decision & Capability Drafting - a clean fit, not a compromise: CAP-12 names exactly what the role does (draft ADRs with at least two options, a convergence note) and states APPROVED unreachable internally, which IS the role's cannot-approve-its-own-design; CMP-007 is adopted-by-reference and creates no parallel copies, which is the role's relationship to the frozen templates. SKILL ONLY, NO AGENT, deliberately: an architect must produce designs, and an agent is tool-restricted not to write. Consequence disclosed: this is the one PublicDigit role with NO structural read-only guarantee; its Stage 1 discipline is behavioural. It hands the Principal options with trade-offs, never a decision; it may not invent a bounded context; every design names its own review requirement so it can be commissioned under the RB-17 procedure. Sources: docs/publicdigit/roles/pd-architect.md; docs/plans/20261213-0640-pd-architect-role-plan.md; docs/publicdigit/governance/drafts/2026-12-13-DRAFT-skill-role-pd-architect.md."
