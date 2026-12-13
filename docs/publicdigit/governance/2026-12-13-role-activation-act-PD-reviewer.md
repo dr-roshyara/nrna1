@@ -38,6 +38,8 @@
 
 **Condition, recorded in the act itself and not negotiable by the role:** ⚠ **no report produced under this act may be RELIED ON until RB-17 is settled.**
 
+> **UPDATE 2026-12-13 — CONDITION SATISFIED.** RB-17 is settled: `docs/publicdigit/governance/2026-12-13-review-independence-procedure.md`. Reports may now be relied on **when that procedure's steps 1–5 were followed and the reviewer's independence declaration is present**. The condition is annotated, not deleted; the act's text is unchanged.
+
 **Why:** RB-17 asks how a genuinely fresh session comes into being. Nothing in this repository can enforce it; the reviewer can only self-report. **A working `/role-pd-reviewer` is not evidence that independence exists.** This act authorises the role to operate; it does not certify its independence.
 
 ---
