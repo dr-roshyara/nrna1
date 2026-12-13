@@ -54,7 +54,7 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
       public function getIterator(): \Iterator { return new \LimitIterator(new \IteratorIterator($this->items), 0, 5); }
   }
   ```
-- **F10 (k′) — no static `X::__construct(…)` to a member of S_k** (Q-C1-19 (a), D-556 (1)). A Domain trait or closure calling `\IteratorIterator::__construct($i, $c)` scans clean under F10 (k), yet autoloads `$c` once a class outside the Domain that extends `IteratorIterator` uses the trait or binds the closure. So a static call whose method is `__construct` and whose class (`self`/`static`/`parent` through the enclosing class) resolves to a member of S_k → ``F10 (k′): a static call `iteratoriterator::__construct(…)` …``. **Narrow on purpose (positive controls K′C-1 … K′C-4):** `parent::__construct($m)` in a subclass of `\InvalidArgumentException`, `parent::__construct()` / `Base::__construct()` of an own Domain class, `\Exception::__construct($m)` in a trait and `new` of S_k members in a closure stay allowed. **Not covered (C1afR-1, open until the Principal rules):** `self`/`static`/`parent` are resolved through the *declaring* class only. In a **trait** (no class) or a **closure/arrow function** (PHP binds `parent` to the scope it is bound to at runtime), `parent::__construct($i, $c)` — and `self::`/`static::` likewise — scans clean, yet autoloads `$c` when a class outside the Domain that extends `IteratorIterator` uses the trait or binds the closure (verified at runtime by the independent review). Only the explicitly named form (`\IteratorIterator::__construct(…)`, K-7, K-8) is refused.
+- **F10 (k′) — no static `X::__construct(…)` to a member of S_k** (Q-C1-19 (a), D-556 (1)). A Domain trait or closure calling `\IteratorIterator::__construct($i, $c)` scans clean under F10 (k), yet autoloads `$c` once a class outside the Domain that extends `IteratorIterator` uses the trait or binds the closure. So a static call whose method is `__construct` and whose class (`self`/`static`/`parent` through the enclosing class) resolves to a member of S_k → ``F10 (k′): a static call `iteratoriterator::__construct(…)` …``. **Narrow on purpose (positive controls K′C-1 … K′C-4):** `parent::__construct($m)` in a subclass of `\InvalidArgumentException`, `parent::__construct()` / `Base::__construct()` of an own Domain class, `\Exception::__construct($m)` in a trait and `new` of S_k members in a closure stay allowed. `self`/`static`/`parent` are resolved through the *declaring* class only; where that class is not known (a trait, a closure, an arrow function) F10 (k″) below applies (C1afR-1, D-557).
 
   ```php
   trait T
@@ -65,6 +65,56 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
       }
   }
   ```
+- **F10 (k″) — constructor calls whose class is bound at runtime** (C-1a-g; plan §35.13 – §35.16; D-557, D-558, D-559, GO D-560). In a **trait** or a **closure/arrow function**, `parent`/`self`/`static` name the class the code is used by or bound to at runtime, so the scan cannot know the target; the independent review showed that a trait used by, or a closure bound to, an `IteratorIterator` subclass outside the Domain autoloads a runtime class name. F10 (k″) therefore **fails closed whatever the target**. A position is **runtime-bound** when the **nearest enclosing function-like** (`Closure`, `ArrowFunction`, `ClassMethod`, `PropertyHook`, `Function_`) is:
+
+  | Position (`{where}`) | Nearest function-like |
+  |---|---|
+  | `inside a closure` | a `Closure`, static or not |
+  | `inside an arrow function` | an `ArrowFunction`, static or not |
+  | `inside a trait method` | a `ClassMethod` whose nearest class-like is a trait (its parameters, defaults and attributes included) |
+  | `inside a trait property hook` | a `PropertyHook` whose nearest class-like is a trait (a promoted-parameter hook included) |
+
+  A method or hook owned by a **class** — named or anonymous, including an anonymous class written inside a closure or a trait method — is **not** runtime-bound: the class is known and F10 (k)/(k′) apply. The forms:
+
+  | Form | `{form}` in the message (keyword lower-cased) | Refused where |
+  |---|---|---|
+  | F1 | `parent::__construct(…)`, `self::__construct(…)`, `static::__construct(…)` — a static call, first-class callable included, keyword and method in any case | runtime-bound positions only |
+  | F2 | `->__construct(…)` — `<expr>->__construct(…)` or `<expr>?->__construct(…)`, first-class callable included | **every Domain position** (D-559) |
+  | F3 | `new parent(…)`, `new self(…)`, `new static(…)` | runtime-bound positions only |
+  | F4 | `[…, '__construct']` — a two-item array literal whose method part (index 1 after `callableItems()`' key normalisation) is the **literal** string `'__construct'`, compared case-insensitively; fail closed when a computed key hides the order and any item is that literal | **every Domain position** (D-559) |
+
+  The message is exact: ``F10 (k″): {form} {where} — the class it names is bound at runtime (a runtime class name could be autoloaded)``, where `{where}` is one of the four positions above, or `in the Domain` for F2/F4 outside them. Rows K-10 … K-36 assert this full message and nothing else.
+
+  ```php
+  trait T
+  {
+      public function init(\Iterator $i, string $c): void
+      {
+          parent::__construct($i, $c);              // F1 inside a trait method (K-10; self/static K-11, K-12)
+          $this->__construct($i, $c);               // F2 inside a trait method (K-20)
+          array_map([$this, '__construct'], [$i], [$c]);   // F4 inside a trait method (K-25)
+      }
+
+      public function make(object $o = new parent(new Agg(), 'X')): void   // F3 inside a trait method (K-35)
+      {
+      }
+  }
+
+  final class P
+  {
+      public function m(\Iterator $i, string $c, object $it): \Closure
+      {
+          $it->__construct($i, $c);                 // F2 in the Domain (K-29)
+          $f = static function () use ($i, $c): object {
+              return new static($i, $c);            // F3 inside a closure (K-24)
+          };
+
+          return fn () => new self($i, $c);         // F3 inside an arrow function (K-23)
+      }
+  }
+  ```
+
+  **Allowed (controls K″C-1 … K″C-12, K″C-14; K″C-13 was dropped as a duplicate of K″C-1):** `parent::__construct($m)` in a class constructor (K″C-1); an anonymous class inside a closure or a trait method whose own constructor calls `parent::__construct($x)` (K″C-2, K″C-8); a property hook of an anonymous class inside a trait method (K″C-14); `\Exception::__construct($m)` in a trait (K″C-3; F10 (k′) keeps the named form for S_k only); `parent::describe()` (K″C-4); `new \LimitIterator(…)` and `$this->m(…)` in a closure (K″C-5); `return new self($v)` in a class's static factory (K″C-6); `new Code($v)` in a class's property hook (K″C-7); `fn ($r) => new Recipient($r)` (K″C-9); `[$this, 'apply']` (K″C-10); `fn ($v) => self::of($v)` and `self::of(...)` (K″C-11, K″C-12).
 
 ## Design decisions
 - **php-parser's `NameResolver`, not a hand-written tokenizer** (Q-C1-1, ruled): the repository's established mechanism (ES-005.4: consume, never a second); it is built on PHP's own tokenizer.
@@ -77,6 +127,7 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
 - **Every violation names its rule first** (`<path>: <rule>: <detail>`), so every negative test asserts the rule that fired (PR6-6).
 - **C-1a-r (D-554):** close the routes by which Domain code could run a callable or name a class chosen at run time through internal APIs (F10 (d) ancestry, `Fiber`, SPL `unserialize`, F10 (j), F10 (h′)), through callable positions (C1aR-3) or through callable-shaped data (C1aR2-1); keep the inventory honest with L9. The name-based refusals are restrictions chosen by the guard because types are unknown statically — they are not PHP requirements.
 - **C-1a-f (D-555, D-556):** refuse **`extends`** of the whole set S_k rather than only the routes found — any subclass can call the class-name constructor on itself (D-555 (1)), and the trait/closure variant needs F10 (k′) (D-556 (1)); a pure Domain has no need to subclass these iterators (R2415-8). Narrow I1 by **content** (`::`), not by position: a plain-argument array can still be called later outside the Domain (D-555 (2), plan §35.2). Narrow I2 by **resolvability**, not capitalisation: the reviewer's ordinary-data examples and the alias risk (`['DB', ...$m]`) differ only in whether the name can resolve to a class (D-555 (3)). The alias sources are read **from the scan root** and `config/app.php` is parsed, never executed (R2415-3). To read Laravel's default aliases the scan loads `Illuminate\Support\Facades\Facade` (and the `Collection` it returns) itself; it still never autoloads a **scanned** name.
+- **C-1a-g (D-557 … D-559):** where the scan cannot know the class (`parent`/`self`/`static` in a trait or closure), **fail closed on the form** rather than guess the target (D-557 (1)); widen to the instance, `new` and callable forms and to trait property hooks after the plan review (D-558); refuse the instance call and the `__construct` callable array **everywhere** in the Domain, because constructing an object is always `new X(…)` or a named factory (D-559). The position is the **nearest** function-like, tracked by a stack interleaved with the class-like stack and pushed on enter, so an anonymous class inside a closure keeps its known class and a trait method's parameter defaults are inside the trait method.
 
 ## How it works
 The file predicate and the text rules (`scanSource`):
@@ -137,6 +188,27 @@ F10 (k) and F10 (k′) share one S_k predicate (`enter`, Domain only):
             $declared = $node->namespacedName === null ? 'class@anonymous' : self::lower($node->namespacedName->toString());
 ```
 
+F10 (k″)'s function-like stack is pushed in `enter` for every layer (a class-like pushes `null`: its body has no enclosing function-like) and popped in `leave`; each function-like pushes the position it opens:
+
+```php
+        $owner = end($this->classes) ?: [null, null, false];
+        if ($owner[2] && $node instanceof Stmt\ClassMethod) {
+            return 'inside a trait method';
+        }
+```
+
+and the Domain checks read the nearest entry:
+
+```php
+        $bound = end($this->functionLikes) ?: null;
+        if ($bound !== null && $node instanceof Expr\StaticCall && $node->class instanceof Name && $node->class->isSpecialClassName()
+            && $node->name instanceof Node\Identifier && $node->name->toLowerString() === '__construct') {
+            $this->kDoublePrime($node->class->toLowerString() . '::__construct(…)', $bound);
+        }
+```
+
+F2 and F4 use `$bound ?? 'in the Domain'`; F4 reads the array with the existing `callableItems()`.
+
 I2's resolvability test feeds only `callableShapedData()`; after the alias sources it asks every registered Composer loader:
 
 ```php
@@ -159,10 +231,10 @@ I2's resolvability test feeds only `callableShapedData()`; after the alias sourc
 
 ## Testing
 ```bash
-php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationDependencyScanTest.php   # 755 tests (since C-1a-f; 716 after C-1a-r)
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationDependencyScanTest.php   # 795 tests (since C-1a-g; 755 after C-1a-f, 716 after C-1a-r)
 php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationBoundaryTest.php       # 73 tests
 ```
-Fixture functions and constants have unique fixture-only names guarded by `function_exists`/`defined`; fixture files live in the system temporary directory, never in the repository. L5 fails if an approved extension is missing; L8 fails (never skips) if the locale `de_DE.UTF-8` or `de_DE.ISO-8859-1` is missing — record `php -v`, `php -m` and `locale -a` with every evidence run. Evidence (RED-0, RED, GREEN, planted faults against the real tree, mutants of the scan, regression by test name): `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/`; the C-1a-r revision (one RED/GREEN per behaviour, planted faults, regression): its `revision/` folder; the C-1a-f follow-up (B1 → B1b → B2 → B3, faults FK-1 … FK-3, FI-1, FA-1 … FA-4, regression by name): its `followup/` folder. I2-6/I2-6P register a test-local Composer `ClassLoader` (non-null vendor directory, classmap keys that are never loaded) and unregister it in `finally`; I2-12 scans a synthetic root in the system temporary directory. **L9 and K-P (S_k) are pinned to a PHP version:** after a PHP upgrade, a failing L9 names the new hit — cover it (F10 (d), (j) or (h′)) with a negative case, then add it to `L9_PINNED_HITS`; never pin an uncovered hit.
+Fixture functions and constants have unique fixture-only names guarded by `function_exists`/`defined`; fixture files live in the system temporary directory, never in the repository. L5 fails if an approved extension is missing; L8 fails (never skips) if the locale `de_DE.UTF-8` or `de_DE.ISO-8859-1` is missing — record `php -v`, `php -m` and `locale -a` with every evidence run. Evidence (RED-0, RED, GREEN, planted faults against the real tree, mutants of the scan, regression by test name): `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/`; the C-1a-r revision (one RED/GREEN per behaviour, planted faults, regression): its `revision/` folder; the C-1a-f follow-up (B1 → B1b → B2 → B3, faults FK-1 … FK-3, FI-1, FA-1 … FA-4, regression by name): its `followup/` folder; the C-1a-g follow-up (B4a → B4b → B4c → B4d, faults FK-4 … FK-12 with FK-6a/FK-6b and the control F0, regression by name): its `followup-g/` folder. The F10 (k″) rows sit in their own providers (`kDoublePrimeRows`, `kDoublePrimeControls`); a K-row asserts the whole violation list (`assertSame`), so a wrong `{where}` fails like a missing finding. I2-6/I2-6P register a test-local Composer `ClassLoader` (non-null vendor directory, classmap keys that are never loaded) and unregister it in `finally`; I2-12 scans a synthetic root in the system temporary directory. **L9 and K-P (S_k) are pinned to a PHP version:** after a PHP upgrade, a failing L9 names the new hit — cover it (F10 (d), (j) or (h′)) with a negative case, then add it to `L9_PINNED_HITS`; never pin an uncovered hit.
 
 ## Pitfalls
 - **A string argument that equals an existing function name is that function in the Domain (F9).** The test process loads Laravel's helpers, so strings such as `'now'`, `'value'`, `'info'`, `'event'`, `'e'` passed to any call in a Domain file are classified as vendor functions and refused (F4 (2)) — rename the value or take it from a constant. A data value exactly `define` is refused everywhere (F1 (iv)).
@@ -174,16 +246,22 @@ Fixture functions and constants have unique fixture-only names guarded by `funct
 - **`[$obj, 'm']`, `[$this->repo, 'find']` in `array_map`/`usort`/… are refused** (C1aR-3) — use `fn ($x) => $obj->m($x)`.
 - **Ordinary data arrays need no workaround any more** (C-1a-f, D-555 (2), (3)): `implode(' ', [$this->first, 'von Neumann'])`, `$o->run(['Draft', ...$more])`, `['Issue', "sent {$n}"]` are allowed inline. Two narrow residuals remain: a plain-argument **data string containing `::`** as the second of two items is refused whatever the first item (`['a', 'x::y']`, the I1 residual), and an argument array with a spread, an interpolated item or a duplicate key is refused when one of its strings **is a registered alias or a name Composer can locate** — in any case (`'db'`, `'Date'`, `'Log'`, `'Event'`, `'Session'`, …). For these rare cases, build the array in a local variable first.
 - **A Domain class cannot extend `IteratorIterator` or any of its allowed descendants** (`LimitIterator`, `FilterIterator`, `CachingIterator`, …; F10 (k)), nor call `X::__construct(…)` on one of them statically (F10 (k′)). Compose instead: hold an iterator and `new \LimitIterator(…)` it, or implement `\IteratorAggregate`.
-- **The Architecture suite must run on PHP 8.5.x** (C1arR-6): L9's pinned set (113 hits) and K-P's S_k (12 classes) are generated on PHP 8.5.11; on another PHP version their "new"/"gone" assertions fail by design (a ratchet) until the sets are re-pinned in a reviewed change.
+- **No `parent|self|static::__construct(…)` and no `new parent|self|static(…)` in a trait, closure or arrow function** (F10 (k″) F1/F3), even to a harmless parent — accepted as fail closed. Write the call in a class method instead. In a value object, `array_map(fn ($v) => new self($v), $vs)` is refused; use `array_map(fn ($v) => self::of($v), $vs)` or `array_map(self::of(...), $vs)` (K″C-11, K″C-12).
+- **No `->__construct(…)` and no `[…, '__construct']` anywhere in the Domain** (F10 (k″) F2/F4): a `$this->__construct()` "reset" idiom is refused (write a named method), and so is a data list such as `['__clone', '__construct']` (keep such a list out of the Domain, or build it without the literal at index 1).
+- **The Architecture suite must run on PHP 8.5.x** (C1arR-6): L9's pinned set (113 hits) and K-P's S_k (12 classes) are generated on PHP 8.5.11; on another PHP version their "new"/"gone" assertions fail by design (a ratchet) until the sets are re-pinned in a reviewed change. The merge-gate CI runs PHP 8.3 against these pins: recorded as **PBDIGIT-452** (backlog, not authorised; plan §35.14.4). The F10 (k″) rows need no PHP 8.4 runtime — property hooks are parsed by php-parser as strings.
 - Run tests in a worktree; restore `bootstrap/cache/services.php` after a suite that boots Laravel.
 
 ## Stated limits (plan §5.1a, §7 "untested by design")
-- Names and callables **built at runtime outside the Domain** (concatenation, `class_alias` with computed strings, reflection on runtime strings) are invisible. In the Domain, F7 refuses computed calls **written as syntax** (`$f()`, `new $c`, `$o->$m()`, `call_user_func`, …) — **not every computed call**. The routes found by the independent review (C1aR-2, C1aR-3, C1aR2-1) and by the plan review (SPL `unserialize`; `IteratorIterator`'s class name for `new \IteratorIterator(…)`) are **closed by C-1a-r**, and the subclass routes to that class name (L-a) **by C-1a-f** (see Key rules). **Limits remain limits:**
+- Names and callables **built at runtime outside the Domain** (concatenation, `class_alias` with computed strings, reflection on runtime strings) are invisible. In the Domain, F7 refuses computed calls **written as syntax** (`$f()`, `new $c`, `$o->$m()`, `call_user_func`, …) — **not every computed call**. The routes found by the independent review (C1aR-2, C1aR-3, C1aR2-1) and by the plan review (SPL `unserialize`; `IteratorIterator`'s class name for `new \IteratorIterator(…)`) are **closed by C-1a-r**, and the subclass routes to that class name (L-a) **by C-1a-f and C-1a-g** for the forms and positions stated below (see Key rules). **Limits remain limits:**
   - **untyped received objects (FC1-7):** a refused-class object received *untyped* (e.g. an untyped `$fb` that is a `Fiber`, then `->start()`) is not seen; only the typed form is refused;
   - **array literals only (C1aR2-1):** an array held in a variable or constant and passed later is not seen, **nor an array literal nested inside another** (`$o->run([[0 => 'x', 0 => 'X', 1 => 'm']])`, C1arR-5); running it still needs a callable position (C1aR-3) or a refused internal route;
   - **untyped callbacks (L9):** Reflection does not see callbacks or class names in untyped parameters;
   - **dispatch outside the Domain:** `[static::class, …]` and `$this` may dispatch to subclasses defined elsewhere; C-1b's Domain classes are `final`. Shared Domain classes are not walked for ancestry (A-6 governs Shared);
-  - **L-a — CLOSED by C-1a-f except one variant** (D-555 (1), D-556 (1)): the subclass routes to `IteratorIterator`'s class-name parameter (`parent::__construct($i, $c)` in a class that extends a member of S_k, a named or anonymous subclass, a descendant calling `\IteratorIterator::__construct($i, $c)`, and the trait/closure variant **in its explicitly named form**) are refused by F10 (k) and F10 (k′). **Still open (C1afR-1, for the Principal):** `parent::`/`self::`/`static::__construct($i, $c)` written inside a Domain **trait, closure or arrow function** — the scope is bound only at runtime, so the scan cannot resolve it.
+  - **L-a — CLOSED for the stated forms and positions** (C-1a-f: D-555 (1), D-556 (1); C-1a-g: D-557 (1), D-558 (1), D-559 (1); every row K-1 … K-36 and every control passes, `followup-g/`). The subclass routes to `IteratorIterator`'s class-name parameter are refused: `extends` of a member of S_k, named or anonymous (F10 (k)); a static `X::__construct(…)` to a member of S_k, named or through the declaring class (F10 (k′)); and, where the class is bound at runtime, **F1** `parent|self|static::__construct(…)` and **F3** `new parent|self|static(…)` in the four runtime-bound positions (closure, arrow function, trait method, trait property hook — the nearest function-like), **F2** `->__construct(…)` / `?->__construct(…)` in every Domain position, and **F4** a two-item array literal whose method part is the **literal** `'__construct'`, case-insensitive, after key normalisation (with the computed-key fail-closed case), in every Domain position. String callables `'X::__construct'` are refused **in callable positions** by C1aR-3; outside them a plain string is data. The claim goes no further than these forms and positions; what is outside them is L-d, L-e and the stated limit below.
+  - **L-a stated limit (§35.13.2):** a constructor call reached by other runtime means (for example reflection, already refused by F8) is out of scope.
+  - **L-d (C-1a-g, §35.15.5, made precise in §35.16.6):** an F1/F3 form in an **attribute argument on a class-like, a property or a constant** (`#[A(new self())]` on a trait or class) has no enclosing function-like and is **not** refused; such attributes are evaluated only by reflection outside the Domain. Attributes on trait methods, parameters, closures or hooks lie inside their function-like (the stack is pushed on enter) and **are** refused. **Runtime-inert, not refused:** a PHP 8.5 constant-expression first-class callable such as `parent::__construct(...)` as a trait constant or property default fails at run time ("cannot be called statically").
+  - **L-e (C-1a-g, §35.16.1):** F4 sees only a **literal** method part. A non-literal one outside callable positions is not seen — a class constant `self::M` holding `'__construct'`, a concatenation `'__con' . 'struct'`, a variable `$m`. In callable positions F10 (g) and F7 already refuse these.
+  - **F10 (k″) residuals (accepted, D-557 … D-559):** a trait or closure cannot call any `parent|self|static::__construct(…)`, even to a harmless parent; `fn ($v) => new self($v)` is refused in closures (workaround `self::of($v)` / `self::of(...)`); F2 refuses a `$this->__construct()` "reset" idiom (write a named method); F4 also refuses data lists such as `['__clone', '__construct']`.
   - **L-b (C-1a-f):** a parent class **outside the Domain** is not walked for F10 (k) — e.g. an allowed Shared class that extends a member of S_k, then extended by a Domain class (A-6 governs Shared; the same position as R2412-6).
   - **L-c (C-1a-f):** I2's resolvability test does not see aliases made by `class_alias()` at run time in arbitrary code, nor autoloaders other than Composer's; `findFile()` sees only the loaders registered at scan time, and is case-sensitive like Composer (a classmap class loaded later under another spelling is a residual). `findFile()` never includes or autoloads, but it records a miss in the loader (`missingClasses`, and APCu if enabled) — accepted.
   - **I1 residual (C-1a-f):** a plain-argument data string containing `::` next to another item is refused (`['a', 'x::y']`, `[$this->label, 'A::B']`); rare — build the array in a local variable.
@@ -201,6 +279,6 @@ Fixture functions and constants have unique fixture-only names guarded by `funct
 - **P1:** "After the passing run of behaviour 5, a test literal with a `null` key was removed from an eval test; the output of the first passing run was not retained. The later passing run is the evidence."
 - **P2:** "Behaviour 8 (L9) produced no RED against the working scan, because the earlier behaviours had already covered its hits. Its RED evidence is a run against a scratch copy of the base scan `8700caeff` (72 uncovered hits) and the planted fault F5. It is not claimed that all eight behaviours had an individual RED against the working implementation."
 
-The historical record is not rewritten. C-1a-f's own deviations are in `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup/deviations.md`.
+The historical record is not rewritten. C-1a-f's own deviations are in `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup/deviations.md`; C-1a-g's in `followup-g/deviations.md`.
 
-**Traceability:** PBDIGIT-446 C-1a · plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11 §5, §6, §7, §10, §11 A1–A7, Appendices A/B · D-551 (Q-C1-10 (i), Q-C1-11 (a), Q-C1-12 (a), Q-C1-13 (b)) · D-552 (GO-1) · Q-C1-1 … Q-C1-6 · C0b2R-1 … C0b2R-6 · D-548 · ADR_20261210_1200 · D-210, D-354, D-331, D-408 · **C-1a-r:** plan Rev 2.4.14 §34, §34.8 (R2412-1 … 8), §34.9 (R2413-1 … 4) · D-553 (3) · D-554 (Q-C1-14 … Q-C1-18 (a)) · **C-1a-f:** plan Rev 2.4.16 §35 as amended by §35.12 (R2415-1 … 9) · D-555 (1)–(4) (C1arR-1 closed, I1 and I2 narrowed, P1/P2 permanent) · D-556 (Q-C1-19 (a) F10 (k′); GO for C-1a-f).
+**Traceability:** PBDIGIT-446 C-1a · plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11 §5, §6, §7, §10, §11 A1–A7, Appendices A/B · D-551 (Q-C1-10 (i), Q-C1-11 (a), Q-C1-12 (a), Q-C1-13 (b)) · D-552 (GO-1) · Q-C1-1 … Q-C1-6 · C0b2R-1 … C0b2R-6 · D-548 · ADR_20261210_1200 · D-210, D-354, D-331, D-408 · **C-1a-r:** plan Rev 2.4.14 §34, §34.8 (R2412-1 … 8), §34.9 (R2413-1 … 4) · D-553 (3) · D-554 (Q-C1-14 … Q-C1-18 (a)) · **C-1a-f:** plan Rev 2.4.16 §35 as amended by §35.12 (R2415-1 … 9) · D-555 (1)–(4) (C1arR-1 closed, I1 and I2 narrowed, P1/P2 permanent) · D-556 (Q-C1-19 (a) F10 (k′); GO for C-1a-f) · **C-1a-g:** C1afR-1 → D-557 (F10 (k″)) → plan review R2417-1 … 7 → D-558 (F1–F4, property hooks) → R2418-1 … 5 → D-559 (F2/F4 everywhere) → R2419-1 … 7 (plan Rev 2.4.20 §35.13 – §35.16) → D-560 (GO) · rows K-10 … K-36, K″C-1 … K″C-12, K″C-14 · faults FK-4, FK-5, FK-6a, FK-6b, FK-7 … FK-12, F0 · limits L-d, L-e · PBDIGIT-452.

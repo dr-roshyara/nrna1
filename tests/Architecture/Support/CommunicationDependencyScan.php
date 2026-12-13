@@ -185,8 +185,18 @@ final class CommunicationDependencyScan
     /** @var array<int, true> Name nodes already classified by their parent */
     private array $handled = [];
 
-    /** @var list<array{?string, ?string}> enclosing [class, parent] */
+    /** @var list<array{?string, ?string, bool}> enclosing [class, parent, is a trait] */
     private array $classes = [];
+
+    /**
+     * F10 (k″) (plan §35.14.2; D-557, D-558): the function-like stack, interleaved with the class-like stack — a Closure,
+     * ArrowFunction, ClassMethod, PropertyHook or Function_ pushes its runtime-bound position (null when not runtime-bound),
+     * a class-like pushes null (its body has no enclosing function-like). Pushed on enter, so parameters, defaults and
+     * attributes lie inside. The nearest entry is the last.
+     *
+     * @var list<?string>
+     */
+    private array $functionLikes = [];
 
     /** @var list<?string> declared namespaces */
     private array $namespaces = [];
@@ -340,6 +350,7 @@ final class CommunicationDependencyScan
         }
         $this->handled = [];
         $this->classes = [];
+        $this->functionLikes = [];
         $this->namespaces = [];
         $enter = fn (Node $node) => $this->enter($node);
         $leave = fn (Node $node) => $this->leave($node);
@@ -381,12 +392,17 @@ final class CommunicationDependencyScan
     {
         $domain = $this->layer === self::DOMAIN;
 
+        if (self::isFunctionLike($node)) {
+            $this->functionLikes[] = $this->runtimeBoundPosition($node);
+        }
+
         if ($node instanceof Stmt\Namespace_) {
             $this->namespaces[] = $node->name?->toString();
             $this->mark($node->name);
         } elseif ($node instanceof Stmt\ClassLike) {
             $parent = $node instanceof Stmt\Class_ && $node->extends !== null ? $node->extends->toString() : null;
-            $this->classes[] = [$node->namespacedName?->toString(), $parent];
+            $this->classes[] = [$node->namespacedName?->toString(), $parent, $node instanceof Stmt\Trait_];
+            $this->functionLikes[] = null;
         } elseif ($node instanceof Stmt\Use_) {
             foreach ($node->uses as $use) {
                 $this->useItem($use->type !== Stmt\Use_::TYPE_UNKNOWN ? $use->type : $node->type, $use->name->toString());
@@ -469,6 +485,76 @@ final class CommunicationDependencyScan
                 $this->found[] = "F10 (k′): a static call `$target::__construct(…)` to an internal class whose constructor takes a class name (a runtime class name would be autoloaded; a trait or closure reaches it from a subclass outside the Domain)";
             }
         }
+        // F10 (k″) (plan §35.16; D-557 … D-559): in a runtime-bound position the class `parent`/`self`/`static` names is not
+        // known to the scan, so F1 fails closed whatever the target
+        $bound = end($this->functionLikes) ?: null;
+        if ($bound !== null && $node instanceof Expr\StaticCall && $node->class instanceof Name && $node->class->isSpecialClassName()
+            && $node->name instanceof Node\Identifier && $node->name->toLowerString() === '__construct') {
+            $this->kDoublePrime($node->class->toLowerString() . '::__construct(…)', $bound);
+        }
+        // F3 in a runtime-bound position: `new parent|self|static(…)`
+        if ($bound !== null && $node instanceof Expr\New_ && $node->class instanceof Name && $node->class->isSpecialClassName()) {
+            $this->kDoublePrime('new ' . $node->class->toLowerString() . '(…)', $bound);
+        }
+        // F2 in every Domain position (D-559): an explicit instance `__construct` call, first-class callable included
+        if (($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall)
+            && $node->name instanceof Node\Identifier && $node->name->toLowerString() === '__construct') {
+            $this->kDoublePrime('->__construct(…)', $bound ?? 'in the Domain');
+        }
+        // F4 in every Domain position (D-559; §35.16.1): a callable-shaped array literal whose method part is the literal
+        // '__construct' (case-insensitive, after callableItems()' key normalisation); fail closed when a computed key
+        // hides the order and any item is that literal (limit L-e: a non-literal method part is not seen)
+        if ($node instanceof Expr\Array_) {
+            $items = self::callableItems($node);
+            $construct = is_array($items)
+                ? self::isConstructLiteral($items[1])
+                : $items === false && array_filter($node->items, static fn (?Node\ArrayItem $i): bool => $i !== null && self::isConstructLiteral($i->value)) !== [];
+            if ($construct) {
+                $this->kDoublePrime("[…, '__construct']", $bound ?? 'in the Domain');
+            }
+        }
+    }
+
+    /** F10 (k″) F4: the literal string `'__construct'`, in any case. */
+    private static function isConstructLiteral(Expr $e): bool
+    {
+        return $e instanceof Scalar\String_ && strcasecmp($e->value, '__construct') === 0;
+    }
+
+    /** F10 (k″): the node types of the function-like stack (php-parser 5.9's FunctionLike set; plan §35.14.2). */
+    private static function isFunctionLike(Node $node): bool
+    {
+        return $node instanceof Expr\Closure || $node instanceof Expr\ArrowFunction || $node instanceof Stmt\ClassMethod
+            || $node instanceof Node\PropertyHook || $node instanceof Stmt\Function_;
+    }
+
+    /**
+     * F10 (k″): the runtime-bound position a function-like opens, or null — a closure or arrow function (static or not),
+     * or a method or property hook whose owning class-like (the nearest on the class-like stack) is a trait.
+     */
+    private function runtimeBoundPosition(Node $node): ?string
+    {
+        if ($node instanceof Expr\Closure) {
+            return 'inside a closure';
+        }
+        if ($node instanceof Expr\ArrowFunction) {
+            return 'inside an arrow function';
+        }
+        $owner = end($this->classes) ?: [null, null, false];
+        if ($owner[2] && $node instanceof Stmt\ClassMethod) {
+            return 'inside a trait method';
+        }
+        if ($owner[2] && $node instanceof Node\PropertyHook) {
+            return 'inside a trait property hook';
+        }
+
+        return null;
+    }
+
+    /** F10 (k″) message grammar (plan §35.16.2). */
+    private function kDoublePrime(string $form, string $where): void
+    {
+        $this->found[] = "F10 (k″): $form $where — the class it names is bound at runtime (a runtime class name could be autoloaded)";
     }
 
     /** The lower-cased class a written name stands for; self/static/parent through the enclosing class (null if unknown). */
@@ -556,6 +642,9 @@ final class CommunicationDependencyScan
     {
         if ($node instanceof Stmt\ClassLike) {
             array_pop($this->classes);
+        }
+        if ($node instanceof Stmt\ClassLike || self::isFunctionLike($node)) {
+            array_pop($this->functionLikes);
         }
     }
 

@@ -600,6 +600,492 @@ final class CommunicationDependencyScanTest extends TestCase
         $this->assertSame([], self::scan($path, $source, $allowlist));
     }
 
+    // ------------------------------------------------------------------ C-1a-g: F10 (k″) (plan §35.13 – §35.16; D-557 … D-560)
+
+    /** The exact F10 (k″) message (plan §35.16.2): `{form}` lower-cased, `{where}` the runtime-bound position or `in the Domain`. */
+    private static function kDoublePrimeMessage(string $form, string $where): string
+    {
+        return "F10 (k″): $form $where — the class it names is bound at runtime (a runtime class name could be autoloaded)";
+    }
+
+    /**
+     * F10 (k″) rows K-10 … K-36: F1 `parent|self|static::__construct(…)` and F3 `new parent|self|static(…)` in a
+     * runtime-bound position (the nearest enclosing function-like is a closure, an arrow function, or a method or property
+     * hook of a trait); F2 `->__construct(…)` and F4 `[…, '__construct']` in every Domain position (D-559).
+     *
+     * @return iterable<string, array{string, string}> case => [Domain body, the one expected message]
+     */
+    public static function kDoublePrimeRows(): iterable
+    {
+        $m = self::kDoublePrimeMessage(...);
+        $trait = 'inside a trait method';
+        $hook = 'inside a trait property hook';
+        $closure = 'inside a closure';
+        $arrow = 'inside an arrow function';
+        $domain = 'in the Domain';
+
+        // B4a — the positions and F1
+        yield 'K-10 trait method: parent::__construct($i, $c)' => [<<<'PHP'
+            trait T
+            {
+                public function init(\Iterator $i, string $c): void
+                {
+                    parent::__construct($i, $c);
+                }
+            }
+            PHP, $m('parent::__construct(…)', $trait)];
+        yield 'K-11 trait method: self::__construct($i, $c)' => [<<<'PHP'
+            trait T
+            {
+                public function init(\Iterator $i, string $c): void
+                {
+                    self::__construct($i, $c);
+                }
+            }
+            PHP, $m('self::__construct(…)', $trait)];
+        yield 'K-12 trait method: static::__construct($i, $c)' => [<<<'PHP'
+            trait T
+            {
+                public function init(\Iterator $i, string $c): void
+                {
+                    static::__construct($i, $c);
+                }
+            }
+            PHP, $m('static::__construct(…)', $trait)];
+        yield 'K-13 closure in a parentless class: parent::__construct($i, $c)' => [<<<'PHP'
+            final class P
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return function () use ($i, $c): void {
+                        parent::__construct($i, $c);
+                    };
+                }
+            }
+            PHP, $m('parent::__construct(…)', $closure)];
+        yield 'K-14 arrow function in a class extending its own Domain Base: parent::__construct($i, $c)' => [<<<'PHP'
+            final class P extends Base
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return fn () => parent::__construct($i, $c);
+                }
+            }
+            PHP, $m('parent::__construct(…)', $arrow)];
+        yield 'K-15 closure: self::__construct($i, $c)' => [<<<'PHP'
+            final class P
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return function () use ($i, $c): void {
+                        self::__construct($i, $c);
+                    };
+                }
+            }
+            PHP, $m('self::__construct(…)', $closure)];
+        yield 'K-16 closure: $f = parent::__construct(...) (first-class callable)' => [<<<'PHP'
+            final class P extends Base
+            {
+                public function m(): \Closure
+                {
+                    return function (): \Closure {
+                        $f = parent::__construct(...);
+
+                        return $f;
+                    };
+                }
+            }
+            PHP, $m('parent::__construct(…)', $closure)];
+        yield 'K-17 static closure: parent::__construct($i, $c) (fail closed)' => [<<<'PHP'
+            final class P extends Base
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return static function () use ($i, $c): void {
+                        parent::__construct($i, $c);
+                    };
+                }
+            }
+            PHP, $m('parent::__construct(…)', $closure)];
+        yield 'K-18 trait method: PARENT::__CONSTRUCT($i, $c) (case)' => [<<<'PHP'
+            trait T
+            {
+                public function init(\Iterator $i, string $c): void
+                {
+                    PARENT::__CONSTRUCT($i, $c);
+                }
+            }
+            PHP, $m('parent::__construct(…)', $trait)];
+        yield 'K-19 trait property hook: parent::__construct($this->i, $v)' => [<<<'PHP'
+            trait T
+            {
+                public string $h {
+                    set(string $v) {
+                        parent::__construct($this->i, $v);
+                    }
+                }
+            }
+            PHP, $m('parent::__construct(…)', $hook)];
+        yield 'K-28 trait promoted-parameter set hook: parent::__construct(new \EmptyIterator(), $v)' => [<<<'PHP'
+            trait T { public function __construct(public string $h { set(string $v) { parent::__construct(new \EmptyIterator(), $v); } }) {} }
+            PHP, $m('parent::__construct(…)', $hook)];
+
+        // B4b — F2, everywhere
+        yield 'K-20 trait method: $this->__construct($i, $c)' => [<<<'PHP'
+            trait T
+            {
+                public function init(\Iterator $i, string $c): void
+                {
+                    $this->__construct($i, $c);
+                }
+            }
+            PHP, $m('->__construct(…)', $trait)];
+        yield 'K-21 closure: $this?->__construct($i, $c)' => [<<<'PHP'
+            final class P
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return function () use ($i, $c): void {
+                        $this?->__construct($i, $c);
+                    };
+                }
+            }
+            PHP, $m('->__construct(…)', $closure)];
+        yield 'K-27 trait method: $f = $this->__construct(...)' => [<<<'PHP'
+            trait T
+            {
+                public function init(): \Closure
+                {
+                    $f = $this->__construct(...);
+
+                    return $f;
+                }
+            }
+            PHP, $m('->__construct(…)', $trait)];
+        yield 'K-29 class method: $it->__construct($a, $c) (object $it)' => [<<<'PHP'
+            final class P
+            {
+                public function m(object $it, \Iterator $a, string $c): void
+                {
+                    $it->__construct($a, $c);
+                }
+            }
+            PHP, $m('->__construct(…)', $domain)];
+        yield 'K-30 class method: $it->__construct($a, $c) (\IteratorIterator $it)' => [<<<'PHP'
+            final class P
+            {
+                public function m(\IteratorIterator $it, \Iterator $a, string $c): void
+                {
+                    $it->__construct($a, $c);
+                }
+            }
+            PHP, $m('->__construct(…)', $domain)];
+        yield 'K-32 class method: $f = $it->__construct(...)' => [<<<'PHP'
+            final class P
+            {
+                public function m(object $it): \Closure
+                {
+                    $f = $it->__construct(...);
+
+                    return $f;
+                }
+            }
+            PHP, $m('->__construct(…)', $domain)];
+
+        // B4c — F3
+        yield 'K-22 trait method: return new parent($i, $c)' => [<<<'PHP'
+            trait T
+            {
+                public function make(\Iterator $i, string $c): object
+                {
+                    return new parent($i, $c);
+                }
+            }
+            PHP, $m('new parent(…)', $trait)];
+        yield 'K-23 arrow function: fn () => new self($i, $c)' => [<<<'PHP'
+            final class P
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return fn () => new self($i, $c);
+                }
+            }
+            PHP, $m('new self(…)', $arrow)];
+        yield 'K-24 static closure: return new static($i, $c) (the proven route)' => [<<<'PHP'
+            final class P
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return static function () use ($i, $c): object {
+                        return new static($i, $c);
+                    };
+                }
+            }
+            PHP, $m('new static(…)', $closure)];
+        yield 'K-35 trait method parameter default: new parent(new Agg(), \'X\')' => [<<<'PHP'
+            trait T
+            {
+                public function init(object $o = new parent(new Agg(), 'X')): void
+                {
+                }
+            }
+            PHP, $m('new parent(…)', $trait)];
+
+        // B4d — F4, everywhere
+        yield 'K-25 trait method: array_map([$this, \'__construct\'], [$i], [$c])' => [<<<'PHP'
+            trait T
+            {
+                public function init(\Iterator $i, string $c): void
+                {
+                    array_map([$this, '__construct'], [$i], [$c]);
+                }
+            }
+            PHP, $m("[…, '__construct']", $trait)];
+        yield 'K-26 closure: array_map([parent::class, \'__construct\'], [$i], [$c])' => [<<<'PHP'
+            final class P extends Base
+            {
+                public function m(\Iterator $i, string $c): \Closure
+                {
+                    return function () use ($i, $c): void {
+                        array_map([parent::class, '__construct'], [$i], [$c]);
+                    };
+                }
+            }
+            PHP, $m("[…, '__construct']", $closure)];
+        yield 'K-31 class method: return [$it, \'__construct\']' => [<<<'PHP'
+            final class P
+            {
+                public function m(object $it): array
+                {
+                    return [$it, '__construct'];
+                }
+            }
+            PHP, $m("[…, '__construct']", $domain)];
+        yield 'K-33 class method: array_map([1 => \'__construct\', 0 => $this], $xs) (reversed keys)' => [<<<'PHP'
+            final class P
+            {
+                public function m(array $xs): array
+                {
+                    return array_map([1 => '__construct', 0 => $this], $xs);
+                }
+            }
+            PHP, $m("[…, '__construct']", $domain)];
+        yield 'K-34 class method: return [$it, \'__CONSTRUCT\'] (case)' => [<<<'PHP'
+            final class P
+            {
+                public function m(object $it): array
+                {
+                    return [$it, '__CONSTRUCT'];
+                }
+            }
+            PHP, $m("[…, '__construct']", $domain)];
+        yield 'K-36 class method: return [$k => $it, 1 => \'__construct\'] (computed key; fail closed)' => [<<<'PHP'
+            final class P
+            {
+                public function m(int $k, object $it): array
+                {
+                    return [$k => $it, 1 => '__construct'];
+                }
+            }
+            PHP, $m("[…, '__construct']", $domain)];
+    }
+
+    /** Every K-row reports exactly its one F10 (k″) message and nothing else (plan §35.16.2). */
+    #[DataProvider('kDoublePrimeRows')]
+    public function test_F10_k_double_prime_refuses_with_its_exact_message(string $body, string $message): void
+    {
+        $d = self::D;
+        $this->assertSame(["$d: $message"], self::scan($d, self::php($d, $body)));
+    }
+
+    /**
+     * F10 (k″) controls K″C-1 … K″C-12, K″C-14 (K″C-13 dropped, §35.16.7): class-owned positions keep F10 (k)/(k′); named
+     * construction, named factories and other callables stay allowed.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function kDoublePrimeControls(): iterable
+    {
+        yield 'K″C-1 class constructor: parent::__construct($m) (extends \InvalidArgumentException)' => [<<<'PHP'
+            final class E extends \InvalidArgumentException
+            {
+                public function __construct(string $m)
+                {
+                    parent::__construct($m);
+                }
+            }
+            PHP];
+        yield 'K″C-2 closure containing an anonymous class whose constructor calls parent::__construct($x)' => [<<<'PHP'
+            final class Fixture
+            {
+                public function m(): \Closure
+                {
+                    return function (string $x): object {
+                        return new class ($x) extends Base {
+                            public function __construct(string $x)
+                            {
+                                parent::__construct($x);
+                            }
+                        };
+                    };
+                }
+            }
+            PHP];
+        yield 'K″C-3 trait method: \Exception::__construct($m) (named, not S_k)' => [<<<'PHP'
+            trait T
+            {
+                public function init(string $m): void
+                {
+                    \Exception::__construct($m);
+                }
+            }
+            PHP];
+        yield 'K″C-4 trait method: parent::describe() (not a constructor)' => [<<<'PHP'
+            trait T
+            {
+                public function d(): string
+                {
+                    return parent::describe();
+                }
+            }
+            PHP];
+        yield 'K″C-5 closure: new \LimitIterator($it, 0, 5) and $this->m($it)' => [<<<'PHP'
+            final class Fixture
+            {
+                public function m(\Iterator $it): \Closure
+                {
+                    return function () use ($it): \Iterator {
+                        $this->m($it);
+
+                        return new \LimitIterator($it, 0, 5);
+                    };
+                }
+            }
+            PHP];
+        yield 'K″C-6 final class static factory: return new self($v)' => [<<<'PHP'
+            final class Code
+            {
+                private function __construct(private string $v)
+                {
+                }
+
+                public static function of(string $v): self
+                {
+                    return new self($v);
+                }
+            }
+            PHP];
+        yield 'K″C-7 final class property hook: $this->v = is_string($v) ? new Code($v) : $v' => [<<<'PHP'
+            final class Fixture
+            {
+                public Code $v {
+                    set (Code|string $v) {
+                        $this->v = is_string($v) ? new Code($v) : $v;
+                    }
+                }
+            }
+            PHP];
+        yield 'K″C-8 trait method containing an anonymous class whose constructor calls parent::__construct($x)' => [<<<'PHP'
+            trait T
+            {
+                public function make(string $x): object
+                {
+                    return new class ($x) extends Base {
+                        public function __construct(string $x)
+                        {
+                            parent::__construct($x);
+                        }
+                    };
+                }
+            }
+            PHP];
+        yield 'K″C-9 closure: array_map(fn ($r) => new Recipient($r), $rows) (named class)' => [<<<'PHP'
+            final class Fixture
+            {
+                public function m(array $rows): \Closure
+                {
+                    return function () use ($rows): array {
+                        return array_map(fn ($r) => new Recipient($r), $rows);
+                    };
+                }
+            }
+            PHP];
+        yield 'K″C-10 closure: array_map([$this, \'apply\'], $xs)' => [<<<'PHP'
+            final class Fixture
+            {
+                public function m(array $xs): \Closure
+                {
+                    return function () use ($xs): array {
+                        return array_map([$this, 'apply'], $xs);
+                    };
+                }
+
+                private function apply(string $x): string
+                {
+                    return $x;
+                }
+            }
+            PHP];
+        yield 'K″C-11 arrow function in a static factory: array_map(fn ($v) => self::of($v), $vs) (the workaround)' => [<<<'PHP'
+            final class Code
+            {
+                private function __construct(private string $v)
+                {
+                }
+
+                public static function of(string $v): self
+                {
+                    return new self($v);
+                }
+
+                public static function all(array $vs): array
+                {
+                    return array_map(fn ($v) => self::of($v), $vs);
+                }
+            }
+            PHP];
+        yield 'K″C-12 static factory: array_map(self::of(...), $vs)' => [<<<'PHP'
+            final class Code
+            {
+                private function __construct(private string $v)
+                {
+                }
+
+                public static function of(string $v): self
+                {
+                    return new self($v);
+                }
+
+                public static function all(array $vs): array
+                {
+                    return array_map(self::of(...), $vs);
+                }
+            }
+            PHP];
+        yield 'K″C-14 property hook of an anonymous class inside a trait method: parent::__construct($v)' => [<<<'PHP'
+            trait T
+            {
+                public function make(): object
+                {
+                    return new class extends Base {
+                        public string $h {
+                            set(string $v) {
+                                parent::__construct($v);
+                            }
+                        }
+                    };
+                }
+            }
+            PHP];
+    }
+
+    #[DataProvider('kDoublePrimeControls')]
+    public function test_F10_k_double_prime_control_is_allowed(string $body): void
+    {
+        $d = self::D;
+        $this->assertSame([], self::scan($d, self::php($d, $body)));
+    }
+
     // ------------------------------------------------------------------ §6: the named closure tests (C0b2R-1 … C0b2R-6)
 
     public function test_whitespace_around_group_separator_is_resolved(): void
