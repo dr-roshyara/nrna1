@@ -56,7 +56,7 @@
 
 | ID | Item | Owner | Blocked by | Done when |
 |---|---|---|---|---|
-| **RB-20** | EP-01 plan | G | RB-02 | as RB-08 |
+| **RB-20** | EP-01 plan | G | ✅ RB-02 | ✅ **PROPOSED 2026-12-13** — `docs/plans/20261213-0642-pd-implementation-engineer-role-plan.md` (R2). **Awaiting EP-01 approval and D-2 (AST-025 mapping, the weakest trace of the four)** |
 | **RB-21** | Independent review of the plan | R | RB-20 | as RB-09 |
 | **RB-22** | Plan approval | **P** | RB-21 | as RB-10 |
 | **RB-23** | Runtime design — skill with **full tools** | G | RB-22 | a skill draft; **no agent restriction** — this role needs `Write`, `Bash`, tests |
