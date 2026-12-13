@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 > **INSTALLED 2026-12-13.** Registry entry **`AST-022`**, `adoption: verify`, **entry approved by the ARB 2026-12-13**; **ACTIVATED 2026-12-13 in Stage 1** by `docs/publicdigit/governance/2026-12-13-role-activation-act-PD-reviewer.md`. Admission is not adoption and not activation.
 > **ACTIVATED — Stage 1 (independent review).**
-> **RB-17 remains open:** no report may be RELIED ON until the Principal settles how an independent session is started.
+> **RB-17 SETTLED 2026-12-13** — reports may be relied on when the procedure at `docs/publicdigit/governance/2026-12-13-review-independence-procedure.md` was followed and your independence declaration is present.
 > Installed from `docs/publicdigit/governance/drafts/2026-12-13-DRAFT-skill-role-pd-reviewer.md` — one change: this header.
 
 ## Activation check — before anything else
