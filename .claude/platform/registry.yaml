@@ -89,7 +89,7 @@ components:
     bounded_context: adversarial-review-support
     owner: Adversarial Review Support
     realizes: [CAP-11]
-    status: deferred                 # PB-004 reviews are human; automation waits for evidenced recurring need
+    status: under-construction        # DEFERRAL LIFTED 2026-12-13 by the ARB ("lift the CMP-006 deferral"). PB-004's condition — "automation waits for EVIDENCED RECURRING NEED" — is met and recorded: four commissioned independent reviews in this work (RV-20261212-01..04), four material finding sets, one CRITICAL. The deferral is lifted; the component is NOT adopted, and its first assets (PD-Reviewer, AST-022/AST-023) are proposed, not admitted.
 
   - id: CMP-007
     name: drafting_studio

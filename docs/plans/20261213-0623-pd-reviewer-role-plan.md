@@ -168,7 +168,7 @@ D-2  The Principal settles RB-17: the procedure by which a review session is sta
 
 | # | Decision | Owner | Blocking |
 |---|---|---|---|
-| **D-1** | **Does the CMP-006 deferral lift?** The evidenced-recurring-need condition appears met (four reviews, four findings). Recorded judgement, only the ARB may revise it | **ARB** | **Yes** |
+| **D-1** | ~~Does the CMP-006 deferral lift?~~ | **ARB** | ✅ **CLOSED 2026-12-13** — *"lift the CMP-006 deferral"*. `CMP-006` → `under-construction`; the evidence is recorded in the registry comment. **The component is lifted, not adopted; the assets are proposed, not admitted** |
 | **D-2** | **RB-17** — the procedure by which the Principal starts an independent review session, and what the reviewer may declare about it | **Principal** | **Yes** |
 | **D-3** | Approve this plan (EP-01) | **Principal** | Yes |
 | **D-4** | `AST-022`/`AST-023` mapping to `CMP-006`/`CAP-11` | **ARB** | Before admission |
