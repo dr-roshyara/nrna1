@@ -1,5 +1,6 @@
-# PublicDigit role correction: one bounded amendment (role-review F-1, F-6, F-7, F-8; consistency with D-577 … D-579), EP-01 plan, Rev 1
+# PublicDigit role correction: one bounded amendment (role-review F-1, F-6, F-7, F-8; consistency with D-577 … D-579), EP-01 plan, Rev 1.1
 
+- **Rev 1.1 (2026-12-13, PDGE, editorial; before any review):** C-7 and its test now reuse the existing "Eight different states, never merged" model in `docs/publicdigit/DEVELOPMENT-STATUS.md` (canonical discovery: no second progress vocabulary), adding only the journey level. Q-1's recommendation is aligned with the Principal's reviewer's tier table ("R0 routine controls and automated checks"). Both changes were prompted by the reviewer's "Principal Architecture and Implementation Review" (conversation-borne).
 - **Status: PROPOSED.** Prepared by PDGE under the Stage 3 act `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE-stage3b.md` (amendment 1). **Planning only.** Nothing in this plan is approved, and no file named in §4 has been changed.
 - **Decision basis:** D-580 (one bounded amendment, PDGE plans it), D-577 (Session A implementer only), D-579 (Build Authorisation, slice-plan ownership, PD-Reviewer, tier-scaled review).
 - **Story:** none applies (role governance). Commits carry "no story applies".
@@ -56,9 +57,9 @@ Every item below was found in the repository by PDGE on 2026-12-13. It is labell
 | C-2 | `pd-implementation-engineer.md:10`, `00_index.md:29` | Replace the version list with: "**Stack: authoritative sources are `composer.json`, `package.json` and the CI workflows; this document states no versions.**" Name PBDIGIT-452 as the open CI split | V-2 |
 | C-3 | `00_index.md:75` (six-acts table) | The Build Authorisation row lists the eight D-579 elements and adds "traceable to one recorded Principal decision; approval of a design is not a GO" | V-3 |
 | C-4 | `pd-implementation-engineer.md`, `pd-architect.md` | Implementer: "writes the slice plan from an accepted design; never approves it". Architect: "confirms the slice plan's design coverage (invariants, aggregates, context ownership, contracts, layering)". Cite D-579 | V-4 |
-| C-5 | `00_index.md` (working cycle) and `pd-reviewer.md` | A review-depth table by tier: **R0** none required · **R1** PD-Reviewer light review · **R2** full PD-Reviewer review of plan and implementation · **R3** full review plus Principal approval before implementation. *The R0/R1 depths are PDGE's proposal (Q-1)* | V-5 |
+| C-5 | `00_index.md` (working cycle) and `pd-reviewer.md` | A review-depth table by tier: **R0** routine controls and automated checks · **R1** PD-Reviewer light review · **R2** full PD-Reviewer review of plan and implementation · **R3** full review plus Principal approval before implementation. *The R0/R1 depths are PDGE's proposal (Q-1)* | V-5 |
 | C-6 | `pdge.md` §5, §6 | Remove "PROPOSED" from §5 (the stage model is in use through four acts). Replace §6 with: the record surface is whatever a recorded Stage 3 act enumerates (today `…-stage3b.md`); commits by explicit paths after ownership inspection; never push. Cite D-578 | V-6 |
-| C-7 | `pdge.md` (reporting) | Journey progress model: for each capability (Membership, Newsletter, Forum), seven levels: requirements understood → design complete → design reviewed → implementation authorised → implemented → technically verified → **journey verified end to end**. "A class or API is not a capability" | V-7 |
+| C-7 | `pdge.md` (reporting) | Journey progress model: PDGE reports each capability (Membership, Newsletter, Forum) in the **existing eight states of `docs/publicdigit/DEVELOPMENT-STATUS.md`** ("Eight different states, never merged"; pointer, not a copy), plus one level they lack: **journey verified end to end** (an organisation completes the journey). "A class or API is not a capability" | V-7 |
 | C-8 | `pd-implementation-engineer.md` | "Session A operates as PD-Implementation-Engineer (D-577)" | V-8 |
 | C-9 | `.claude/agents/pdge.md`, `.claude/skills/role-pdge/SKILL.md` | **Only if** C-6 leaves them inconsistent: the skill's "in Stage 1: write no file" stays; add one line saying that Stage 3 writes follow the recorded act. No tool change to the agent (it stays read-only) | consistency |
 
@@ -80,7 +81,7 @@ The amendment changes governing documents, so each ruling gets a contract assert
 | `PdImplementationContractTest::test_i11_implementer_writes_but_never_approves_the_slice_plan` + `PdArchitectContractTest::test_a10_architect_confirms_coverage` | the two sentences, citing D-579 | V-4 |
 | `PdReviewerContractTest::test_r10_review_depth_by_tier` | `R0` … `R3` each with a depth | V-5 |
 | `PdgeContractTest::test_t18_no_pending_working_interpretation` | `pdge.md` has no "pending the Principal's confirmation"; names a Stage 3 act path | V-6 |
-| `PdgeContractTest::test_t19_journey_progress_has_seven_levels` | the seven level names and "journey verified" | V-7 |
+| `PdgeContractTest::test_t19_journey_progress_points_to_the_status_states` | `pdge.md` names `DEVELOPMENT-STATUS.md` as the state vocabulary and contains "journey verified"; no second state list | V-7 |
 
 **Regression:** all five existing suites stay GREEN (today: Pdge 25, PdArchitect 9, PdImplementation 9, PdReviewer 8, RoleFamily 6 test methods, counted by PDGE, not run). T7 (paths resolve) and T8 (D-numbers resolve) cover every new citation.
 
@@ -113,7 +114,7 @@ The other three test suites were not separately classified; they lie under the s
 
 | # | Question | Class | Recommendation |
 |---|---|---|---|
-| Q-1 | Review depth for **R0** and **R1** (D-579 says "tier-scaled" without defining depths) | essential | R0 none; R1 a light PD-Reviewer review; R2 full; R3 full plus your approval before implementation |
+| Q-1 | Review depth for **R0** and **R1** (D-579 says "tier-scaled" without defining depths) | essential | R0 routine controls and automated checks, no PD-Reviewer review; R1 a light PD-Reviewer review; R2 full; R3 full plus your approval before implementation |
 | Q-2 | Make the **commit-ownership check** (inspect the staged diff, explicit paths, no other session's lines) a rule for **all four roles**? It is the reviewer's recommendation, not yet your decision | essential (it would add a rule) | Yes. Add it to the index working cycle as C-10, with a contract test |
 | Q-3 | Does role-review F-1 contain anything beyond V-1 and V-8? | optional | If yes, name it; otherwise F-1 = V-1 + V-8 |
 | Q-4 | KnowledgeOS/EKS lines: keep the scope exclusions and provenance lines (§4)? | optional | Keep |
