@@ -1,6 +1,14 @@
 # PublicDigit roles — index
 
-**Status: ACCEPTED AS A DOCUMENT — the Principal, 2026-12-13** (verbatim: *"accept the index as well"*). **NOT registered. NOT activated. NOT operative. Uncommitted.**
+> **CURRENT STATUS (corrected 2026-12-13 on the Principal's instruction *"yes, correct the roles index header"*):** **all four roles are REGISTERED and ACTIVATED.** The line below is historical. It predates the activation acts and the commit, and it must not be read as the current state. The Role Activation Acts, all **ISSUED** by the Principal on 2026-12-13 and committed:
+> - **PDGE:** `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE.md` (Stage 1) and `…-PDGE-stage2.md` (Stage 2). Registry: AST-020 (skill), AST-021 (agent).
+> - **PD-Reviewer:** `…-PD-reviewer.md`. Registry: AST-022, AST-023.
+> - **PD-Architect:** `…-PD-architect.md`. Registry: AST-024.
+> - **PD-Implementation-Engineer:** `…-PD-implementation.md`. Registry: AST-025.
+>
+> **Registry state:** `adoption: verify` (entries approved 2026-12-13); adoption is not claimed. **Each act's scope and limits govern;** this note grants nothing and only points to them. The same historical line in the four role documents is not corrected here.
+
+**Status (historical, as written at acceptance): ACCEPTED AS A DOCUMENT — the Principal, 2026-12-13** (verbatim: *"accept the index as well"*). **NOT registered. NOT activated. NOT operative. Uncommitted.**
 *History, preserved:* on 2026-12-13 the four role documents were accepted by the instruction *"confirm the four role documents"*; this index is a **fifth artefact**, and the acceptance was initially **not** extended to it — correctly, since that instruction did not reach it. The Principal has now accepted it explicitly. **Scope was not widened by inference; it was widened by a Principal act.**
 **What this acceptance means:** Rule A, Rule B, the six acts, the separation of duties and the write boundary defined here are now **accepted as governing documents** for the four roles. **What it does not mean:** no role is registered, activated or operative — see Rule B and the DRAFT-role rule above.
 **Corrected 2026-12-12** under `RV-20261212-01` — findings RF-02, RF-11, RF-12, RF-17, RF-18, RF-21.
