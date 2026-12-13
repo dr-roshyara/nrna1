@@ -44,9 +44,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - (1) F10 (k″) is widened to forms F1–F4 (static, instance, `new parent|self|static`, `__construct` callables) in closures, arrow functions, and trait methods and property hooks;
   - (2) plan revision only;
   - (3) this session left PDGE reporting and is Session A again.
-- **Plan Rev 2.4.18 (§35.14).** Next: the fresh independent plan review, then the Principal's GO, then test-first build, a fresh review, and C-1a acceptance.
+- **Plan Rev 2.4.18 (§35.14):** its fresh review returned REVISE (R2418-1 … 5).
+- **D-559:** F2/F4 are refused in the whole Domain.
+- **Plan Rev 2.4.19 (§35.15).** Next: the fresh plan review, then the Principal's GO, then the build.
 - **PBDIGIT-452** (backlog): CI PHP 8.3/8.2 against pins specific to PHP 8.5.11.
-- **Next free decision: D-559.** The MEM-07 decision paper's "D-557" is stale.
+- **Next free decision: D-560.** The MEM-07 decision paper's "D-557" is stale.
 - **Critical path for the product:** the Principal opens the MEM-07 part 1 reviewer session (RV-20261213-01).
 
 ## 📍 UPDATE (2026-12-12, night, Session A): **D-556 — Q-C1-19 (a); C-1a-f GO granted and in implementation (base `163d1779b`); DEVELOPMENT-STATUS reconciled**
