@@ -50,7 +50,7 @@
 | **RB-16** | Plan approval | **P** | RB-15 | ✅ **2026-12-13** — *"approve the plan and build the reviewer"*. **Departure recorded: no independent review of this plan (RB-15) took place** — the PD-Reviewer did not yet exist to conduct it |
 | **RB-17** | **Independence mechanism** | **P** decides, G documents | — | a documented procedure by which **the Principal starts a separate top-level session** for reviews. **This session cannot create one.** Rule A is satisfiable only that way — an agent or subagent reports to its caller, which is the author |
 | **RB-18** | Entry, approval, install, checks | G / **A** | RB-17 | ✅ **DONE 2026-12-13** — entries approved (*"Approve AST-022 and AST-023"*); both files installed; **8 contract properties OK** (`tests/Architecture/PdReviewerContractTest.php`). **Adoption still `planned`; not activated** |
-| **RB-19** | Role Activation Act | **P** | ✅ RB-18 | **open** — needs the Principal's act for PD-Reviewer (Stage 1) |
+| **RB-19** | Role Activation Act | **P** | ✅ RB-18 | ✅ **CLOSED 2026-12-13** — *"advance both to verify and activate PD-Reviewer"*. Recorded in `2026-12-13-role-activation-act-PD-reviewer.md`. **PD-Reviewer operates in Stage 1.** ⚠ **No report may be RELIED ON until RB-17** |
 
 ## Phase 4 · PD-Implementation-Engineer
 

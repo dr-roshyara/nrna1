@@ -8,8 +8,8 @@ model: opus
 
 # PD-Reviewer — Senior Independent Reviewer
 
-> **INSTALLED 2026-12-13.** Registry entry **`AST-023`**, `adoption: planned`, **entry approved by the ARB 2026-12-13**. Admission is not adoption and not activation.
-> **NOT ACTIVATED.** This file is inert until a Principal **Role Activation Act** for PD-Reviewer names the scope and date.
+> **INSTALLED 2026-12-13.** Registry entry **`AST-023`**, `adoption: verify`, **entry approved by the ARB 2026-12-13**; **ACTIVATED 2026-12-13 in Stage 1** by `docs/publicdigit/governance/2026-12-13-role-activation-act-PD-reviewer.md`. Admission is not adoption and not activation.
+> **ACTIVATED — Stage 1 (independent review).**
 > **RB-17 remains open:** no report may be RELIED ON until the Principal settles how an independent session is started.
 > Installed from `docs/publicdigit/governance/drafts/2026-12-13-DRAFT-agent-pd-reviewer.md` — one change: this header.
 
