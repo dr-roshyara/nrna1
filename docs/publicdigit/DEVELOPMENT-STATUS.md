@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `5868343ed` (2026-12-13): docs(session): RV-20261213-01 REVISE AND RESUBMIT received; referrals to the Principal (PBDIGIT-402) |
-| Commits | 2078 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 96 (count only) |
-| Next free decision number | D-570 |
+| HEAD | `e7de0310d` (2026-12-13): docs(governance): role-correction plan Rev 1.1 (reuse DEVELOPMENT-STATUS states; R0 automated checks); external review routed in session log (no story applies: role governance) |
+| Commits | 2085 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 97 (count only) |
+| Next free decision number | D-581 |
 | Backlog items | 298: open 180 · done 71 · other 47 |
 <!-- AUTO-STATUS:END -->
 
@@ -156,7 +156,7 @@
 - [x] G-1b participation answers (PBDIGIT-447): accepted (D-553), **not merged**
 - [x] O-1 Organisation's published "now" (PBDIGIT-448): accepted (D-554, two permanent deviations), **not merged**
 - [x] C-1a name-resolving guard: **accepted for development and test (D-561)** after C-1a-f and C-1a-g; limits L-b … L-f stated; not merged (PBDIGIT-452 first)
-- [ ] PBDIGIT-450 series establishment (Governance): plan Rev 1.4 reviewed; **GO-4 (i)** (plan + Q-450-1 … 7, incl. the Q-450-5 interpretation) and **GO-4 (ii)** (implementation) are separate, open
+- [ ] PBDIGIT-450 series establishment (Governance): plan Rev 1.4 **accepted with Q-450-1 … 7 ruled (D-552 GO-4 (i), 2026-12-11; Q-450-5 under reading (i))**; **GO-4 (ii)** (implementation) is **open** and follows the reviewed revision of GO request §5a (2)/(3). *(Corrected 2026-12-13 by PDGE, Stage 3: this line said GO-4 (i) was open.)*
 - [ ] C-1b Communication domain · G-1a send authority · G-1c editor designation · C-2 use cases · C-3 delivery · C-4 opt-out · C-5 end to end — each its own plan/GO (see "Remaining to-dos")
 - [ ] Before Communication consumes K-4 or `PersonContactQuery`: both must be admitted to Communication's published-language list (A-3) with consumer-owned ports and architecture tests; **Communication never reads Membership** (D-210 §4)
 - [ ] Recipients and authority (`sendNewsletter`), sending, failures, audit → verified
@@ -203,7 +203,7 @@
 | # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
 |---|---|---|---|---|---|---|
 | 1 | C-1b plan (the newsletter's own domain foundation); C-1a **accepted** (D-561) | C-1a accepted | planning only (D-561 (3)) | Session A, then a reviewer, then the Principal | plan → fresh plan review → GO | C-1b plan reviewed and the GO granted |
-| 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
+| 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 **accepted; Q-450-1 … 7 ruled (D-552 GO-4 (i))** | GO-4 (ii) open | the Principal | GO-4 (ii) after the reviewed revision of GO request §5a (2)/(3) *(corrected 2026-12-13, PDGE: was "rule Q-450-1 … 7")* | later implementation accepted |
 | 3 | **MEM-07 membership application journey** | strategic discovery done; E1–E8 decided and registered (D-562 … D-569); tactical design part 1 written (`d6dcab881`), reviewed **REVISE AND RESUBMIT** (RV-20261213-01, `96b1d4648`); referrals ruled (D-570 … D-575); no route to the ledger | design only | PD-Architect (revise part 1: RF-01 … RF-09), then a new review | revise part 1 → re-review → part 2 → plan → GO | a person applies, the organisation decides, the membership is recorded authoritatively |
 | 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
 | 5 | G-1a send authority · G-1c editor designation | PBDIGIT-450 accepted; G-1 Rev 2.8 accepted | none | Session A | after item 2 | G-1 plan |

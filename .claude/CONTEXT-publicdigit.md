@@ -37,6 +37,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-13, PDGE, later): **D-581 proposed (design vs slice plan), not recorded; consolidated role-review commission drafted, awaiting approval; PBDIGIT-450 status corrected**
+- **D-581 (PROPOSED, awaits the Principal's explicit approval):** PD-Architect authors the domain and architecture design. PD-Implementation-Engineer authors the test-first slice plan. PD-Architect confirms coverage. The implementer cannot change the design.
+- **Commission draft** for one consolidated PD-Reviewer review: held outside the repository until approved (Stage 3 surface). Fingerprints were taken at `e7de0310d`.
+- **PBDIGIT-450:** DEVELOPMENT-STATUS corrected. Q-450-1 … 7 are **decided** (D-552 GO-4 (i)); only GO-4 (ii), the implementation, is open. The Session A handover §4 item 5 is wrong on this point; it is a dated historical note and is left unedited, and this entry supersedes it.
+- **MEM-07 critical path is not affected** by the governance work.
+
 ## 📍 UPDATE (2026-12-13, PDGE): **Governance now sits with PDGE (Stage 3 standing surface); D-576 … D-580 recorded; role-correction plan PROPOSED**
 - **Who does what now:**
   - the Principal decides and authorises;
