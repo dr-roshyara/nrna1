@@ -4,7 +4,11 @@
 **Prepared under the PD-Architect role** (accepted 2026-12-13; activated 2026-12-13), by a session in which the Principal asked for the design.
 **Role boundary honoured:** this document hands over **options and questions**, not decisions. Every reserved question is marked for the Principal.
 
-> **THE GATE OUTCOME IS `BLOCKED`.** Seven **essential** business questions are unanswered (§6). They are not omissions — they are the business decisions the record itself flags as `NEEDS_BUSINESS_DECISION`. **This role may not answer them.** Until they are answered, the tactical design cannot begin and no plan can be honest.
+> **✅ GATE NO LONGER BLOCKED — the seven essential questions were answered by the Principal on 2026-12-13** (*"accept the recommendations"*): `2026-12-13-mem07-principal-decisions.md`. **The tactical design is now authorised; implementation is not.**
+>
+> *The paragraph below is the state at discovery and is preserved as history.*
+>
+> **THE GATE OUTCOME WAS `BLOCKED`.** Seven **essential** business questions are unanswered (§6). They are not omissions — they are the business decisions the record itself flags as `NEEDS_BUSINESS_DECISION`. **This role may not answer them.** Until they are answered, the tactical design cannot begin and no plan can be honest.
 
 ---
 
