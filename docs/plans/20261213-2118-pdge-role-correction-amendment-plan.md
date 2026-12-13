@@ -1,5 +1,6 @@
-# PublicDigit role correction: one bounded amendment (role-review F-1, F-6, F-7, F-8; consistency with D-577 … D-579), EP-01 plan, Rev 1.1
+# PublicDigit role correction: one bounded amendment (role-review F-1, F-6, F-7, F-8; consistency with D-577 … D-579), EP-01 plan, Rev 1.2
 
+- **Rev 1.2 (2026-12-13, PDGE, editorial; before any review):** Q-1 states what R3 adds beyond a Build Authorisation; Q-2 names the commit-capable roles and excludes the read-only PD-Reviewer. Prompted by the Principal's reviewer's "Principal review: PublicDigit status and next actions". That review's note on a stale `test_t19` name was already resolved in Rev 1.1.
 - **Rev 1.1 (2026-12-13, PDGE, editorial; before any review):** C-7 and its test now reuse the existing "Eight different states, never merged" model in `docs/publicdigit/DEVELOPMENT-STATUS.md` (canonical discovery: no second progress vocabulary), adding only the journey level. Q-1's recommendation is aligned with the Principal's reviewer's tier table ("R0 routine controls and automated checks"). Both changes were prompted by the reviewer's "Principal Architecture and Implementation Review" (conversation-borne).
 - **Status: PROPOSED.** Prepared by PDGE under the Stage 3 act `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE-stage3b.md` (amendment 1). **Planning only.** Nothing in this plan is approved, and no file named in §4 has been changed.
 - **Decision basis:** D-580 (one bounded amendment, PDGE plans it), D-577 (Session A implementer only), D-579 (Build Authorisation, slice-plan ownership, PD-Reviewer, tier-scaled review).
@@ -114,8 +115,8 @@ The other three test suites were not separately classified; they lie under the s
 
 | # | Question | Class | Recommendation |
 |---|---|---|---|
-| Q-1 | Review depth for **R0** and **R1** (D-579 says "tier-scaled" without defining depths) | essential | R0 routine controls and automated checks, no PD-Reviewer review; R1 a light PD-Reviewer review; R2 full; R3 full plus your approval before implementation |
-| Q-2 | Make the **commit-ownership check** (inspect the staged diff, explicit paths, no other session's lines) a rule for **all four roles**? It is the reviewer's recommendation, not yet your decision | essential (it would add a rule) | Yes. Add it to the index working cycle as C-10, with a contract test |
+| Q-1 | Review depth for **R0** and **R1** (D-579 says "tier-scaled" without defining depths) | essential | R0 routine controls and automated checks, no PD-Reviewer review; R1 a light PD-Reviewer review; R2 full; R3 full plus your approval before implementation. **What R3 adds (Rev 1.2):** every implementation already needs your Build Authorisation (D-579). R3 additionally needs **your approval of the reviewed slice plan itself and your explicit acceptance of the named risk**, recorded as a decision, before the Build Authorisation can be issued (`.claude/CLAUDE.md` EKS-77: "R3 EP-01 plan and human (Principal) approval before implementation") |
+| Q-2 | Make the **commit-ownership check** (inspect the staged diff, explicit paths, no other session's lines) a rule for **every commit-capable role** (PDGE under a Stage 3 act, PD-Architect, PD-Implementation-Engineer)? **PD-Reviewer is read-only and commits nothing**, so the rule binds it only if its mandate ever changes (Rev 1.2). It is the reviewer's recommendation, not yet your decision | essential (it would add a rule) | Yes. Add it to the index working cycle as C-10, with a contract test |
 | Q-3 | Does role-review F-1 contain anything beyond V-1 and V-8? | optional | If yes, name it; otherwise F-1 = V-1 + V-8 |
 | Q-4 | KnowledgeOS/EKS lines: keep the scope exclusions and provenance lines (§4)? | optional | Keep |
 

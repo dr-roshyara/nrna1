@@ -37,6 +37,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-13, PDGE, evening): **MEM-07 Rev 2.1 correction routed to PD-Architect; fresh review commission to follow once Rev 2.1 is committed**
+- **Routed** to the live PD-Architect session: eight bounded points, design only.
+  - PDGE verified a terminal-count defect in Rev 2 §3.1: it says "three terminal", but the table marks two.
+  - The return rule already matches D-571.
+  - Q-R1/Q-R2/Q-R3 effects on the decision vs ledger, `RecommendationRecord` and `UnconfirmedScope`.
+  - Hexagonal boundary made explicit.
+- **Blocker:** Rev 2 is **uncommitted** (untracked). A fresh PD-Reviewer commission needs a committed Rev 2.1 with its full SHA-256. The PD-Architect's last commit was blocked, so the Principal decides who commits.
+- **Business decisions open for MEM-07:** Q-R1, Q-R2 (essential); Q-R3 (before completeness rules); Q-R4 (confirm D-147, no new decision expected).
+- **Role-correction plan Rev 1.2** (R3 meaning; commit rule for commit-capable roles only). It stays separate from MEM-07, as do D-581 and the role-review commission.
+
 ## 📍 UPDATE (2026-12-13, PDGE, later): **D-581 proposed (design vs slice plan), not recorded; consolidated role-review commission drafted, awaiting approval; PBDIGIT-450 status corrected**
 - **D-581 (PROPOSED, awaits the Principal's explicit approval):** PD-Architect authors the domain and architecture design. PD-Implementation-Engineer authors the test-first slice plan. PD-Architect confirms coverage. The implementer cannot change the design.
 - **Commission draft** for one consolidated PD-Reviewer review: held outside the repository until approved (Stage 3 surface). Fingerprints were taken at `e7de0310d`.
