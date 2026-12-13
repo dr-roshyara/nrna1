@@ -45,7 +45,7 @@
 
 | ID | Item | Owner | Blocked by | Done when |
 |---|---|---|---|---|
-| **RB-14** | EP-01 plan | G | RB-02 | as RB-08 |
+| **RB-14** | EP-01 plan | G | ✅ RB-02 | ✅ **PROPOSED 2026-12-13** — `docs/plans/20261213-0623-pd-reviewer-role-plan.md`. **Blocked on D-1 (CMP-006 deferral) and D-2 (RB-17)**; awaiting EP-01 approval |
 | **RB-15** | Independent review of the plan | R | RB-14 | as RB-09 |
 | **RB-16** | Plan approval | **P** | RB-15 | as RB-10 |
 | **RB-17** | **Independence mechanism** | **P** decides, G documents | — | a documented procedure by which **the Principal starts a separate top-level session** for reviews. **This session cannot create one.** Rule A is satisfiable only that way — an agent or subagent reports to its caller, which is the author |
