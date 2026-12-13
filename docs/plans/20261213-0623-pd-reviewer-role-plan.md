@@ -1,7 +1,9 @@
 # Plan — PD-Reviewer runtime (Role 3 of four)
 
 **Plan:** `docs/plans/20261213-0623-pd-reviewer-role-plan.md`
-**Status: PROPOSED — awaiting the Principal's approval (EP-01).** Prepared under PDGE Stage 2, which permits **preparing proposals**; it does not permit approving them.
+**Status: ✅ PLAN APPROVED — the Principal, 2026-12-13, verbatim: *"approve the plan and build the reviewer"*.**
+**What it permits:** adding the registry entries, drafting the two files, installing them, and writing/running the contract properties.
+**What it does not permit:** role activation (Rule B, a separate Principal act), or any review being relied on before **D-2 / RB-17** is settled — the plan's own blocking dependency, which remains open and is now the gate for the *first real review*, not for building. Prepared under PDGE Stage 2, which permits **preparing proposals**; it does not permit approving them.
 **Role document:** `docs/publicdigit/roles/pd-reviewer.md` — **ACCEPTED AS A DOCUMENT** (2026-12-13). This plan turns it into a runtime asset; it does not change the role.
 
 **Risk tier: R2 — EP-01 plan required.** Verbatim from one execution (exit 0):
@@ -170,7 +172,7 @@ D-2  The Principal settles RB-17: the procedure by which a review session is sta
 |---|---|---|---|
 | **D-1** | ~~Does the CMP-006 deferral lift?~~ | **ARB** | ✅ **CLOSED 2026-12-13** — *"lift the CMP-006 deferral"*. `CMP-006` → `under-construction`; the evidence is recorded in the registry comment. **The component is lifted, not adopted; the assets are proposed, not admitted** |
 | **D-2** | **RB-17** — the procedure by which the Principal starts an independent review session, and what the reviewer may declare about it | **Principal** | **Yes** |
-| **D-3** | Approve this plan (EP-01) | **Principal** | Yes |
+| **D-3** | Approve this plan (EP-01) | **Principal** | ✅ **CLOSED 2026-12-13** — *"approve the plan and build the reviewer"* |
 | **D-4** | `AST-022`/`AST-023` mapping to `CMP-006`/`CAP-11` | **ARB** | Before admission |
 
 ## 11 · What this plan does not do

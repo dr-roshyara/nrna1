@@ -45,11 +45,11 @@
 
 | ID | Item | Owner | Blocked by | Done when |
 |---|---|---|---|---|
-| **RB-14** | EP-01 plan | G | ✅ RB-02 | ✅ **PROPOSED 2026-12-13** — `docs/plans/20261213-0623-pd-reviewer-role-plan.md`. **D-1 CLOSED 2026-12-13** (CMP-006 deferral lifted). Still blocked on **D-2 (RB-17)** and EP-01 approval |
+| **RB-14** | EP-01 plan | G | ✅ RB-02 | ✅ **PROPOSED 2026-12-13** — `docs/plans/20261213-0623-pd-reviewer-role-plan.md`. **D-1 CLOSED** (CMP-006 lifted); **PLAN APPROVED 2026-12-13**. Still needs **D-2 (RB-17)** before any report is relied on |
 | **RB-15** | Independent review of the plan | R | RB-14 | as RB-09 |
-| **RB-16** | Plan approval | **P** | RB-15 | as RB-10 |
+| **RB-16** | Plan approval | **P** | RB-15 | ✅ **2026-12-13** — *"approve the plan and build the reviewer"*. **Departure recorded: no independent review of this plan (RB-15) took place** — the PD-Reviewer did not yet exist to conduct it |
 | **RB-17** | **Independence mechanism** | **P** decides, G documents | — | a documented procedure by which **the Principal starts a separate top-level session** for reviews. **This session cannot create one.** Rule A is satisfiable only that way — an agent or subagent reports to its caller, which is the author |
-| **RB-18** | Entry, approval, install, checks — **including proof it carries no author context** | G / **A** | RB-17 | admitted, installed, checked |
+| **RB-18** | Entry, approval, install, checks | G / **A** | RB-17 | **entries `AST-022`/`AST-023` PROPOSED at `adoption: planned` 2026-12-13**; drafts written outside `.claude/`. **Awaiting ARB approval of the entries**, then install + contract properties |
 | **RB-19** | Role Activation Act | **P** | RB-18 | scope and date recorded |
 
 ## Phase 4 · PD-Implementation-Engineer
