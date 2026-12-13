@@ -46,7 +46,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - (3) this session left PDGE reporting and is Session A again.
 - **Plan Rev 2.4.18 (§35.14):** its fresh review returned REVISE (R2418-1 … 5).
 - **D-559:** F2/F4 are refused in the whole Domain.
-- **Plan Rev 2.4.19 (§35.15).** Next: the fresh plan review, then the Principal's GO, then the build.
+- **Plan Rev 2.4.19 (§35.15):** its fresh review returned ACCEPT WITH CONDITIONS; the conditions are applied as **Rev 2.4.20 (§35.16)**.
+- **Next:** the Principal's separate implementation GO for C-1a-g (base `825ad2dba`).
 - **PBDIGIT-452** (backlog): CI PHP 8.3/8.2 against pins specific to PHP 8.5.11.
 - **Next free decision: D-560.** The MEM-07 decision paper's "D-557" is stale.
 - **Critical path for the product:** the Principal opens the MEM-07 part 1 reviewer session (RV-20261213-01).
