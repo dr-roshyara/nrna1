@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `42efe99e0` (2026-12-13): docs(governance): D-559 - F2/F4 refused in the whole Domain after plan review REVISE (R2418-1..5); C-1 plan Rev 2.4.19 (§35.15) for fresh review (PBDIGIT-446) |
-| Commits | 2069 ahead of `origin/election-flow-updated` |
+| HEAD | `7b69f10cc` (2026-12-13): docs(governance): D-560 - GO for C-1a-g after plan Rev 2.4.20 (PBDIGIT-446) |
+| Commits | 2071 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 96 (count only) |
-| Next free decision number | D-560 |
+| Next free decision number | D-561 |
 | Backlog items | 298: open 180 · done 71 · other 47 |
 <!-- AUTO-STATUS:END -->
 
@@ -202,7 +202,7 @@
 ### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
 | # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
 |---|---|---|---|---|---|---|
-| 1 | C-1a-f done (D-556); C-1a-g (last guard gap) | plan Rev 2.4.20 reviewed (ACCEPT WITH CONDITIONS, applied); awaiting the implementation GO | **plan revision only** (D-557 widened by D-558, D-559); implementation needs a separate GO | Session A, then the Principal | plan review → GO → test-first build → fresh review | the Principal accepts C-1a as a whole |
+| 1 | C-1a-g (last guard gap) built on the branch (`36d56f126`, `585a99c29`; scan 795, boundary 73, faults caught, regression by name clean) | fresh independent implementation review | GO (D-560) used | independent reviewer, then the Principal | review verdict; then the Principal decides C-1a as a whole | the Principal accepts C-1a; merge needs its own decision (and PBDIGIT-452) |
 | 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
 | 3 | **MEM-07 membership application journey** | design missing; no route to the ledger | none | the Principal, then Session A | decide to open design (strategic → tactical → plan) | a person applies, the organisation decides, the membership is recorded authoritatively |
 | 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
