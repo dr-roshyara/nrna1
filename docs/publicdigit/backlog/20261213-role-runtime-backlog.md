@@ -72,6 +72,7 @@
 | **RB-26** | **Evidence standard, requirement 5** — "a retrievable reference to the Principal-authored message" is **unsatisfiable today** | **P** | — | an option chosen (A register · B you author the line · C re-scope and stamp every decision unverifiable). **Until then every approval above is author-transcribed and unverifiable** |
 | **RB-27** | **Commit strategy** — **no artefact of this work is in git**; all are untracked | **P** | — | ✅ **CLOSED 2026-12-13** — committed as `08aab5bf1`, 28 files, no secret paths. **The registry change is deliberately NOT committed: it awaits RB-04 approval.** | a decision on who commits, what, and when. Until then the work exists only in the working tree |
 | **RB-28** | **P-5 CONTEXT routing** — still undecided, so no working-state file has been written | **P** | — | the routing rule corrected or the file chosen |
+| **RB-30** | **Governance finding F-1** — the model has no role for the session that builds or amends the roles; and review commissions are drafted by the work's author | **P** | — | **RECORDED, not actioned** — `docs/publicdigit/governance/2026-12-13-governance-finding-F1-role-less-authoring-session.md`. Four recommendations, none adopted; D-1…D-4 await the Principal |
 | **RB-29** | The **eight pre-existing unregistered assets** (3 agents, 5 skills) | **X** | — | each lane inventories and reconciles its own. **Not a blocker for this work** |
 
 ---
