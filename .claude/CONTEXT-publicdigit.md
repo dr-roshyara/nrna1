@@ -45,7 +45,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - (3) Session A may plan C-1b. That plan needs a fresh review and a GO.
 - **Not merged:** a merge needs its own decision, and PBDIGIT-452 must be settled first.
 - **MEM-07 E1 … E8 registered as D-562 … D-569** (registration only; the frozen RV-20261213-01 artefacts are unchanged; D-351 is not amended, and P-2 is open).
-- **Next free decision: D-570.**
+- **RV-20261213-01 (MEM-07 part 1): REVISE AND RESUBMIT.** The referrals (a)–(f) are ruled as **D-570 … D-575**. Next: PD-Architect revises part 1 (RF-01 … RF-09); the Principal approves a new review commission.
+- **Next free decision: D-576.**
 - **Critical path in parallel:** the MEM-07 part 1 review (RV-20261213-01).
 
 ## 📍 UPDATE (2026-12-13, Session A): **D-557/D-558 — C-1a-g widened after a plan review REVISE; plan Rev 2.4.18 in fresh review; implementation needs a separate GO; role transition PDGE → Session A recorded**
