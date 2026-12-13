@@ -7,6 +7,8 @@
 **Modelled on:** the EKS role files — **`eks` repository, `docs/sessions/`** (`eks-ge.md`, `eks-architect.md`, `eks-reviewer.md`). That repository is a **sibling of this one, not inside it**. It is precedent, never authority for PublicDigit.
 **Scope:** the PublicDigit product only — the digitalisation of organisations and political parties. Not KnowledgeOS, EKS, PKS or another product.
 
+**Scope, as stated by the Principal (2026-12-12, verbatim, original spelling preserved):** > "the scope of PB-GE is only to supervise the publicdigit related work. i.e. digitilazation [sic] of organisations and poltical [sic] parties."
+
 > **DRAFT-role rule.** A role marked DRAFT, PROPOSED or not-activated **must not be operated.** A session started in such a role stops and asks the Principal. **A role becomes operative only through the Role Activation Act defined below** — not through acceptance of its document, not through registry admission, not through a passing test.
 
 ## The four roles

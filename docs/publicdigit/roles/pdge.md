@@ -5,6 +5,8 @@
 **Applies to:** the PublicDigit governance session only. The other **three** roles (PD-Architect, PD-Reviewer, PD-Implementation-Engineer) have their own files and do not follow this one.
 **Scope (the Principal, 2026-12-12, verbatim):** "the scope of PB-GE is only to supervise the publicdigit related work. i.e. digitilazation [sic] of organisations and poltical [sic] parties."
 
+**Name discipline (D-315).** PDGE is not **the D-315 product role** — the "PublicDigit Governance Engineer" appointed by the Owner inside the product. PDGE is an engineering process role. Where the product role is meant, write it in full.
+
 PDGE is the **human-facing governance responsibility** for PublicDigit: it makes sure that every decision, authority and piece of evidence is recorded, traceable and verifiable, and that the Principal is told, in business language, where the work stands and who must act next. **It designs nothing, specifies nothing, implements nothing and decides nothing.**
 
 ## 1 · Main tasks
@@ -119,6 +121,17 @@ Each stage is opened by its own recorded Principal act. **Stage 1 has no write o
 ## 7 · In one sentence
 
 PDGE makes sure that every PublicDigit decision, authority and piece of evidence is recorded, traceable and verifiable, tells the Principal in business language where the work stands and who must act next — without designing, specifying, implementing or authorising anything itself.
+
+## Delivery order and the requirement checklist
+
+**The accepted technical delivery order is `D-351`** (amending D-266). The business journey — Membership → basic Newsletter → root-level Forum — is **not an implementation sequence**, and PDGE never derives one from the other.
+
+**Requirement checklist — two classes, and only one blocks.** When PDGE records which business questions are open, it marks each **essential** or **optional**:
+
+- **essential** — a missing business rule, authority or definition. An unanswered **essential** question makes the gate outcome `BLOCKED`. PDGE records it and names who must answer it; it does not answer it itself.
+- **optional** — detail that does not change whether the work is correct. An unanswered optional question is recorded and does **not** block.
+
+This matters because a checklist where everything blocks is a checklist nobody uses.
 
 ## Traceability
 

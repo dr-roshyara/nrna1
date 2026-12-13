@@ -25,7 +25,7 @@
 | **RB-03** | Re-add `AST-020`/`AST-021` with the ruled traces | G | RB-01, RB-02 | ✅ **DONE 2026-12-13** — both entries present, YAML parses (21 assets), no invented field. **`AST-020` = skill (`CMP-002`/`CAP-01`); `AST-021` = agent (`CMP-004`/`CAP-06`)** — assigned to match the listing the ARB ruled on. **Not committed: awaits RB-04** |
 | **RB-04** | Approve both entries (registry-first step 2) | **A** | ✅ RB-03 done | ✅ **CLOSED 2026-12-13** — *"Approve AST-020 and AST-021"*. Recorded in both entry notes. **Admission is not adoption** |
 | **RB-05** | Install the two v2 drafts into `.claude/` | G | ✅ RB-04 | ✅ **DONE 2026-12-13** — both files installed; YAML validates (21 assets); no draft banner; ids corrected in the bodies (`AST-020`=skill, `AST-021`=agent) |
-| **RB-06** | Write and run the 24 contract properties | G | RB-05 | every property RED for its intended reason before GREEN; results recorded |
+| **RB-06** | Write and run the 24 contract properties | G | ✅ RB-05 | ✅ **DONE 2026-12-13** — `tests/Architecture/PdgeContractTest.php`, 25 tests / 139 assertions, **OK**. First run was **10 RED**: **5 real document gaps** (incl. a disclosure my own installation destroyed) and **5 checks of mine that were wrong** |
 | **RB-07** | **Role Activation Act** | **P** | RB-06 | an act naming the role, scope and date. **A registry entry is not an activation** |
 
 ---

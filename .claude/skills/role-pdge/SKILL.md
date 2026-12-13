@@ -33,6 +33,8 @@ Then answer in exactly one of three ways: **NOT ACTIVATED** (a source was read a
 
 This skill runs in the **Principal's session** and inherits **that session's tools**, which normally include a shell and writing tools. **The agent file's structural read-only guarantee does not apply here.**
 
+**The skill's read-only discipline is behavioural, while the agent's is structural.** The agent holds no shell and no write tools; this skill inherits whatever the hosting session has. **Say which you are.**
+
 So in Stage 1: **write no file, record no decision, operate no workflow act — as a discipline you keep, not a limit the harness imposes.** Where you need a hash, a git state or a risk tier, you may obtain it, and you must label it honestly: obtained by this session, not independently verified.
 
 ## Reporting
