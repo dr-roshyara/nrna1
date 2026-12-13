@@ -37,6 +37,22 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-13, PDGE): **Governance now sits with PDGE (Stage 3 standing surface); D-576 … D-580 recorded; role-correction plan PROPOSED**
+- **Who does what now:**
+  - the Principal decides and authorises;
+  - **PDGE** records, tracks and reports (Stage 3 act `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE-stage3b.md`);
+  - **PD-Architect** designs;
+  - **Session A = PD-Implementation-Engineer only** (D-577);
+  - **PD-Reviewer** reviews under a Principal commission (D-579).
+- **D-576:** PD-Architect plans C-1b (it replaces Session A in D-561 (3)); **order: MEM-07 part 1 revision first, then C-1b**.
+- **D-577 … D-580:** the role-review rulings (F-2 implementer only; Stage 3; F-3/4/5 tier-scaled; F-1/6/7/8 one amendment).
+- **Plan (PROPOSED):** `docs/plans/20261213-2118-pdge-role-correction-amendment-plan.md`. It needs the Principal's answers to Q-1/Q-2, a PD-Reviewer review, then a Build Authorisation.
+- **Business journey (Membership → Newsletter → Forum):**
+  - **MEM-07:** Rev 2 drafted by PD-Architect, **uncommitted** (`docs/publicdigit/membership/2026-12-13-mem07-tactical-design-structure-rev2.md`); Q-R1 … Q-R4 await the Principal; re-review to be commissioned.
+  - **Newsletter:** C-1a accepted, not merged; C-1b design waits for MEM-07.
+  - **Forum:** not started.
+- **Next free decision: D-581.**
+
 ## 📍 UPDATE (2026-12-13, Session A): **D-561 — C-1a ACCEPTED for development and test; C1agR-1 → limit L-f; next: plan C-1b**
 - **The C-1a-g implementation review:** ACCEPT WITH CONDITIONS. Branch commits `36d56f126`, `585a99c29`, plus the L-f guide correction `d75dbe391`.
 - **D-561:**
