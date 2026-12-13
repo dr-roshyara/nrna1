@@ -34,7 +34,7 @@
 
 | ID | Item | Owner | Blocked by | Done when |
 |---|---|---|---|---|
-| **RB-08** | EP-01 plan | G | ✅ RB-02 | ✅ **PROPOSED 2026-12-13** — `docs/plans/20261213-0640-pd-architect-role-plan.md` (R2). **Awaiting EP-01 approval and D-2 (AST-024 → CMP-007/CAP-12)** |
+| **RB-08** | EP-01 plan | G | ✅ RB-02 | ✅ **PROPOSED 2026-12-13** — `docs/plans/20261213-0640-pd-architect-role-plan.md` (R2). **PLAN APPROVED**; `AST-024` **entries approved 2026-12-13**; skill installed; **A1–A9 OK (9 tests, 37 assertions)**. **Adoption `planned`; not activated** |
 | **RB-09** | Independent review of the plan | R | RB-08 | a fresh-session review, commissioned by the Principal (Rule A) |
 | **RB-10** | Plan approval | **P** | RB-09 | recorded, as product authority |
 | **RB-11** | Runtime design — skill form | G | RB-10 | a skill draft outside `.claude/`, activation checks matching PDGE's |

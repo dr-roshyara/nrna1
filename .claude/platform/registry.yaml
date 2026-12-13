@@ -501,6 +501,7 @@ assets:
     path: .claude/skills/role-pd-architect/SKILL.md
     component: CMP-007
     adoption: planned
+    entry_approved: 2026-12-13    # ARB approval of THIS ENTRY (registry-first step 2); distinct from adoption of the ASSET
     governance_tier: 2
     runtime_moments: [ON_DEMAND]
     trace:
