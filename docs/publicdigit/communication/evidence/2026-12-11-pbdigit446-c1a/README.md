@@ -254,3 +254,18 @@ K″C-13; a cosmetic padding).
 Guide 02 states F10 (k″) (forms F1–F4, the four positions, `in the Domain`), the controls, the residuals and workarounds,
 **L-a CLOSED only for the stated forms and positions**, L-d and L-e precisely, and PBDIGIT-452. Engineering supplies
 evidence; the fresh independent review and the Principal's decision on C-1a as a whole follow (AC-g7, D-560).
+
+## §G-R — fresh implementation review of C-1a-g and its disposition
+
+- **Review verdict:** ACCEPT WITH CONDITIONS (independent reviewer, 2026-12-13).
+- **What the reviewer reproduced:**
+  - the base REDs: 27 failures, 0 errors, the 13 controls passing;
+  - faults FK-6b, FK-7, FK-9 and FK-11, rebuilt from their descriptions;
+  - the Architecture suite by name: 1426 tests, 72 environmental errors (identical), 40 new tests, 0 missing.
+
+| Finding | Severity | Disposition |
+|---|---|---|
+| C1agR-1: a by-reference or spread first item in a `'__construct'` callable array is not refused outside callable positions | condition | **Limit L-f** (Principal, D-561). Guide 02 is corrected: the F4 claim now requires a plain first item, and L-f is stated. Confirmed by Session A's probe `followup-g/review/lf-probe.txt` |
+| C1agR-2: the intermediate scan states are not snapshotted | note | Accepted: AC-g2 is met in substance (the base REDs were confirmed independently; the failure counts fall 16 → 10 → 6 → 0) |
+| C1agR-3: DV-g1 … DV-g4 and I-g1 … I-g8 | note | Accepted |
+| C1agR-4: the slice column of `00_index.md` does not name C-1a-g | note | Not changed: the allowlist permits the status column only |

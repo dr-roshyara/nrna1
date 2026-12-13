@@ -1,0 +1,4 @@
+# L-f probe (Session A, 2026-12-13, scanSource on 36d56f126; obtained by Session A, not independent)
+# sources: final class K { function m(object $o): array { return [&$o, "__construct"]; } }  /  return [...[$o], "__construct"];
+byref 0
+spread 0
