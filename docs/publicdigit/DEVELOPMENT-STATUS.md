@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `899c8dca5` (2026-12-12): docs(publicdigit): DEVELOPMENT-STATUS reconciled with D-441..D-556 - implemented/accepted and remaining-todo tables, Membership MEM-07 gap, Forum slice needed; records for D-556 (PBDIGIT-446) |
-| Commits | 2029 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 95 (count only) |
-| Next free decision number | D-557 |
-| Backlog items | 297: open 180 · done 71 · other 46 |
+| HEAD | `60692f8c9` (2026-12-13): docs(governance): D-557 - C1afR-1 (a), GO for C-1a-g; C-1 plan Rev 2.4.17 (§35.13, F10 (k″)) for independent plan review (PBDIGIT-446) |
+| Commits | 2067 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
+| Next free decision number | D-559 |
+| Backlog items | 298: open 180 · done 71 · other 47 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -202,7 +202,7 @@
 ### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
 | # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
 |---|---|---|---|---|---|---|
-| 1 | C-1a-f (guard follow-up) | C1afR-1 ruling | GO (D-556) used: implemented and reviewed (ACCEPT WITH CONDITIONS) | the Principal | rule C1afR-1 ((a) small follow-up GO, or (b) limit); decide C-1a acceptance | the Principal accepts C-1a as a whole |
+| 1 | C-1a-f done (D-556); C-1a-g (last guard gap) | plan Rev 2.4.18 fresh review (D-558) | **plan revision only** (D-557 widened by D-558); implementation needs a separate GO | Session A, then the Principal | plan review → GO → test-first build → fresh review | the Principal accepts C-1a as a whole |
 | 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
 | 3 | **MEM-07 membership application journey** | design missing; no route to the ledger | none | the Principal, then Session A | decide to open design (strategic → tactical → plan) | a person applies, the organisation decides, the membership is recorded authoritatively |
 | 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
@@ -211,7 +211,7 @@
 | 7 | C-2 use cases (establishment by decision, drafting, send with frozen audience) | O-1, G-1a, G-1b, G-1c, PBDIGIT-450 accepted | none | Session A | own plan and GO | journey steps 1–3, 5, 6 |
 | 8 | C-3 delivery · C-4 opt-out · C-5 end to end | C-2 | none (no detailed plans yet) | Session A | own plans and GOs | steps 4, 7, 8, 9; Newsletter R1 end to end |
 | 9 | Merges of accepted branches (G-1b, O-1; C-1a after acceptance) | acceptance | none | the Principal | one merge decision each, fresh regression baseline | merged and main-tree verified |
-| 10 | Forum slice | added via D-423's amendment path | none | the Principal, then Session A | amendment, then plan | root-level read/post by eligible members; moderator coverage |
+| 10 | Root-level Forum (in the minimum target by D-423; not started) | a Deliberation plan (the master plan D-411 has no Forum row yet) | none | the Principal, then Session A | Deliberation plan, then a separate GO | root-level read/post by eligible members; moderator coverage |
 | 11 | End-to-end Membership → Newsletter → Forum | items 1–10 | none | all | — | the Principal declares minimum capability acceptance |
 
 **Not blocking the minimum capability:** PBDIGIT-449 (open backlog: remaining F2/F7 wording of the S3-1d-4 review); PBDIGIT-451 (Governance-wide strict evidence bound; Q-450-7 (c) limits the fix to G-1a/G-1c). **Newsletter R1 completing (C-5) does not by itself complete the minimum capability** (Membership application and Forum remain).

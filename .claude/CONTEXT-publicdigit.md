@@ -37,6 +37,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-13, Session A): **D-557/D-558 — C-1a-g widened after a plan review REVISE; plan Rev 2.4.18 in fresh review; implementation needs a separate GO; role transition PDGE → Session A recorded**
+- **D-557:** C1afR-1 (a).
+- **Rev 2.4.17:** its plan review returned REVISE (R2417-1 … 7).
+- **D-558:**
+  - (1) F10 (k″) is widened to forms F1–F4 (static, instance, `new parent|self|static`, `__construct` callables) in closures, arrow functions, and trait methods and property hooks;
+  - (2) plan revision only;
+  - (3) this session left PDGE reporting and is Session A again.
+- **Plan Rev 2.4.18 (§35.14).** Next: the fresh independent plan review, then the Principal's GO, then test-first build, a fresh review, and C-1a acceptance.
+- **PBDIGIT-452** (backlog): CI PHP 8.3/8.2 against pins specific to PHP 8.5.11.
+- **Next free decision: D-559.** The MEM-07 decision paper's "D-557" is stale.
+- **Critical path for the product:** the Principal opens the MEM-07 part 1 reviewer session (RV-20261213-01).
+
 ## 📍 UPDATE (2026-12-12, night, Session A): **D-556 — Q-C1-19 (a); C-1a-f GO granted and in implementation (base `163d1779b`); DEVELOPMENT-STATUS reconciled**
 - **D-556:**
   - (1) the new rule F10 (k′) refuses `X::__construct(…)` to IteratorIterator and its SPL subclasses;
