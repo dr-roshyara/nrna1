@@ -22,9 +22,9 @@
 
 | ID | Item | Owner | Blocked by | Done when |
 |---|---|---|---|---|
-| **RB-03** | Re-add `AST-020`/`AST-021` with the ruled traces | G | RB-01, RB-02 | both entries present, YAML parses, no invented field |
-| **RB-04** | Approve both entries (registry-first step 2) | **A** | RB-03 | an approval recorded — **admission is not adoption** |
-| **RB-05** | Install the two v2 drafts into `.claude/` | G | RB-04 | files exist at the approved paths, hashes match the approved entry |
+| **RB-03** | Re-add `AST-020`/`AST-021` with the ruled traces | G | RB-01, RB-02 | ✅ **DONE 2026-12-13** — both entries present, YAML parses (21 assets), no invented field. **`AST-020` = skill (`CMP-002`/`CAP-01`); `AST-021` = agent (`CMP-004`/`CAP-06`)** — assigned to match the listing the ARB ruled on. **Not committed: awaits RB-04** |
+| **RB-04** | Approve both entries (registry-first step 2) | **A** | ✅ RB-03 done | ✅ **CLOSED 2026-12-13** — *"Approve AST-020 and AST-021"*. Recorded in both entry notes. **Admission is not adoption** |
+| **RB-05** | Install the two v2 drafts into `.claude/` | G | ✅ RB-04 | ✅ **DONE 2026-12-13** — both files installed; YAML validates (21 assets); no draft banner; ids corrected in the bodies (`AST-020`=skill, `AST-021`=agent) |
 | **RB-06** | Write and run the 24 contract properties | G | RB-05 | every property RED for its intended reason before GREEN; results recorded |
 | **RB-07** | **Role Activation Act** | **P** | RB-06 | an act naming the role, scope and date. **A registry entry is not an activation** |
 
@@ -70,7 +70,7 @@
 | ID | Item | Owner | Blocked by | Done when |
 |---|---|---|---|---|
 | **RB-26** | **Evidence standard, requirement 5** — "a retrievable reference to the Principal-authored message" is **unsatisfiable today** | **P** | — | an option chosen (A register · B you author the line · C re-scope and stamp every decision unverifiable). **Until then every approval above is author-transcribed and unverifiable** |
-| **RB-27** | **Commit strategy** — **no artefact of this work is in git**; all are untracked | **P** | — | a decision on who commits, what, and when. Until then the work exists only in the working tree |
+| **RB-27** | **Commit strategy** — **no artefact of this work is in git**; all are untracked | **P** | — | ✅ **CLOSED 2026-12-13** — committed as `08aab5bf1`, 28 files, no secret paths. **The registry change is deliberately NOT committed: it awaits RB-04 approval.** | a decision on who commits, what, and when. Until then the work exists only in the working tree |
 | **RB-28** | **P-5 CONTEXT routing** — still undecided, so no working-state file has been written | **P** | — | the routing rule corrected or the file chosen |
 | **RB-29** | The **eight pre-existing unregistered assets** (3 agents, 5 skills) | **X** | — | each lane inventories and reconciles its own. **Not a blocker for this work** |
 

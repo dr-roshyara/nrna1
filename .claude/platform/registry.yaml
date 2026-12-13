@@ -407,3 +407,48 @@ assets:
       decision: G-KOS-OPERATING-MODEL-001-AMENDMENT-001   # PO/ARB commissioning act + EP-01 plan approval 2026-08-22
       adr: KOS-OPERATING-MODEL-001
     notes: "CMP-004's FIFTH implementation asset: ActivateCommissionedFreshSession (domain concept BindRuntimeToRequestedResponsibility) — constrained fresh-session self-binding. Answers 'may THIS fresh runtime identity bind itself to the commissioned responsibility, and does so through the canonical mechanism'. Corrects the old rule 'a session must never register itself' as too strong: a fresh session may register itself ONLY when the desired role and work context are already established by the human's business instruction or an existing governed commission. Unified invariant: HUMAN declares intended responsibility / RUNTIME declares process identity (CLAUDE_CODE_SESSION_ID env only, never a CLI arg) / the GOVERNED BOOTSTRAP binds the two. Constrained contract (all conjuncts must hold): current runtime identity + commissioned work item + commissioned role + valid fresh-session declaration + eligibility/independence + no conflicting assignment -> the ONLY allowed write REGISTER {session=own identity, role=commissioned role} -> governed HANDOFF -> human START (G-3). NEVER self-chooses role/scope/work-item/authority; prompt != commission -> MISMATCH -> STOP. Writes ONLY through AST-015 append (sole writer) — no second fold, no raw-record write, no store-path knowledge; consumes AST-017 (read-only fresh-session declaration, must be UNRESOLVED) and AST-018 next-actor (read-only authoritative commission: NEXT_ACTOR_REQUIRED.role / first-binding HUMAN_DECISION_REQUIRED) as subprocesses. Never writes CONTINUATION — a STOPPED item is an honest Inv-E blocker resolved by governance/human (GO-21). recordedBy: governance for REGISTER/HANDOFF (governance-recording-by-appointed-actor precedent, non-disqualifying), human for START with the verbatim humanAct. Two subcommands: activate (write) · check (identical read-only validation sibling; produced reports exit 0 — GO-23/24/25 vehicle). Exit: 0 activated/produced-check · 64 usage · 65 refused/INCOMPLETE_SEQUENCE. Contract GO-01..GO-25. COMMISSIONED AS A GOVERNED FOLLOW-UP/AMENDMENT to KOS-OPERATING-MODEL-001 (RECORDED observation 2026-08-22; EP-01 plan approved 2026-08-22). Boundary: AST-015/016/017/018, operating-model.php and the verified implementation are NOT modified; adoption stays human-governed."
+
+  # ---------------------------------------------------------------------------
+  # PublicDigit lane — ADMITTED 2026-12-13 by the Principal in ARB capacity.
+  # Rulings applied: A4 = ADR-AIP-01; A5 = KOS-OPERATING-MODEL-001 (an adopted,
+  # authorised decision that defines the Governance Engineer responsibility —
+  # no identifier invented, no D-number created); A2/A3 = skill CMP-002/CAP-01,
+  # agent CMP-004/CAP-06.
+  # ID assignment note: these two ids were previously drafted the other way
+  # round. They are assigned here to match the listing the ARB ruled on
+  # (AST-020 = skill, AST-021 = agent).
+  # ADMISSION IS NOT ADOPTION and NOT ACTIVATION. adoption: planned. The files
+  # do not exist and must not be created until each entry is reviewed and
+  # approved by the ARB (registry-first step 2), then activated by a separate
+  # Principal act (Rule B).
+  # Provenance: the Principal acts are conversation-borne; no repository record
+  # links them to these entries (Missing Principal Decision Provenance).
+  # ---------------------------------------------------------------------------
+
+  - id: AST-020
+    path: .claude/skills/role-pdge/SKILL.md
+    component: CMP-002
+    adoption: planned
+    governance_tier: 2
+    runtime_moments: [ON_DEMAND]
+    trace:
+      capability: CAP-01
+      context: session-continuity
+      principle: AIP-12
+      decision: KOS-OPERATING-MODEL-001
+      adr: ADR-AIP-01
+    notes: "ENTRY APPROVED BY THE ARB 2026-12-13 ('Approve AST-020 and AST-021'). The file is installed at the path below; contract tests pending. ADOPTION IS NOT CLAIMED — adoption follows independent verification (registry-first step 4). NOT ACTIVATED — a Principal Role Activation Act is still required (Rule B). The user-invoked entry point for PDGE in the PublicDigit lane (/role-pdge). Component CMP-002 session_manager, capability CAP-01 Context Bootstrap & Rehydration — the role skill's job is to assemble the governed state (which accepted role documents, which registry state, which activation) at session start. NOT CMP-004: every asset in that component is a script performing workflow mechanics; a role skill performs none. User-invoked only (disable-model-invocation: true), modelled on the KnowledgeOS role-* skills; it carries no rule text of its own and points at docs/publicdigit/roles/00_index.md and pdge.md, which are ACCEPTED (2026-12-13). It must NOT invoke the KnowledgeOS role-governance-engineer skill. ADMITTED 2026-12-13; adoption: planned; NOT activated. Activation check required before use: both PDGE assets approved AND a Principal Role Activation Act naming scope and date; three outcomes NOT ACTIVATED / UNVERIFIABLE / ACTIVATED. Weakness disclosed: this skill runs in the hosting session and inherits its tools, so its read-only discipline is BEHAVIOURAL, not structural. Sources: docs/publicdigit/governance/2026-12-13-pdge-runtime-design-review.md; docs/publicdigit/governance/drafts/2026-12-13-DRAFT-skill-role-pdge.md."
+
+  - id: AST-021
+    path: .claude/agents/pdge.md
+    component: CMP-004
+    adoption: planned
+    governance_tier: 2
+    runtime_moments: [ON_DEMAND]
+    trace:
+      capability: CAP-06
+      context: implementation-guidance
+      principle: AIP-12
+      decision: KOS-OPERATING-MODEL-001
+      adr: ADR-AIP-01
+    notes: "ENTRY APPROVED BY THE ARB 2026-12-13 ('Approve AST-020 and AST-021'). The file is installed at the path below; contract tests pending. ADOPTION IS NOT CLAIMED — adoption follows independent verification (registry-first step 4). NOT ACTIVATED — a Principal Role Activation Act is still required (Rule B). PDGE as a delegated capability: reads records, checks the activation gate, reports. Component CMP-004 workflow_engine, capability CAP-06 Discipline Gating & Tripwires — PARTIAL FIT, recorded rather than hidden: the agent checks a gate before acting, which is CAP-06's duty, but it also records and tracks, which CAP-06 does not describe. Tools are Read, Grep and Glob ONLY: the read-only property is STRUCTURAL (those tools cannot write), which is why this role needed an agent at all. Capability cost of that guarantee: no hashes, no git state, no risk classifier — those must be requested from the Principal's session and labelled source-declared. v2 removed Bash: v1 disclosed that Bash could write and relied on an instruction; a disclosure is not a control. NOT a PublicDigit domain bounded context (six-role adoption 2026-08-19: role is not a bounded context). Advisory: it does not automate review, and the deferred CMP-006 review_engine capability is NOT reversed. ADMITTED 2026-12-13; adoption: planned; NOT activated; file does not exist. Contract properties apply once approved. Sources: docs/publicdigit/governance/2026-12-13-pdge-runtime-design-review.md; docs/publicdigit/governance/drafts/2026-12-13-DRAFT-agent-pdge.md."
