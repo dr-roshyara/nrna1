@@ -1,6 +1,6 @@
-# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.16
+# PBDIGIT-446 C-1: the name-resolving Communication guard (C-1a) and the Communication domain foundation (C-1b) — EP-01 plan, Rev 2.4.17
 
-- **Status:** **D-556 (2026-12-12): Q-C1-19 (a); C-1a-f GO → implemented test-first (`34ab47b24`, `17760b5f6`; scan 755, boundary 73); fresh review ACCEPT WITH CONDITIONS — C1afR-1: `parent::`/`self::`/`static::__construct` inside a Domain trait/closure/arrow fn still open (claims corrected `825ad2dba`); awaiting the Principal: C1afR-1 (a)/(b) and C-1a acceptance.** Previously: **D-555 (2026-12-12): C1arR-1 CLOSE (F10 (k), all four routes), I1 and I2 NARROWED, P1/P2 recorded permanently; C-1a acceptance WITHHELD. Rev 2.4.15 (§35) proposes the follow-up slice C-1a-f; independent review ACCEPT WITH CONDITIONS (R2415-1 … 9) applied as Rev 2.4.16 (§35.12). Awaiting the Principal: Q-C1-19 (trait/closure variant: (a) refuse `X::__construct` to S_k, recommended; (b) limit) and the separate GO for C-1a-f; no implementation GO.** Previously: **D-554 (2026-12-12): Q-C1-14 … Q-C1-18 RULED (a) — the F10 (j) restriction is intentional and applies to the Domain's own methods too; callable arrays follow PHP's key normalisation (CE-18 tests the resulting semantics); stated limits remain limits. GO granted for C-1a-r (base `8700caeff`); C-1a not yet accepted.** Previously: **PROPOSED, Rev 2.4.14 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET). Rev 2.4.12 reviewed (REVISE, R2412-1 … 8) → Rev 2.4.13 (§34.8) → focused re-check ACCEPT WITH CONDITIONS (R2413-1 … 4) → applied editorially in Rev 2.4.14 (§34.9). Ready for the Principal's rulings Q-C1-14 … Q-C1-18, then a separate GO for C-1a-r.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposed the amendment; after review and re-check it awaits the Principal's rulings Q-C1-14 … Q-C1-18 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
+- **Status:** **D-557 (2026-12-13): C1afR-1 (a) — F10 (k″); GO for C-1a-g after the independent review of Rev 2.4.17 (§35.13); C-1a not accepted.** Previously: **D-556 (2026-12-12): Q-C1-19 (a); C-1a-f GO → implemented test-first (`34ab47b24`, `17760b5f6`; scan 755, boundary 73); fresh review ACCEPT WITH CONDITIONS — C1afR-1: `parent::`/`self::`/`static::__construct` inside a Domain trait/closure/arrow fn still open (claims corrected `825ad2dba`); awaiting the Principal: C1afR-1 (a)/(b) and C-1a acceptance.** Previously: **D-555 (2026-12-12): C1arR-1 CLOSE (F10 (k), all four routes), I1 and I2 NARROWED, P1/P2 recorded permanently; C-1a acceptance WITHHELD. Rev 2.4.15 (§35) proposes the follow-up slice C-1a-f; independent review ACCEPT WITH CONDITIONS (R2415-1 … 9) applied as Rev 2.4.16 (§35.12). Awaiting the Principal: Q-C1-19 (trait/closure variant: (a) refuse `X::__construct` to S_k, recommended; (b) limit) and the separate GO for C-1a-f; no implementation GO.** Previously: **D-554 (2026-12-12): Q-C1-14 … Q-C1-18 RULED (a) — the F10 (j) restriction is intentional and applies to the Domain's own methods too; callable arrays follow PHP's key normalisation (CE-18 tests the resulting semantics); stated limits remain limits. GO granted for C-1a-r (base `8700caeff`); C-1a not yet accepted.** Previously: **PROPOSED, Rev 2.4.14 — C-1a revision after D-553 (C-1a NOT ACCEPTED YET). Rev 2.4.12 reviewed (REVISE, R2412-1 … 8) → Rev 2.4.13 (§34.8) → focused re-check ACCEPT WITH CONDITIONS (R2413-1 … 4) → applied editorially in Rev 2.4.14 (§34.9). Ready for the Principal's rulings Q-C1-14 … Q-C1-18, then a separate GO for C-1a-r.** C-1a was implemented under GO-1 (D-552) on `communication/pbdigit446-c1a` (`eb6980f99`, `b785caa3c`, `9892e0a48`, `8700caeff`); its independent review left callable-execution routes open (C1aR-2, C1aR-3, C1aR2-1) and found two plan contradictions. **Rev 2.4.12 (§34) proposed the amendment; after review and re-check it awaits the Principal's rulings Q-C1-14 … Q-C1-18 and a separate GO for the revision slice (C-1a-r).** No implementation is authorised by this revision. *(Rev 2.4.11 status, kept for the record:* **PROPOSED, Rev 2.4.11 — architectural questions RULED by D-551 (Q-C1-10 (i) 129; Q-C1-11 (a); Q-C1-12 (a); Q-C1-13 (b): `%e`/`%E` refused). Awaiting the separate C-1a implementation GO** (GO request: `docs/publicdigit/architecture/reviews/2026-12-11-newsletter-r1-go-requests.md`). Earlier: Rev 2.4.10 (the Principal's review of the decision package, PR6-5/PR6-6, §33): the exact case-sensitive `sprintf` conversion set and **Q-C1-13 (`%e`/`%E`)**; runtime locale check **L8**; **no public `array`/`iterable` input in the Domain (D-20)**. Earlier: Final focused review of Rev 2.4.8: ACCEPT WITH CONDITIONS (FC1-1 … 9) → applied (§32); FC1-1 (callable references bypassing argument conditions) is a genuine purity bypass, admitted by the freeze's exception process. The Principal's reviewer's final review (2026-12-11): architecture supported; **recommends** Q-C1-1 … Q-C1-10 as proposed and **Q-C1-11 (a)**; asks for the purity of `iterator_to_array()` and of locale- and encoding-dependent functions to be examined, and for C-1b's temporal representations to be required and tested → applied here (§31; Q-C1-12; D-20). **These are recommendations for the Principal's decision round, not recorded decisions. No implementation GO. Planning only. Implementation, when authorised, is strict TDD first: a recorded failing behavioural test before any production code (§7).***)*
 - **Story:** PBDIGIT-446 (epic PBDIGIT-406). **Owner:** Session A.
 - **Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12)**
 - **Commissioned by:** the Principal's reviewer's "Principal review: PBDIGIT-446 C-0 merge and the next step — C-1 plan" (2026-12-10), forwarded by the Principal: *"If you agree, follow the prompts."* Agreed in full, with three verified corrections of fact (§2.3) and one design choice that differs from the instruction's wording (§2.4, Q-C1-1).
@@ -9,6 +9,7 @@
 ## 0. Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 2.4.17 | 2026-12-13 | D-557: §35.13 — follow-up C-1a-g: F10 (k″) refuses `parent|self|static::__construct(…)` whose nearest enclosing function is a closure, arrow function or trait method; rows K-10 … K-18, controls K″C-1 … 5, faults FK-4 … 6 |
 | 2.4.16 | 2026-12-12 | Independent review of Rev 2.4.15: ACCEPT WITH CONDITIONS (R2415-1 … 9) applied (§35.12): I2-6 made a genuine RED (`probe_global`), K-P self-contained, rows/faults for every alias source (FA-3/FA-4), fail-closed non-literal `aliases`, Q-C1-19 (trait/closure `\IteratorIterator::__construct` variant; F10 (k′) proposed), predicate scoped to `callableShapedData()` with the F11 (6) sentinel, `findFile()` notes, I1 `::` for every first element (I1-8), lower-case K-9, risk tier R2 restated |
 | 2.4.15 | 2026-12-12 | After C-1a-r and its review (ACCEPT WITH CONDITIONS) and D-555: follow-up slice C-1a-f (§35) — F10 (k) refuses Domain classes extending `IteratorIterator` or its internal descendants (four routes); I1 narrowed to `::` method parts outside callable positions; I2 narrowed to resolvable names; P1/P2 wording; limits L-b, L-c; test matrix, faults, allowlist, acceptance criteria |
 | 2.4.14 | 2026-12-12 | Focused re-check of Rev 2.4.13: ACCEPT WITH CONDITIONS (R2413-1 … 4), applied editorially (§34.9): L9 (ii) admits `?string`/unions, pinned hits named; L9 (iii) = the F10 (j) serialisation names; the bool/float-key relaxation declared (Q-C1-16), constant-expression keys stay F7; status names Q-C1-18; Q-C1-15 states its C1aR-5 / plain-argument tightening |
@@ -993,6 +994,97 @@ D-555 rules all of these.
   - **Pins:** I1-3 … I1-7, I2-3, I2-4, I2-5, I2-6P, I2-9, I2-10, I2-11 and the F11 (6) sentinel.
   - **Faults:** FK-1, FK-2, FK-3, FI-1, FA-1, FA-2, FA-3, FA-4, and the control F0.
   - **Acceptance:** AC-2 and AC-3 read accordingly.
+
+## 35.13 Rev 2.4.17 — the narrow follow-up C-1a-g after C1afR-1 (D-557; proposed for a short independent plan review)
+
+**Status:** D-557 ruled C1afR-1 (a) and authorised C-1a-g **after this section's independent review**. C-1a is **not accepted**.
+
+**35.13.1 Baseline (verified 2026-12-13).**
+- **Branch:** `communication/pbdigit446-c1a` at `825ad2dba` (C-1a-f: `34ab47b24`, `17760b5f6`; the review follow-up, docs only).
+- **Test baseline:** scan OK 755; boundary OK 73. Architecture suite: 1386 tests, 72 environmental errors, 1 skipped.
+- **Current verdicts** (`scanSource`, Domain path):
+
+  | Source | Today |
+  |---|---|
+  | `trait T { function init(\Traversable $i, string $c) { parent::__construct($i, $c); } }` | 0 findings |
+  | a closure doing the same inside a parentless Domain class | 0 findings |
+  | `trait T { … \IteratorIterator::__construct($i, $c); }` | refused (K-7) |
+
+- **Runtime proof** (C-1a-f review, `followup/review/runtime-probe.txt`): the trait used by an `IteratorIterator` subclass, and closures or arrow functions bound to one, autoload the runtime name.
+
+**35.13.2 The rule F10 (k″).**
+- **Refused:** a `StaticCall` (including its first-class-callable form `parent::__construct(...)`) whose method name is `__construct` (case-insensitive) and whose class is `parent`, `self` or `static`, when **either** of these holds:
+  - (i) the **nearest enclosing function-like node** is a `Closure` or an `ArrowFunction` (static or not);
+  - (ii) the nearest enclosing function-like node is a method of a **trait**.
+- **Message:** `F10 (k″): `parent::__construct(…)` inside a closure, arrow function or trait — the class it names is bound at runtime (a runtime class name could be autoloaded)`, with the keyword shown as written.
+- **Why the target is not checked:** in these positions the scan cannot know the target class. The rule therefore fails closed whatever the target.
+- **Not refused (unchanged):**
+  - `parent|self|static::__construct(…)` whose nearest function-like node is a method of a **class** — named or anonymous, including an anonymous class written inside a closure. These keep F10 (k)/(k′) through the declaring class.
+  - Explicitly named `X::__construct(…)` in a trait or closure stays under F10 (k′): refused for S_k members only.
+  - `parent::m()` for a method other than `__construct`.
+  - Everything outside the Domain.
+- **Statement of the limit:** a constructor call reached by other runtime means (for example reflection, which F8 already refuses) is not in scope.
+
+**35.13.3 Test matrix** (new rows in `CommunicationDependencyScanTest`). "RED" means the row fails on `825ad2dba` by assertion, with 0 errors.
+
+| ID | Domain source | Expect | On base |
+|---|---|---|---|
+| K-10 | trait method: `parent::__construct($i, $c);` | ✗ F10 (k″) | RED |
+| K-11 | trait method: `self::__construct($i, $c);` | ✗ F10 (k″) | RED |
+| K-12 | trait method: `static::__construct($i, $c);` | ✗ F10 (k″) | RED |
+| K-13 | closure in a parentless class: `parent::__construct($i, $c);` | ✗ F10 (k″) | RED |
+| K-14 | arrow function in a class whose parent is its own Domain `Base`: `fn (…) => parent::__construct($i, $c)` | ✗ F10 (k″) | RED |
+| K-15 | closure: `self::__construct($i, $c);` | ✗ F10 (k″) | RED |
+| K-16 | closure: `$f = parent::__construct(...);` (first-class callable) | ✗ F10 (k″) | RED |
+| K-17 | `static function () { parent::__construct($i, $c); }` | ✗ F10 (k″) | RED |
+| K-18 | trait method: `PARENT::__CONSTRUCT($i, $c);` (case) | ✗ F10 (k″) | RED |
+| K″C-1 | class constructor: `parent::__construct($m)` (extends `\InvalidArgumentException`) | ✓ | pass (control) |
+| K″C-2 | closure containing `new class ($x) extends Base { public function __construct($x) { parent::__construct($x); } }` | ✓ | pass (control) |
+| K″C-3 | trait method: `\Exception::__construct($m)` (named, not S_k) | ✓ | pass (control) |
+| K″C-4 | trait method: `parent::describe()` (not a constructor) | ✓ | pass (control) |
+| K″C-5 | closure: `new \LimitIterator($it, 0, 5)` and `$this->m()` | ✓ | pass (control) |
+
+**35.13.4 Sequence and faults.**
+- **One behaviour, B4:** record RED for K-10 … K-18 (assertion failures, 0 errors, command and exit code); the minimum GREEN; then the full scan test.
+- **Planted faults** (scratch copies loaded before the autoloader):
+
+  | Fault | What it removes | Must catch |
+  |---|---|---|
+  | FK-4 | the trait branch | K-10, K-11, K-12, K-18 |
+  | FK-5 | the closure/arrow branch | K-13 … K-17 |
+  | FK-6 | "nearest function-like" replaced by "any enclosing closure" | K″C-2 |
+  | F0 | — (the control) | nothing; it passes |
+
+- **Regression:**
+  - the full scan test and the boundary test (73);
+  - the Architecture suite compared by test name with the C-1a-f run: 0 missing, only new tests, and the 72 environmental errors reported as baseline.
+  - All earlier C-1a and C-1a-f rows stay unchanged: no existing assertion is changed.
+
+**35.13.5 File allowlist.** The same as §35.6:
+- the scan;
+- the scan test;
+- guide 02;
+- the status column of `00_index.md`;
+- new evidence under `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup-g/`, a README section, and SHA256SUMS lines.
+
+Nothing else. Edits are made deliberately, with no rewrite scripts on code or tests.
+
+**35.13.6 Guide and limits.**
+- **Guide 02:** F10 (k″), with examples and the controls. **L-a is CLOSED** for every route found (D-555 (1), D-556 (1), D-557 (1)). The C1afR-1 "not covered" text is replaced by the rule.
+- **Limits register:**
+  - L-b and L-c are unchanged.
+  - New residual: a trait or closure cannot call any `parent|self|static::__construct`, even to a harmless parent. This is accepted as fail-closed; write the call in a class method instead.
+
+**35.13.7 Acceptance criteria.**
+- **AC-g1:** every row of 35.13.3 holds.
+- **AC-g2:** the B4 RED is recorded before GREEN.
+- **AC-g3:** FK-4, FK-5 and FK-6 are caught, and F0 passes.
+- **AC-g4:** scan, boundary and the Architecture suite by name hold, as in 35.13.4.
+- **AC-g5:** only the files in the allowlist change; the checksums verify; there are no personal paths.
+- **AC-g6:** guide 02 is accurate.
+- **AC-g7:** a fresh independent review, then the Principal's decision on C-1a as a whole.
+
+**Traceability:** C1afR-1 (the C-1a-f review, `825ad2dba`) → D-557 → F10 (k″) → K-10 … K-18, K″C-1 … 5, FK-4 … 6. **Risk tier:** R2 (§9; paths unchanged).
 
 ## Appendix B. Extension and first PHP version of every Appendix A function (**129 since Rev 2.4.8**; 138 in Rev 2.4.6–2.4.7; generated by Reflection on PHP 8.5.11, versions hand-checked; the project floor is `^8.3`)
 | Function | Extension | Since PHP |
