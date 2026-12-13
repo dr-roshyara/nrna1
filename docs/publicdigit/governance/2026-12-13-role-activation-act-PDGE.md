@@ -60,7 +60,7 @@ Rule B sets four conditions before the Principal's act. Each is met, with its ev
 - roles PD-Architect, PD-Reviewer, PD-Implementation-Engineer — **separate acts bring no activation**;
 - any implementation.
 
-**Adoption of the assets is also still not claimed.** The registry entries remain `adoption: planned`; adoption follows independent verification, which has not occurred.
+**Adoption of the assets is also still not claimed.** The registry entries are at `adoption: verify` — advanced by the ARB on 2026-12-13, which records that implementation and self-verification are complete. **Adoption itself follows independent verification, which has not occurred.** *(Corrected same day: this sentence previously said the entries remained `planned`, which the advance had made false.)*
 
 ---
 
