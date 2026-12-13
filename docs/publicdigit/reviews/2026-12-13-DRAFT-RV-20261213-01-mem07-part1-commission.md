@@ -82,3 +82,20 @@ The design names its own review requirement (§"The review requirement", artefac
 ## 6 · What this draft does not do
 
 No review started · no reviewer appointed · no approval claimed. **Part 2 (decisions 4–8) does not begin**, per the condition in artefact 1 §"What this document is not", until this review returns and **E8** is answered.
+
+---
+
+## Addendum — 2026-12-13, after approval
+
+**A Principal decision was taken after this commission was issued, and the reviewer must know it.**
+
+> **E8 decided: *"E8 = B, two returns"*.** An application may be returned twice; after the second return it **closes**, and the person may start a new application. **`Closed after returns` is therefore an AUTHORISED sixth state.**
+
+**What this changes for the review, and what it does not:**
+
+- **The subject is unchanged.** Artefact 1 remains the frozen five-state design (`c49dfa74…`). **Review it as it stands.**
+- **Question 3 is partially answered by the Principal** — a sixth state is now authorised. The reviewer should **not** flag its *absence* as a defect; it should check that **the five-state model does not conflict with** the addition, and say what the sixth state will change.
+- **The design is not amended here.** Decision 3 gains its sixth state **after** this review returns, so the amendment is made against a structure that has been examined rather than one that has not.
+- **E8 is now decided, so question 6 is closed.** The reviewer need not look for a bound elsewhere.
+
+*No other question, artefact or hash is altered by this addendum.*

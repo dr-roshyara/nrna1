@@ -1,6 +1,12 @@
 # MEM-07 — E8: how many times may an application be returned?
 
-**Status: RECOMMENDATION — PROPOSED, not decided.** The Principal's instruction was *"answer E8"* without stating an answer, so this records **my recommendation**, not a Principal decision. **Nothing in the design adopts it as though chosen.**
+**Status: ✅ DECIDED — the Principal, 2026-12-13, verbatim: *"E8 = B, two returns"*.**
+**Decision:** an application may be returned **twice**; after the second return the application **closes**, and the person may start a new application. **`Closed after returns` becomes a sixth state** in Decision 3.
+**The recommendation below is preserved as it was written, before the decision.**
+
+---
+
+**Status as written: RECOMMENDATION — PROPOSED, not decided.** The Principal's instruction was *"answer E8"* without stating an answer, so this records **my recommendation**, not a Principal decision. **Nothing in the design adopts it as though chosen.**
 
 **Why it is a separate document:** the tactical design part 1 is a **frozen artefact** under commission `RV-20261213-01` (hash `c49dfa74…`). Adding a section to it would have changed the hash the reviewer must verify. **I did that, caught it, and reverted it** — this file exists so E8 can be discussed without touching a frozen artefact.
 
