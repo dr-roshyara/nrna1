@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `1e440e75f` (2026-12-13): docs(communication): C-1a-g built on the branch (36d56f126, 585a99c29); records updated; fresh implementation review pending (PBDIGIT-446) |
-| Commits | 2072 ahead of `origin/election-flow-updated` |
+| HEAD | `16bdb6264` (2026-12-13): docs(governance): D-561 - C1agR-1 recorded as limit L-f; C-1a accepted for development and test; C-1b may be planned (PBDIGIT-446) |
+| Commits | 2073 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 96 (count only) |
-| Next free decision number | D-561 |
+| Next free decision number | D-562 |
 | Backlog items | 298: open 180 · done 71 · other 47 |
 <!-- AUTO-STATUS:END -->
 
@@ -147,7 +147,7 @@
   - [x] Step 9: independent implementation review **done (D-530)** → Principal acceptance **done (D-531, dev/test, named limits)** → merge **done (D-532, `b27fb50c8`)** → main-tree verification **done (evidence 58)**
 - [x] Membership recording by attestation and import verified (the end of S-5; D-531). **Not covered: acquisition by application** (below)
 - [x] **PBDIGIT-445 in-force members CLOSED (D-546):** MEM-12 M-1 (D-537, D-538) and Organisation's K-4 `MembersOfScopeAsAt` (K-4a.1 … K-4a.3; D-540 … D-545); merged
-- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **not designed; no route reaches the new ledger.** Needs strategic/tactical design, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
+- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **in design** (strategic discovery done; E1–E8 decided; tactical part 1 under review RV-20261213-01); **no route reaches the new ledger.** Needs part 2, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
 - [x] *(superseded by PBDIGIT-445, D-546: M-1 implemented and merged)* **MEM-12 standing read (A-9, Membership half):** tactical planning authorised (D-489 (5)); `docs/plans/20261203-1320-mem12-membership-standing-read-tactical-plan.md` Rev 1 reviewed REVISE (`0a314a15f`); the Principal's decisions (2026-12-03); Rev 2 reviewed (ACCEPT WITH CONDITIONS); D-490 (INV-K owned by Organisation; routed read-only check); Rev 2.1 reviewed (ACCEPT WITH CONDITIONS); Rev 2.2 short-checked; Rev 2.3 short-checked; **Rev 2.4 APPROVED (D-491; M1-T6 option A)**; M-1 waits for S-5; implementation NOT authorised
 
 **Phase 3: the Newsletter (S-7, epic PBDIGIT-406; Communication context, new)**
@@ -204,7 +204,7 @@
 |---|---|---|---|---|---|---|
 | 1 | C-1b plan (the newsletter's own domain foundation); C-1a **accepted** (D-561) | C-1a accepted | planning only (D-561 (3)) | Session A, then a reviewer, then the Principal | plan → fresh plan review → GO | C-1b plan reviewed and the GO granted |
 | 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 reviewed | GO-4 (i) open; GO-4 (ii) separate | the Principal | rule Q-450-1 … 7 (Q-450-5 is a business interpretation of "committee") | plan accepted; later implementation accepted |
-| 3 | **MEM-07 membership application journey** | design missing; no route to the ledger | none | the Principal, then Session A | decide to open design (strategic → tactical → plan) | a person applies, the organisation decides, the membership is recorded authoritatively |
+| 3 | **MEM-07 membership application journey** | strategic discovery done; E1–E8 decided by the Principal (not yet registered as numbered decisions); tactical design part 1 written (`d6dcab881`); no route to the ledger | design only | PD-Reviewer (RV-20261213-01), then the Principal, then PD-Architect | review part 1 → part 2 → plan → GO | a person applies, the organisation decides, the membership is recorded authoritatively |
 | 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
 | 5 | G-1a send authority · G-1c editor designation | PBDIGIT-450 accepted; G-1 Rev 2.8 accepted | none | Session A | after item 2 | G-1 plan |
 | 6 | A-3 admission of K-4 and `PersonContactQuery` for Communication | Principal approval of the published-language list | none | the Principal | decide with C-2/C-3 planning | consumer-owned ports and architecture tests |
