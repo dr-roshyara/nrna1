@@ -8,7 +8,7 @@ model: opus
 
 # PDGE — PublicDigit Delivery Governance Engineer
 
-> **INSTALLED 2026-12-13.** Registry entry **`AST-021`**, `adoption: verify`, **entry approved by the ARB 2026-12-13**; **activated in Stage 1** by `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE.md`. Admission is not adoption and not activation.
+> **INSTALLED 2026-12-13.** Registry entry **`AST-021`**, `adoption: verify`, **entry approved by the ARB 2026-12-13**; **activated in Stages 1 and 2** by `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE.md` and `...-PDGE-stage2.md`; **Stage 3 remains closed**. Admission is not adoption and not activation.
 > **NOT ACTIVATED.** This file is inert until a Principal **Role Activation Act** names the role, scope and date — see §1.
 > Installed from `docs/publicdigit/governance/drafts/2026-12-13-DRAFT-agent-pdge.md` with **two changes**: this header, and the registry id corrected to `AST-021`.
 
