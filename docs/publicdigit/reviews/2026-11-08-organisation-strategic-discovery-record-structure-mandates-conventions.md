@@ -3526,4 +3526,11 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-587 | **Q-R2, option B: no recommendation stance in Release 1.** The Release 1 `RecommendationRecord` records **who** recommended, **when**, and **the authority** under which they acted (the `AuthorityCheck` evidence, D-574). It records **no positive or negative stance**. A configurable stance may be considered with MEM-08's configurable chain. A recommendation is required (D-565), so the office's role is to recommend, not to block; **Governance alone decides admission** (D-566). | the Principal, 2026-12-14, PDGE session: direct selection *"No stance in R1 (Recommended)"*. The conflicting text ("for or against", §11.363) is superseded: the Principal then supplied the Principal's reviewer's *"Principal review of the PDGE session — 14 December 2026"*, which recommends option B "because it follows your direct selection", and instructed PDGE to follow it where PDGE agrees |
 
-**Next free: D-588.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.365 Decision D-588 (delivery focus: PD-Architect starts the C-1b design now; Session A plans PBDIGIT-452; PBDIGIT-446)
+**Scope:** directs work toward the minimum capability (D-423). It authorises **planning and design only**: no implementation, no merge, no Build Authorisation.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-588 | **(1) PD-Architect starts the C-1b design now**, under D-576 (2): the MEM-07 part 1 revision is complete (Rev 2.2, `2820a79c2`) and under review (RV-20261214-01). If that review returns findings, PD-Architect pauses C-1b and revises MEM-07 first, because MEM-07 stays the critical path. The C-1b deliverable is the **design** under D-581 (1); the slice plan is the implementer's (D-581 (2)).<br>**(2) Session A, as PD-Implementation-Engineer, prepares an EP-01 plan for PBDIGIT-452**: the Architecture suite's PHP-pinned guard tests against the CI PHP versions. This is the prerequisite for merging C-1a and the other accepted branches. It is **planning only**; the plan needs a review by tier (D-585) and a Build Authorisation (D-579) before any change. | direct, 2026-12-14 (the Principal in the PDGE session, on PDGE's recommendations 2 and 3: *"yes, tell PD-Architect to start C-1b and Session A PBDIGIT-452"*) |
+
+**Next free: D-589.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

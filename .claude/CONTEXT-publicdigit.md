@@ -37,6 +37,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-14, PDGE, journey focus): **D-588: C-1b design started; PBDIGIT-452 plan requested; MEM-07 review running**
+- **Membership:**
+  - MEM-07 part 1 Rev 2.2 committed (`2820a79c2`).
+  - Review **RV-20261214-01 running** in its own session.
+  - Parts 4–8 follow its acceptance.
+- **Newsletter:**
+  - PD-Architect designs **C-1b** (D-588 (1); design only, D-581). It pauses if MEM-07 findings arrive.
+  - Session A plans **PBDIGIT-452** (D-588 (2); the CI PHP versions block the C-1a, G-1b and O-1 merges).
+- **Forum:** not started; no plan.
+- **Process (not blocking):** RV-20261214-02 role review filed, not started.
+- **Next free decision: D-589.**
+
 ## 📍 UPDATE (2026-12-14, PDGE, later): **D-587 recorded (Q-R2: no stance in R1); MEM-07 Rev 2.2 requested from PD-Architect**
 - **D-587:** the R1 recommendation records who, when and under what authority; no for or against. A stance may come with MEM-08. Governance alone decides.
 - **Sent to PD-Architect:** D-582, D-583, D-584 and D-587 in one bounded request for **Rev 2.2**. Q-R1 stays open (decision 5). Commit under D-586; if blocked, the Principal commits.
