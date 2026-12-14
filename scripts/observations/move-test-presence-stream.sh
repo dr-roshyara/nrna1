@@ -213,6 +213,7 @@ fi
 
 for attempt in 1 2 3; do
   # ---------------------------------------------------------------- step 1: preconditions, verify or stop
+  say "attempt $attempt: step 1"
   [ "$(git symbolic-ref -q HEAD)" = "refs/heads/$BRANCH" ] || { echo "move: HEAD is not $BRANCH" >&2; exit 4; }
   me=$(git rev-parse --show-toplevel)
   if git worktree list --porcelain | awk -v me="$me" -v br="refs/heads/$BRANCH" \

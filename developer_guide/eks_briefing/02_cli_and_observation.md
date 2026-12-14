@@ -191,7 +191,7 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
 "eks:briefing": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py briefing --schema docs/knowledge/schema/bounded-contexts.yaml --observations engineering/verification/observations/briefing.jsonl"
 ```
 
-**2. The observation log** is `engineering/verification/observations/briefing.jsonl`, next to the existing observation files (`lcom4.jsonl`, `test-presence.jsonl`, …).
+**2. The observation log** is `engineering/verification/observations/briefing.jsonl`, next to the existing observation files (`lcom4.jsonl`, …; the test-presence stream is local since PBDIGIT-456, in `local/test-presence.jsonl`).
 - **Append-only.** The file and its directory are created on first use.
 - **Contents:** the task text only as a hash and length; recorded paths are repository-relative; absolute paths outside the repository and relative paths containing `..` are recorded as **pseudonymous** sha256-prefix markers (`outside-repository:` / `masked-relative:`). Not anonymous: a guessed path can be matched (EKS-91, EKS-92 JF-7). Decision references and context keys are recorded as given, and the log holds no raw local filesystem locations.
 - **Version control:** the file is evidence for EKS-87. Commit it like the other observation files, or decide explicitly to exclude it (a Principal decision; it is not excluded today).

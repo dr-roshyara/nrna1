@@ -28,6 +28,8 @@ scripts/observations/dashboard-renderer.php          (the reader: counts the loc
 | `scripts/observations/git-hooks/post-commit` | runs the observer; on a non-zero exit prints one line to stderr; always `exit 0` |
 | `.husky/post-commit` | **unchanged** (`|| true` changes only the exit code, it does not silence stderr) |
 | `scripts/observations/dashboard-renderer.php` | reads `local/test-presence.jsonl`; tolerates a missing file (fresh clone) |
+| `scripts/observations/recommendation-observer.php` | the second reader (line 49; D-645 (4)): the test-presence fact for rule R2 |
+| `scripts/observations/move-test-presence-stream.sh` | the one-time move, plan §3 steps 1–7, 3b and R (D-645 (1)); see "The move" |
 | `.gitignore` | `/engineering/verification/observations/local/`, beside the `briefing.jsonl` precedent |
 | `tests/Unit/Tooling/PostCommitHookTest.php` | the hermetic tests (T-ids of the plan) |
 
@@ -70,6 +72,28 @@ fi
 ```
 The commit itself is never blocked (a post-commit hook cannot block one; the script still ends `exit 0`).
 
+## The move (once, in the main tree)
+`scripts/observations/move-test-presence-stream.sh` is the executable form of plan §3 steps 1–7, 3b and R
+(D-645 (1)); the tests run the same file. It is run **once**, from the main tree, under the commit hold:
+```
+bash <build worktree>/scripts/observations/move-test-presence-stream.sh --branch election-flow-updated --build <B>
+```
+| Step | What the script does | Stops (exit 3) when |
+|---|---|---|
+| 1 | checks the branch, no other worktree on it, no merge/rebase/cherry-pick/revert; adds the local folder and the old path to `.git/info/exclude`; records H1 | a C2 path changed between `merge-base(B, H1)` and H1 |
+| 2 | builds C2 in a **private index**: H1's tree, the allowlist from B, the old path removed; `commit-tree -p H1` | — |
+| 3 | records the old file's SHA-256 and size, **copies** it to the new path | the copy differs (then: back to step 1) |
+| 3b | checks no staged, uncommitted or untracked work on a C2 path, and no staged old path | any is found (their work untouched) |
+| 4 | (a) moves the old file aside; (b) publishes C2 by compare-and-swap; (c) `git read-tree -m -u H1 C2` | git refuses (c): ref rolled back, aside file put back |
+| R | if the old path was re-created while the log was aside: rename out, journalled byte-checked append, put back with `ln` (never overwrites), late-write check | the old path is re-created three times; any byte check fails |
+| 5 | appends the aside lines beyond the copy to the new path, checks every line is there, removes the aside file | a check fails (both files kept) |
+| 6 | C2 is exactly the allowlist plus the old path's deletion; no later commit changed C2's paths; index and tree equal C2; the old path untracked and absent; no log lines swept into history | any check fails |
+| 7 | writes C2's own observation line (`H1..C2`) and removes the old-path exclude entry | not exactly one line names C2 |
+
+Test-only injection points (`PB456_INJECT_<point>`) run only when `PB456_TEST_INJECTION=1`; the real move sets neither.
+If the script stops, it prints the state (branch, H1, C2, every stream file with its line count). **Nothing is
+deleted and history is never rewritten**; correction is forward only, under authorisation.
+
 ## How to use
 - Nothing changes in daily work: commit as usual; the line lands in `…/observations/local/test-presence.jsonl`.
 - **A fresh clone has no local stream.** The dashboard reports "no snapshots yet" until the first commit.
@@ -102,12 +126,25 @@ runs `.husky/post-commit` as husky does (`sh -e`).
 | T8 | checkout of a pre-untracking commit and back leaves the stream byte-for-byte unchanged |
 | T9 | a worktree without local lines merges the untracking |
 | T12 | a worktree with local lines: refused merge, then the procedure above keeps every line |
-| T15 | `commit` is the range's right end; the default range names HEAD |
+| T15 | `commit` is the range's right end; the default range names HEAD; step 7 names C2 after HEAD moved on |
+| T16 | `recommendation-observer.php` assembles the test-presence fact from the new path |
+| T3, T10, T11 | the move from today's state: the old path untracked and absent; the new path begins with the commit-once and the pre-move lines; every line exactly once |
+| T13 (i)–(viii-c) | the move under concurrent commits: refusals and retries; late hook writes; foreign staged files and `commit -a`; work on C2 paths (3b stops, 4 (c) refuses); a re-created old path; recovery R with a second commit, a late write and interruptions |
+| T14 | the ignore precedes the copy: `git add -A` never stages the new path |
+
+**The move fixture** puts the four scripts and `.gitignore` at the authorised base (`8fb968dc8`), commits the seed
+log (the commit-once), lets two commits append interim lines through the real hook, and builds B off-branch with
+this checkout's versions, the move script and an added guide. Concurrent work is injected at named points.
 
 **Planted faults** (`PB456_FAULT=PF-n`, applied to the fixture's copy only; each mutation asserts its target exists):
 PF-1 tracking restored → T1, T3 · PF-2 `2>/dev/null` restored → T4 · PF-3 hook stages the stream → T7 ·
-PF-4 hook exits non-zero → T5 stays green · PF-5 option (b) → T8 · PF-6 write result ignored → T4 ·
-PF-13 `commit` from HEAD → T15.
+PF-4 hook exits non-zero → T5 stays green · PF-5 option (b) → T8 (not T9: without local lines (b) loses nothing on a merge) ·
+PF-6 write result ignored → T4 · PF-7 aside file removed before step 5 → T11 (step 5's own check stops the move) ·
+PF-8 no reconciliation → T13 (ii), (iv) · PF-9 new path overwritten by a fresh copy → T13 (iv) ·
+PF-10 C2 from the shared index → T13 (iii) · PF-11 no exclude at step 1 → T14 · PF-12 reset + checkout instead of
+`read-tree -m -u` → T13 (vi) · PF-13 `commit` from HEAD → T15 · PF-14 unconditional put-back → T13 (viii) ·
+PF-15 R puts back with `mv` → T13 (viii-b) · PF-16 resume without the journal check → T13 (viii-c) (R3's byte
+check stops the move) · PF-17 no R6 → T13 (viii-b).
 
 ## Pitfalls
 - **Still hidden (out of scope, recorded):** the hook's second step runs
@@ -115,10 +152,16 @@ PF-13 `commit` from HEAD → T15.
   writes no stream; its failures stay hidden.
 - Never re-add the old path to `.gitignore`: an ignored file at a path history tracks is silently overwritten
   on checkout (plan F-10 (A)).
+- **Recovery leftovers are kept on purpose:** `local/R-<n>.jsonl.merged` and its `.meta` stay after a recovery R;
+  their lines are already in the stream. R6 appends a late write and then records the new size: a crash between
+  those two steps would append those late bytes twice on the next run (a duplicate, never a loss).
+- The journal records Rn's size as well as its hash, so R3 appends exactly the journalled bytes even if a late
+  write grows Rn in the meantime (R6 then carries the rest).
 - The local stream is **per working tree**: each worktree writes its own `local/test-presence.jsonl`
   (only commits made in that worktree; merges run `post-merge`, not `post-commit`). It is not backed up by git.
 
 ## Traceability
-PBDIGIT-456 · plan Rev 2.1 (`f9fead4c6`) · D-586, D-603 (1), D-613 (1)–(3), D-617 (3), D-627 (2), D-632 (4),
-D-636, D-640, D-643, **D-644** (Build Authorisation) · RED `74dbed4f6`, GREEN `acab41401` (build branch
-`platform/pbdigit456-hook`).
+PBDIGIT-456 · plan Rev 2.2 (`3385c45ec`; Rev 2.1 `f9fead4c6` accepted) · D-586, D-603 (1), D-613 (1)–(3),
+D-617 (3), D-627 (2), D-632 (4), D-636, D-640, D-643, **D-644** (Build Authorisation), **D-645** (the move script,
+the second reader) · build branch `platform/pbdigit456-hook`: RED `74dbed4f6` → GREEN `acab41401`;
+RED `c57b4a768` → GREEN `a56dfbd14`.
