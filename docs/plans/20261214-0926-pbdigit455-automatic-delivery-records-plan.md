@@ -1,15 +1,9 @@
 # PBDIGIT-455: the automatic delivery-records process — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 4.1**, 2026-12-14: Rev 4.0 plus the **D-613** rulings (§17, §13); nothing else changes. Rev 4.0: the consolidated revision under **D-611** after RV-20261214-07 (run 2 counts, `…-report-run2.md`, sha256 `5ce68684…37aa6`, verified: **S2 REVISE AND RESUBMIT**; run 1's findings are corrections, `…-report-run1.md`, `9070285f…683a`, verified). Folds in run 2's F-02, F-03, F-04, F-06, F-07, F-10 … F-13; run 1's S2-M1, S2-M2, S2-D1 … S2-D5; D-611 (3), (4); and PD-Architect's AC-19b conditions C-1 … C-4 (`3de91424e`). **Dispositions in §21.** Rev 3.3 (`f790660f0`) specified AC-19b; Rev 3.1 aligned with protocol Rev 4 (D-605).
+- **Status:** PROPOSED, **Rev 4.2**, 2026-12-14: answers **RV-20261214-10** (ACCEPT WITH FINDINGS; `docs/publicdigit/reviews/2026-12-14-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified) and folds in **D-617 (1)–(4)** and **D-618 (1), (2)**. Dispositions in **§22**. Rev 4.1: Rev 4.0 plus the **D-613** rulings (§17, §13); nothing else changes. Rev 4.0: the consolidated revision under **D-611** after RV-20261214-07 (run 2 counts, `…-report-run2.md`, sha256 `5ce68684…37aa6`, verified: **S2 REVISE AND RESUBMIT**; run 1's findings are corrections, `…-report-run1.md`, `9070285f…683a`, verified). Folds in run 2's F-02, F-03, F-04, F-06, F-07, F-10 … F-13; run 1's S2-M1, S2-M2, S2-D1 … S2-D5; D-611 (3), (4); and PD-Architect's AC-19b conditions C-1 … C-4 (`3de91424e`). **Dispositions in §21.** Rev 3.3 (`f790660f0`) specified AC-19b; Rev 3.1 aligned with protocol Rev 4 (D-605).
   - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6), D-605 (5)).
   - **No script, hook, CI or workflow change; no new commit permission.**
-- **Follows protocol Revision 4; Revision 5 is being written by PDGE in parallel** (F-01, F-02 T-10/T-11, F-03, D-611). Where this plan goes beyond Rev 4 (§6.3 acceptance grammar, §6.5, §6.6), it states the rule Rev 5 is expected to mirror; **the grammar change needs PDGE's drafting and the Principal's acceptance**.
-- **Revision 4 is:**
-  - `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT-rev4.md`;
-  - sha256 `7bac9015…08be0c4`, verified;
-  - committed in `87c68f537`;
-  - DRAFT, **not in force**.
-  - Revision 4 differs from Revision 3 (`573d35810`) only where D-605 requires.
+- **Follows protocol Revision 5** (`docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT-rev5.md`, committed `8e379cd7e`, reviewed in RV-20261214-10). **Revision 6** (`…-rev6.md`, `9771385a7`) is being written by PDGE in parallel and mirrors this revision; this plan is re-checked against it when it is issued (N-11). Rev 4 was `87c68f537`.
 - **Routing:** PD-Architect has confirmed Revision 3 and both plans (`26b9da6f3`). After this alignment, PDGE prepares the combined R3 commission for the Principal's approval (D-605 (5)).
 - **Supersedes:**
   - Rev 2.1 (`c36cbf0fa`), Rev 2.0 (`b631d30c6`) and Rev 1.0 (`bcdb10bab`), all kept in git history;
@@ -17,7 +11,7 @@
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-455, with criteria AC-1 … AC-10 (the story's) and AC-11 … AC-24 (proposed here, §14).
 - **Separate:** PBDIGIT-456 (plan `aa1a7d7e8`), a dependency only (§16).
-- **Base commit:** `85fca1de5` (`election-flow-updated`, D-611).
+- **Base commit:** `6015b84bf` (`election-flow-updated`).
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
 
 ---
@@ -40,6 +34,7 @@ The records stay true without hand edits (D-598 (4)):
 | **(3) DONE** | means the whole work item |
 | **(4) Evidence-backed blockers** | a standing rule |
 | **D-604** | `AUTHORISED (plan)` is canonical |
+| **D-617 / D-618** | D-617 (1) the baseline carries in-flight state; (2) a Principal-only merge effect resolves G-18; (3) code that shared hooks run **indirectly** needs the Principal's explicit approval, at commit **and** session end; (4) every records-process review commission samples blocker records and effect lines, with PDGE's monthly fallback. D-618 (1) re-authorisation only from `authorised` / `in progress`, naming what it supersedes; (2) `[merged-beyond-acceptance]` is a G-18 stop |
 | **D-611** | (1) RV-20261214-07 run 2's verdicts count; run 1's findings are corrections. (3) **a one-time status baseline**, approved by the Principal in a separate act at commissioning; a legacy story without later effects keeps its baseline status (§6.6). (4) **checked at every commit; applied only by the deliberate EV-11 step** (amends D-598 (1)'s "at every commit") |
 | **D-605** | (1) evidence-backed blockers are **blocker records**; **the register holds decisions only**. (2) transitions are **per slice**; ordering between slices comes **only from the authorising decision's words**. (3) merges are **visible `--no-ff` merges** of the start record's branch; anything else is G-18, never inferred. (4) the folder is `docs/publicdigit/records/` (`starts/`, `blockers/`) |
 
@@ -140,7 +135,7 @@ Base: <commit named in the Build Authorisation>
 
 **Checks (presence and form only; G-15):**
 - every field is present and well-formed;
-- `Authorised-by` exists, and its effect authorised **this story, stage and slice**;
+- `Authorised-by` exists, and its effect authorised **this story, stage and slice** — **or**, for a decision from before the baseline, the **baseline entry** records it as that slice's authorising decision (§6.6; N-01);
 - `Base` equals the Build Authorisation's base (when the `Allowlist:` form exists, Q-455-12);
 - the slice's derived status is `AUTHORISED (<stage>[, slice k])`;
 - **the `Branch` and `Target` fields are required for build slices**, because the merge contract reads them (§6.5).
@@ -177,7 +172,7 @@ Results: `[start-mismatch]` (not applied); `[work-without-start]` (check only); 
 
 Results: `[blocker-malformed]`, `[unknown-decision]`, `[blocker-record-rewritten]`, **`[blocker-record-deleted]`** (run 1 S1-D3: a blocker record present in history and absent at HEAD; deletion never unblocks; the blocker stays open in the replay until a `Resolved-evidence` line exists).
 
-**Whether the blocker qualifies under D-603 (4), or needs a Principal decision, is judgement (G-9).** The script makes no such call. **Disclosed (F-12):** nothing samples blocker records the way the R3 review samples effects; the line is enforced by review only. A sampling owner is for the Principal (protocol Rev 5).
+**Whether the blocker qualifies under D-603 (4), or needs a Principal decision, is judgement (G-9).** The script makes no such call. **Sampling (D-617 (4); same text as protocol S1):** every commission reviewing the records process carries a **required clause to sample recent blocker records and effect lines**; if none has been issued for a month, **PDGE drafts a sampling-review commission for the Principal's approval**. The script itself samples nothing (G-9).
 
 ## 6 · The event and status model (protocol Rev 4 §3.4b – §3.4d), as data
 
@@ -209,7 +204,9 @@ Results: `[blocker-malformed]`, `[unknown-decision]`, `[blocker-record-rewritten
 Effect: PBDIGIT-n → AUTHORISED (plan); Stages required: plan, build (slices 1–2)
 Effect: PBDIGIT-n → IN PROGRESS (design accepted)
 Effect: PBDIGIT-n → AUTHORISED (build, slice 2); Allowlist: <fixed form, Q-455-12>
+Effect: PBDIGIT-n → AUTHORISED (build, slice 2); Supersedes: D-nnn; Allowlist: <fixed form>
 Effect: PBDIGIT-n → IN PROGRESS (build accepted, slice 2); Accepted: <full commit sha>
+Effect: PBDIGIT-n → IN PROGRESS (merged, slice 2); Merge: <full commit sha>
 Effect: PBDIGIT-n → DONE
 Effect: PBDIGIT-n → CLOSED (superseded by PBDIGIT-m)
 Effect: path <row> → PBDIGIT-n, after <row>
@@ -218,8 +215,15 @@ Effect: path <row> → (<kind>) "<label>", after <row>
 
 - **Rev 3.0's blocker effect lines are withdrawn.** Blockers are records (§5.2). An `Effect: … → BLOCKED` in the register → `[malformed-effect]`, because the register holds decisions only.
 - **Provenance link (G-4):** an effect is valid only in a register row whose provenance cell is non-empty. **The meaning is never checked (G-13).**
-- **`Accepted:` (new, F-02 (1)):** a slice acceptance effect must name the accepted commit (40 hex). Missing or malformed → `[malformed-effect]`. *Protocol Rev 5 (PDGE) mirrors this in T-10; the grammar change needs the Principal's acceptance.*
+- **Machine forms (N-02).**
+  - **Effect lines:** only a line that **begins with `Effect: `** (plain text, at the start of a line inside a register row) is parsed. **The register's italic prose `*Effect:* …` text stays prose and is ignored** — PDGE's proposal, **confirmed** by Session A. A prose effect therefore moves nothing; a decision that should move a status needs an `Effect:` line.
+  - **Provenance (mirrors protocol S1's G-4):** a row carrying an `Effect:` line is valid only if its provenance satisfies one of: **(Q)** at least two double-quoted strings, the question and the chosen answer, in the row's question and answer cells; or **(P)** a line `Provenance: <repo path>#<heading>` or `Provenance: D-nnn (k)` that **resolves** to an existing file heading or register row. Otherwise `[provenance-incomplete]` (form missing) or `[provenance-unresolved]` (pointer dangling), G-4, not applied. Rows before D-608 carry no effect lines that are replayed (§6.6), so "wording not kept" (D-611 (2)) needs no machine form. A "(not a question)" row (e.g. D-608 (5)) may carry an effect only with a (P) pointer.
+  - **The meaning is still never checked** (G-13).
+- **`Accepted:` (F-02 (1)):** a slice acceptance effect must name the accepted commit (40 hex). **Missing or malformed → `[malformed-effect]`, G-4 only** (N-09; protocol S1 classifies it the same way). It is no longer also a G-18 case.
+- **`Merge:` (D-617 (2); N-06):** **Principal-only.** Valid only if the row's provenance is a Principal answer (form (Q) or a (P) pointer to one); the sha must exist in the repository (`[unknown-commit]` otherwise). It moves the slice from `build accepted` to `merged` (T-11p, below). **It is the only way a merge into a branch other than the records branch (e.g. `main`, `postgressql`) counts**, and the only way out of any G-18 stop.
+- **`Supersedes:` (D-618 (1); N-03):** a re-authorisation of a slice names the decision whose authorisation it replaces (§6.4). *Protocol Rev 5 (PDGE) mirrors this in T-10; the grammar change needs the Principal's acceptance.*
 - **Effects before the baseline (F-03; run 1 S2-M1):** decisions recorded before the baseline act (§6.6) are **not replayed**; the baseline carries their outcome. That disposes of D-598 (no effect line), D-601 (superseded) and D-604 (no `Stages required:`) without editing past rows. `[superseded-effect]` is withdrawn.
+- **Transitions added (mirrored in protocol S1 by PDGE):** **T-8r** re-authorisation (§6.4); **T-11p** `build accepted → merged` by a `Merge:` effect; **T-2u** `unmapped → AUTHORISED (stage)` by a T-2-form effect (§6.6).
 - **Duplicate effects (Q9):** the occurrence in the **lowest D-number** row is applied; the others are reported `[duplicate-effect]`.
 
 ### 6.4 Stages and slices (F-03, F-04; D-605 (2))
@@ -234,6 +238,10 @@ Effect: path <row> → (<kind>) "<label>", after <row>
   - whether that matches the decision is the decision-maker's and the reviewer's matter (J).
 
 **The required-slice set (run 1 S2-D2):** from `Stages required: … build (slices 1–n)`; every listed slice starts `not authorised`.
+
+**When the slice-based status applies (N-08):** only **from `plan accepted` onward**. Before that, the story's status comes from its story-level transitions (design and plan), even though its required slices already exist from T-2; recomputation at T-14 follows the same rule.
+
+**Re-authorisation, T-8r (D-618 (1); N-03):** a slice in `authorised` or `in progress` may receive a new Build Authorisation effect **with `Supersedes: D-nnn`**, naming the decision that currently authorises that slice. The slice returns to **`authorised`**; start records citing the superseded decision no longer count, so the work restarts with a new start record (next `<seq>`). **Refused (G-12, `[transition-refused]`):** a re-authorisation without `Supersedes:`, or naming a decision that does not currently authorise the slice; and any re-authorisation of a `build accepted` or `merged` slice.
 
 **The story** is recomputed (T-11b) from its **least advanced required slice** (slice-state order in §6.1). **Ties:** the lowest slice number. **Mapping to the story status:**
 
@@ -275,32 +283,53 @@ Effect: path <row> → (<kind>) "<label>", after <row>
 **A merge M counts (T-11) only if all hold:**
 1. M is on **T's first-parent history**, with **two parents**;
 2. **A is an ancestor of M's second parent and not of M's first parent** — M is the merge that brought the accepted commit into T (a fast-forward, squash, rebase or cherry-pick never satisfies this);
-3. **ordering (F-02 (4)):** R is an ancestor of M. Where T is not the records branch, or R and M share no history, the order is **undetermined** → `[merge-order-undetermined]` (G-18). A merge made **before** the acceptance was recorded → `[merge-before-acceptance]` (G-18). *Ordering is by ancestry only, never by dates.*
+3. **ordering (F-02 (4)):** R is an ancestor of M. A merge made **before** the acceptance was recorded → `[merge-before-acceptance]` (G-18). *Ordering is by ancestry only, never by dates.*
+4. **T is the records branch.** **A merge into any other branch is not detected at all** → `[merge-needs-decision]` (G-18); it counts **only** through a Principal `Merge:` effect (D-617 (2)).
 
 **What else is reported (never changes the slice):**
 - **`[branch-commits-unmerged]`** (F-02 (3)): when B still exists, every commit reachable from B and not from M — including commits added **after** acceptance;
-- **`[merged-beyond-acceptance]`**: commits M brings in (reachable from its second parent, not from its first parent) that are **not** ancestors of A — work merged that was not the accepted commit;
+- **`[merged-beyond-acceptance]` — now a G-18 stop (D-618 (2); N-10):** commits M brings in (reachable from its second parent, not from its first parent) that are **not** ancestors of A. **The slice stays `build accepted`**, and M does not count, until the Principal resolves it with a `Merge:` effect (D-617 (2));
 - **`[branch-unavailable]`**: B no longer exists, so unmerged branch commits cannot be listed; stated, not inferred.
 
 **Removed (F-02 (6)):** the fallback to the merge subject `Merge branch '<branch>'`. Detection rests on A's ancestry, so a deleted branch does not stop detection, and a forged subject proves nothing.
 
 **The merger's authority (F-02 (6); protocol T-11 "the Principal or on the Principal's authority"): NOT checked, and disclosed.** Git cannot prove who authorised a merge (author and committer are editable). The slice line records M's sha only; the Principal's authority rests on the Build Authorisation and the merge practice it states. The `**Slices:**` line marks every `merged` slice `(merge authority unchecked)`.
 
-**Anything else (G-18):** a start record without `Branch` or `Target`; an acceptance without `Accepted:`; no merge satisfying 1–3 → `[merge-undetectable] PBDIGIT-n slice k`; the slice stays `build accepted` until the Principal decides. **No patch comparison, no subject matching, no guessing.**
+**Anything else (G-18):** a start record without `Branch` or `Target`; no merge satisfying 1–4 → `[merge-undetectable] PBDIGIT-n slice k`. *(An acceptance without `Accepted:` is G-4, §6.3; N-09.)* **The way out of every G-18 stop is a Principal `Merge: <sha>` effect** (T-11p, D-617 (2)); without one the slice stays `build accepted`. **No patch comparison, no subject matching, no guessing.**
 
-### 6.6 The status baseline (F-03; run 1 S2-M1; D-611 (3))
+### 6.6 The status baseline (F-03; run 1 S2-M1; D-611 (3); **D-617 (1)**, N-01)
 
-- **What:** a one-time **status snapshot** of every story, **approved by the Principal in a separate act at commissioning** (D-611 (3)). It is generated by `publicdigit-records-sync.php --baseline-draft`, which writes **nothing tracked**: it prints the draft for PDGE to file as `docs/publicdigit/records/baseline/status-baseline-<yyyymmdd>.md` once the act exists.
-- **Content per story:** id, the first status line **verbatim**, and the mapped state where the line begins with a vocabulary status (with its qualifier); otherwise `unmapped`. Duplicate ids (Q-455-9) and unreadable stories are listed, not mapped.
-- **In the replay:** the baseline is the **initial state** of each listed story (event T-0), placed after the act's decision. Only effects **after** that decision are replayed (§6.3).
+- **What:** a one-time **status snapshot** of every story, **approved by the Principal in one separate act at commissioning** (D-611 (3)). It is drafted by `publicdigit-records-sync.php --baseline-draft`, which writes **nothing tracked**: it prints the draft for PDGE to complete and file as `docs/publicdigit/records/baseline/status-baseline-<yyyymmdd>.md` once the act exists.
+- **Content per story:** id; the first status line **verbatim**; the **mapped state** (rules below).
+- **In-flight stories carry more (D-617 (1)).** A story is in flight when its mapped state is AUTHORISED, IN PROGRESS or BLOCKED. Its entry also records, **each with a cited register row** (`D-nnn` or `D-nnn (k)`):
+  - **`Stages required:`**;
+  - the **slice states** (from §6.1's vocabulary);
+  - the **open blockers** (by blocker record, or by the decision naming them);
+  - the **authorising decision(s)**, per stage and slice.
+
+  The draft fills what it can read and marks the rest `to be stated`. **PDGE completes it from the cited rows; the Principal approves the completed baseline in the one act.** A `to be stated` field left in the approved baseline makes that story `unmapped`.
+- **Mapping rules:**
+
+  | First status line | Mapped state |
+  |---|---|
+  | a vocabulary status with a vocabulary qualifier, e.g. `AUTHORISED (plan)` | that state |
+  | `PROPOSED`, `DONE` or `CLOSED` with no qualifier (or CLOSED's `(superseded by …)`) | that state |
+  | **a vocabulary status with no bracketed qualifier**, e.g. `AUTHORISED · planning only (D-598): …` (PBDIGIT-455 itself) | the status, with its **qualifier taken from the baseline entry's stated stage**, approved in the act. Not stated → `unmapped` |
+  | **a qualified DONE**, e.g. `DONE (design)` (E-10: the classifier counts it as done) | **`unmapped`**, reason `qualified-done`. DONE means the whole item (D-603 (3)), so the act must state the real state |
+  | anything else, a duplicate id or an unreadable line | `unmapped`, with its reason |
+
+- **In the replay:** the baseline is the **initial state** of each listed story (event T-0), placed after the act's decision, with the in-flight fields as that state. Only effects **after** that decision are replayed (§6.3). A start record citing a pre-baseline decision is valid when the baseline records that decision as the slice's authoriser (§5.1), and it is placed directly after T-0 (§7).
 - **A legacy story without later effects keeps its baseline status. `--apply` never rewrites its record lines** — byte-for-byte unchanged, and no `[status-disagrees]` for it.
-- **A later effect on an `unmapped` story** → `[baseline-unmapped]`, not applied, until a Principal decision sets its state by effect.
-- **Before the act exists:** `--apply` writes no story record lines at all, and reports `[no-baseline]` (like `[no-baseline-order]`, §11).
+- **An `unmapped` story** accepts **only a T-2-form effect** (`→ AUTHORISED (<stage>); Stages required: …`) from a decision after the baseline, **T-2u**. Any other effect → `[baseline-unmapped]`, not applied.
+- **Before the act exists:** `--apply` writes no story record lines and reports `[no-baseline]`. **`TODO.md` and the `AUTO-*` blocks (N-12)** are still generated, from the **existing classifier reading the hand-kept first status lines** (A-1), as today; every such row is marked `pre-baseline (hand-kept)`. No story file is written.
+- **Closure fixtures (N-01), row 11d (f), (g):** a baselined `AUTHORISED (plan)` story, and an `unmapped` story, each reach **`build, slice 1`** through **recorded effects only**, with no past row edited:
+  - **(f)** the baseline gives `AUTHORISED (plan)` with `Stages required: plan, build (slices 1–2)` (cited row). Then `→ IN PROGRESS (plan accepted)`, then `→ AUTHORISED (build, slice 1)`, then a start record. Result: `IN PROGRESS (build, slice 1)`.
+  - **(g)** an `unmapped` story. Then a T-2u effect `→ AUTHORISED (plan); Stages required: plan, build (slice 1)`, then the same sequence.
 
 ## 7 · Derivation (pure)
 
 The state of each story and slice = **replay** of its events in a deterministic order:
-0. the **status baseline** (§6.6), as each listed story's initial state, at the position of its approving decision;
+0. the **status baseline** (§6.6), as each listed story's initial state, with its in-flight fields, at the position of its approving decision; start records citing pre-baseline decisions recorded in it come directly after it;
 1. decision effects **after the baseline decision**, in **D-number** order;
 2. each start record placed **directly after the decision it cites** (`Authorised-by`), several in `<seq>` order;
 3. each blocker record placed after the event its `Evidence` cites, or after its `Basis` decision, whichever is later; its resolution placed after its `Resolved-evidence`;
@@ -308,7 +337,7 @@ The state of each story and slice = **replay** of its events in a deterministic 
 
 **Ordering is by causal reference, never by wall-clock time**, so it is reproducible from any clone.
 
-The replay is a pure function, `(events, transition table) → (state, warnings)`. It is tested entirely with in-memory fakes; git and files sit behind one `RecordsRepository` port, with a real and an in-memory implementation. **The replay does not import or call `RecordsRepository`; an application service reads through the port and passes the records in** (PD-Architect C-4). **AC-19c** tests this (§13.1 row 12c).
+The replay is a pure function, `(events, transition table) → (state, warnings)`. It is tested entirely with in-memory fakes; git and files sit behind one `RecordsRepository` port, with a real and an in-memory implementation. **The replay does not import or call `RecordsRepository`; an application service reads through the port and passes the records in** (PD-Architect C-4). **The replay unit is one file (N-16): `.claude/scripts/lib/publicdigit-records-replay.php`**, holding only the replay function and the transition-table data; the application service and the port adapters live in `lib/publicdigit-records.php`. **AC-19c** scans that one file (§13.1 row 12c).
 
 ## 8 · Reliability guarantees (protocol §3.8, F-06 / F-07): specification and RED-first tests
 
@@ -415,13 +444,13 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 
 | Slice | Content | Criteria | Files (allowlist) | Tier → review (D-585) |
 |---|---|---|---|---|
-| **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test, both directions** | AC-1, AC-9 (wrapper), AC-19, **AC-19b** | `lib/publicdigit-backlog.php` · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full**; **plus, for the `development-status-sync.sh` change (a Stop-hook body that runs in every session): routed to the Principal as shared configuration: **explicit approval under D-603 (1), ruled D-613 (1)** |
-| **455-2** | the event model: grammar, start and blocker records, T-1 … T-15 per slice, stages, slices, blockers, the merge contract, replay, `--check` (pure, with fakes and fixture git repositories) | AC-2, AC-3, AC-10, AC-13, AC-19c, AC-20 … AC-23, AC-25 … AC-27 | new `lib/publicdigit-records.php` · new `publicdigit-records-sync.php` (check mode, `--baseline-draft`) · tests | R1 → **full (D-613 (4))** |
+| **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test, both directions** | AC-1, AC-9 (wrapper), AC-19, **AC-19b** | `lib/publicdigit-backlog.php` (**required by `development-status-sync.php:27` and `publicdigit-todo-sync.php:29`, both run by Stop hooks: the Principal's explicit approval, D-617 (3)**) · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full**; **plus, for the `development-status-sync.sh` change (a Stop-hook body that runs in every session): routed to the Principal as shared configuration: **explicit approval under D-603 (1), ruled D-613 (1); extended to code run indirectly by D-617 (3)** |
+| **455-2** | the event model: grammar, start and blocker records, T-1 … T-15 per slice, stages, slices, blockers, the merge contract, replay, `--check` (pure, with fakes and fixture git repositories) | AC-2, AC-3, AC-10, AC-13, AC-19c, AC-20 … AC-23, AC-25 … AC-27 | new `lib/publicdigit-records.php` · **new `lib/publicdigit-records-replay.php` (the replay unit, N-16)** · new `publicdigit-records-sync.php` (check mode, `--baseline-draft`) · tests | R1 → **full (D-613 (4))** |
 | **455-3** | the apply engine: guarantees R1 – R8, journal, recovery, audit | AC-11, AC-12, AC-14, AC-24 | the same files · tests | R1 → **full (D-613 (4))** |
 | **455-4** | checks: template, missing and duplicate ids, freshness, journey, drift | AC-6, AC-7, AC-15 | the same files · tests | R1 → light |
 | **455-5** | views: path and `TODO.md`; todo-sync and status-sync check-only | AC-4, AC-5 | the same files · `publicdigit-todo-sync.{sh,php}` · `development-status-sync.php` · `DEVELOPMENT-STATUS.md` (markers only) · tests | R1 → light; **plus **the Principal's explicit approval as shared configuration (D-603 (1), ruled D-613 (1))**: it stops all Stop-hook writes in every session. No hook behaviour changes outside that route** |
 | **455-6** | `--new-story` template filling | AC-16 | new `publicdigit-story-new.php` · tests | R1 → light |
-| **455-7** | triggers: Stop hooks check-only, a pre-commit check, a CI reporting job | AC-8, AC-9 | `.claude/settings.json` · `.husky/pre-commit` · new `.github/workflows/publicdigit-records-check.yml` · new `publicdigit-records-sync.sh` · tests | **R3 → full + Principal approval of the shared-hook change (D-603 (1)) + risk acceptance** |
+| **455-7** | triggers: Stop hooks check-only, a pre-commit check, a CI reporting job | AC-8, AC-9 | `.claude/settings.json` · `.husky/pre-commit` · new `.github/workflows/publicdigit-records-check.yml` · new `publicdigit-records-sync.sh` · tests | **R3 → full + Principal approval of the shared-hook change (D-603 (1)) + risk acceptance.** *From this slice on, the records scripts are run by hooks, so every later change to them (or to the libraries they load) needs the Principal's explicit approval (D-617 (3))* |
 
 ### 13.1 The principal reviewer's test list (protocol §4), each RED first
 
@@ -438,14 +467,17 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | 9 | multiple blockers | blocker records B-1 and B-2; resolve B-1 → **still BLOCKED**; resolve B-2 → the status **recomputed** (a fixture where a later decision changed `Stages required:`, so restoring would be wrong); a `→ BLOCKED` effect in the register → refused (the register holds decisions only) | 455-2 |
 | 10 | unmerged work reported as DONE | a DONE effect while slice 2 is `build accepted` but unmerged → `[done-refused]` (G-16); also while a blocker is listed | 455-2 |
 | 11 | multiple slices | slice 1 merged, slice 2 in progress → the story shows `IN PROGRESS (build, slice 2)`, never DONE; `**Slices:**` shows both. **Parallel slices (C-2):** slice 2 authorised while slice 1 is unmerged → **not refused**; both progress independently; the story shows the less advanced | 455-2 |
-| 11a | merge contract (§6.5; F-02) | fixture repositories: a `--no-ff` merge containing `Accepted: A` via its second parent, after the acceptance commit → `merged, slice k (merge authority unchecked)`. **Each of these → G-18, the slice stays `build accepted`:** **partial merge** (an older branch commit merged, A not contained) → `[merge-undetectable]`; **effect recorded after the merge** → `[merge-before-acceptance]`; **forged subject** (`Merge branch '<B>'` on a commit not containing A) → `[merge-undetectable]`; squash, rebase, cherry-pick, fast-forward; a start record without `Branch` or `Target`; an acceptance without `Accepted:`. **Reported alongside, slice unchanged:** **commits added after acceptance** → `[branch-commits-unmerged]`; a merge carrying unaccepted commits → `[merged-beyond-acceptance]`; a deleted branch → `[branch-unavailable]` (detection still works by A). **No patch comparison, no subject matching** | 455-2 |
+| 11a | merge contract (§6.5; F-02; **N-09, N-10**) | fixture repositories: a `--no-ff` merge containing `Accepted: A` via its second parent, after the acceptance commit → `merged, slice k (merge authority unchecked)`. **Each of these → G-18, the slice stays `build accepted`:** **partial merge** (an older branch commit merged, A not contained) → `[merge-undetectable]`; **effect recorded after the merge** → `[merge-before-acceptance]`; **forged subject** (`Merge branch '<B>'` on a commit not containing A) → `[merge-undetectable]`; squash, rebase, cherry-pick, fast-forward; a start record without `Branch` or `Target`; **a merge carrying unaccepted commits → `[merged-beyond-acceptance]`, now a G-18 stop (D-618 (2))**; **a merge into `main` → `[merge-needs-decision]`**. *(An acceptance without `Accepted:` → `[malformed-effect]`, G-4 only, N-09.)* **Reported alongside, slice unchanged:** **commits added after acceptance** → `[branch-commits-unmerged]`; a deleted branch → `[branch-unavailable]` (detection still works by A). **No patch comparison, no subject matching** | 455-2 |
 | 11b | start-record identity (N-1) | a restart `…-02` after an invalid `…-01` → `…-02` counts, `…-01` reported once; two files with one identity → `[start-duplicate-seq]`; a start record's own records-only commit → **not** `[work-without-start]` (N-2) | 455-2 |
 | 11c | blocker records (C-1) | a malformed record; a `Basis` naming no decision; a record whose fields other than `Resolved-evidence` changed in history; **a record deleted from HEAD → `[blocker-record-deleted]`, still blocking** → the matching codes | 455-4 |
-| 11d | **the status baseline (§6.6; F-03, D-611 (3))** | (a) a legacy story with a hand status line and no later effect → `--apply` leaves it **byte-for-byte unchanged**, no `[status-disagrees]`; (b) a legacy story with a later effect → the transition starts from its baseline state; (c) an `unmapped` baseline story with a later effect → `[baseline-unmapped]`, not applied; (d) pre-baseline effects (D-601/D-604 shapes) → not replayed; (e) no baseline act → `[no-baseline]`, no record line written (PF-32: `--apply` replays a legacy story without later effects → caught by (a)) | 455-2 / 455-3 |
-| 11e | **per-slice semantics (F-04)** | the required set from `Stages required:`; slice 3 `not authorised` → story `IN PROGRESS (plan accepted)`; a tie → the lowest slice; a blocker on slice 2 → story `BLOCKED (build, slice 2)` with `**Slices:**` intact; a start record for slice 1 while blocked → slice 1 `in progress` and `[event-while-blocked]`; `Stages required: build` alone → `[stages-unsupported]` | 455-2 |
+| 11d | **the status baseline (§6.6; F-03, D-611 (3))** | (a) a legacy story with a hand status line and no later effect → `--apply` leaves it **byte-for-byte unchanged**, no `[status-disagrees]`; (b) a legacy story with a later effect → the transition starts from its baseline state; (c) an `unmapped` baseline story with a later effect → `[baseline-unmapped]`, not applied; (d) pre-baseline effects (D-601/D-604 shapes) → not replayed; (e) no baseline act → `[no-baseline]`, no record line written, `TODO.md` still generated with `pre-baseline (hand-kept)` rows (N-12); **(f) a baselined `AUTHORISED (plan)` story and (g) an `unmapped` story each reach `build, slice 1` through recorded effects only (N-01, §6.6)**; (h) `DONE (design)` and an unqualified `AUTHORISED · …` line map as §6.6's table says (PF-32: `--apply` replays a legacy story without later effects → caught by (a)) | 455-2 / 455-3 |
+| 11f | **re-authorisation, T-8r (D-618 (1); N-03)** | a slice `in progress` re-authorised with `Supersedes:` naming its authoriser → back to `authorised`, its old start record no longer counts, a new `…-02` start moves it on; **without `Supersedes:`** → `[transition-refused]`; `Supersedes:` naming another decision → refused; re-authorising a `build accepted` or `merged` slice → refused | 455-2 |
+| 11g | **G-18 way out, T-11p (D-617 (2); N-06)** | a slice stuck at `[merge-needs-decision]` (merge into `main`) and one at `[merged-beyond-acceptance]` → a Principal `→ IN PROGRESS (merged, slice k); Merge: <sha>` with (Q) provenance → `merged`; the same effect with label-only provenance → `[provenance-incomplete]`; with an unknown sha → `[unknown-commit]`; the story then reaches DONE by T-12b | 455-2 |
+| 11h | **machine forms (N-02)** | a row with a prose `*Effect:*` only → nothing applied, no warning; an `Effect:` line with (Q) provenance → applied; with an answer label only → `[provenance-incomplete]`; with a `Provenance:` pointer to a missing heading → `[provenance-unresolved]` | 455-2 |
+| 11e | **per-slice semantics (F-04)** | the required set from `Stages required:`; slice 3 `not authorised` → story `IN PROGRESS (plan accepted)`; a tie → the lowest slice; a blocker on slice 2 → story `BLOCKED (build, slice 2)`; **a story still in `AUTHORISED (plan)` with slices `not authorised` shows its plan-stage status, not `IN PROGRESS (plan accepted)` (N-08)**; story with `**Slices:**` intact; a start record for slice 1 while blocked → slice 1 `in progress` and `[event-while-blocked]`; `Stages required: build` alone → `[stages-unsupported]` | 455-2 |
 | 12 | access to product code or databases (**limits, F-11:** static token scan of the tooling only; it cannot see paths built at run time, nor product access through a shell-out whose command is assembled from variables; it does not prove the tooling's runtime behaviour) | `RecordsToolingIsolationTest`: refuses DB access (`PDO`, `pg_connect`, `mysqli`, `DB::`, `artisan`, `psql`), framework or product classes (`Illuminate\\`, `App\\`, `vendor/autoload.php`, `bootstrap/app.php`), `.env`, and reading file contents under `app/`, `database/`, `routes/` or `config/`. **Path names in git queries are allowed** (`publicdigit-todo-sync.php:33`). RED via the planted read PF-16; **base passes, recorded honestly as a control** | 455-1 |
 | 12b | **reverse direction: the product does not reference the tooling** (D-607 (2); design §5a, `60a82eb66`) | specified in full in **§13.4** (the principal reviewer's finding 1; PD-Architect C-1 … C-3; run 2 F-13) | 455-1 (R2) |
-| 12c | **replay purity, AC-19c** (PD-Architect C-4, `3de91424e`; the Hexagonal boundary inside the tooling) | a token scan of the replay unit: no reference to `RecordsRepository`; no filesystem, process, git or clock function (`fopen`, `file_*`, `exec`, `proc_open`, `shell_exec`, `` ` ``, `time`, `date`, `microtime`, `hrtime`, `DateTime*`); its tests pass plain values only. **PF-33:** a `RecordsRepository` call planted inside the replay → RED | 455-2 |
+| 12c | **replay purity, AC-19c** (PD-Architect C-4, `3de91424e`; the Hexagonal boundary inside the tooling) | a token scan of **the replay unit, the file `lib/publicdigit-records-replay.php` (N-16)**: no reference to `RecordsRepository`; no filesystem, process, git or clock function (`fopen`, `file_*`, `exec`, `proc_open`, `shell_exec`, `` ` ``, `time`, `date`, `microtime`, `hrtime`, `DateTime*`); its tests pass plain values only. **PF-33:** a `RecordsRepository` call planted inside the replay → RED | 455-2 |
 
 ### 13.4 AC-19b, the reverse isolation test, specified (D-607 (2); design §5a; the principal reviewer's finding 1, relayed by PDGE)
 
@@ -551,7 +583,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | G-1 | a start record while the story is only PROPOSED → `[start-mismatch]` |
 | G-2 | a staged path outside the Build Authorisation's `Allowlist:` → `[outside-allowlist]` (check only); with no readable allowlist → `[allowlist-unreadable]` |
 | G-3 | a new story missing Q2; one citing an absent D → `[template]`, `[unknown-decision]` |
-| G-4 | §13.1 row 4 |
+| G-4 | §13.1 rows 4 and **11h** (provenance forms, N-02); an acceptance without `Accepted:` |
 | G-5 | §13.1 row 2 |
 | G-6 | a story with two status lines; a path effect that would alter a row's label → `[refused-beyond-record-lines]` |
 | G-7 | §13.1 row 6 |
@@ -559,13 +591,13 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | G-9 | prose "the order changes", no effect → **silence, no change** |
 | G-10 | a crashing check at commit → visible `CHECK FAILED`; **the commit proceeds** (warning-only) |
 | G-11 | a commit with no allowlist anywhere → **no permission judgement** |
-| G-12 | §13.1 row 1 |
+| G-12 | §13.1 rows 1 and **11f** (re-authorisation without or with a wrong `Supersedes:`) |
 | G-13 | an effect whose provenance does not mention the story → **applied if well-formed**: the script makes no meaning call |
 | G-14 | an authorising effect without `Stages required:` → `[stages-unclear]`, not applied |
 | G-15 | a start record with the wrong slice, or base; a non-records commit on a branch naming the story with no start record → `[start-mismatch]`, `[work-without-start]` |
 | G-16 | §13.1 row 10 |
 | G-17 | a roadmap order differing from the replayed path → `[roadmap-path-drift]`; the roadmap is untouched |
-| G-18 | §13.1 row 11a (partial merge, merge before acceptance, forged subject, undetermined order) |
+| G-18 | §13.1 row 11a (partial merge, merge before acceptance, forged subject, merge into another branch, merged beyond acceptance); its way out, row **11g** |
 
 ### 13.3 Further negative tests and planted faults
 
@@ -617,7 +649,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 
 | Stage | Review | The Principal |
 |---|---|---|
-| this plan + protocol **Rev 5** (PDGE, in progress; Rev 4 `87c68f537` reviewed) + the PBDIGIT-456 plan | PD-Architect confirmation, then **one combined full R3 review** (RV-20261214-07, revised), covering the two work items **separately** (D-603 (6)), and including R-4 and **effect-line sampling against provenance** | approves with explicit risk acceptance; rules the open questions; confirms the criteria below |
+| this plan + protocol **Rev 6** (PDGE, in progress; Rev 5 `8e379cd7e` reviewed in RV-20261214-10) + the PBDIGIT-456 plan | PD-Architect confirmation, then **one combined full R3 review** (RV-20261214-07, revised), covering the two work items **separately** (D-603 (6)), and including R-4 and **effect-line sampling against provenance** | approves with explicit risk acceptance; rules the open questions; confirms the criteria below |
 | each slice | a Build Authorisation (D-579): plan revision, base, allowlist, tier, tests, permitted operations; the review by tier | accepts each slice on evidence (EP-02); **the implementer never accepts its own work** |
 | operational use of `--apply` | — | the commit permission (Q-455-1a), the baseline order (Q-455-13), **the status baseline act (§6.6, D-611 (3))**, and slice **455-5** in place (proposed prerequisite) |
 
@@ -639,8 +671,10 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 - **AC-23** Blockers by reference: never unblocked while one remains; recomputed, not restored.
 - **AC-24** Audit (R7).
 - **AC-25** Merge contract (§6.5): `merged` only for a two-parent merge on the declared target's first-parent history that brings in the **accepted commit** through its second parent, **after** the acceptance was recorded (by ancestry); unmerged branch commits and unaccepted merged commits are reported; the merger's authority is disclosed as unchecked; everything else → G-18, never inferred.
-- **AC-27** The status baseline (§6.6): legacy stories without later effects are never rewritten; only post-baseline effects are replayed; `unmapped` stories refuse later effects until a decision sets them.
 - **AC-26** Records: start and blocker records are read, never written, by the script; their checks are presence and form only; the register is read as decisions only.
+- **AC-27** The status baseline (§6.6): in-flight stories carry stages, slice states, blockers and authorising decisions from cited rows; legacy stories without later effects are never rewritten; only post-baseline effects are replayed; `unmapped` stories accept only a T-2u effect; a baselined and an `unmapped` story both reach `build, slice 1` through effects only.
+- **AC-28** Machine forms (N-02): only `Effect:` lines are parsed; prose `*Effect:*` is ignored; provenance (Q) or (P) is checked (G-4).
+- **AC-29** Re-authorisation (T-8r) and the Principal `Merge:` effect (T-11p) behave as §6.3 – §6.5 state; `[merged-beyond-acceptance]` and `[merge-needs-decision]` are G-18 stops.
 
 **Per-slice evidence:**
 - RED failing for the intended reason;
@@ -674,7 +708,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 
 | Dependency | Status |
 |---|---|
-| Protocol **Rev 4** (DRAFT, `87c68f537`); **Rev 5** in progress (PDGE) | the model of this plan; Rev 5 is to mirror §6.3 `Accepted:`, §6.5 and §6.6; **re-checked when issued** |
+| Protocol **Rev 5** (DRAFT, `8e379cd7e`, reviewed); **Rev 6** in progress (PDGE, `9771385a7`) | the model of this plan; Rev 6 mirrors §6.3 (machine forms, `Merge:`, `Supersedes:`), §6.5, §6.6; **re-checked when issued** |
 | **The status baseline act** (D-611 (3)) | at commissioning; blocks operational `--apply` and every record-line write |
 | **PBDIGIT-456** (the post-commit write, plan `aa1a7d7e8`) | separate; AC-12's repository-wide statement can be proven only after it |
 | The canonical story format | replaced by the protocol after RV-20261214-04 (D-599 (4)); slices 455-4 and 455-6 use the issued field names |
@@ -693,7 +727,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | Q-455-12 | The fixed `Allowlist:` form in Build Authorisation effects | accept |
 | Q-455-13 | The baseline order decision (drafted by PDGE) | confirm its text |
 | ~~Q-455-15~~ | hook-body scripts as shared configuration | **ruled, D-613 (1): yes**; 455-1 and 455-5 each need the Principal's explicit approval |
-| Q-455-16 | The `Accepted:` field in acceptance effects and the §6.5 merge contract (grammar; F-02) | accept, mirrored in protocol Rev 5 |
+| Q-455-16 | The `Accepted:` field in acceptance effects and the §6.5 merge contract (grammar; F-02) | accept, mirrored in protocol Rev 6 (with `Merge:` and `Supersedes:`, D-617 (2), D-618 (1)) |
 | Q-455-17 | Layer B's width: any `.claude/` path, or the records tooling only (F-13 (2)) | keep it wide |
 | ~~Q-455-18~~ | review depth for 455-2 and 455-3 | **ruled, D-613 (4): full** |
 
@@ -701,19 +735,20 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 
 ## 18 · Next actions
 
-1. PDGE records Rev 4.0 and writes protocol Rev 5 (mirroring §6.3 `Accepted:`, §6.5, §6.6, the R2/R6 wording).
-2. PDGE drafts one re-commission of RV-20261214-07 for S1 (Rev 5), S2 (this Rev 4.0) and S3 (456 Rev 1.1).
+1. PDGE records Rev 4.2 and issues protocol Rev 6 (mirroring §6.3, §6.5, §6.6, T-2u, T-8r, T-11p, the sampling clause).
+2. The next review is the Principal's call.
 3. The Principal rules Q-455-15 … Q-455-18; approves with risk acceptance; authorises slices one by one, starting with **455-1** (R2).
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607, **D-611**, **D-613**.
+- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607, **D-611**, **D-613**, **D-617**, **D-618**.
+- **Reviews (latest):** RV-20261214-10 (`db95f463…d37b`).
 - **Reviews:** RV-20261214-07 run 2 (counts; `5ce68684…37aa6`) and run 1 (corrections; `9070285f…683a`).
 - **PD-Architect's AC-19b confirmation:** `3de91424e` (C-1 … C-4).
-- **Design:** the responsibility map and reverse test, `docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md` §5a (`60a82eb66`).
+- **Design:** the responsibility map and reverse test, `docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md` §5a, **Rev 1.1** (re-pinned; `3de91424e`, diagrams `86cd51bfa`). Rev 1.0 was `60a82eb66` (N-11).
 - **Protocol:** Rev 1 `3959f2f29`, Rev 2 `d0e91eab9`, Rev 3 `573d35810`, **Rev 4 `87c68f537`**.
 - **PD-Architect's confirmation:** `26b9da6f3` (C-1 … C-3, N-1 … N-4).
 - **Reviews:** the boundary review `0a36f7e0e`; the confirmation `bff6486af`.
-- **Stories:** PBDIGIT-455; PBDIGIT-456 (Rev 1.1).
+- **Stories:** PBDIGIT-455; PBDIGIT-456 (Rev 1.3).
 
 ## 19 · PD-Architect's findings, current disposition
 
@@ -805,3 +840,23 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 **Not in this plan (PDGE's):** F-01 (provenance standard, D-611 (2)), the protocol text of Rev 5, the story file's AC-8 wording, the `session-changes-logger.sh` observation (a backlog item, run 2).
 
 **Revision 4.1 (D-613):** Q-455-15 ruled (hook-invoked scripts are shared configuration; 455-1 and 455-5 need the Principal's explicit approval); Q-455-18 ruled (full review for 455-2 and 455-3). Still open: Q-455-16 (`Accepted:` grammar, via protocol Rev 5) and Q-455-17 (Layer B's width).
+
+## 22 · Revision 4.2 (RV-20261214-10; D-617, D-618)
+
+**Disagreement first: none.** **N-02's proposal is confirmed:** prose `*Effect:*` text stays prose and is ignored; only lines beginning `Effect: ` are parsed. *Consequence, stated:* D-608 … D-618 carry only prose effects, so none of them moves a status. Decisions that should move a status after the baseline need an `Effect:` line.
+
+| Finding | Disposition | Where |
+|---|---|---|
+| **N-01 (MAJOR) / D-617 (1)** | baseline carries stages, slice states, blockers and authorising decisions from cited rows; mapping table (no qualifier; qualified DONE); T-2u for `unmapped`; start records citing pre-baseline decisions; fixtures (f), (g) | §5.1, §6.6, §7, row 11d, AC-27 |
+| **N-06 / D-617 (2)** | Principal-only `Merge:` effect (T-11p); merges into other branches count only that way (`[merge-needs-decision]`) | §6.3, §6.5, row 11g, AC-29 |
+| **N-10 / D-618 (2)** | `[merged-beyond-acceptance]` is a G-18 stop | §6.5, row 11a |
+| **N-03 / D-618 (1)** | `Supersedes:` grammar; T-8r from `authorised` / `in progress` only; G-12 otherwise; back to `authorised` | §6.3, §6.4, row 11f |
+| **N-04 / D-617 (3)** | `lib/publicdigit-backlog.php` routed in 455-1; from 455-7 on, all hook-run records code | §13 |
+| **N-05 / D-617 (4)** | sampling clause and monthly fallback, the same text as S1 | §5.2 |
+| **N-02** | machine forms for effects and provenance (Q)/(P); G-4 mirrored; prose ignored (confirmed) | §6.3, row 11h, AC-28 |
+| N-08 | slice-based status only from `plan accepted` | §6.4, row 11e |
+| N-09 | missing `Accepted:` → G-4 only | §6.3, §6.5, row 11a |
+| N-11 | header to Rev 5/6; §14, §16, §18 updated; design Rev 1.1 cited; AC order fixed | header, §14, §16, §18 |
+| N-12 | pre-baseline `TODO.md` and `AUTO-*` from the classifier, marked `pre-baseline (hand-kept)` | §6.6, row 11d (e) |
+| N-16 | the replay unit is the file `lib/publicdigit-records-replay.php` | §7, §13, row 12c |
+| N-07, N-15 | PDGE's (register rows; story text) | — |
