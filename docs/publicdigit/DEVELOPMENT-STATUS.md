@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `844da291a` (2026-12-14): docs(plan): PBDIGIT-455 plan Rev 3.0 - follows protocol Rev 3 (D-603 (6)): start record proposed, stages/slices/blockers, path rows by effect only with drift check, reliability guarantees R1-R8 with journal and recovery, reviewer's twelve tests and G-1..G-17 negative suite, R-3 corrected; planning only (PBDIGIT-455) |
-| Commits | 2142 ahead of `origin/election-flow-updated` |
+| HEAD | `26b9da6f3` (2026-12-14): docs(review): PD-Architect confirmation of protocol Rev 3, PBDIGIT-455 plan Rev 3.0 and PBDIGIT-456 plan (D-603 (6)) - R-1..R-3 corrected; start record confirmed, folder PENDING; C-1..C-3 (PBDIGIT-455) |
+| Commits | 2144 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
 | Next free decision number | D-605 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
@@ -403,6 +403,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PD-Architect confirmed protocol Rev 3, the 455 plan Rev 3.0 and the 456 plan** (`26b9da6f3`): **CONFIRMED**, with consistency points C-1 … C-3 and notes N-1 … N-4.
+  - The start-record form is confirmed; its folder (Q-455-14) is PENDING.
+  - **C-1:** evidence-backed blockers would otherwise sit in the decision register as non-decisions.
+  - **C-2:** the transition table should be per slice, so that it never imposes a slice order.
+  - **C-3:** merge evidence assumes `--no-ff` merges.
+  - PD-Architect recommends settling C-1 and C-2 before the combined R3 commission. They are put to the Principal.
 
 - **2026-12-14 (PDGE): the PBDIGIT-455 plan Rev 3.0 is in** (`844da291a`, Session A, planning only). It follows protocol Rev 3:
   - the start record is a small file per start (folder placement PENDING, Q-455-14);
