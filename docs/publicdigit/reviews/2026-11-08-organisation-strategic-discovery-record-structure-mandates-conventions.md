@@ -3892,4 +3892,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 | D-628 (5) Q-4 | "C-2 (Q-4): the newsletter's own core (C-1b: series, issue, send record) is paused under D-588 (1) while the membership design revision (MEM-07) is open; C-2 cannot start without it. The architect gives no recommendation. When should C-1b resume?" | **"After MEM-07, as now"**: "Keep D-588 (1): C-1b resumes when the MEM-07 review is settled; membership stays the critical path." *Effect:* GA-6: D-588 (1) is unchanged. |
 | D-628 (6) Q-6 | "C-2 (Q-6, optional): Governance's published 'who may take part' answer internally loads one of Governance's own inner types to check its text. Nothing inner crosses to other contexts and the boundary test passes. Is that acceptable?" | **"Acceptable; note it (Recommended)"**: "Architect's recommendation: acceptable while the boundary test holds; noted for the next reading of the boundary rule (D-408)." *Effect:* GA-5: accepted while G-T5 holds; noted for D-408's next reading. |
 
-**Next free: D-629.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.399 Decision D-629 (RV-20261214-13 records re-review commission approved, review only)
+**Provenance:** the commission draft (SHA-256 `a279b8de…d851`) and the question below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-629 | "Do you approve the records automation review request RV-20261214-13 (rules version 10, PBDIGIT-455 Rev 4.4, PBDIGIT-456 Rev 1.7, three separate verdicts; fingerprint a279b8de…d851) as a review only, so that I file it and the reviewer can start?" | **"Approve (Recommended)"**: "I file it in the repository with your approval recorded, and you start the reviewer in its own session (/role-pd-reviewer). It approves a review only: no protocol adoption, plan acceptance, risk acceptance or build authorisation." *Effect:* RV-20261214-13 is issued as a review only (`docs/publicdigit/reviews/2026-12-14-RV-20261214-13-records-rereview-commission.md`). |
+
+**Next free: D-630.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
