@@ -404,6 +404,16 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): D-613.**
+  - Hook-invoked scripts are shared configuration, so they need the Principal's approval.
+  - PBDIGIT-456 uses (b2): commit the lines once, after the steward's sample, then move the file and never delete it.
+  - A stderr warning is visible enough.
+  - Full review for slices 455-2 and 455-3.
+- **2026-12-14 (PDGE): PBDIGIT-454 person-record design Rev 1.1** (PD-Architect, `794d4ec0f`, sha256 `d9ad8f26…9c65`). F-01 … F-11 are accepted.
+  - **Recommendation changed from A to B′:** self-service request → officer review → the existing claim → redeem → apply.
+  - **Why:** under A, a duplicate would be irreparable, and A needs five Identity amendments. B′ needs none, but adds an officer step and a claim-delivery channel (DEP-P6).
+  - **Blocked** until the Principal rules on RF-1 (is an officer step acceptable?), Q-P0 … Q-P5 and RF-2 … RF-4, and the revision is re-reviewed.
+
 - **2026-12-14 (PDGE): consolidated D-611 revisions by Session A.**
   - **PBDIGIT-455 plan Rev 4.0** (`627d4eb7f`): the merge contract carries `Accepted: <sha>` and counts merges by ancestry only; the baseline uses `--baseline-draft` and the Principal's act; apply happens only at EV-11; slice states are defined; the C-1 … C-4 conditions and AC-19c are in.
   - **PBDIGIT-456 plan Rev 1.1** (`651a2cbdc`): F-08 was **proven by experiment**. Option (b) would lose local data, so it is withdrawn; (b2) moves the file, never deletes it. Tier R1.
