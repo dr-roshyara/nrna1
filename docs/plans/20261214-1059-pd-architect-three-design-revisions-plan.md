@@ -1,6 +1,6 @@
 # Plan: PD-Architect revises three designs after their independent reviews (person record, calendar, MEM-07 part 1)
 
-**Author:** PD-Architect (AST-024). **Date:** 2026-12-14 10:59. **Status:** IN PROGRESS. Written before the work.
+**Author:** PD-Architect (AST-024). **Date:** 2026-12-14 10:59. **Status:** DONE (three revisions committed; re-reviews and rulings with PDGE and the Principal). Written before the work.
 **Instruction:** PDGE's relay: *"You may start your revisions. Design work only."* Questions that need a Principal decision are listed with options and a recommendation, **never settled in the design**. Standing instruction (the Principal): *"alwayse save the report and commit"*.
 **Risk tier:** design documents only (R0 for these paths). The designs themselves name the product paths and tiers their slices would touch.
 **Engineering briefing:** skipped. Design-only work; EKS-85 is suspended for Session A, and these contexts have no package.
@@ -29,8 +29,8 @@
 ## Task checklist
 - [x] 1a person-record checks RED · 1b Rev 1.1 written (recommendation changed to B′) · 1c GREEN · 1d commit and send to PDGE
 - [x] 2a calendar: verified · checks RED · Rev 1.1 (Q-CAL-3 by use; Q-CAL-5, 6, 7 new) · GREEN · commit and send to PDGE
-- [ ] 3a MEM-07: verify the findings · checks RED · Rev 2.4 · GREEN · commit and send to PDGE
-- [ ] Session log; final report to the Principal
+- [x] 3a MEM-07: verified · checks RED · Rev 2.4 (N-01 … N-07, D-614, R-M1, B-5) · GREEN · commit and send to PDGE
+- [x] Session log; final report to the Principal
 
 ## Risks
 - **The person-record recommendation may change under the review's evidence** (F-01 and F-03 weaken Option A). It must be stated plainly as a changed recommendation, with its reason, not slipped in.
