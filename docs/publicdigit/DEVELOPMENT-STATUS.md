@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `17759f82a` (2026-12-14): docs(governance): D-598 - PBDIGIT-455 expanded into an automatic delivery-records process (planning only); status lines kept (PBDIGIT-455) |
-| Commits | 2124 ahead of `origin/election-flow-updated` |
+| HEAD | `f212c80a6` (2026-12-14): docs(status): PHP assessment (d98bf6045) and PBDIGIT-455 plan (bcdb10bab) written; questions for the Principal (PBDIGIT-455) |
+| Commits | 2126 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-599 |
 | Backlog items | 301: open 225 · done 74 · other 2 |
@@ -208,7 +208,7 @@
 
 | # | Work (plain words) | Step | Authorising decision | Dependency it satisfies / waits for | Evidence of completion | State now | Next actor |
 |---|---|---|---|---|---|---|---|
-| 1.1 | ⛔ Independent re-review of the membership application design (part 1, Rev 2.3, `fcf8caa2c`) | 1 Membership | D-589 … D-593; D-585 (full review) | the first report is **filed** (`76e54b474`); waits for the Principal's approval of the commission, then the Principal starts the reviewer | review report; verdict | commission approved (`50fca2568`); **review running** (started by the Principal, 2026-12-14) | **PD-Reviewer** → the Principal |
+| 1.1 | ⛔ Independent re-review of the membership application design (part 1, Rev 2.3, `fcf8caa2c`) | 1 Membership | D-589 … D-593; D-585 (full review) | the first report is **filed** (`76e54b474`); waits for the Principal's approval of the commission, then the Principal starts the reviewer | review report; verdict | **re-review returned REVISE AND RESUBMIT** (RV-20261214-03): F-01 … F-11 nine corrected, two partly; **N-01 MAJOR**, the person-record prerequisite missing from T0; N-02 … N-07 smaller. Referrals P-1 … P-5 (P-1 and P-2 to be ruled with the person-record review RV-20261214-06, still running). The report is not yet filed | **the Principal** (P-1 … P-5, ideally after RV-20261214-06) |
 | 1.2 | Rulings on the open application questions: how stuck applications close (D-591), an applicant who became a member another way (Q-R1), how an applicant names a branch (Q-R6), verified approvers (R-5, optional) | 1 | D-591 requires a separate ruling | after 1.1 | register entries | open | the Principal (after 1.1) |
 | 1.3 | Application design part 2 (decisions 4–8) | 1 | D-576 (PD-Architect designs); to be confirmed when part 1 is accepted | part 1 accepted | design accepted after review | not started | PD-Architect |
 | 1.4 | ⛔ Organisation calendar ("the date has arrived", time zone), the minimum form (PL-13) | 1 | D-356; **planning authorised (D-595)**: authority, time zone and date boundary first | needed by 1.5 (D-356) | design accepted, then slice plan, then accepted slice | **design committed** (`2d8b3e13a`, `docs/publicdigit/organisation/2026-12-14-pl13-minimum-organisation-calendar-design.md`, R2). It finds most of the calendar already built; what remains is the Membership side (CAL-1 … CAL-3). **Open: Q-CAL-1** (who may change a time zone), **Q-CAL-3** (the shape of Membership's answer), Q-CAL-2, Q-CAL-4 (optional). Blocked for a slice plan until reviewed and ruled; **review running** (RV-20261214-05) | **PD-Reviewer** → the Principal |
