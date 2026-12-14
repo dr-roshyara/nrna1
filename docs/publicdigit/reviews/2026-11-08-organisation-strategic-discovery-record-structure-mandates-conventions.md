@@ -4107,4 +4107,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-651 | "Session A reports two rulings you gave in its session; I only record what you confirm here. (1) 'merge but dont delete the branch yet': the finished save-hook build branch was merged locally into the working line (faf2b9443; I verified it changes no content) and the branch is kept. (2) In 455-1's build authorisation, 'tests rows 1, 9' means the tests for goals AC-1 (read and check the records) and AC-9 (status script failures visible) — not the plan's test-table rows 1 and 9, which belong to slice 455-2 and need files outside 455-1's list (I checked the plan: that is correct). Do you confirm both?" | **"Confirm both (Recommended)"**: "I record both as yours (D-651), with Session A's account as provenance, and the correction to D-650 (4). The build continues as Session A describes." *Effect:* (1) the local merge `faf2b9443` is confirmed as the Principal's. The branch stays until the post-merge clean-up (D-631). This is not the main merge (D-633). (2) **Correction to D-650 (4) and plan §13.0 item 5:** 455-1's tests are the AC-1 tests and the AC-9 wrapper tests (in `PublicDigitBacklogParserTest`), row 12 (AC-19), and row 12b with §13.4 (AC-19b, Layer B wide). §13.1 rows 1 and 9 stay with 455-2. |
 
-**Next free: D-652.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.422 Decision D-652 (automation branches are kept, never deleted; merged into election-flow-updated as planned)
+**Provenance:** the Principal's direct words in the PDGE session, 2026-12-14.
+
+| # | Statement (verbatim) | Effect |
+|---|---|---|
+| D-652 | "keep all the automation related branch dont delete them. you merge them as planned into election-flow-updated but dotn delete them" | **Principal-stated (D-652):** every automation branch is **kept and never deleted**: `platform/pbdigit456-hook`, `platform/pbdigit455-1`, and any later PBDIGIT-455/456 slice branch. This includes the post-merge branch clean-up (D-631 (2)), which **excludes them**. Each is merged into `election-flow-updated` as planned: locally, after the slice's acceptance, with the Principal's go. 456 is already merged (`faf2b9443`, D-651). The merge is carried out by the building role (Session A), as for `faf2b9443`. PDGE verifies it and implements nothing. |
+
+**Next free: D-653.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
