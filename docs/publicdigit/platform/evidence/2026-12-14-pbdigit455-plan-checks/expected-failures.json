@@ -1,0 +1,8 @@
+{
+  "rv12_check.py": [
+    "R12-14 confirmation record not stated",
+    "R12-11 git rm --cached remains in 456"
+  ],
+  "d623_check.py": [],
+  "rev45_check.py": []
+}
