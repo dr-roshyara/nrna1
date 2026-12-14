@@ -4,8 +4,8 @@
 *Sources: `docs/publicdigit/implementation-roadmap.md` (the register: status, owner, dependencies) and `docs/publicdigit/backlog/` (stories).*
 *To change an item, change its source. The register and the decision record win over this view.*
 
-**Register:** 107 rows: 94 open · 13 finished (not listed).
-**Backlog:** 175 open stories.
+**Register:** 108 rows: 95 open · 13 finished (not listed).
+**Backlog:** 180 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
 
@@ -81,7 +81,7 @@
 | ORG-01 | Organisation bounded context (S4) | Organisation | `NEEDS_TACTICAL_DESIGN` | S3 | PBDIGIT-403 (epic) |
 | ORG-02 | Units, root unit (identity derived from the organisation id), hierarchy, unit lifecycle | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-01 | — |
 | ORG-04 | Belonging and placement; initial placement after admission; official placement from unconfirmed supplied information (Option A); read models show two independent dimensions: belonging basis (default / by act) and supplied information (none / unresolved / resolved) (IR-P-04) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-02, GOV authority | PBDIGIT-403 (S4-e) |
-| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | — |
+| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | PBDIGIT-445 |
 | ORG-08 | Legacy committee screens: retire when S3/S4 replace them | Organisation / Governance | `BLOCKED_BY_DEPENDENCY` | GOV-*, ORG-* | PBDIGIT-383, 384 |
 | ORG-10 | Unit lifecycle events `UnitEstablished` / `UnitEnded` (full state, per-unit sequence) for Deliberation and Communication | Organisation | `NEEDS_ARCHITECTURE_DESIGN` | ORG-02 | PBDIGIT-403 (S4-g) |
 | GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `NEEDS_TACTICAL_DESIGN` | GOV-04; PL-13 (D-356) | — |
@@ -96,11 +96,12 @@
 | MX-01 | Navigation, dashboard, My Membership, My Organisation, My Committees, My Forums, profile | Frontend (Session B) over each context's read contract | `BLOCKED_BY_DEPENDENCY` | MEM-12, ORG-06, GOV-10, FOR-* | — |
 | MX-02 | Administrator and financial experience | Frontend | `BLOCKED_BY_DEPENDENCY` | GOV-*, FIN-* | — |
 | MX-04 | Membership administrator experience (workstream, planned 2026-11-18). Three views, never one "admin sees all": (1) a member's own view; (2) a scoped administrative list: members of units the person has authority for (and subordinate units where permitted); (3) the full register: only for specifically authorised persons. Includes the dashboard, application review, approve or reject, history and status, lifecycle actions (renew, suspend, resign), transfers, a fee view (Finance facts), permissions and audit trail | Membership (read models) + Organisation (scope, K-4) + Governance (AuthorityCheck) + Finance (fee facts) | `BLOCKED_BY_DEPENDENCY` | MEM-07, MEM-12, ORG-06, ORG-07, GOV-04, FIN-02 | — |
-| FOR-01 | Unit forums: read (belonging in the unit or below), post (K-7 or the default), forum open (moderator coverage T-1) | Deliberation | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04 (incl. K-7 per P-2; GOV-07 no longer needed for release 1) | PBDIGIT-405 (epic) |
+| FOR-00 | Root-level knowledge-sharing Forum: the minimum target (D-423). Root level only; read-only first is recommended. Not included unless an accepted rule requires it: unit forums, notifications, challenges, moderation infrastructure, wider deliberation (D-423 (2)) | Deliberation | `NEEDS_TACTICAL_DESIGN` | ORG-06 (K-4 standing), GOV-04 (K-7 or the default rule D-161, D-168), moderator coverage S3-1d-3 (D-360) | PBDIGIT-405 (epic) |
+| FOR-01 | *(not in the minimum target: D-423 (2) excludes unit forums)* Unit forums: read (belonging in the unit or below), post (K-7 or the default), forum open (moderator coverage T-1) | Deliberation | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04 (incl. K-7 per P-2; GOV-07 no longer needed for release 1) | PBDIGIT-405 (epic) |
 | FOR-02 | Moderation (hidden, never deleted; review waits for a named body) | Deliberation | `BLOCKED_BY_DEPENDENCY` | GOV-04 | — |
 | FOR-05 | Access after termination or transfer; contributions preserved | Deliberation | `BLOCKED_BY_DEPENDENCY` | FOR-01, ORG-05 | — |
 | FOR-06 | Where a challenge to a moderation act is recorded (Deliberation or Contestation's intake); it waits for the body the rules name | Deliberation / Contestation | `NEEDS_ARCHITECTURE_DESIGN` | FOR-02 | PBDIGIT-405 (S5-f) |
-| COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04 (editor) | PBDIGIT-406 (epic) |
+| COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | `NEEDS_TACTICAL_DESIGN` | ORG-06, GOV-04 (editor) | PBDIGIT-406 (epic); PBDIGIT-446 … 452 |
 | COM-02 | Opt-out per series; editors see counts only | Communication | `BLOCKED_BY_DEPENDENCY` | COM-01 | — |
 | FIN-02 | Fee assessments, payments, receipts, balances, waivers, adjustments, member financial view | Finance | `BLOCKED_BY_DEPENDENCY` | FIN-01 | — |
 | QA-02 | Unknown `/api/v1` paths answer 500; entry-test order | Platform | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-382 |
@@ -275,7 +276,7 @@
 | PBDIGIT-424 | Records correction after the Membership dependency audit (documentation only) | NEW (created 2026-11-27 by Session A; authorised by D-438 (Q-M5) ) |
 | PBDIGIT-428 | Forum DDD Discovery — Slice 1 (what root Forum Release 1 needs), Slice 2 recorded | ✅ DONE (2026-11-28): the gate is decided as D-445 (M-1 = b posting in the minimum target; M-2 = a the moderation minimum only; M-3 = b one slice); records corrections routed to PBDIGIT-424 items 13–17; no implementation authorised |
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |
-| PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | implementation authorised (dev/test only, D-499); E-5 briefing authorised (previously: DESIGNATED — EKS-118 P3-3 pilot task, D-471) |
+| PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | ACCEPTED for development and test (D-502, 2026-12-04, with conditions) and MERGED locally into election-flow-updated (2026-12-05, by the EKS session on the Principal's authorisation; not pushed, not deployed) (previously: IMPLEMENTED test-first on branch organisation/pbdigit430-iana-zone-known (Session O-430, 2026-12-04; RED 020291b21, GREEN c15539b53); awaiting acceptance; not merged ; before that: implementation authorised (dev/test only, D-499); E-5 briefing authorised ; before that: DESIGNATED — EKS-118 P3-3 pilot task, D-471) |
 | PBDIGIT-432 | 15 pre-existing failures in the full isolated PostgreSQL suite (order-dependent Platform routing tests and one timing budget) | OPEN — recorded only, not authorised |
 | PBDIGIT-433 | S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot) | AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 accepted with conditions (D-461); Step 3.3 closed (D-464); Step 3 accepted as a whole (D-469); Step 4 plan Rev 2.3 approved (D-473); slice 4.1 implemented ( 4ebb12341 ), accepted with conditions (D-474), conditions independently verified, slice 4.1 CLOSED (D-475) ; slice 4.2 implemented (D-476, 8ca004a28 ) and CLOSED (D-478) ; slice 4.3 (run inputs, migration 500500) implemented (D-479, 3b30d0fdf , evidence 22), accepted with conditions (D-480), remediation 14d905870 (evidence 23) independently verified, accepted and closed (D-481) ; slice 4.4 (command and handler) implemented (D-482, 930cfc2d2 , evidence 24), accepted with conditions (D-483), conditions F-1/F-2 met ( 3a86e4116 , evidence 25) and independently verified, slice 4.4 CLOSED (D-484) ; slice 4.5 (Step 4 close-out) done (D-485, c333484d0 , evidence 26); Step 4 ACCEPTED WITH CONDITION M-1 (D-486) , M-1 corrected (evidence 27) and closed: Step 4 ACCEPTED AND CLOSED (D-487) ; drafting the Step 5 plan authorised (D-488); Rev 1 reviewed (ACCEPT WITH CONDITIONS); gates S5G-1 … S5G-9 and Q-A … Q-E decided (D-489) ; plan Rev 1.1 checked (ACCEPT WITH CORRECTIONS); Rev 1.2 checked (ACCEPT WITH CORRECTIONS); D-490; Rev 1.3 checked (ACCEPT WITH CORRECTIONS); Rev 1.4 short-checked; Rev 1.4.1 short-checked (ACCEPT) and APPROVED (D-491) ; slice 5.1 authorised (D-491) and implemented test-first (worktree 249dc48c1 , evidence 28), accepted with conditions (D-492) , follow-up 8f6307b8d (evidence 29) verified, slice 5.1 CLOSED (D-493) ; slice 5.2 (recorder) implemented (D-494, D-495; f7890b8ac , evidence 30), review ACCEPT, CLOSED (D-497) ; slice 5.3 (executor) implemented (D-500; fb9854db1 , evidence 31), accepted with conditions (D-501), follow-up 4464c1678 (evidence 32) awaiting verification ; slices 5.2–5.6, production migration and production import NOT authorised |
 | PBDIGIT-435 | context-map completeness test, possible hardening (deferred from PBDIGIT-434 review F-5) | OPEN — recorded only, not authorised |
@@ -283,6 +284,11 @@
 | PBDIGIT-437 | event listeners are registered more than once platform-wide (`withEvents(discover: [])` falls back to discovery) | OPEN — not authorised |
 | PBDIGIT-438 | two parallel capabilities record a membership fee payment; the legacy one never feeds the fee-paid projection | OPEN — recorded only, not authorised |
 | PBDIGIT-439 | S-5: refuse NUL characters in register package rows at the Domain boundary | OPEN — recorded only, not authorised |
+| PBDIGIT-440 | the project's runtime PHP version and tzdb source are not defined | OPEN (not scheduled) |
+| PBDIGIT-441 | Committee ⇄ Membership dependency cycle in Domain/Application code (candidate investigation) | OPEN (not scheduled; investigation not authorised) |
+| PBDIGIT-442 | Membership references namespaces that do not exist (TenantAuth, Subscription) | OPEN (not scheduled) |
+| PBDIGIT-443 | the S-5 import report's reads share no snapshot | OPEN (not scheduled) |
+| PBDIGIT-444 | an S-3 person-record integrity failure carries the SQL bindings (name, e-mail) in its exception chain | OPEN (not scheduled) |
 | PBDIGIT-47 | A voter is sent to the organisation page during a live election | ✅ FIXED AND BROWSER-VERIFIED 2026-08-06/07 — closed by PBDIGIT-58B as designed (commits 2343b783 , b6e16a04 ) |
 | PBDIGIT-49 | Voter eligibility has two homes, and `PBDIGIT-35` named the wrong one | OPEN — not authorised |
 | PBDIGIT-50 | Election times are not converted to the viewer's timezone | OPEN — not authorised |

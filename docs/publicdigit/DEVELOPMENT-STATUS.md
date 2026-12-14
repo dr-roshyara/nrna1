@@ -6,7 +6,7 @@
 | **Read first** | **every session (Session A and Session B) starts by reading this file and the register** (MEMORY rule, 2026-11-18). |
 | **Updating** | §0 is regenerated automatically (`.claude/scripts/development-status-sync.php`, Stop hook). **The other sections are written by hand at the end of every session**, following register §4. |
 | **Authority** | **none.** It decides nothing. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog and the evidence folders win where they differ. |
-| **Last updated** (manual sections) | 2026-12-12, Session A (D-556 (3)): §C rows Membership, Organisation, Newsletter, Forum; minimum capability tracker reconciled with D-441 … D-556; new "Implemented and accepted" and "Remaining to-dos" tables; Phases 2–4. (Before: 2026-11-30, Session A: §D S-5 row and Phase 2 checklist (S-5 steps, frozen order), remaining-slices table corrected (S-3, S-4 accepted); change log. (Before: 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced.)) |
+| **Last updated** (manual sections) | **2026-12-14, PDGE** (the Principal: "update DEVELOPMENT-STATUS.md after each step and regularly"): Phase 2 MEM-07 (Rev 2.2 review REVISE AND RESUBMIT; R-1 … R-5); Phase 3 C-1b design and PBDIGIT-452; remaining to-dos 1, 3, 4, 9. Earlier: 2026-12-12, Session A (D-556 (3)): §C rows Membership, Organisation, Newsletter, Forum; minimum capability tracker reconciled with D-441 … D-556; new "Implemented and accepted" and "Remaining to-dos" tables; Phases 2–4. (Before: 2026-11-30, Session A: §D S-5 row and Phase 2 checklist (S-5 steps, frozen order), remaining-slices table corrected (S-3, S-4 accepted); change log. (Before: 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced.)) |
 
 **Eight different states, never merged:**
 - architecture accepted;
@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `e7de0310d` (2026-12-13): docs(governance): role-correction plan Rev 1.1 (reuse DEVELOPMENT-STATUS states; R0 automated checks); external review routed in session log (no story applies: role governance) |
-| Commits | 2085 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 97 (count only) |
-| Next free decision number | D-581 |
+| HEAD | `eec93d919` (2026-12-14): docs(governance): D-588 - PD-Architect starts the C-1b design; Session A plans PBDIGIT-452 (planning only) (PBDIGIT-446) |
+| Commits | 2094 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 102 (count only) |
+| Next free decision number | D-589 |
 | Backlog items | 298: open 180 · done 71 · other 47 |
 <!-- AUTO-STATUS:END -->
 
@@ -147,7 +147,7 @@
   - [x] Step 9: independent implementation review **done (D-530)** → Principal acceptance **done (D-531, dev/test, named limits)** → merge **done (D-532, `b27fb50c8`)** → main-tree verification **done (evidence 58)**
 - [x] Membership recording by attestation and import verified (the end of S-5; D-531). **Not covered: acquisition by application** (below)
 - [x] **PBDIGIT-445 in-force members CLOSED (D-546):** MEM-12 M-1 (D-537, D-538) and Organisation's K-4 `MembersOfScopeAsAt` (K-4a.1 … K-4a.3; D-540 … D-545); merged
-- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **in design** (strategic discovery done; E1–E8 decided, D-562 … D-569; tactical part 1 reviewed REVISE AND RESUBMIT, referrals ruled D-570 … D-575; revision by PD-Architect next); **no route reaches the new ledger.** Needs part 2, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
+- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **in design** (strategic discovery done; E1–E8 decided, D-562 … D-569; part 1 Rev 1 reviewed REVISE AND RESUBMIT, referrals ruled D-570 … D-575; Rev 2.1 rulings D-582 … D-584, D-587. **2026-12-14 (PDGE):** part 1 **Rev 2.2 committed** (`2820a79c2`). **Review RV-20261214-01: REVISE AND RESUBMIT.** Its findings: the admission recording path (S-4 is "not an admission"); future effective dates conflict with D-205 (3); applications can stay open forever. **Waiting for the Principal's rulings R-1 … R-4** (R-5 optional), then a PD-Architect revision. Q-R1 is open for decision 5); **no route reaches the new ledger.** Needs part 2, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
 - [x] *(superseded by PBDIGIT-445, D-546: M-1 implemented and merged)* **MEM-12 standing read (A-9, Membership half):** tactical planning authorised (D-489 (5)); `docs/plans/20261203-1320-mem12-membership-standing-read-tactical-plan.md` Rev 1 reviewed REVISE (`0a314a15f`); the Principal's decisions (2026-12-03); Rev 2 reviewed (ACCEPT WITH CONDITIONS); D-490 (INV-K owned by Organisation; routed read-only check); Rev 2.1 reviewed (ACCEPT WITH CONDITIONS); Rev 2.2 short-checked; Rev 2.3 short-checked; **Rev 2.4 APPROVED (D-491; M1-T6 option A)**; M-1 waits for S-5; implementation NOT authorised
 
 **Phase 3: the Newsletter (S-7, epic PBDIGIT-406; Communication context, new)**
@@ -157,7 +157,9 @@
 - [x] O-1 Organisation's published "now" (PBDIGIT-448): accepted (D-554, two permanent deviations), **not merged**
 - [x] C-1a name-resolving guard: **accepted for development and test (D-561)** after C-1a-f and C-1a-g; limits L-b … L-f stated; not merged (PBDIGIT-452 first)
 - [ ] PBDIGIT-450 series establishment (Governance): plan Rev 1.4 **accepted with Q-450-1 … 7 ruled (D-552 GO-4 (i), 2026-12-11; Q-450-5 under reading (i))**; **GO-4 (ii)** (implementation) is **open** and follows the reviewed revision of GO request §5a (2)/(3). *(Corrected 2026-12-13 by PDGE, Stage 3: this line said GO-4 (i) was open.)*
-- [ ] C-1b Communication domain · G-1a send authority · G-1c editor designation · C-2 use cases · C-3 delivery · C-4 opt-out · C-5 end to end — each its own plan/GO (see "Remaining to-dos")
+- [ ] **C-1b Communication domain design** *(2026-12-14, PDGE)*: drafted by PD-Architect (D-588 (1)), `docs/publicdigit/communication/2026-12-14-c1b-communication-domain-foundation-design.md`; **commit pending (blocked; the Principal decides)**; five optional questions Q-C1b-1 … 5. Then its review (R2, D-585) and the implementer's slice plan (D-581). **Paused if MEM-07 findings need PD-Architect**
+- [ ] **PBDIGIT-452** (CI PHP versions vs the PHP-pinned guard tests; blocks the C-1a, G-1b and O-1 merges): **plan requested from Session A** (D-588 (2); planning only)
+- [ ] G-1a send authority · G-1c editor designation · C-2 use cases · C-3 delivery · C-4 opt-out · C-5 end to end — each its own plan/GO (see "Remaining to-dos")
 - [ ] Before Communication consumes K-4 or `PersonContactQuery`: both must be admitted to Communication's published-language list (A-3) with consumer-owned ports and architecture tests; **Communication never reads Membership** (D-210 §4)
 - [ ] Recipients and authority (`sendNewsletter`), sending, failures, audit → verified
 - [ ] Membership → Newsletter verified end to end
@@ -202,15 +204,15 @@
 ### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
 | # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
 |---|---|---|---|---|---|---|
-| 1 | C-1b plan (the newsletter's own domain foundation); C-1a **accepted** (D-561) | C-1a accepted | planning only (D-561 (3)) | Session A, then a reviewer, then the Principal | plan → fresh plan review → GO | C-1b plan reviewed and the GO granted |
+| 1 | **C-1b design** (the newsletter's own domain foundation); C-1a **accepted** (D-561) | C-1a accepted | design only (**D-576, D-588 (1)**) | **PD-Architect** (not Session A: D-576, D-581) → PD-Reviewer → the Principal | *(2026-12-14)* design drafted; commit pending; then the review commission | design reviewed and accepted |
 | 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 **accepted; Q-450-1 … 7 ruled (D-552 GO-4 (i))** | GO-4 (ii) open | the Principal | GO-4 (ii) after the reviewed revision of GO request §5a (2)/(3) *(corrected 2026-12-13, PDGE: was "rule Q-450-1 … 7")* | later implementation accepted |
-| 3 | **MEM-07 membership application journey** | strategic discovery done; E1–E8 decided and registered (D-562 … D-569); tactical design part 1 written (`d6dcab881`), reviewed **REVISE AND RESUBMIT** (RV-20261213-01, `96b1d4648`); referrals ruled (D-570 … D-575); no route to the ledger | design only | PD-Architect (revise part 1: RF-01 … RF-09), then a new review | revise part 1 → re-review → part 2 → plan → GO | a person applies, the organisation decides, the membership is recorded authoritatively |
-| 4 | C-1b Communication domain | C-1a accepted | none | Session A | request GO after C-1a acceptance | C-1 plan C-1b criteria |
+| 3 | **MEM-07 membership application journey** | strategic discovery done; E1–E8 decided and registered (D-562 … D-569); tactical design part 1 written (`d6dcab881`), reviewed **REVISE AND RESUBMIT** (RV-20261213-01, `96b1d4648`); referrals ruled (D-570 … D-575); *(2026-12-14, PDGE)* Rev 2.2 (`2820a79c2`) reviewed **REVISE AND RESUBMIT** (RV-20261214-01: F-01 … F-11; referrals R-1 … R-5); no route to the ledger | design only | **the Principal** (rule R-1 … R-4; R-5 optional), then PD-Architect (revise F-01 … F-08), then a new review | rulings → revise part 1 → re-review → part 2 (decisions 4–8) → slice plan → Build Authorisation | a person applies, the organisation decides, the membership is recorded authoritatively |
+| 4 | C-1b Communication domain: **build** | C-1b design accepted (item 1) | none | Session A (the implementer's slice plan, D-581), then PD-Reviewer, then a Build Authorisation (D-579) | after item 1 | C-1 plan C-1b criteria; design AC-1 … AC-11 |
 | 5 | G-1a send authority · G-1c editor designation | PBDIGIT-450 accepted; G-1 Rev 2.8 accepted | none | Session A | after item 2 | G-1 plan |
 | 6 | A-3 admission of K-4 and `PersonContactQuery` for Communication | Principal approval of the published-language list | none | the Principal | decide with C-2/C-3 planning | consumer-owned ports and architecture tests |
 | 7 | C-2 use cases (establishment by decision, drafting, send with frozen audience) | O-1, G-1a, G-1b, G-1c, PBDIGIT-450 accepted | none | Session A | own plan and GO | journey steps 1–3, 5, 6 |
 | 8 | C-3 delivery · C-4 opt-out · C-5 end to end | C-2 | none (no detailed plans yet) | Session A | own plans and GOs | steps 4, 7, 8, 9; Newsletter R1 end to end |
-| 9 | Merges of accepted branches (G-1b, O-1; C-1a after acceptance) | acceptance | none | the Principal | one merge decision each, fresh regression baseline | merged and main-tree verified |
+| 9 | Merges of accepted branches (G-1b, O-1, C-1a, all accepted) | **PBDIGIT-452** (CI PHP versions vs the PHP-pinned guard tests); plan requested from Session A (D-588 (2)) | none | Session A (PBDIGIT-452 plan), then the Principal | one merge decision each, fresh regression baseline | merged and main-tree verified |
 | 10 | Root-level Forum (in the minimum target by D-423; not started) | a Deliberation plan (the master plan D-411 has no Forum row yet) | none | the Principal, then Session A | Deliberation plan, then a separate GO | root-level read/post by eligible members; moderator coverage |
 | 11 | End-to-end Membership → Newsletter → Forum | items 1–10 | none | all | — | the Principal declares minimum capability acceptance |
 
@@ -373,6 +375,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): journey status brought up to date; it is now kept current after every step (the Principal's instruction).**
+  - **MEM-07:** part 1 Rev 2.2 committed (`2820a79c2`). RV-20261214-01 returned REVISE AND RESUBMIT and refers R-1 … R-5 to the Principal.
+  - **Newsletter:** the C-1b design was drafted by PD-Architect (D-588 (1)); its commit is pending. The PBDIGIT-452 plan was requested from Session A (D-588 (2)). Who does what follows D-576, D-579 and D-581.
+  - **The roadmap** (`implementation-roadmap.md`, the source of the generated `TODO.md`) was found stale since 2026-12-04. Its journey rows were corrected: MEM-07, MEM-12, ORG-06 and COM-01. A new row, FOR-00, was added for the root-level Forum.
 
 - **2026-11-30 (Session A): S-5 status brought up to date; the remaining roadmap frozen (the Principal: no new discovery rounds; finish the steps behind evidence gates).**
   - **Status:** Steps 1, 2 and 3.0 to 3.2 done; 3.2 accepted (D-460); Step 3.3 (run lock, minimum run lifecycle) authorised and in progress.
