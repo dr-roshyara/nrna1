@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `dc0bb876b` (2026-12-14): docs(status): RV-11 report filed; R11-1 verified; PDGE's D-620 (2) question error disclosed (PBDIGIT-452) |
-| Commits | 2227 ahead of `origin/election-flow-updated` |
+| HEAD | `41953c10f` (2026-12-14): docs(status): RV-12 report filed; Principal's decision list (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2229 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-623 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): R11-1 verified read-only** (`6c87aa1c2`): merging the repair into `main` as planned would carry **6,512 commits and 39,702 files** (Laravel ^11 → ^12, PHP ^8.2 → ^8.3). In effect it fast-forwards `main` to the working line.
+  - **Not verified:** whether GitHub's `main` has moved since the last fetch (2026-11-16).
+  - The local working line is 2,094 commits ahead of its remote, so the one push would publish them too.
+  - **PD-Architect has been asked for an impact assessment** (no decision). The decision questions (R11-1, R11-2, R11-4) are drafted and held until it arrives.
 
 - **2026-12-14 (PDGE): RV-20261214-12 report filed byte-exact** (`8a4287947`, `45d23e0f…565c`).
   - **Verdicts:** S1 (protocol Rev 9), S2 (455 Rev 4.3) and S3 (456 Rev 1.4) are each **ACCEPT WITH FINDINGS**. There is no MAJOR finding; 4 are MODERATE (R12-01 … 04) and 11 MINOR.
