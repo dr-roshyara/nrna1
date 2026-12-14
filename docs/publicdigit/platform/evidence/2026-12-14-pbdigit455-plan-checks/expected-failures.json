@@ -4,5 +4,10 @@
     "R12-11 git rm --cached remains in 456"
   ],
   "d623_check.py": [],
-  "rev45_check.py": []
+  "rev45_check.py": [
+    "status not Rev 4.5",
+    "R13-07: line 13 456 plan ref stale",
+    "456 plan revision in Stories stale"
+  ],
+  "rev46_check.py": []
 }

@@ -1,6 +1,6 @@
 # PBDIGIT-455: the automatic delivery-records process — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 4.5**, 2026-12-14: answers **RV-20261214-13** for S2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-13-records-rereview-report.md`, sha256 `e0607787…1372`, verified) under **D-632 (2), (3)** and **D-633**: R13-02 (the baseline's source commit is the draft's; fixture (k′), act then file), R13-08 (before the baseline too, a qualified DONE is never counted as done; fixture (l)), R13-06 (G-18 aligned with protocol **Rev 11** `7eb506faf`: "awaiting merge"), R13-07 (stale lines), and **455-1's build readiness made explicit (§13.0, D-633)**. Dispositions: §25. Rev 4.4: answers **RV-20261214-12** (ACCEPT WITH FINDINGS; `docs/publicdigit/reviews/2026-12-14-RV-20261214-12-records-rereview-report.md`, sha256 `45d23e0f…565c`, verified): R12-01, R12-04, R12-08 (S2 part), R12-09, R12-10, and **D-623 (1)–(4)** (R12-03, R12-02, Q7a, R12-15); dispositions in **§24**. Rev 4.3: Rev 4.2 plus **D-621** (a developer guide per building slice, before acceptance; the `Guide:` field of protocol Rev 8, `4870e78db`, mirrored); §13, §6.3, row 11i, AC-30, §23. Rev 4.2: answers **RV-20261214-10** (ACCEPT WITH FINDINGS; `docs/publicdigit/reviews/2026-12-14-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified) and folds in **D-617 (1)–(4)** and **D-618 (1), (2)**. Dispositions in **§22**. Rev 4.1: Rev 4.0 plus the **D-613** rulings (§17, §13); nothing else changes. Rev 4.0: the consolidated revision under **D-611** after RV-20261214-07 (run 2 counts, `…-report-run2.md`, sha256 `5ce68684…37aa6`, verified: **S2 REVISE AND RESUBMIT**; run 1's findings are corrections, `…-report-run1.md`, `9070285f…683a`, verified). Folds in run 2's F-02, F-03, F-04, F-06, F-07, F-10 … F-13; run 1's S2-M1, S2-M2, S2-D1 … S2-D5; D-611 (3), (4); and PD-Architect's AC-19b conditions C-1 … C-4 (`3de91424e`). **Dispositions in §21.** Rev 3.3 (`f790660f0`) specified AC-19b; Rev 3.1 aligned with protocol Rev 4 (D-605).
+- **Status:** PROPOSED, **Rev 4.6**, 2026-12-14: answers **RV-20261214-14** for S2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-14-records-recheck-report.md`, sha256 `f8c06243…ab8f`, verified) under **D-636 (3)**: R14-08 (455-1's readiness: risk acceptance, guide 01, and the order PBDIGIT-456 first with the base's reason), R14-07 ("awaiting merge" ends with a T-11 merge; T-11p only for the undetectable cases), R14-05 (b) (stale lines). Dispositions: §26. Rev 4.5: answers **RV-20261214-13** for S2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-13-records-rereview-report.md`, sha256 `e0607787…1372`, verified) under **D-632 (2), (3)** and **D-633**: R13-02 (the baseline's source commit is the draft's; fixture (k′), act then file), R13-08 (before the baseline too, a qualified DONE is never counted as done; fixture (l)), R13-06 (G-18 aligned with protocol **Rev 11** `7eb506faf`: "awaiting merge"), R13-07 (stale lines), and **455-1's build readiness made explicit (§13.0, D-633)**. Dispositions: §25. Rev 4.4: answers **RV-20261214-12** (ACCEPT WITH FINDINGS; `docs/publicdigit/reviews/2026-12-14-RV-20261214-12-records-rereview-report.md`, sha256 `45d23e0f…565c`, verified): R12-01, R12-04, R12-08 (S2 part), R12-09, R12-10, and **D-623 (1)–(4)** (R12-03, R12-02, Q7a, R12-15); dispositions in **§24**. Rev 4.3: Rev 4.2 plus **D-621** (a developer guide per building slice, before acceptance; the `Guide:` field of protocol Rev 8, `4870e78db`, mirrored); §13, §6.3, row 11i, AC-30, §23. Rev 4.2: answers **RV-20261214-10** (ACCEPT WITH FINDINGS; `docs/publicdigit/reviews/2026-12-14-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified) and folds in **D-617 (1)–(4)** and **D-618 (1), (2)**. Dispositions in **§22**. Rev 4.1: Rev 4.0 plus the **D-613** rulings (§17, §13); nothing else changes. Rev 4.0: the consolidated revision under **D-611** after RV-20261214-07 (run 2 counts, `…-report-run2.md`, sha256 `5ce68684…37aa6`, verified: **S2 REVISE AND RESUBMIT**; run 1's findings are corrections, `…-report-run1.md`, `9070285f…683a`, verified). Folds in run 2's F-02, F-03, F-04, F-06, F-07, F-10 … F-13; run 1's S2-M1, S2-M2, S2-D1 … S2-D5; D-611 (3), (4); and PD-Architect's AC-19b conditions C-1 … C-4 (`3de91424e`). **Dispositions in §21.** Rev 3.3 (`f790660f0`) specified AC-19b; Rev 3.1 aligned with protocol Rev 4 (D-605).
   - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6), D-605 (5)).
   - **No script, hook, CI or workflow change; no new commit permission.**
 - **Follows protocol Revision 11** (`docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT-rev11.md`, committed `7eb506faf`, sha256 `57a8e55e…`). Rev 11 corrects S1 to this plan on R13-01, R13-02 and R13-06 and carries D-632 (1)–(3); re-checked for Rev 4.5 (§25). Earlier revisions: Rev 9 `490e3c0e4` (reviewed in RV-20261214-12), Rev 8 `4870e78db`, Rev 5 `8e379cd7e`, Rev 4 `87c68f537`.
@@ -10,7 +10,7 @@
   - Rev 3.0 is rewritten as one clean document, because the protocol's model changed in substance (§20 lists the changes).
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-455, with criteria AC-1 … AC-10 (the story's) and AC-11 … AC-30 (proposed here, §14).
-- **Separate:** PBDIGIT-456 (plan Rev 1.8, `de007d78a`), a dependency only (§16). **D-633:** the main merge follows the acceptance of PBDIGIT-456 and slice 455-1; 455-2 … 455-7 do not gate it.
+- **Separate:** PBDIGIT-456 (plan Rev 1.9, `004b212c2`), a dependency (§16). **D-633:** the main merge follows the acceptance of PBDIGIT-456 and slice 455-1; 455-2 … 455-7 do not gate it. **D-636 (3):** PBDIGIT-456 is built and accepted **first**, then 455-1 is built (§13.0).
 - **Base commit:** `6015b84bf` (`election-flow-updated`).
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
 
@@ -303,7 +303,7 @@ Effect: path <row> → (<kind>) "<label>", after <row>
 
 **The merger's authority (F-02 (6); protocol T-11 "the Principal or on the Principal's authority"): NOT checked, and disclosed.** Git cannot prove who authorised a merge (author and committer are editable). The slice line records M's sha only; the Principal's authority rests on the Build Authorisation and the merge practice it states. The `**Slices:**` line marks every `merged` slice `(merge authority unchecked)`.
 
-**Anything else (G-18):** a start record without `Branch` or `Target`; no merge satisfying 1–4 → `[merge-undetectable] PBDIGIT-n slice k`. *(An acceptance without `Accepted:` is G-4, §6.3; N-09.)* **The way out of every G-18 stop is a Principal `Merge: <sha>` effect** (T-11p, D-617 (2)); without one the slice stays `build accepted`. **No patch comparison, no subject matching, no guessing.** **Protocol Rev 11 (R13-06) adopts this trigger as it stands:** `[merge-undetectable]` fires whenever no merge satisfies 1–4, **including before any merge has been made**; there it is shown as **"awaiting merge"**, a standing state and not an error. *So `build accepted` = "held at G-18" holds by construction; T-11p can be applied to a slice never merged, stays Principal-only, and its condition 4 (whether the sha merges the accepted work) is disclosed as unchecked.*
+**Anything else (G-18):** a start record without `Branch` or `Target`; no merge satisfying 1–4 → `[merge-undetectable] PBDIGIT-n slice k`. *(An acceptance without `Accepted:` is G-4, §6.3; N-09.)* **How a G-18 state ends (R14-07):** **"awaiting merge" ends with a T-11 merge that satisfies the contract (1–4)**: the slice becomes `merged` by detection, with no decision. **A Principal `Merge: <sha>` effect (T-11p, D-617 (2)) is the way out only for the cases the contract cannot resolve**: a start record without `Branch`/`Target`, `[merge-needs-decision]`, `[merged-beyond-acceptance]`, `[merge-before-acceptance]`, and a merge made in a form the contract cannot detect (squash, rebase, cherry-pick, a merge into another branch). Until one of the two happens the slice stays `build accepted`. **No patch comparison, no subject matching, no guessing.** **Protocol Rev 11 (R13-06) adopts this trigger as it stands:** `[merge-undetectable]` fires whenever no merge satisfies 1–4, **including before any merge has been made**; there it is shown as **"awaiting merge"**, a standing state and not an error. *So `build accepted` = "held at G-18" holds by construction. T-11p can still be applied to a slice never merged, stays Principal-only, and its condition 4 (whether the sha merges the accepted work) is disclosed as unchecked.*
 
 ### 6.6 The status baseline (F-03; run 1 S2-M1; D-611 (3); **D-617 (1)**, N-01)
 
@@ -484,19 +484,19 @@ Each guide follows the house form: purpose · where it fits · key files · desi
 | **455-6** | `--new-story` template filling | AC-16 | new `publicdigit-story-new.php` · tests | R1 → light |
 | **455-7** | triggers: Stop hooks check-only, a pre-commit check, a CI reporting job | AC-8, AC-9 | `.claude/settings.json` · `.husky/pre-commit` · new `.github/workflows/publicdigit-records-check.yml` · new `publicdigit-records-sync.sh` · tests | **R3 → full + Principal approval of the shared-hook change (D-603 (1)) + risk acceptance.** *From this slice on, the records scripts are run by hooks, so every later change to them (or to the libraries they load) needs the Principal's explicit approval (D-617 (3))* |
 
-### 13.0 Slice 455-1: build readiness (D-633; RV-20261214-13 Q6)
+### 13.0 Slice 455-1: build readiness (D-633; D-636 (3); RV-20261214-13 Q6, RV-20261214-14 R14-08)
 
-**Why now:** D-633 puts the main merge after the acceptance of PBDIGIT-456 and **slice 455-1**; 455-2 … 455-7 do not gate it.
+**Why now:** D-633 puts the main merge after the acceptance of PBDIGIT-456 and **slice 455-1**; 455-2 … 455-7 do not gate it. **D-636 (3) fixes the order: PBDIGIT-456 is built and accepted first; then 455-1 is built.**
 
 **455-1 needs, before its Build Authorisation:**
-1. **the plan's approval for this slice:** the Principal's approval of this plan, and confirmation (D-581) of the criteria 455-1 carries: AC-1, AC-9 (wrapper), AC-19, AC-19b;
+1. **the plan's approval for this slice, with explicit risk acceptance:** the Principal's approval of this plan and **explicit risk acceptance** (the plan's overall tier is R3, §14, §18), and confirmation (D-581) of the criteria 455-1 carries: AC-1, AC-9 (wrapper), AC-19, AC-19b;
 2. **the Principal's explicit approval of the two shared-configuration changes:** `development-status-sync.sh` (a Stop-hook body, D-603 (1), ruled D-613 (1)) and `lib/publicdigit-backlog.php` (run indirectly by two Stop hooks, D-617 (3));
 3. **a ruling on Q-455-17** (Layer B's width in AC-19, any `.claude/` path or the records tooling only); this plan recommends keeping it wide;
-4. **a D-579 Build Authorisation** naming: this plan revision, a **current base** (it contains `7823b93ac`; recorded at the build), the allowlist of the §13 slice table (row 455-1), tier **R2 → full review**, the tests (rows 1, 9, 12, 12b and §13.4), and the guide;
-5. **guide 04**, `developer_guide/project_status/04_records_parser_and_isolation.md`, written with the slice and committed before acceptance (D-621);
-6. the interim explicit-path rule while PBDIGIT-456 is open (D-632 (5)).
+4. **PBDIGIT-456 built and accepted (D-636 (3))**, and a **base that contains its accepted move (C2)**. *Why the base (R14-08 (c)):* a 455-1 build worktree on a base that still tracks the old log path would collect old-path log lines with every build commit until it merged C2. That breaks PBDIGIT-456's premise that no other worktree holds old-path lines (its F-5), so its merge into that worktree would be refused and need the T12 move-then-merge procedure. On a base containing C2, the build worktree writes only its own ignored local stream;
+5. **a D-579 Build Authorisation** naming: this plan revision, that base (recorded at the build), the allowlist of the §13 slice table (row 455-1), tier **R2 → full review**, the tests (rows 1, 9, 12, 12b and §13.4), and the guides;
+6. **the guides (D-621):** **new guide 04**, `developer_guide/project_status/04_records_parser_and_isolation.md`, and **guide 01 updated**, `developer_guide/project_status/01_development_status_automation.md` (455-1 changes the status-sync wrapper it describes, §13), both committed with the slice before acceptance.
 
-**455-1 does not need:** R13-01, R13-02 or R13-06 (they concern the protocol's mapping and baseline rules and the merge contract, used from 455-2 on); **the baseline act** (D-611 (3)) or any baseline file; protocol adoption; the Q-455-16 grammar (`Accepted:`, `Merge:`, `Supersedes:`, `Guide:`, read from 455-2 on); Q-455-1a, -9, -11, -12, -13 (operational `--apply` and later slices); PBDIGIT-456's acceptance (the two are independent; both gate the main merge, D-633); any CI, workflow or `.husky` change (455-7).
+**455-1 does not need:** R13-01, R13-02 or R13-06 (they concern the protocol's mapping and baseline rules and the merge contract, used from 455-2 on); **the baseline act** (D-611 (3)) or any baseline file; protocol adoption; the Q-455-16 grammar (`Accepted:`, `Merge:`, `Supersedes:`, `Guide:`, read from 455-2 on); Q-455-1a, -9, -11, -12, -13 (operational `--apply` and later slices); any CI, workflow or `.husky` change (455-7). *(Rev 4.5's statements about PBDIGIT-456 in this list are withdrawn: D-636 (3) and R14-08 (c), item 4 above.)*
 
 **What 455-1 is, in one line:** the parser and its diagnoses, the status-sync wrapper made visible, and the records-tooling isolation fitness test in both directions; it writes no record line and changes no story.
 
@@ -704,7 +704,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 
 | Stage | Review | The Principal |
 |---|---|---|
-| this plan + protocol **Rev 11** (`7eb506faf`; Rev 9 `490e3c0e4` reviewed in RV-20261214-12) + the PBDIGIT-456 plan | PD-Architect confirmation, then **one combined full R3 review** (RV-20261214-07, re-reviewed as RV-10, RV-12 and RV-13), covering the two work items **separately** (D-603 (6)), and including R-4 and **effect-line sampling against provenance** | approves with explicit risk acceptance; rules the open questions; confirms the criteria below |
+| this plan + protocol **Rev 11** (`7eb506faf`; earlier revisions reviewed: Rev 9 `490e3c0e4` in RV-20261214-12, Rev 10 `fce976f9c` in RV-20261214-13) + the PBDIGIT-456 plan | PD-Architect confirmation, then **one combined full R3 review** (RV-20261214-07, re-reviewed as RV-10, RV-12, RV-13 and re-checked as RV-14), covering the two work items **separately** (D-603 (6)), and including R-4 and **effect-line sampling against provenance** | approves with explicit risk acceptance; rules the open questions; confirms the criteria below |
 | each slice | a Build Authorisation (D-579): plan revision, base, allowlist, tier, tests, permitted operations; the review by tier | accepts each slice on evidence (EP-02); **the implementer never accepts its own work** |
 | operational use of `--apply` | — | the commit permission (Q-455-1a), the baseline order (Q-455-13), **the status baseline act (§6.6, D-611 (3))**, and slice **455-5** in place (proposed prerequisite) |
 
@@ -765,9 +765,9 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 
 | Dependency | Status |
 |---|---|
-| Protocol **Rev 11** (DRAFT, `7eb506faf`; Rev 9 `490e3c0e4` reviewed in RV-20261214-12) | the model of this plan; it mirrors §6.3 (machine forms, `Merge:`, `Supersedes:`, `Guide:`), §6.5, §6.6; **re-checked for Rev 4.5** (§25) |
+| Protocol **Rev 11** (DRAFT, `7eb506faf`; Rev 10 `fce976f9c` reviewed in RV-20261214-13; Rev 9 `490e3c0e4` in RV-20261214-12) | the model of this plan; it mirrors §6.3 (machine forms, `Merge:`, `Supersedes:`, `Guide:`), §6.5, §6.6; **re-checked for Rev 4.5 and 4.6** (§25, §26) |
 | **The status baseline act** (D-611 (3)) | at commissioning; blocks operational `--apply` and every record-line write |
-| **PBDIGIT-456** (the post-commit write, plan Rev 1.8 `de007d78a`) | separate; AC-12's repository-wide statement can be proven only after it; **with 455-1, it gates the main merge (D-633)** |
+| **PBDIGIT-456** (the post-commit write, plan Rev 1.9 `004b212c2`) | separate; AC-12's repository-wide statement can be proven only after it; **with 455-1, it gates the main merge (D-633)**; **built and accepted before 455-1 is built (D-636 (3), §13.0)** |
 | The canonical story format | replaced by the protocol after RV-20261214-04 (D-599 (4)); slices 455-4 and 455-6 use the issued field names |
 | Q-455-1a, Q-455-13 | operational use, not building |
 | Q-455-12 | G-2 and the `Base` check of start records |
@@ -784,7 +784,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | Q-455-12 | The fixed `Allowlist:` form in Build Authorisation effects | accept |
 | Q-455-13 | The baseline order decision (drafted by PDGE) | confirm its text |
 | ~~Q-455-15~~ | hook-body scripts as shared configuration | **ruled, D-613 (1): yes**; 455-1 and 455-5 each need the Principal's explicit approval |
-| Q-455-16 | The `Accepted:`, `Merge:`, `Supersedes:` and `Guide:` fields of effect lines and the §6.5 merge contract (grammar; F-02, R12-08) | accept, mirrored in protocol Rev 9 (with `Merge:`, `Supersedes:` and `Guide:`; D-617 (2), D-618 (1), D-621) |
+| Q-455-16 | The `Accepted:`, `Merge:`, `Supersedes:` and `Guide:` fields of effect lines and the §6.5 merge contract (grammar; F-02, R12-08) | accept, mirrored in protocol Rev 11 (since Rev 9, with `Merge:`, `Supersedes:` and `Guide:`; D-617 (2), D-618 (1), D-621) |
 | Q-455-17 | Layer B's width: any `.claude/` path, or the records tooling only (F-13 (2)) | keep it wide |
 | ~~Q-455-18~~ | review depth for 455-2 and 455-3 | **ruled, D-613 (4): full** |
 
@@ -793,18 +793,16 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 ## 18 · Next actions
 
 1. PDGE routes Rev 4.5 to the narrow re-check (D-632); protocol Rev 11 (`7eb506faf`) is issued.
-2. The Principal rules the open questions (§17: Q-455-1a, -9, -11, -12, -13, -16, -17; Q-455-15 and -18 are ruled, D-613), confirms AC-11 … AC-30 (D-581), approves with risk acceptance, and authorises slices one by one, starting with **455-1** (R2), whose readiness is §13.0. **D-633:** 455-1 and PBDIGIT-456 are on the critical path to the main merge.
+2. The Principal rules the open questions (§17: Q-455-1a, -9, -11, -12, -13, -16, -17; Q-455-15 and -18 are ruled, D-613), confirms AC-11 … AC-30 (D-581), approves with risk acceptance, and authorises slices one by one, starting with **455-1** (R2), whose readiness is §13.0. **D-633, D-636 (3):** PBDIGIT-456 (first) and 455-1 are on the critical path to the main merge.
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607, **D-611**, **D-613**, **D-617**, **D-618**, **D-621**, **D-623**, **D-624 (4)**, **D-632 (2), (3)**, **D-633**.
-- **Reviews (latest):** RV-20261214-13 (`e0607787…1372`); before it RV-20261214-12 (`45d23e0f…565c`) and RV-20261214-10 (`db95f463…d37b`).
-- **Protocol:** **Rev 11 `7eb506faf`** (current); Rev 9 `490e3c0e4` (reviewed); Rev 8 `4870e78db`; Rev 5 `8e379cd7e`; **Rev 4 `87c68f537`**; Rev 3 `573d35810`; Rev 2 `d0e91eab9`; Rev 1 `3959f2f29`.
-- **Reviews:** RV-20261214-07 run 2 (counts; `5ce68684…37aa6`) and run 1 (corrections; `9070285f…683a`).
+- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607, **D-611**, **D-613**, **D-617**, **D-618**, **D-621**, **D-623**, **D-624 (4)**, **D-632 (2), (3)**, **D-633**, **D-636 (3)**.
+- **Reviews:** **RV-20261214-14** (`f8c06243…ab8f`, re-check); RV-20261214-13 (`e0607787…1372`); RV-20261214-12 (`45d23e0f…565c`); RV-20261214-10 (`db95f463…d37b`); RV-20261214-07 run 2 (counts; `5ce68684…37aa6`) and run 1 (corrections; `9070285f…683a`); the boundary review `0a36f7e0e`; the confirmation `bff6486af`.
+- **Protocol:** **Rev 11 `7eb506faf`** (current); Rev 10 `fce976f9c` (reviewed in RV-20261214-13); Rev 9 `490e3c0e4` (reviewed in RV-20261214-12); Rev 8 `4870e78db`; Rev 5 `8e379cd7e`; **Rev 4 `87c68f537`**; Rev 3 `573d35810`; Rev 2 `d0e91eab9`; Rev 1 `3959f2f29`.
 - **PD-Architect's AC-19b confirmation:** `3de91424e` (C-1 … C-4).
 - **Design:** the responsibility map and reverse test, `docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md` §5a, **Rev 1.1** (re-pinned; `3de91424e`, diagrams `86cd51bfa`). Rev 1.0 was `60a82eb66` (N-11).
 - **PD-Architect's confirmation:** `26b9da6f3` (C-1 … C-3, N-1 … N-4).
-- **Reviews:** the boundary review `0a36f7e0e`; the confirmation `bff6486af`.
-- **Stories:** PBDIGIT-455; PBDIGIT-456 (plan Rev 1.8, `de007d78a`).
+- **Stories:** PBDIGIT-455; PBDIGIT-456 (plan Rev 1.9, `004b212c2`).
 
 ## 19 · PD-Architect's findings, current disposition
 
@@ -958,3 +956,15 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | D-633 | 455-1's build readiness: what it needs and what it does not | §13.0 |
 
 *Re-checked against protocol Rev 11 (`7eb506faf`): §3.4e (R13-02 wording, D-632 (3)) and G-18 ("awaiting merge") match §6.5 and §6.6. Planning only: no script, hook, CI or workflow change.*
+
+## 26 · Revision 4.6 (RV-20261214-14; D-636 (3))
+
+| Finding | Disposition | Where |
+|---|---|---|
+| R14-08 (a) | explicit risk acceptance added to item 1 | §13.0 |
+| R14-08 (b) | guide 01 (`01_development_status_automation.md`, updated) added beside guide 04 | §13.0 |
+| R14-08 (c) / D-636 (3) | the order is stated: PBDIGIT-456 built and accepted first, then 455-1; the base must contain 456's C2, with the reason (a build worktree on an older base would collect old-path lines and need T12); "independent" and "does not need 456's acceptance" withdrawn | §13.0, header, §16, §18 |
+| R14-07 | "awaiting merge" ends with a T-11 merge satisfying the contract; T-11p only for the cases the contract cannot resolve (listed). PDGE corrects S1 the same way in protocol Rev 12 | §6.5 |
+| R14-05 (b) | the Rev 9 wordings (§14, §16), Q-455-16 (Rev 11), protocol Rev 10 `fce976f9c` added, the "Reviews:" lines merged into one | §14, §16, §17, §18 |
+
+*Planning only: no script, hook, CI or workflow change. Protocol Rev 12 is not yet issued; this plan will be re-checked against it.*
