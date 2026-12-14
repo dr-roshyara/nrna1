@@ -1,0 +1,79 @@
+diff --git a/tests/Unit/Tooling/PostCommitHookTest.php b/tests/Unit/Tooling/PostCommitHookTest.php
+index cfebec88c..808019961 100644
+--- a/tests/Unit/Tooling/PostCommitHookTest.php
++++ b/tests/Unit/Tooling/PostCommitHookTest.php
+@@ -364,6 +364,8 @@ final class PostCommitHookTest extends TestCase
+         $late = $this->late('t13iv');
+ 
++        $b = escapeshellarg(\dirname($this->dir) . '/shot-b');
+         [$code, , $err] = $this->move([
+-            'STEP3_AFTER' => $this->oneShot('a', "printf '%s\\n' " . escapeshellarg($late) . ' >> ' . self::OLD),
++            // (ii) on the attempt that publishes: only after (i)'s commit refused the first attempt
++            'STEP3_AFTER' => "if [ -e {$b} ]; then " . $this->oneShot('a', "printf '%s\\n' " . escapeshellarg($late) . ' >> ' . self::OLD) . '; fi',
+             'STEP3B_AFTER' => $this->oneShot('b', $this->commitCmd()),
+             'STEP4C_AFTER' => $this->oneShot('c', $this->commitCmd()),
+@@ -371,6 +373,5 @@ final class PostCommitHookTest extends TestCase
+ 
+         $this->assertSame(0, $code, $err);
+-        $this->assertStringContainsString('step 4 (b): the branch moved', $err, '(i): the compare-and-swap was not refused');
+-        $this->assertEveryLineOnce(self::NEW, [$late]);
++        $this->assertStringContainsString('step 4 (b): the branch moved', $err, '(i): the compare-and-swap was not refused');        $this->assertEveryLineOnce(self::NEW, [$late]);
+     }
+ 
+@@ -396,7 +397,7 @@ final class PostCommitHookTest extends TestCase
+         [$code, , $err] = $this->move(['STEP4C_AFTER' => $this->oneShot('a', 'git commit -q -a -m foreign')]);
+ 
+-        $this->assertSame(0, $code, $err);
+         $c2 = $this->c2();
+         $this->assertSame('', $this->git('ls-tree --name-only ' . $c2 . ' -- foreign.txt'), 'C2 swept the foreign staged file');
++        $this->assertSame(0, $code, $err);
+         $expected = array_merge(self::FIXTURE_ALLOW, [self::OLD]);
+         $actual = explode("\n", $this->git('diff --name-only ' . $c2 . '~1 ' . $c2));
+@@ -420,5 +421,5 @@ final class PostCommitHookTest extends TestCase
+     public function test_t13_v_step_3b_stops_on_an_untracked_file_at_an_added_path(): void
+     {
+-        $this->assertStepThreeBStops("printf 'theirs\\n' > docs/guide12.md", 'docs/guide12.md', "theirs\n");
++        $this->assertStepThreeBStops("mkdir -p docs && printf 'theirs\\n' > docs/guide12.md", 'docs/guide12.md', "theirs\n");
+     }
+ 
+@@ -434,8 +435,8 @@ final class PostCommitHookTest extends TestCase
+         [$code, , $err] = $this->move(['STEP3B_AFTER' => $this->oneShot('a', "printf '# foreign\\n' >> .gitignore")]);
+ 
++        $this->assertStringEndsWith("# foreign\n", (string) file_get_contents($this->dir . '/.gitignore'), 'their edit was overwritten');
+         $this->assertSame(3, $code, $err);
+         $this->assertStringContainsString('step 4 (c) refused', $err);
+         $this->assertSame($head, $this->git('rev-parse HEAD'), 'the ref is not back at H1');
+-        $this->assertStringEndsWith("# foreign\n", (string) file_get_contents($this->dir . '/.gitignore'), 'their edit was overwritten');
+         $this->assertSame('foreign.txt', $this->git('diff --cached --name-only'), 'their staged file');
+         $this->assertSame($before, (string) file_get_contents($this->dir . '/' . self::OLD));
+@@ -466,6 +467,6 @@ final class PostCommitHookTest extends TestCase
+ 
+         $this->assertSame(0, $code, $err);
+-        $this->assertStringContainsString('running recovery R', $err);
+         $this->assertEveryLineOnce(self::NEW, []);
++        $this->assertStringContainsString('running recovery R', $err);
+     }
+ 
+@@ -483,7 +484,7 @@ final class PostCommitHookTest extends TestCase
+ 
+         $this->assertSame(0, $code, $err);
++        $this->assertEveryLineOnce(self::NEW, [$late]);
+         $this->assertStringContainsString('repeating from R1', $err);
+         $this->assertStringContainsString('R6:', $err);
+-        $this->assertEveryLineOnce(self::NEW, [$late]);
+     }
+ 
+@@ -679,10 +680,10 @@ final class PostCommitHookTest extends TestCase
+             // PF-9: the Rev 1.7 restart: the new path is overwritten with a fresh copy
+             'PF-9' => $m('/^  reconcile$/m', '  cp -- "$ASIDE" "$NEW"; rm -f -- "$ASIDE"'),
+-            // PF-10: C2 committed from the shared index
+-            'PF-10' => $m('/^  build_c2$/m', '  git checkout -q "$B" -- "${ALLOWED[@]}"; git rm -q --cached -- "$OLD"; TREE=$(git write-tree); C2=$(git commit-tree "$TREE" -p "$H1" -m "PBDIGIT-456 C2"); git reset -q "$H1" -- "${ALLOWED[@]}" "$OLD"; git checkout -q "$H1" -- "${ALLOWED[@]}"'),
++            // PF-10: C2 built from the shared index (whatever another session has staged there) instead of H1
++            'PF-10' => $m('/^  GIT_INDEX_FILE=\$pidx git read-tree "\$H1" \|\| stop "step 2: read-tree"$/m', '  cp -- "$(git rev-parse --git-path index)" "$pidx"'),
+             // PF-11: no ignore in .git/info/exclude at step 1 (the ignore would come with C2's .gitignore at step 4)
+             'PF-11' => [$m('/^  for e in .*$/m', '  :'), $m('/^  git check-ignore .*$/m', '  :')],
+             // PF-12: Rev 1.8's path-limited reset and checkout instead of git's refusing two-tree update
+-            'PF-12' => $m('/git read-tree -m -u "\$H1" "\$C2"/', 'git reset -q -- "${ALLOWED[@]}" "$OLD" && git checkout -q "$C2" -- "${ALLOWED[@]}"'),
++            'PF-12' => $m('/git read-tree -m -u "\$H1" "\$C2"/', '{ git reset -q -- "${ALLOWED[@]}" "$OLD"; git checkout -q "$C2" -- "${ALLOWED[@]}"; }'),
+             // PF-14: 4 (b)'s refusal moves the aside file back unconditionally
+             'PF-14' => $m('/^    put_back$/m', '    mv -f -- "$ASIDE" "$OLD"'),

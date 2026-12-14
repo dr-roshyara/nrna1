@@ -1,0 +1,159 @@
+# D-648 (3) / F-03: the move RED re-run at c57b4a768 (build worktree, detached; then back to platform/pbdigit456-hook) with --display-warnings, to show the 3 warnings' source
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+..............FFFFFFFFFFFFFFFFF                                   31 / 31 (100%)
+
+Time: 00:05.428, Memory: 12.00 MB
+
+There were 17 failures:
+
+1) Tests\Unit\Tooling\PostCommitHookTest::test_t16_the_recommendation_observer_reads_the_new_path
+the test_presence fact was not assembled from the new path
+Failed asserting that '\n
+== Recommendation Engine v1 (advisory — the developer decides) ==\n
+rules: 5 · facts sources: 1 · drafts: 0 · new (after dedup): 0\n
+no new recommendations (all open items already issued)\n
+decide with: php scripts/observations/recommendation-decide.php <id> accepted|ignored|deferred <reason_code> [comment]\n
+' [UTF-8](length: 309) contains "[R2] t16-2" [ASCII](length: 10).
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:320
+
+2) Tests\Unit\Tooling\PostCommitHookTest::test_t11_the_move_from_todays_state_keeps_every_line_once
+Failed asserting that file "<fixture>/repo/engineering/verification/observations/test-presence.jsonl" does not exist.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:339
+
+3) Tests\Unit\Tooling\PostCommitHookTest::test_t10_the_new_path_begins_with_the_commit_once
+Failed asserting that '' starts with "{"ts":"2001-02-03T04:05:06+00:00","range":"seed1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+{"ts":"2001-02-03T04:05:06+00:00","range":"seed2","commit":"abc2","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+{"ts":"2001-02-03T04:05:06+00:00","range":"seed3","commit":"abc3","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+".
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:357
+
+4) Tests\Unit\Tooling\PostCommitHookTest::test_t13_i_iv_concurrent_commits_and_a_late_write
+(i): the compare-and-swap was not refused
+Failed asserting that 'move: not implemented\n
+' [ASCII](length: 22) contains "step 4 (b): the branch moved" [ASCII](length: 28).
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:373
+
+5) Tests\Unit\Tooling\PostCommitHookTest::test_t13_ii_a_late_hook_write_is_reconciled
+a line was lost
+Failed asserting that an array contains '{"ts":"2001-02-03T04:05:06+00:00","range":"seed1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}'.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:649
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:386
+
+6) Tests\Unit\Tooling\PostCommitHookTest::test_t13_iii_a_foreign_staged_file_and_commit_a
+git ls-tree --name-only  -- foreign.txt failed: fatal: Not a valid object name foreign.txt
+
+Failed asserting that 128 is identical to 0.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:830
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:824
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:400
+
+7) Tests\Unit\Tooling\PostCommitHookTest::test_t13_v_step_3b_stops_on_an_uncommitted_edit
+move: not implemented
+
+Failed asserting that 0 is identical to 3.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:630
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:412
+
+8) Tests\Unit\Tooling\PostCommitHookTest::test_t13_v_step_3b_stops_on_a_staged_edit
+move: not implemented
+
+Failed asserting that 0 is identical to 3.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:630
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:417
+
+9) Tests\Unit\Tooling\PostCommitHookTest::test_t13_v_step_3b_stops_on_an_untracked_file_at_an_added_path
+move: not implemented
+
+Failed asserting that 0 is identical to 3.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:630
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:422
+
+10) Tests\Unit\Tooling\PostCommitHookTest::test_t13_vi_step_4c_refuses_and_rolls_back
+move: not implemented
+
+Failed asserting that 0 is identical to 3.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:436
+
+11) Tests\Unit\Tooling\PostCommitHookTest::test_t13_vii_a_recreated_old_path_before_4c
+move: not implemented
+
+Failed asserting that 0 is identical to 3.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:454
+
+12) Tests\Unit\Tooling\PostCommitHookTest::test_t13_viii_a_commit_in_the_4a_4b_window
+Failed asserting that 'move: not implemented\n
+' [ASCII](length: 22) contains "running recovery R" [ASCII](length: 18).
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:468
+
+13) Tests\Unit\Tooling\PostCommitHookTest::test_t13_viii_b_a_second_commit_during_r_and_a_late_write
+Failed asserting that 'move: not implemented\n
+' [ASCII](length: 22) contains "repeating from R1" [ASCII](length: 17).
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:485
+
+14) Tests\Unit\Tooling\PostCommitHookTest::test_t13_viii_c_r_interrupted_after_r3_and_resumed
+the interruption did not happen
+Failed asserting that 0 is identical to 99.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:614
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:493
+
+15) Tests\Unit\Tooling\PostCommitHookTest::test_t13_viii_c_r_interrupted_mid_append_and_resumed
+the interruption did not happen
+Failed asserting that 0 is identical to 99.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:614
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:498
+
+16) Tests\Unit\Tooling\PostCommitHookTest::test_t14_the_ignore_precedes_the_copy
+git add -A staged something after the move
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-''
++'engineering/verification/observations/test-presence.jsonl'
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:513
+
+17) Tests\Unit\Tooling\PostCommitHookTest::test_t15_step_7_names_c2_after_head_moved
+git rev-parse --short  failed: fatal: Needed a single revision
+
+Failed asserting that 128 is identical to 0.
+
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:830
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:824
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:667
+<build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:525
+
+--
+
+3 tests triggered 3 PHP warnings:
+
+1) <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:357
+file_get_contents(<fixture>/repo/engineering/verification/observations/local/test-presence.jsonl): Failed to open stream: No such file or directory
+
+2) <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:646
+file_get_contents(<fixture>/repo/engineering/verification/observations/local/test-presence.jsonl): Failed to open stream: No such file or directory
+
+3) <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:511
+file_get_contents(<fixture>/staged.txt): Failed to open stream: No such file or directory
+
+FAILURES!
+Tests: 31, Assertions: 680, Failures: 17, Warnings: 3.

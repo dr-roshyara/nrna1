@@ -1,0 +1,37 @@
+# PBDIGIT-456 regression probe (D-648 (3), F-04): one commit through the real hooks, in the build worktree on a detached HEAD
+$ git checkout --detach 4c442fe070b939a4c5116b26ba08d1f2393dee67   # the main tree's HEAD, which contains C2
+$ git rev-parse HEAD
+4c442fe070b939a4c5116b26ba08d1f2393dee67
+$ git config core.hooksPath
+.husky/_
+$ ls .husky/_/post-commit
+.husky/_/post-commit
+$ git ls-files -- engineering/verification/observations/test-presence.jsonl engineering/verification/observations/local/test-presence.jsonl   # neither tracked
+$ git status --porcelain --untracked-files=all   # BEFORE
+(end of status)
+$ wc -l < engineering/verification/observations/local/test-presence.jsonl   # BEFORE
+1
+$ printf 'probe\n' > pb456-probe-2.txt && git add -- pb456-probe-2.txt && git commit -m 'probe (PBDIGIT-456 F-04; unreachable after)'
+
+╔══════════════════════════════════════════════════╗
+║  🎨 Design System Pre-Commit Gate                ║
+╚══════════════════════════════════════════════════╝
+
+→ lint-staged could not find any staged files matching configured tasks.
+✅ Pre-commit check complete.
+[detached HEAD 144171e9d] probe (PBDIGIT-456 F-04; unreachable after)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 pb456-probe-2.txt
+(commit exit 0)
+$ git rev-parse --short HEAD   # the probe commit
+144171e9d
+$ git status --porcelain --untracked-files=all   # AFTER
+(end of status)
+$ git status --porcelain --ignored -- engineering/verification/observations
+!! engineering/verification/observations/local/
+$ wc -l < engineering/verification/observations/local/test-presence.jsonl   # AFTER
+2
+$ tail -n 1 engineering/verification/observations/local/test-presence.jsonl   # the observer's line, naming the probe commit
+{"ts":"2026-12-14T17:16:38+00:00","range":"HEAD~1..HEAD","commit":"144171e9d","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+$ git checkout platform/pbdigit456-hook   # back; the probe commit is unreachable
+b2ed7b66b

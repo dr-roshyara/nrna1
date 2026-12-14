@@ -393,6 +393,14 @@
 
 - **Built** on `platform/pbdigit456-hook` (base `8fb968dc8`): RED `74dbed4f6` → GREEN `acab41401`; guides `1c8c79348`; RED `c57b4a768` (move tests and T16 against a no-op stub) → GREEN `a56dfbd14`; **B = `b2ed7b66b`** (exactly the 13 §4 files). 31/31; PF-1 … PF-17 caught (PF-4 green by design; PF-5 by T8; PF-7 and PF-16 by the script's own guards).
 - **Moved** under the commit hold (D-646): **C2 = `a7e806b40`**, parent H1 `2628228d7`, attempt 1, exit 0; step 6 (i)–(v) and step 7 re-checked after the fact; the local stream holds 2,924 lines, its first 2,870 byte-identical to `7823b93ac`; verified independently by PDGE.
+- **Corrections to §5, as built (D-648 (4) (a); RV-20261214-17 F-05, F-06).** §5's text stands as accepted; these lines record where the tests differ from it:
+  - **F-05:** PF-5 is caught by **T8 only**. §5's PF-5 row says "T8 RED; T10 RED; not T9", but **T10 passes under PF-5**: the fault changes the hook-part fixture, and the move fixture never reaches it (`pf-runs/PF-5.txt`).
+  - **F-06:** T13 (iii) injects the foreign `git commit -a` at **`STEP4C_AFTER`, after step 4**, not "during steps 1–4" as §5 says. PF-10 is still caught. The 1–4 window, including the accepted risk that "`commit -a` records the log's deletion" (D-644 (4)), is **not exercised** by any test.
+- **RV-20261214-17 (ACCEPT WITH FINDINGS) and D-648:**
+  - F-01, F-02 and F-09 are accepted residuals; guide 12 states them (`4c442fe07`);
+  - F-03 is an accepted, recorded deviation;
+  - F-04, F-07 and F-08 are filed in the build evidence (`10b`, the extended `12`, `13`);
+  - F-05 and F-06 are the lines above.
 - **Evidence:** `docs/publicdigit/platform/evidence/2026-12-14-pbdigit456-build-evidence/`.
 - **Next:** the independent build review (commissioned by the Principal), then the Principal's acceptance (`Guide:` `developer_guide/engineering_observations/12_test_presence_local_stream.md`). 455-1 waits for that acceptance (D-640 (4) (b)).
 - **The interim rule** in `.claude/CLAUDE.md` (D-632 (5)) can now be retired by its owner: the post-commit hook no longer writes a tracked file. Not changed here.
