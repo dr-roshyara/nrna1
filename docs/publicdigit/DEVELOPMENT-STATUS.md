@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `26b9da6f3` (2026-12-14): docs(review): PD-Architect confirmation of protocol Rev 3, PBDIGIT-455 plan Rev 3.0 and PBDIGIT-456 plan (D-603 (6)) - R-1..R-3 corrected; start record confirmed, folder PENDING; C-1..C-3 (PBDIGIT-455) |
-| Commits | 2144 ahead of `origin/election-flow-updated` |
+| HEAD | `26feb32dd` (2026-12-14): docs(plan): PBDIGIT-455 plan Rev 3.1 - aligned with protocol Rev 4 (D-605): blocker records, per-slice transitions with parallel slices allowed, --no-ff merge contract and G-18, records folder settled, N-1 start-record identity, N-2 records set; planning only (PBDIGIT-455) |
+| Commits | 2147 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
-| Next free decision number | D-605 |
+| Next free decision number | D-606 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-606 — PHP 8.5 chosen** (CI, the minimum version, the live server).
+  - The code goes live on the existing server, which the Principal controls; nothing else on it needs an older PHP.
+  - **This unblocks the PBDIGIT-452 plan**, which still needs its review and a Build Authorisation; then CI can be repaired and the accepted work merged (path 2.1 → 2.2).
+- **2026-12-14 (PDGE): the PBDIGIT-455 plan Rev 3.1** (`26feb32dd`) is aligned with protocol Rev 4. It is ready for the combined R3 commission, which PDGE drafts for the Principal's approval.
 
 - **2026-12-14 (PDGE): D-605; protocol Revision 4** (`…-protocol-DRAFT-rev4.md`; Revision 3 unchanged).
   - Blockers backed by evidence are kept as **separate blocker records**; the decision register holds decisions only.
