@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `7e9c829fc` (2026-12-14): docs(governance): D-636 - RV-20261214-14 referrals ruled; D-632 (7a) relabelled as Session A's account (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2299 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 101 (count only) |
-| Next free decision number | D-637 |
+| HEAD | `3af876e84` (2026-12-14): docs(plan): PBDIGIT-455 plan Rev 4.8 - RV-20261214-16 R16-03 (S2): follows protocol Rev 13, routing line per D-643 (2), sections 14/16/18 current, PBDIGIT-456 reference Rev 2.1; rev48 check (whole-file scope) RED 12 -> GREEN with runner outputs filed; rev47 revision-specific failures pinned; planning only (PBDIGIT-455) |
+| Commits | 2316 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
+| Next free decision number | D-644 |
 | Backlog items | 308: open 232 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): D-643 (2) verification of PBDIGIT-456 Rev 2.1 (`f9fead4c6`, `51968374…`) and PBDIGIT-455 Rev 4.8 (`3af876e84`, `c65ae9c4…`): PASSED.**
+  - Both commits touch only plans and evidence. All three SHA256SUMS check clean.
+  - PDGE ran both runners (exit 0) and both self-tests (0 failing); the filed RED outputs exit 1.
+  - PDGE re-ran `r-recovery.sh` in its own scratch directory. The output is identical to the filed `.out`, apart from the timestamp:
+    - recovery R keeps every line once, including a second commit before `ln`;
+    - the planted faults PF-15 (lost line) and PF-16 (duplicate) show the failures they guard against.
+  - **Observation (not a finding), for the build's review:** R6 checks for late writes once. A write into `Rn.merged` after R6 is kept in that file but not reported.
+  - **Next:** the Principal's decisions for PBDIGIT-456. The D-640 (3) delivery test is still open.
 - **2026-12-14 (PDGE): RV-20261214-14 filed; D-636; protocol Rev 12.**
   - The report was filed byte-exact (`1cfb14642`, `f8c06243…ab8f`): S1, S2 and S3 are each ACCEPT WITH FINDINGS. There are 2 MODERATE findings, both on 456's new move (R14-01, R14-02), and 7 MINOR.
   - **D-636:** a dirty-file check before the move; C2's observation line written explicitly; **456 is built and accepted before 455-1**; D-632 (7a) is relabelled; the temporary rule was sent to 9 running sessions (one older session was unreachable).
