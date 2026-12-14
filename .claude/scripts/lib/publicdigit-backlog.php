@@ -63,3 +63,15 @@ function publicdigit_backlog_status_text(string $statusLine): string
 
     return $text === '' ? 'no status field' : $text;
 }
+
+/**
+ * PBDIGIT-455 slice 455-1 (AC-1): the named diagnostics of a backlog. BEHAVIOURAL STUB for the RED commit: it
+ * reports nothing yet.
+ *
+ * @param list<array{id: string, title: string, status: string, class: string}> $items
+ * @return list<string>
+ */
+function publicdigit_backlog_diagnostics(array $items): array
+{
+    return [];
+}
