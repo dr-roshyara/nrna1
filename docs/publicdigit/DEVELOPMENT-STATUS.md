@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `e17fb29bd` (2026-12-14): merge(organisation): PBDIGIT-448 O-1 into election-flow-updated, local only (D-625, D-626) |
-| Commits | 2270 ahead of `origin/election-flow-updated` |
+| HEAD | `6567ccf91` (2026-12-14): docs(review): PD-Architect conformance assessment of the consolidated working line e17fb29bd - C-1a, G-1b, O-1 conform; C-2 gaps: A-3 listing of 15 consumed types, GOVERNANCE_ADMISSION null, G-1a absent (PBDIGIT-450), C-1b paused (PBDIGIT-446, PBDIGIT-447, PBDIGIT-448) |
+| Commits | 2274 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-627 |
 | Backlog items | 306: open 230 · done 74 · other 2 |
@@ -403,6 +403,9 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): D-627; consolidation evidence and the architect's assessment filed.**
+  - Evidence pack `c6b2fc899` (SHA256SUMS verified). PBDIGIT-447/448 status lines updated in `aa3ac7031`. `7823b93ac` counts as PBDIGIT-456's commit-once; the plan is to be revised.
+  - PD-Architect's assessment `6567ccf91` (b75e0286…): the three slices **conform**. **C-2 is not ready:** GA-1 the shared-language list lacks 15 types; GA-2 the Governance admission is unset; GA-3 G-1a/G-1c are absent (PBDIGIT-450); GA-6 C-1b is paused. Q-1 … Q-6 go to the Principal.
 - **2026-12-14 (PDGE): consolidation merges done and VERIFIED.**
   - `election-flow-updated` now carries C-1a, G-1b and O-1 (`b9d0d4b94`, `84f3b3800`, `e17fb29bd`): local only, no push, `main` untouched.
   - Each second parent is the accepted head (D-561, D-553, D-554), and no file came in outside the slices. The tests show no new failures against the baseline.
