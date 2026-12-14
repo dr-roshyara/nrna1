@@ -37,7 +37,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-14, PDGE, late): **the automation process first (D-615); D-617 … D-621 recorded; protocol Rev 8; two re-review commissions drafted** (CURRENT for PublicDigit delivery)
+## 📍 UPDATE (2026-12-14, PDGE, evening): **consolidation done: C-1a, G-1b and O-1 merged locally into election-flow-updated (e17fb29bd), VERIFIED; D-626, D-627** (CURRENT for PublicDigit delivery)
+- **Merges:** `b9d0d4b94`, `84f3b3800`, `e17fb29bd`. The exact accepted heads, no file outside the slices, no new failures by name. Register §3a (`a67a29ae4`); evidence `c6b2fc899`.
+- **Unchanged:** `main` = `origin/main` = `e698cfdbb`. No push.
+- **PD-Architect** (`6567ccf91`): the slices conform. **C-2 blocked by** GA-1 (the published-language list lacks 15 types), GA-2 (GOVERNANCE_ADMISSION null), GA-3 (G-1a/G-1c, PBDIGIT-450) and GA-6 (C-1b paused). Q-1 … Q-6 are for the Principal.
+- **D-627:** the PBDIGIT-447/448 status lines are corrected (`aa3ac7031`). `7823b93ac` = 456's commit-once; Session A is revising the 456 plan. The tracked test-presence.jsonl is now modified by every commit.
+- **Next:**
+  1. the Principal: the architect's Q-1 … Q-6; the R11 batch (Q-M1 … Q-M5, route A/B/C, R11-2, R11-4); whether to fix PBDIGIT-446's stale status line;
+  2. Session A: 456 plan revision;
+  3. later: a narrow re-review of protocol Rev 10, 455 Rev 4.4, 456 (revised).
+
+## 📍 UPDATE (2026-12-14, PDGE, late): **the automation process first (D-615); D-617 … D-621 recorded; protocol Rev 8; two re-review commissions drafted** (superseded)
 - **Priority (D-615):** the records automation first. That is the protocol, PBDIGIT-455 (records) and PBDIGIT-456 (save hook). PBDIGIT-452 (CI repair) runs in parallel as a separate workstream.
 - **Rulings recorded:**
   - D-617 … D-619 (RV-10 referrals; N-07 settled by new rows);
