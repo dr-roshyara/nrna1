@@ -72,6 +72,12 @@ final class RecordsToolingIsolationTest extends TestCase
     /** AC-19: the product's code and data directories, whose contents the tooling must not read. */
     private const PRODUCT_CONTENT = '#(^|/)(app|database|routes|config)/#';
 
+    /** AC-19, RV-20261214-18 F-01: PHP functions that run a process; a literal product path in their command is a read. */
+    private const PROCESS_FUNCTIONS = ['shell_exec', 'exec', 'system', 'passthru', 'proc_open', 'popen', 'pcntl_exec'];
+
+    /** AC-19, F-01: a product directory as a word of a command line (`cat app/…`, `HEAD:app/…`, `-- config/`). */
+    private const PRODUCT_PATH_IN_COMMAND = '#(^|[\s/\'":=])(app|database|routes|config)/#';
+
     private string $root;
 
     protected function setUp(): void
@@ -316,9 +322,57 @@ final class RecordsToolingIsolationTest extends TestCase
                     }
                 }
             }
+            // F-01: a process call, a git wrapper (`$git('show …')`) or backticks, with a literal product path.
+            $isCall = ($tokens[$i + 1][0] ?? null) === '(';
+            $command = null;
+            if ($isCall && \in_array($id, [T_STRING, T_NAME_FULLY_QUALIFIED], true) && \in_array(strtolower($bare), self::PROCESS_FUNCTIONS, true)) {
+                $command = self::literalCommand(self::operandStrings($tokens, $i));
+            } elseif ($isCall && \in_array($id, [T_VARIABLE, T_STRING], true) && preg_match('/^\$?\w*git\w*$/i', $bare) === 1
+                && ($tokens[$i - 1][0] ?? null) !== T_FUNCTION) {
+                $command = 'git ' . self::literalCommand(self::operandStrings($tokens, $i));
+            } elseif ($id === '`') {
+                $parts = [];
+                for ($j = $i + 1; $j < $n && $tokens[$j][0] !== '`'; $j++) {
+                    $parts[] = self::isStringToken($tokens[$j][0]) ? $tokens[$j][1] : ' ';
+                }
+                $command = self::literalCommand($parts);
+                $i = $j;
+            }
+            if ($command !== null && self::commandReadsProduct($command)) {
+                $out[] = "{$line}: a process reads product content ({$command})";
+            }
         }
 
         return array_values(array_unique($out));
+    }
+
+    /** F-01: the literal parts of a command, joined; a part built at run time is not seen (F-11). @param list<string> $parts */
+    private static function literalCommand(array $parts): string
+    {
+        return trim(implode(' ', array_map(static fn (string $s): string => trim($s, '\'"'), $parts)));
+    }
+
+    /**
+     * F-01: does a command line read the contents of a product path? A git query that returns path names only
+     * (status, ls-files, rev-list, rev-parse, log without a patch, diff --name-only/--name-status/--stat) does not;
+     * any other command naming a product path does.
+     */
+    private static function commandReadsProduct(string $command): bool
+    {
+        if (preg_match(self::PRODUCT_PATH_IN_COMMAND, $command) !== 1) {
+            return false;
+        }
+        if (preg_match('/^git\b/', $command) !== 1
+            || preg_match('/\s(status|ls-files|rev-list|rev-parse|log|diff|show|cat-file|grep|blame|archive)\b/', $command, $m) !== 1) {
+            return true;
+        }
+
+        return match ($m[1]) {
+            'status', 'ls-files', 'rev-list', 'rev-parse' => false,
+            'log' => preg_match('/\s(-p|-u|--patch|-L\S*)(\s|$)/', $command) === 1,
+            'diff' => preg_match('/\s--(name-only|name-status|stat|numstat|shortstat)\b/', $command) !== 1,
+            default => true,
+        };
     }
 
     /** @return list<string> */
@@ -339,6 +393,13 @@ final class RecordsToolingIsolationTest extends TestCase
             }
             if (preg_match('#\b(cat|head|tail|less|more|source)\s+[^|;&]*\b(app|database|routes|config)/#', $code) === 1) {
                 $out[] = ($i + 1) . ': reads product content';
+            }
+            // F-01: every command of the line (split at pipes, lists and substitutions), git path-name queries allowed.
+            foreach (preg_split('/\|\||&&|[|;&`]|\$\(/', $code) ?: [] as $segment) {
+                $segment = trim((string) preg_replace('/^\s*\w+=/', '', $segment), " \t)");
+                if (self::commandReadsProduct($segment)) {
+                    $out[] = ($i + 1) . ": a command reads product content ({$segment})";
+                }
             }
         }
 
