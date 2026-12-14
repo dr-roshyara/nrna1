@@ -328,7 +328,7 @@
 | PBDIGIT-452 | The Architecture suite's PHP-pinned guard tests versus the CI PHP version (backlog; NOT PLANNED, NOT AUTHORISED) | IN PROGRESS |
 | PBDIGIT-453 | `composer merge-gate` calls a Deptrac binary that no longer exists (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
 | PBDIGIT-454 | a person admitted by application has no Organisation person record, so the newsletter cannot reach them (backlog; PROPOSED; NOT AUTHORISED) | AUTHORISED |
-| PBDIGIT-455 | no warning when the implementation roadmap falls behind the decision record and the backlog (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
+| PBDIGIT-455 | an automatic delivery-records process: stories, development status and next to-dos updated at every stage (expanded from "no warning when the roadmap falls behind") (backlog) | AUTHORISED |
 | PBDIGIT-47 | A voter is sent to the organisation page during a live election | ✅ FIXED AND BROWSER-VERIFIED 2026-08-06/07 — closed by PBDIGIT-58B as designed (commits 2343b783 , b6e16a04 ) |
 | PBDIGIT-49 | Voter eligibility has two homes, and `PBDIGIT-35` named the wrong one | OPEN — not authorised |
 | PBDIGIT-50 | Election times are not converted to the viewer's timezone | OPEN — not authorised |

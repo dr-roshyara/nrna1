@@ -1,20 +1,45 @@
-# PBDIGIT-455: no warning when the implementation roadmap falls behind the decision record and the backlog (backlog; PROPOSED; NOT AUTHORISED)
+# PBDIGIT-455: an automatic delivery-records process: stories, development status and next to-dos updated at every stage (expanded from "no warning when the roadmap falls behind") (backlog)
 
-**Status:** PROPOSED · NOT AUTHORISED
+**Status:** AUTHORISED · planning only (D-598): the PD-Implementation-Engineer writes a test-first plan; review by tier; then a Build Authorisation. No implementation authorised.
 
-- **Opened** as a proposed backlog item by PDGE on the Principal's instruction (2026-12-14: *"yes, open both work items"*). **Not authorised.** It is a tooling change (shared `.claude/scripts/` and hooks), so it needs a plan, a review by tier and a Build Authorisation.
-- **The four questions (D-593):**
-  1. **Minimum-capability step advanced:** none directly. It protects the reliability of the status lists that report progress on all three steps (D-423). Under D-593 the Principal decides whether a supporting item may start.
-  2. **Authorising decision:** none yet. The Principal asked for the lists to stay current: "DEVELOPMENT-STATUS.md should be updated automatically" (2026-11-18), and, on 2026-12-14, "update DEVELOPMENT-STATUS.md after each step and regularly", "and also the roadmap".
-  3. **Dependency it satisfies:** a trustworthy `TODO.md`, which is generated from the roadmap.
-  4. **Evidence of completion:** a test in which a roadmap older than the newest recorded decision, or a new backlog story the roadmap does not cite, produces a visible, non-blocking warning at session end. A current roadmap produces none.
-- **Finding (PDGE, 2026-12-14):**
-  - `publicdigit-todo-sync` rebuilds `TODO.md` faithfully from `implementation-roadmap.md`. But the roadmap was not changed from 2026-12-04 to 2026-12-14, so `TODO.md` repeated stale rows (e.g. MEM-07, MEM-12, ORG-06, COM-01) and had no row for the root-level Forum.
-  - `development-status-sync` refreshes only the automatic block. Its one reminder ("no change-log entry dated today") is silenced by any entry.
-  - **Nothing checks the roadmap's freshness.** The roadmap's maintenance rule names Session A for backend rows, and D-577 narrowed Session A to implementation, so the duty had no holder until the Principal gave it to PDGE on 2026-12-14.
-- **Second defect found while opening this item (verified 2026-12-14):** the backlog classifier `.claude/scripts/lib/publicdigit-backlog.php:30` recognises a status line only when it **starts** with `**Status` (or a table cell), not a bulleted `- **Status:**`. Line 45 matches only upper-case words, so `proposed` does not count. **As a result, PBDIGIT-450 … 453 are missing from `TODO.md`'s open-story list** (verified: zero matches), and so is any story written in bulleted style. The remedy belongs in the same plan.
-- **Likely remedy (for a plan, not decided):**
-  - a check in `publicdigit-todo-sync` (or `development-status-sync`) comparing the roadmap's last change with the newest `D-nnn` in the register and the newest backlog story;
-  - a warning, never a block (D-303 (1): failures visible, never swallowed).
-- **Owner when planned:** PD-Implementation-Engineer (the scripts and tests: `tests/Unit/Tooling/PublicDigitTodoSyncTest.php`, `DevelopmentStatusSyncTest.php`). The roadmap's maintenance owner is a governance question for the Principal; it is now PDGE.
-- **Traceability:** `.claude/scripts/publicdigit-todo-sync.{sh,php}`, `.claude/scripts/development-status-sync.{sh,php}`, `.claude/settings.json` Stop hooks; D-577; the DEVELOPMENT-STATUS change log, 2026-12-14.
+| Field | Value |
+|---|---|
+| Owner | Shared tooling (`.claude/scripts/`, hooks, CI) · plans and implements: PD-Implementation-Engineer · domain check of the effect vocabulary: PD-Architect, on request |
+| Business objective | The Principal: *"We must have a automatic process, to update stories, to update development status, to update the next todos at each development stage."* Records must never again go stale silently. |
+| Q1 · Minimum-capability step (D-423) | **none: supporting work.** It keeps the progress records of all three steps true. |
+| Q2 · Authorising decision | **D-598** (planning only) |
+| Q3 · Dependency it satisfies | trustworthy status for every row of the ordered path (DEVELOPMENT-STATUS) and of `TODO.md` |
+| Q4 · Evidence of completion | the acceptance criteria below pass as tests (RED first); an independent review by tier; the Principal's acceptance |
+| Dependencies | the canonical story format: proposed in the Stage 3c Rev 2 governance proposal (§4), whose review RV-20261214-04 is running. The plan states how it depends on that proposal's outcome. |
+| Implementation conditions | risk tier from `npm run engineering-path:classify`; review depth D-585; Build Authorisation D-579; the slice plan is the implementer's (D-581) |
+
+## The process the Principal asked for (the target)
+1. **Decisions are machine-actionable.** When PDGE records a decision, it adds a fixed **effect line** to the register entry, e.g. `Effect: PBDIGIT-454 → AUTHORISED (design)`. **This is the only manual step**, and it is PDGE's.
+2. **Stories carry fixed fields:** status, journey step, path position, blockers, next actor (the §4 format of the governance proposal).
+3. **At every commit and at session end, automatically:**
+   - (a) new decision effects are **applied** to the stories' status lines;
+   - (b) the **ordered path** on DEVELOPMENT-STATUS is **regenerated** from the stories;
+   - (c) `TODO.md` and the **next to-dos** are regenerated;
+   - (d) **visible warnings** report: an unreadable story; an effect not applied; a decision naming a story whose status disagrees; a stale roadmap; a journey story absent from the roadmap.
+4. **CI runs the same comparison**, so stale records cannot be merged unnoticed.
+
+## Acceptance criteria (each needs a failing test first)
+1. **Parsing:** every story is classified, whether in the canonical format or a legacy variant found in the repository (bulleted `- **Status:**`, lower-case words, a status in a table cell). An unreadable story produces a **named diagnostic**, never a silent drop.
+2. **Effect application:** a register entry with `Effect: PBDIGIT-n → S (detail)` updates that story's status line to `S · detail (D-nnn)`, **changes nothing else in the story**, and is idempotent. An effect naming a missing story produces a warning.
+3. **Status/decision consistency:** a story whose latest decision effect differs from its status line produces a warning naming both.
+4. **Path generation:** the "ordered path to the goal" table is generated from story fields. Hand-written text **outside** the generated markers is never changed. *Regression:* `development-status-sync` changes nothing outside its markers.
+5. **Next to-dos:** `TODO.md` lists, per journey step, the next actionable rows and their next actor.
+6. **Freshness:** a roadmap older than the newest decision, or than the newest journey-tagged story, produces a warning.
+7. **Journey coverage:** a story whose journey step is Membership, Newsletter or Forum, but which no roadmap row cites, produces a warning. Other stories produce none (noise control).
+8. **Triggers:** these run at session end (the Stop hook) and at commit; CI runs the consistency checks.
+9. **Never blocking, never silent:** every warning is visible and actionable; no failure is swallowed (D-303 (1)). The CI check reports; whether it blocks a merge is the Principal's choice.
+10. **No judgement by script:** scripts apply only recorded effects. They never infer authorisation, never create decisions, and never change a story's meaning.
+
+## History (the original finding, kept)
+- **Opened** by PDGE on the Principal's instruction, 2026-12-14 (*"yes, open both work items"*), as a roadmap-staleness warning.
+- **Finding 1:** `publicdigit-todo-sync` rebuilt `TODO.md` faithfully from a roadmap that was unchanged from 2026-12-04 to 2026-12-14. `development-status-sync` refreshes only its automatic block, and its one reminder is silenced by any change-log entry. Nothing checked freshness. The roadmap duty had no holder after D-577.
+- **Finding 2:** the classifier (`.claude/scripts/lib/publicdigit-backlog.php:30, :45`) read a status only from a line **starting** with `**Status` and containing an upper-case word, so **48 stories were invisible** in `TODO.md`, including the journey stories 402, 405, 406, 445 … 453.
+  - On the Principal's instruction (*"fix the status lines now"*, then *"keep the status lines"*), PDGE added a readable status line to 46 of them (additions only, `45b21ff28`), bringing the count to 2 (PBDIGIT-31, PBDIGIT-63).
+  - The classifier defect itself remains, and is criterion 1.
+- **Finding 3 (the Principal, 2026-12-14):** stories must not be updated by hand; the process must be automatic. **Expanded on the Principal's instruction:** *"yes, expand 455 and keep the status lines"*.
+- **Traceability:** D-577, D-593, D-598; `.claude/scripts/publicdigit-todo-sync.{sh,php}`, `.claude/scripts/development-status-sync.{sh,php}`, `.claude/scripts/lib/publicdigit-backlog.php`; `.claude/settings.json` Stop hooks; `tests/Unit/Tooling/PublicDigitTodoSyncTest.php`, `DevelopmentStatusSyncTest.php`; the governance proposal `2026-12-14-role-activation-act-PDGE-stage3c-DRAFT-rev2.md`.
