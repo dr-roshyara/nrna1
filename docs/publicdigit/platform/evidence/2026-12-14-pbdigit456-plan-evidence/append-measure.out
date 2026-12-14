@@ -1,0 +1,10 @@
+fs: tmpfs · 8.5.11 · kernel 7.2.8-200.fc44.x86_64
+size 200: lines 2400, torn/invalid 0, per writer [400, 400, 400, 400, 400, 400]
+size 10000: lines 2400, torn/invalid 0, per writer [400, 400, 400, 400, 400, 400]
+size 70000: lines 2400, torn/invalid 0, per writer [400, 400, 400, 400, 400, 400]
+write() calls carrying the 70,000-byte line: 1 (1 of 70,025 bytes)
+fs: btrfs · 8.5.11 · kernel 7.2.8-200.fc44.x86_64
+size 200: lines 2400, torn/invalid 0, per writer [400, 400, 400, 400, 400, 400]
+size 10000: lines 2400, torn/invalid 0, per writer [400, 400, 400, 400, 400, 400]
+size 70000: lines 2400, torn/invalid 0, per writer [400, 400, 400, 400, 400, 400]
+write() calls carrying the 70,000-byte line: 1 (1 of 70,025 bytes)

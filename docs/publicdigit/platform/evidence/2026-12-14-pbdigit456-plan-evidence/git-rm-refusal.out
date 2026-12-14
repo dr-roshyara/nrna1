@@ -1,0 +1,8 @@
+git version 2.56.0
+plain git rm:
+  error: the following file has local modifications:
+      log.jsonl
+  (use --cached to keep the file, or -f to force removal)
+  exit 1; file present: yes
+git rm -f after copy:
+  exit 0; tracked: []; copy kept: byte-identical

@@ -1,0 +1,7 @@
+add -A dry run sees: [add 'obs/log.jsonl' ] (local copy not among them)
+CAS: ref moved H1 -> C2
+C2 files: M .gitignore,A newtest.php,D obs/log.jsonl,M observer.php,
+index vs HEAD: [other.txt ] (the foreign change only, still staged)
+working tree = C2 for allowlist: yes
+old log kept on disk: 3 lines; untracked: []
+CAS against a moved branch: exit 128 (refused), HEAD still C2

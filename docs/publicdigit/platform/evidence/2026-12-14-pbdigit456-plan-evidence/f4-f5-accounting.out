@@ -1,0 +1,5 @@
+lines appended in this worktree since 7823b93ac: 23 (1 of them for 7823b93ac itself)
+commits on HEAD after 7823b93ac: 45 = 22 made here (one line each) + 3 merge commits (git merge runs post-merge, not post-commit) + 20 made in other worktrees (they wrote their own copies)
+other worktrees: local lines / contains 7823b93ac
+     15   0 / no
+      4   (missing on disk)
