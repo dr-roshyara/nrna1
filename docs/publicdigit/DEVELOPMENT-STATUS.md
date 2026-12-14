@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `068578823` (2026-12-14): docs(governance): D-624 - R12-13 settled (D-617 (1), (2) confirmed; D-620 (2) last sentence withdrawn); story notes only on request (PBDIGIT-455, PBDIGIT-456, PBDIGIT-452) |
-| Commits | 2236 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `7aafef07e` (2026-12-14): docs(todo): regenerate after PBDIGIT-460 (PBDIGIT-460) |
+| Commits | 2240 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-625 |
-| Backlog items | 305: open 229 · done 74 · other 2 |
+| Backlog items | 306: open 230 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
 ## 0b. Delivery flow (PDGE, measured; facts only, D-600)
@@ -403,6 +403,17 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): consolidation of the working line first (Principal's direction).**
+  - **Inventory, read-only** (`eaeab436d`):
+    - three accepted slices are unmerged: C-1a merges cleanly; G-1b and O-1 conflict;
+    - nothing else needs bringing in;
+    - 100 uncommitted entries belong to other sessions.
+  - **D-625:**
+    - the three merge locally now (no push, `main` untouched);
+    - PD-Implementation-Engineer performs the merges and resolves conflicts test-first; PDGE verifies;
+    - PublicDigit only.
+  - **Next:** Session A merges; PDGE verifies; PD-Architect assesses the consolidated line; then the Principal decides what `main` is for.
 
 - **2026-12-14 (PDGE): RV-12 follow-up.**
   - **D-623:** in flight is decided by recorded decisions; `unmapped` stories are always visible and never counted as done, and the baseline may state a stage with evidence; PD-Reviewer judges every slice's guide; the baseline records its commit and fingerprint.
