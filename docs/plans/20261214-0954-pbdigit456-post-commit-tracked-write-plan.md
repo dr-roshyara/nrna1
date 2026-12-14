@@ -1,6 +1,6 @@
 # PBDIGIT-456: the post-commit hook must not leave tracked changes behind — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 1.1**, 2026-12-14. **Planning only** (D-601 (1)).
+- **Status:** PROPOSED, **Rev 1.2**, 2026-12-14: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
   - Rev 1.1 answers RV-20261214-07, which D-611 (1) says counts by its run 2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-07-combined-R3-review-report-run2.md`, sha256 `5ce68684…37aa6`, verified). Run 2's verdict on this plan: **ACCEPT WITH FINDINGS**, with F-08 (MAJOR) and F-09. Run 1's S3-D1 … S3-D3 (`…-report-run1.md`, `9070285f…683a`) are corrections. **Dispositions are in §10.**
   - **No hook, script, CI or `.gitignore` change. No index change** (no `git rm --cached`).
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
@@ -10,7 +10,7 @@
   - R1: `.gitignore`, `scripts/observations/git-hooks/post-commit`, `scripts/observations/test-presence-observer.php` and `scripts/observations/dashboard-renderer.php`;
   - R0: `tests/Unit/Tooling/PostCommitHookTest.php`.
   - **`.husky/post-commit` is no longer changed** (F-09: its `|| true` does not silence stderr), so the R3 path is gone.
-  - **Shared configuration, still routed to the Principal (D-603 (1); PD-Architect N-3):** `scripts/observations/git-hooks/post-commit` is the **body of a hook that runs on every commit in every session**. Its change therefore needs the Principal's approval under D-603 (1), whatever the tier. This is pending the Principal's view on whether hook-body scripts count as shared configuration (Q-455-15 in the PBDIGIT-455 plan).
+  - **Shared configuration, still routed to the Principal (D-603 (1); PD-Architect N-3):** `scripts/observations/git-hooks/post-commit` is the **body of a hook that runs on every commit in every session**. Its change therefore needs **the Principal's explicit approval under D-603 (1)** (ruled **D-613 (1)**), whatever the tier.
   - **Review depth:** this plan has already had a full review (RV-20261214-07). The re-review comes in PDGE's single re-commission.
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
 
@@ -73,7 +73,7 @@
 | the working file | **moved** (never deleted) to `engineering/verification/observations/local/test-presence.jsonl` | — |
 | `.gitignore` | add `/engineering/verification/observations/local/`, beside the `briefing.jsonl` line, with a one-line reason | R1 |
 | `scripts/observations/test-presence-observer.php` | **(F-09, now in scope)** write to the new path. **Check the results of `mkdir` and `file_put_contents`.** On failure, print `test-presence observation FAILED: cannot write <repo-relative path>` to stderr and **exit 1**. Print "observation appended" only on success | R1 |
-| `scripts/observations/git-hooks/post-commit` | replace `2>/dev/null \|\| true` with visible, non-blocking reporting. On a non-zero exit, print `post-commit observation FAILED (exit n): <the observer's stderr line>` to stderr, then still `exit 0` (a post-commit hook cannot block a commit anyway) | R1 + **D-603 (1) routing** |
+| `scripts/observations/git-hooks/post-commit` | replace `2>/dev/null \|\| true` with visible, non-blocking reporting. On a non-zero exit, print `post-commit observation FAILED (exit n): <the observer's stderr line>` to stderr, then still `exit 0` (a post-commit hook cannot block a commit anyway) | R1 + **the Principal's explicit approval (D-603 (1), D-613 (1))** |
 | `scripts/observations/dashboard-renderer.php` | line 53: read the new path | R1 |
 | new `tests/Unit/Tooling/PostCommitHookTest.php` | §5 | R0 |
 | `developer_guide/engineering_observations/02_test_presence_collector.md` (and the path mentions in `04_…`, `frontend/01_…`, `knowledgeos/01_…`) | the stream is local and not tracked, and why; the history up to the commit-once; the move-then-merge procedure for other worktrees | R0 |
@@ -138,16 +138,17 @@
 
 ## 7 · Questions still with the Principal
 
-1. **Q-456-1: which option, (a), (b), (b2), (c) or (d)?** For the Principal, after hearing the stream's steward (the engineering-verification lane). *Recommendation: (b2).* (b) is withdrawn because it loses data.
-2. **Q-456-2: commit the 2,747 accumulated lines once, before the move, so that git history keeps them?** For the steward and the Principal. *Recommendation: yes,* in the same slice, as its own commit carrying PBDIGIT-456, after the steward's sample. **Under (b2) this is what makes the data recoverable.**
-3. **Q-456-3: is a message on stderr from a post-commit hook "visible enough" for D-303 (1)?** The commit has already succeeded, and the hook cannot block it. For the Principal. *Recommendation: yes.*
+**All three are ruled by D-613:**
+1. **Q-456-1 = (b2)** (D-613 (2)).
+2. **Q-456-2: commit the lines once, as its own commit, after the steward's sample** (D-613 (2)). **The engineering-verification steward's sample is a precondition** of the commit-once; the build stops before that commit until the sample is recorded.
+3. **Q-456-3: a stderr warning with a non-zero exit is visible enough** (D-613 (3)). §4's observer (exit 1) and wrapper (stderr line) meet it.
 
-*Also pending:* whether hook-body scripts count as shared configuration (D-603 (1); Q-455-15). That affects the wrapper's approval route, not its content.
+*Hook-body scripts are shared configuration* (D-613 (1)): the wrapper change needs the Principal's explicit approval under D-603 (1).
 
 ## 8 · Next actions
 
 1. PDGE records Rev 1.1 and includes it in the single re-commission of RV-20261214-07.
-2. **The Principal** answers Q-456-1 … Q-456-3, after hearing the steward.
+2. ~~The Principal answers Q-456-1 … Q-456-3~~ **ruled, D-613**; the steward's sample of the lines is recorded before the commit-once.
 3. **The Principal** approves, routing the hook-body change under D-603 (1), and issues a **Build Authorisation** naming:
    - the plan revision, base commit and allowlist (§4);
    - the operations, including the commit-once, the move and `git rm --cached` of the old path;
@@ -155,7 +156,7 @@
 4. Session A builds test-first and hands it to review.
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-585, D-586, D-593, D-599 (3), D-601 (1), D-603 (1), D-604, D-611 (1).
+- **Decisions:** D-303 (1), D-585, D-586, D-593, D-599 (3), D-601 (1), D-603 (1), D-604, D-611 (1), **D-613 (1)–(3)**.
 - **Reviews:** RV-20261214-07 run 2 (counts) and run 1 (corrections).
 - **PD-Architect:** `2026-12-14-D603-pd-architect-confirmation-rev3-and-plans.md`, notes N-3 and N-4.
 - **Stories:** PBDIGIT-456; PBDIGIT-455 (which depends on it, AC-12).
@@ -165,7 +166,8 @@
 ## 9 · Revision history
 
 - Rev 1.0 `aa1a7d7e8`.
-- **Rev 1.1:** this revision.
+- Rev 1.1 `651a2cbdc`.
+- **Rev 1.2:** D-613 (Q-456-1 … 3 ruled; hook-body approval route ruled).
 
 ## 10 · Rev 1.1 dispositions
 
