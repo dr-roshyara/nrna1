@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `c1d30695c` (2026-12-14): docs(governance): D-599 protocol Rev 1 not ready - order of work; D-600 automation never decides; PBDIGIT-456 proposed (separate post-commit defect) (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2130 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
-| Next free decision number | D-601 |
+| HEAD | `0a36f7e0e` (2026-12-14): docs(review): PD-Architect boundary review of the Project Change and State Synchronisation Protocol Rev 1 (D-599 (1), D-600) - B-1..B-6; filed on the Principal's standing instruction (PBDIGIT-455) |
+| Commits | 2132 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
+| Next free decision number | D-602 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -390,6 +390,16 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-602; protocol Revision 2 drafted** (`…-protocol-DRAFT-rev2.md`; Revision 1 preserved unchanged). PD-Architect's six boundary findings were accepted as review findings and all six are incorporated:
+  - the order is decided only in the register;
+  - a full status-transition table;
+  - harness owners proposed;
+  - effect lines tied to the Principal's verbatim words;
+  - presence-and-form checks only;
+  - the next actor is advisory.
+
+  Three questions for the Principal (owners; the deliberate apply step; DONE means the whole story). Next: Session A revises the 455 plan → PD-Architect confirms → the R3 review. Still DRAFT, not in force.
 
 - **2026-12-14 (PDGE): D-601.** PBDIGIT-456 planning authorised (Session A). Session-end record updates are applied and committed only by the records role; other sessions check and warn. **PD-Architect's boundary review of protocol Rev 1 was delivered to the Principal directly**; nothing was modified. Session A's revision of the 455 plan is still pending.
 
