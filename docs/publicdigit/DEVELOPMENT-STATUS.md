@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `34d59a96c` (2026-12-14): docs(status): PBDIGIT-455 plan Rev 3.3 (AC-19b specified in full) recorded; scope confirmation routed to PD-Architect (PBDIGIT-455) |
-| Commits | 2163 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 101 (count only) |
+| HEAD | `98d3cd9ce` (2026-12-14): docs(review): RV-20261214-08 report filed byte-exact - REVISE AND RESUBMIT on the PBDIGIT-452 CI repair plan; Rev 1.2 routed (PBDIGIT-452) |
+| Commits | 2164 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 103 (count only) |
 | Next free decision number | D-608 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,16 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-608, the Principal's rulings on the CI repair review.**
+  - The merge-gate workflow may change minimally; pcre.jit goes into the composer script.
+  - PBDIGIT-453 is folded into PBDIGIT-452, with a Deptrac pre-check and a stop-and-split rule.
+  - PD-Architect gives a narrow three-point confirmation; there is no exception to D-581.
+  - The release safeguard becomes **PBDIGIT-457** (PROPOSED).
+  - **Review reports now go to PDGE**, which files them byte-exact after a fingerprint check. The conflict is recorded.
+- **2026-12-14 (PDGE): RV-20261214-07, run 1** (on the commission before Amendment 1), filed byte-exact: `…-RV-20261214-07-combined-R3-review-report-run1.md`, sha256 `9070285f…683a`.
+  - **Verdicts:** protocol Rev 4 REVISE AND RESUBMIT (S1-M1: no status baseline; S1-M2: the provenance form lets PDGE select decision content); 455 plan Rev 3.1 REVISE AND RESUBMIT (S2-M1, S2-M2); 456 plan ACCEPT WITH FINDINGS (S3-D1 … D3).
+  - Run 2, on the amended commission, is running. Which run counts is for the Principal to decide.
 
 - **2026-12-14 (PDGE): RV-20261214-08 (the R3 review of the CI repair plan, PBDIGIT-452) returned REVISE AND RESUBMIT.**
   - Filed byte-exact: `docs/publicdigit/reviews/2026-12-14-RV-20261214-08-pbdigit452-ci-repair-plan-review-report.md`, sha256 `03b426a6…f491`.
