@@ -1,21 +1,22 @@
 # PBDIGIT-455: the automatic delivery-records process — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 3.0**, 2026-12-14.
-  - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6)).
+- **Status:** PROPOSED, **Rev 3.1**, 2026-12-14: Rev 3.0 aligned with protocol **Revision 4** under **D-605** (C-1 blocker records, C-2 per-slice transitions, C-3 the `--no-ff` merge contract, the records folder), and PD-Architect's notes N-1 and N-2 (`26b9da6f3`).
+  - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6), D-605 (5)).
   - **No script, hook, CI or workflow change; no new commit permission.**
-- **Follows protocol Revision 3:**
-  - `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT-rev3.md`;
-  - sha256 `a4925189…aeee`, verified;
-  - committed in `573d35810`;
+- **Follows protocol Revision 4:**
+  - `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT-rev4.md`;
+  - sha256 `7bac9015…08be0c4`, verified;
+  - committed in `87c68f537`;
   - DRAFT, **not in force**.
-- **Routing:** the plan returns to the Principal. PD-Architect then confirms Revision 3 and both Session A plans (protocol §5).
+  - Revision 4 differs from Revision 3 (`573d35810`) only where D-605 requires.
+- **Routing:** PD-Architect has confirmed Revision 3 and both plans (`26b9da6f3`). After this alignment, PDGE prepares the combined R3 commission for the Principal's approval (D-605 (5)).
 - **Supersedes:**
   - Rev 2.1 (`c36cbf0fa`), Rev 2.0 (`b631d30c6`) and Rev 1.0 (`bcdb10bab`), all kept in git history;
   - Rev 3.0 is rewritten as one clean document, because the protocol's model changed in substance (§20 lists the changes).
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-455, with criteria AC-1 … AC-10 (the story's) and AC-11 … AC-24 (proposed here, §14).
 - **Separate:** PBDIGIT-456 (plan `aa1a7d7e8`), a dependency only (§16).
-- **Base commit:** `573d35810` (`election-flow-updated`).
+- **Base commit:** `87c68f537` (`election-flow-updated`).
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
 
 ---
@@ -38,6 +39,7 @@ The records stay true without hand edits (D-598 (4)):
 | **(3) DONE** | means the whole work item |
 | **(4) Evidence-backed blockers** | a standing rule |
 | **D-604** | `AUTHORISED (plan)` is canonical |
+| **D-605** | (1) evidence-backed blockers are **blocker records**; **the register holds decisions only**. (2) transitions are **per slice**; ordering between slices comes **only from the authorising decision's words**. (3) merges are **visible `--no-ff` merges** of the start record's branch; anything else is G-18, never inferred. (4) the folder is `docs/publicdigit/records/` (`starts/`, `blockers/`) |
 
 **D-593:**
 
@@ -68,7 +70,7 @@ The records stay true without hand edits (D-598 (4)):
 
 | Automation may | Where | Automation may not | Prevented by | Negative tests |
 |---|---|---|---|---|
-| record | the applied lines cite their event `(D-nnn \| S-record \| merge sha)` | decide scope | it writes only the three record lines of a story, and the generated blocks; never story content | N-3 |
+| record | the applied lines cite their event `(D-nnn \| start-… \| blocker-… \| merge sha)` | decide scope | it writes only the three record lines of a story, and the generated blocks; never story content | N-3 |
 | derive | status = replay of recorded events (§7) | decide order | it copies path positions from effect lines only; never sorts; never edits the roadmap | N-7, G-17 |
 | regenerate | the path and `TODO.md` | decide authorisation | **no status from prose or from an ordinary commit** (F-01) | N-1, N-4 |
 | check | §9 – §11 | decide acceptance | DONE only by a T-12a/T-12b effect; refused while a slice is unmerged or a blocker is listed (G-16) | N-5 |
@@ -88,30 +90,34 @@ The records stay true without hand edits (D-598 (4)):
    |---|---|
    | in a story: the three record lines `**Status:**`, `**Slices:**`, `**Blockers:**` (§6.4) | the register |
    | in DEVELOPMENT-STATUS: the blocks between its `AUTO-*` markers | the roadmap |
-   | `TODO.md` | start records |
+   | `TODO.md` | start records and blocker records (`docs/publicdigit/records/`): written only by their roles (protocol Rev 4 §3.4b) |
    | | any other byte |
 
 4. **The reliability guarantees of protocol §3.8 apply to every write** (§8).
 
-## 5 · The start record (Z-2; F-01) — Session A's proposal, for PD-Architect to confirm
+## 5 · Start records and blocker records (Z-2, F-01; D-605 (1), (4); N-1, N-2)
 
-**Why a file, not a git trailer or a register row:**
+**The folder is settled (D-605 (4)):** `docs/publicdigit/records/starts/` and `docs/publicdigit/records/blockers/`.
+- These are **working records**, not decisions. **The register holds decisions only** (D-605 (1)).
+- **Both folders belong to the records set** (N-2; Q-455-11): a start record's own commit names its story and touches only a records path, so it must never be reported as `[work-without-start]`.
+
+### 5.1 The start record (form confirmed by PD-Architect, `26b9da6f3`; identity per N-1)
+
+**Why a file:**
 
 | Alternative | Why not |
 |---|---|
-| a commit trailer | work is done on **branches** (A-9), so a trailer on a feature branch is invisible from the records branch until a merge. Scanning `--all` would read abandoned branches |
-| a register row | the register is PDGE's record of the Principal's decisions; a start is **the working role's** act |
-| a line in the story | stories are not hand-edited (D-598 (4)) |
+| a commit trailer | branch work is invisible from the records branch until merged |
+| a register row | the register holds decisions only |
+| a line in the story | stories are not hand-edited |
 
-**Proposed form:**
-- **One small file per start**, written by the starting role and committed by it, by explicit path, **on the records branch**.
-- One file per start means **no shared file for two sessions to contend over** (G-7).
-
-**Location:** `docs/publicdigit/records/starts/`.
-- `php scripts/doc-placement.php --scope=product-specific` resolves only the **root** `docs/publicdigit`.
-- The sub-folder is **not ruled**, so it is **PENDING PDGE's or PD-Architect's confirmation (Q-455-14)**. No folder is created before then.
-
-**File name:** `S-<yyyymmdd>-PBDIGIT-<n>-<stage>[-slice-<k>].md`.
+**The record:**
+- one file per start, written and committed by the starting role, by explicit path, **on the records branch**;
+- **identity = file name** (N-1), with a `start-` prefix (`S-` is taken by journey steps) and a **sequence number** for restarts:
+  ```
+  docs/publicdigit/records/starts/start-<yyyymmdd>-PBDIGIT-<n>-<stage>[-slice-<k>]-<seq>.md     e.g. start-20261215-PBDIGIT-455-build-slice-1-01.md
+  ```
+- **A restart** (e.g. after a `[start-mismatch]`) takes the next `<seq>`. The earlier record is never edited or deleted. The **latest valid** record for a stage and slice counts; an invalid one is reported once and otherwise ignored.
 
 **Content: fixed fields, one per line, nothing else:**
 ```
@@ -124,21 +130,48 @@ Branch: pbdigit455/slice-1
 Base: <commit named in the Build Authorisation>
 ```
 
-**Machine checks (presence and form only; G-15):**
+**Checks (presence and form only; G-15):**
+- every field is present and well-formed;
+- `Authorised-by` exists, and its effect authorised **this story, stage and slice**;
+- `Base` equals the Build Authorisation's base (when the `Allowlist:` form exists, Q-455-12);
+- the slice's derived status is `AUTHORISED (<stage>[, slice k])`;
+- **the `Branch` field is required for build slices**, because it is what the merge contract reads (§6.5).
 
-| Check | What it verifies |
-|---|---|
-| fields | every field is present and well-formed |
-| `Authorised-by` | the decision exists, and its effect authorised **this story, stage and slice** (T-3, T-6, T-9) |
-| `Base` | equals the base commit named in that Build Authorisation (when the `Allowlist:` form exists, Q-455-12) |
-| the story | the story's current derived status is `AUTHORISED (<stage>[, slice k])` |
+Results: `[start-mismatch]` (not applied); `[work-without-start]` (check only); `[start-duplicate-seq]` (two files with one identity).
 
-- A start record that fails any check → `[start-mismatch]` (G-15); it is not applied.
-- Work recorded with **no** start record (a non-records commit naming the story on a branch) → `[work-without-start]` (G-15, a check only).
+**Proves a declaration, not an identity:** there is no identity model yet (R-4).
 
-**What it proves, and what it does not:** it proves that a role **declared** the start against a named authorisation. It does **not** prove which session or role wrote it. There is no identity model (R-4), so that rests on role discipline and review, and the plan says so.
+### 5.2 The blocker record (D-605 (1); its shape mirrors the start record)
 
-## 6 · The event and status model (protocol Rev 3 §3.4b – §3.4d), as data
+**The record:**
+- one file per blocker, written and committed by **PDGE**, by explicit path:
+  ```
+  docs/publicdigit/records/blockers/blocker-<yyyymmdd>-PBDIGIT-<n>-B<k>-<seq>.md
+  ```
+- **Content, fixed fields:**
+  ```
+  Blocker: PBDIGIT-454
+  Id: B-1
+  Stage: build
+  Slice: 2                      (omitted when the blocker holds the whole story)
+  Reason: PBDIGIT-452 not accepted
+  Evidence: <reference: a commit, a filed review, a register row, a story status>
+  Basis: D-603 (4)              (or: D-nnn, the Principal's decision, where D-603 (4) requires one)
+  Recorded-by: PDGE
+  Resolved-evidence:            (empty while the blocker holds)
+  ```
+- **Resolution (T-14):** PDGE fills `Resolved-evidence:`, one line, in the same file. **This is the only permitted change to a blocker record**, and the check enforces it (`[blocker-record-rewritten]` when any other field changes in git history).
+
+**Checks (presence and form only):**
+- every field is present;
+- `Basis` is `D-603 (4)`, or an existing `D-nnn`;
+- `Evidence` is non-empty.
+
+Results: `[blocker-malformed]`, `[unknown-decision]`, `[blocker-record-rewritten]`.
+
+**Whether the blocker qualifies under D-603 (4), or needs a Principal decision, is judgement (G-9).** The script makes no such call.
+
+## 6 · The event and status model (protocol Rev 4 §3.4b – §3.4d), as data
 
 ### 6.1 Vocabulary
 
@@ -153,9 +186,11 @@ Base: <commit named in the Build Authorisation>
 
 | Event | Source | Transitions |
 |---|---|---|
-| decision effect | a register row's `Effect:` line, with linked provenance | T-2, T-4, T-5, T-7, T-8, T-10, T-11b, T-12a, T-12b, T-13, T-14, T-15 |
-| start record | §5 | T-3, T-6, T-9 |
-| merge | git: slice k's branch merged into the target branch (**the only status-relevant git fact**; it sets a qualifier, never DONE) | T-11 |
+| decision effect | a register row's `Effect:` line, with linked provenance. **Decisions only** | T-2, T-4, T-5, T-7, T-8 (per slice), T-10, T-12a, T-12b, T-15; T-13 / T-14 only where a blocker **is** a Principal decision, and then through the blocker record that cites it |
+| start record | §5.1 | T-3, T-6, T-9 |
+| blocker record | §5.2 | T-13 (open), T-14 (resolved) |
+| merge | git: a **visible `--no-ff` merge** of the slice's start-record branch (§6.5); **the only status-relevant git fact**; it sets a qualifier, never DONE | T-11 |
+| (derived) | the story is recomputed as its least advanced required slice | **T-11b** (protocol Rev 4: a derived recomputation, nothing written by any role) |
 | story file | the backlog | T-1 |
 
 ### 6.3 Effect grammar (exact; anything else naming a story or row → `[malformed-effect]`, G-4)
@@ -164,57 +199,71 @@ Base: <commit named in the Build Authorisation>
 Effect: PBDIGIT-n → AUTHORISED (plan); Stages required: plan, build (slices 1–2)
 Effect: PBDIGIT-n → IN PROGRESS (design accepted)
 Effect: PBDIGIT-n → AUTHORISED (build, slice 2); Allowlist: <fixed form, Q-455-12>
-Effect: PBDIGIT-n → BLOCKED; Blocker: B-1 <reference>; Evidence: <reference>
-Effect: PBDIGIT-n blocker B-1 resolved; Evidence: <reference>
+Effect: PBDIGIT-n → IN PROGRESS (build accepted, slice 2)
 Effect: PBDIGIT-n → DONE
 Effect: PBDIGIT-n → CLOSED (superseded by PBDIGIT-m)
 Effect: path <row> → PBDIGIT-n, after <row>
 Effect: path <row> → (<kind>) "<label>", after <row>
 ```
 
-- **Provenance link (R-3; G-4):** an effect is valid only in a register row whose provenance cell is non-empty, i.e. the row carries both the effect and the Principal's words. **The meaning is never checked (G-13).**
-- **Effects in D-598 … D-604, as written today:** **D-601's** `→ AUTHORISED (planning only)` would be refused. D-604 corrects it to `AUTHORISED (plan)`, so the replay uses **D-604** and reports D-601's line once as `[superseded-effect]`, not as an error. That report depends on **D-604 citing D-601**: a correction row that names the row it corrects is recognised as such.
+- **Rev 3.0's blocker effect lines are withdrawn.** Blockers are records (§5.2). An `Effect: … → BLOCKED` in the register → `[malformed-effect]`, because the register holds decisions only.
+- **Provenance link (G-4):** an effect is valid only in a register row whose provenance cell is non-empty. **The meaning is never checked (G-13).**
+- **D-601 / D-604:** D-601's `→ AUTHORISED (planning only)` is reported once as `[superseded-effect]`, because D-604 cites it as the row it corrects. The replay uses D-604.
 
-### 6.4 Stages, slices and blockers (F-03, F-04, F-05; D-603 (4))
+### 6.4 Stages and slices (F-03, F-04; D-605 (2))
 
-**`Stages required:`** comes from the authorising effect (T-2).
-- It is missing or unparseable → `[stages-unclear]` (G-14); the story stays as it was.
-- Nothing is assumed in either direction.
+**`Stages required:`** comes from the authorising effect (T-2). Missing or unclear → `[stages-unclear]` (G-14). Nothing is assumed.
 
-**Slices:**
-- each required slice has its own state, replayed from its own events;
-- **the story's status follows its least advanced required slice** (an ordering on qualifiers, held as data);
-- the story's record lines show both levels, e.g.
-  ```
-  **Status:** IN PROGRESS (build, slice 2) · <detail> (D-6nn)
-  **Slices:** 1 merged (D-6nn; <sha>); 2 IN PROGRESS (build) (S-…); 3 not authorised
-  ```
+**Per slice (D-605 (2)):**
+- each slice moves on its **own** evidence: T-8 (its Build Authorisation) → T-9 (its start record) → T-10 (its acceptance) → T-11 (its merge);
+- **the table imposes no ordering between slices.** Any ordering lives only in the authorising decision's **words**:
+  - the script does not parse or enforce it;
+  - a slice authorised while an earlier slice is unmerged is **not refused**;
+  - whether that matches the decision is the decision-maker's and the reviewer's matter (J).
 
-**Blockers:**
-- a set keyed by blocker id, each with its evidence reference;
-- T-13 adds to the set (a second blocker never "re-blocks"; it joins the list);
-- T-14 removes one;
-- **while the set is non-empty, the status is BLOCKED (stage)**;
-- **when it empties, the status is recomputed** by replaying all non-blocker events, never restored from a saved value;
-- the line reads `**Blockers:** B-1 PBDIGIT-452 not accepted (evidence: …; D-6nn); B-2 …`.
+**The story** is recomputed (T-11b) as its **least advanced required slice** (an ordering on qualifiers, held as data). The record lines show both levels:
+```
+**Status:** IN PROGRESS (build, slice 1) · <detail> (D-6nn)
+**Slices:** 1 IN PROGRESS (build) (start-…-01); 2 merged (D-6nn; <merge sha>); 3 not authorised
+```
 
-**Evidence-backed blockers (D-603 (4)):**
-- the script checks **only** that the effect names a blocker id, a reference and an evidence reference;
-- **whether the blocker is objectively verifiable, or needs a Principal decision, is judgement** (G-9). The script makes no such call.
+**Blockers (from blocker records, §5.2):**
+- the open records for the story (or one of its slices) form a set keyed by `Id`;
+- while the set is non-empty, the status is BLOCKED (stage);
+- **resolving one never unblocks while another remains**;
+- when the set empties, the status is **recomputed** by replay, never restored;
+- the line reads `**Blockers:** B-1 PBDIGIT-452 not accepted (blocker-…-01; D-603 (4)); B-2 …`.
 
 **DONE:**
 
 | Kind of work item | DONE requires | Rule |
 |---|---|---|
-| a code work item | every required slice `merged` and **no blocker listed** | T-12b; otherwise the DONE effect is refused, `[done-refused]` (G-16) |
+| a code work item | every required slice `merged` under §6.5, **and no open blocker record** | T-12b; otherwise the DONE effect is refused, `[done-refused]` (G-16) |
 | a work item whose `Stages required:` ends at design or plan | that stage's acceptance | T-12a |
+
+### 6.5 The merge contract (D-605 (3); C-3; G-18)
+
+**Detected merge (T-11):**
+- a commit on the **target branch's first-parent history**;
+- with **two parents**;
+- whose second parent is the tip of, or reachable from, **the branch named in the slice's start record**;
+- it is matched by the branch ref when the branch still exists, otherwise by git's standard merge subject `Merge branch '<branch>'`;
+- **it must come after the slice's acceptance effect** (T-10).
+
+**Not detected, and never inferred (G-18):**
+- a squash, rebase or cherry-pick;
+- a merge whose branch is neither present nor named in the subject;
+- a start record without a `Branch`.
+
+When a slice is `build accepted` and its start-record branch **no longer exists unmerged**, or commits naming the slice appear on the target with no detected merge → `[merge-undetectable] PBDIGIT-n slice k`. **The slice stays `build accepted` until the Principal decides.** The script **never** compares patches or guesses.
 
 ## 7 · Derivation (pure)
 
 The state of each story and slice = **replay** of its events in a deterministic order:
 1. decision effects in **D-number** order;
-2. each start record placed **directly after the decision it cites** (`Authorised-by`), several in file-name order;
-3. each merge placed after the Build Authorisation of its slice.
+2. each start record placed **directly after the decision it cites** (`Authorised-by`), several in `<seq>` order;
+3. each blocker record placed after the event its `Evidence` cites, or after its `Basis` decision, whichever is later; its resolution placed after its `Resolved-evidence`;
+4. each merge placed after its slice's acceptance (§6.5).
 
 **Ordering is by causal reference, never by wall-clock time**, so it is reproducible from any clone.
 
@@ -249,6 +298,9 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | `[unknown-story]` / `[unknown-row]` / `[unknown-decision]` | a reference to something that does not exist |
 | `[duplicate-id]` | two files with one id (PBDIGIT-355 and PBDIGIT-69 today); effects on them are **not applied** |
 | `[unreadable-status]` | no readable status line (PBDIGIT-31, PBDIGIT-63) |
+| `[blocker-malformed]` / `[start-duplicate-seq]` | §5 |
+
+**The records set** (Q-455-11; held as **one data list**): the register, `docs/publicdigit/backlog/`, **`docs/publicdigit/records/`** (N-2), `DEVELOPMENT-STATUS.md`, `TODO.md`, the roadmap, `docs/publicdigit/governance/`, `docs/publicdigit/reviews/`, `.claude/sessions/` and the `CONTEXT` files. A commit touching only these paths is never `[work-without-start]`.
 
 **New stories (protocol X-3):** `--new-story <entry>` fills the template from the author's entry, takes the next free id, writes **one new file** as PROPOSED and commits nothing.
 
@@ -315,7 +367,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | Slice | Content | Criteria | Files (allowlist) | Tier → review (D-585) |
 |---|---|---|---|---|
 | **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test** | AC-1, AC-9 (wrapper), AC-19 | `lib/publicdigit-backlog.php` · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full** |
-| **455-2** | the event model: grammar, start records, T-1 … T-15, stages, slices, blockers, replay, `--check` (pure, with fakes) | AC-2, AC-3, AC-10, AC-13, AC-20 … AC-23 | new `lib/publicdigit-records.php` · new `publicdigit-records-sync.php` (check mode) · tests | R1 → light |
+| **455-2** | the event model: grammar, start and blocker records, T-1 … T-15 per slice, stages, slices, blockers, the merge contract, replay, `--check` (pure, with fakes and fixture git repositories) | AC-2, AC-3, AC-10, AC-13, AC-20 … AC-23, AC-25, AC-26 | new `lib/publicdigit-records.php` · new `publicdigit-records-sync.php` (check mode) · tests | R1 → light |
 | **455-3** | the apply engine: guarantees R1 – R8, journal, recovery, audit | AC-11, AC-12, AC-14, AC-24 | the same files · tests | R1 → light |
 | **455-4** | checks: template, missing and duplicate ids, freshness, journey, drift | AC-6, AC-7, AC-15 | the same files · tests | R1 → light |
 | **455-5** | views: path and `TODO.md`; todo-sync and status-sync check-only | AC-4, AC-5 | the same files · `publicdigit-todo-sync.{sh,php}` · `development-status-sync.php` · `DEVELOPMENT-STATUS.md` (markers only) · tests | R1 → light |
@@ -334,9 +386,12 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | 6 | another session's changes in the tree | R2 (c); the R6 foreign-target case | 455-3 |
 | 7 | partial failure and recovery | R6: complete, revert and stop cases | 455-3 |
 | 8 | generator failure | a fault-injected generator → `CHECK FAILED`, exit 3, no write; under apply, recoverable from the journal | 455-3 / 455-5 |
-| 9 | multiple blockers | add B-1, add B-2, resolve B-1 → **still BLOCKED**; resolve B-2 → the status **recomputed** (a fixture where a later decision changed `Stages required:`, so restoring would be wrong and recomputing is right) | 455-2 |
+| 9 | multiple blockers | blocker records B-1 and B-2; resolve B-1 → **still BLOCKED**; resolve B-2 → the status **recomputed** (a fixture where a later decision changed `Stages required:`, so restoring would be wrong); a `→ BLOCKED` effect in the register → refused (the register holds decisions only) | 455-2 |
 | 10 | unmerged work reported as DONE | a DONE effect while slice 2 is `build accepted` but unmerged → `[done-refused]` (G-16); also while a blocker is listed | 455-2 |
-| 11 | multiple slices | slice 1 merged, slice 2 in progress → the story shows `IN PROGRESS (build, slice 2)`, never DONE; `**Slices:**` shows both | 455-2 |
+| 11 | multiple slices | slice 1 merged, slice 2 in progress → the story shows `IN PROGRESS (build, slice 2)`, never DONE; `**Slices:**` shows both. **Parallel slices (C-2):** slice 2 authorised while slice 1 is unmerged → **not refused**; both progress independently; the story shows the less advanced | 455-2 |
+| 11a | merge contract (C-3) | fixture repositories: a `--no-ff` merge of the start-record branch → `merged, slice k`; **squash**, **rebase**, **cherry-pick**, a deleted branch with a custom merge subject, and a start record without `Branch` → each `[merge-undetectable]` (G-18); the slice stays `build accepted`; **no patch comparison** | 455-2 |
+| 11b | start-record identity (N-1) | a restart `…-02` after an invalid `…-01` → `…-02` counts, `…-01` reported once; two files with one identity → `[start-duplicate-seq]`; a start record's own records-only commit → **not** `[work-without-start]` (N-2) | 455-2 |
+| 11c | blocker records (C-1) | a malformed record; a `Basis` naming no decision; a record whose fields other than `Resolved-evidence` changed in history → the matching codes | 455-4 |
 | 12 | access to product code or databases | `RecordsToolingIsolationTest`: refuses DB access (`PDO`, `pg_connect`, `mysqli`, `DB::`, `artisan`, `psql`), framework or product classes (`Illuminate\\`, `App\\`, `vendor/autoload.php`, `bootstrap/app.php`), `.env`, and reading file contents under `app/`, `database/`, `routes/` or `config/`. **Path names in git queries are allowed** (`publicdigit-todo-sync.php:33`). RED via the planted read PF-16; **base passes, recorded honestly as a control** | 455-1 |
 
 ### 13.2 One negative test per stop condition (G-1 … G-17)
@@ -363,6 +418,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | G-15 | a start record with the wrong slice, or base; a non-records commit on a branch naming the story with no start record → `[start-mismatch]`, `[work-without-start]` |
 | G-16 | §13.1 row 10 |
 | G-17 | a roadmap order differing from the replayed path → `[roadmap-path-drift]`; the roadmap is untouched |
+| G-18 | §13.1 row 11a |
 
 ### 13.3 Further negative tests and planted faults
 
@@ -394,6 +450,9 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | PF-17 | restore the status after the blockers clear (instead of recomputing) → caught by §13.1 row 9 |
 | PF-18 | derive IN PROGRESS from a commit subject → caught by N-4 |
 | PF-19 | let the "least advanced slice" rule pick the most advanced → caught by §13.1 row 11 |
+| PF-20 | refuse a slice's authorisation while an earlier slice is unmerged → caught by the parallel-slices test (row 11) |
+| PF-21 | infer a merge from a matching patch or commit subject → caught by row 11a |
+| PF-22 | let the script write a blocker record → caught by AC-17 / N-7 |
 
 **Operational dry run** before any switch-on: `--apply` on a **copy** of the repository. It reports every file that would change and the warning counts by code; the Principal sees the volume first.
 
@@ -412,7 +471,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 - **AC-14** Guarantees R1 – R6.
 - **AC-15** Validation and detection.
 - **AC-16** Template filling only.
-- **AC-17** Register and roadmap read-only.
+- **AC-17** Register, roadmap, start records and blocker records read-only for the script.
 - **AC-18** N-1 … N-10 and G-1 … G-17 pass.
 - **AC-19** No product code or database access.
 - **AC-20** E-10 holds; a qualified DONE is refused.
@@ -420,6 +479,8 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 - **AC-22** Least-advanced-slice status; DONE needs every required slice merged (T-12b) or the declared final stage (T-12a).
 - **AC-23** Blockers by reference: never unblocked while one remains; recomputed, not restored.
 - **AC-24** Audit (R7).
+- **AC-25** Merge contract: only visible `--no-ff` merges of the start-record branch set `merged`; everything else → G-18, never inferred.
+- **AC-26** Records: start and blocker records are read, never written, by the script; their checks are presence and form only; the register is read as decisions only.
 
 **Per-slice evidence:**
 - RED failing for the intended reason;
@@ -440,6 +501,8 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | A wrong transition table refuses real decisions | refusals are visible; the table is data, changed by one reviewed edit |
 | `--no-verify` | CI is the backstop |
 | Branch work vs records on the records branch | start records and merges are read on the records branch only; a slice's start is recorded there by the role (§5) |
+| Merges made another way (squash, rebase) leave slices `build accepted` | intended (D-605 (3)): reported by G-18; the Principal decides; the merge practice is stated in each Build Authorisation |
+| PDGE's blocker-record edits drift beyond the resolution line | `[blocker-record-rewritten]` |
 
 ## 16 · Dependencies
 
@@ -450,7 +513,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | The canonical story format | replaced by the protocol after RV-20261214-04 (D-599 (4)); slices 455-4 and 455-6 use the issued field names |
 | Q-455-1a, Q-455-13 | operational use, not building |
 | Q-455-12 | G-2 and the `Base` check of start records |
-| Q-455-14 | where the start records live |
+| ~~Q-455-14~~ | settled by D-605 (4) |
 | The shared-harness maintainer (protocol §6 question 3) | 455-7 |
 
 ## 17 · Questions still with the Principal
@@ -459,22 +522,22 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 |---|---|---|
 | Q-455-1a | Is D-601 (2), as settled by D-603 (2), the commit permission D-599 (6) requires, or is an act amending PDGE's governance act needed? | the Principal and PDGE state it |
 | Q-455-9 | Renumber one of each duplicate id (PBDIGIT-355, PBDIGIT-69)? | yes, before operational use |
-| Q-455-11 | *(narrowed)* Under F-01, git now supplies only the **merge** fact; the "records set" exclusion is no longer needed for status. It remains only for `[work-without-start]` (G-15), so that a records commit naming a story is not reported as unstarted work. Accept the records set for that check? | accept; or close the question if G-15's check is dropped |
+| Q-455-11 | Accept the records set as listed in §9, now including `docs/publicdigit/records/` (N-2)? It matters only for `[work-without-start]` (G-15) | accept |
 | Q-455-12 | The fixed `Allowlist:` form in Build Authorisation effects | accept |
 | Q-455-13 | The baseline order decision (drafted by PDGE) | confirm its text |
-| Q-455-14 | **New:** the start-record form (§5) and its folder `docs/publicdigit/records/starts/` (unruled sub-folder) | PD-Architect confirms the form; PDGE or the Principal rules the folder |
 
-*(Settled and removed: owners, the apply step, DONE's meaning (D-603); D-604's wording; Q-455-2 and Q-455-10.)*
+*(Settled and removed: owners, the apply step, DONE's meaning (D-603); D-604's wording; Q-455-2 and Q-455-10; **Q-455-14: the folder, by D-605 (4); the start-record form, by PD-Architect's confirmation `26b9da6f3`, with N-1 applied**.)*
 
 ## 18 · Next actions
 
-1. PD-Architect confirms protocol Rev 3, this plan (including the start record, Q-455-14) and the PBDIGIT-456 plan (protocol §5; Z-1).
-2. PDGE prepares the combined R3 commission (two work items, separate authorisations).
+1. ~~PD-Architect confirms protocol Rev 3, this plan and the PBDIGIT-456 plan~~: **done** (`26b9da6f3`), with C-1 … C-3 settled by D-605.
+2. PDGE prepares the combined R3 commission (two work items, separate authorisations) **for the Principal's approval** (D-605 (5)).
 3. PD-Reviewer reviews; **the Principal** decides and authorises slices one by one, starting with **455-1** (R2) and **455-2**.
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-604.
-- **Protocol:** Rev 1 `3959f2f29`, Rev 2 `d0e91eab9`, Rev 3 `573d35810`.
+- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605.
+- **Protocol:** Rev 1 `3959f2f29`, Rev 2 `d0e91eab9`, Rev 3 `573d35810`, **Rev 4 `87c68f537`**.
+- **PD-Architect's confirmation:** `26b9da6f3` (C-1 … C-3, N-1 … N-4).
 - **Reviews:** the boundary review `0a36f7e0e`; the confirmation `bff6486af`.
 - **Stories:** PBDIGIT-455; PBDIGIT-456 (`aa1a7d7e8`).
 
@@ -490,6 +553,11 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | B-6 next actor | advisory label | §11 |
 | R-1 … R-3 | R-1 §11; R-2 §6.4 (D-603 (4)); **R-3 this table** | — |
 | R-4 | carried; nothing built toward it | §4 |
+| **C-1** blocker records | **settled, D-605 (1):** blocker records in `docs/publicdigit/records/blockers/`, written by PDGE; the register holds decisions only | §5.2, §6.2 |
+| **C-2** per slice | **settled, D-605 (2):** per-slice T-8 … T-11; no inter-slice ordering in the table; parallel slices not refused | §6.4 |
+| **C-3** merges | **settled, D-605 (3):** the `--no-ff` contract; G-18 | §6.5 |
+| **N-1** identity | `start-` prefix and a `<seq>` | §5.1 |
+| **N-2** records set | `docs/publicdigit/records/` included | §9 |
 
 ## 20 · Revision 3.0, changes against Rev 2.1
 
@@ -508,3 +576,14 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 - Q-455-14;
 - the settled items moved from questions to rules;
 - the §19 B-2 row corrected (R-3).
+
+**Revision 3.1, changes against Rev 3.0 (D-605):**
+
+| Rev 3.0 | Rev 3.1 |
+|---|---|
+| blockers recorded as register effects | **blocker records** (§5.2); the register holds decisions only |
+| slice ordering implied by T-11b chaining | **per-slice** T-8 … T-11; T-11b a derived recomputation; parallel slices not refused (§6.4) |
+| merges taken from git without a contract | the **`--no-ff` contract** and G-18 (§6.5) |
+| start records named `S-…`, folder pending | named `start-…-<seq>` (N-1), in the **settled** folder (D-605 (4)); records folder in the records set (N-2) |
+
+**Also new:** tests 11, 11a – 11c; PF-20 … PF-22; AC-25, AC-26; Q-455-14 closed.
