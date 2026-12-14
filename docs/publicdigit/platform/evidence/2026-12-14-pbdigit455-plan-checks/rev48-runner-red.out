@@ -1,0 +1,19 @@
+# runner output BEFORE the Rev 4.8 edits (RED), 2026-12-14, exit 1
+OK rv12_check.py: failing 2, expected 2
+OK d623_check.py: failing 0, expected 0
+OK rev45_check.py: failing 3, expected 3
+OK rev46_check.py: failing 2, expected 2
+OK rev47_check.py: failing 0, expected 0
+FAIL rev48_check.py: failing 12, expected 0
+   NEW failure: 456 Rev 2.0 reference left before the dispositions
+   NEW failure: 456 plan reference (line 13) not Rev 2.1
+   NEW failure: 456 plan reference (§16, Stories) not Rev 2.1
+   NEW failure: R16-03: 'PDGE routes Rev 4.5' still in the file
+   NEW failure: R16-03: an older protocol revision is still called current: - **Protocol:** **Rev 12 `e1c385d91`** (current; G-18 only);
+   NEW failure: R16-03: header names a protocol revision other than 13
+   NEW failure: R16-03: routing line not current (PDGE verifies under D-643 (2))
+   NEW failure: R16-03: §14 / §16 still name protocol Rev 11 as the model
+   NEW failure: R16-03: §18 traceability does not name Rev 13 current
+   NEW failure: RV-16 / D-643 not in §14 and traceability
+   NEW failure: status not Rev 4.8
+   NEW failure: §28 dispositions missing

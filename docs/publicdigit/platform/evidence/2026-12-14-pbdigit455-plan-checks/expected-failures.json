@@ -13,5 +13,9 @@
     "status not Rev 4.6",
     "456 plan reference not Rev 1.9"
   ],
-  "rev47_check.py": []
+  "rev47_check.py": [
+    "status not Rev 4.7",
+    "456 plan reference not Rev 2.0"
+  ],
+  "rev48_check.py": []
 }
