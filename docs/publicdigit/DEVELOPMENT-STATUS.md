@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `aab323555` (2026-12-14): docs(session): RV-20261214-10 started by the Principal (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2201 ahead of `origin/election-flow-updated` |
+| HEAD | `26f033dea` (2026-12-14): docs(governance): D-616 - PBDIGIT-452 named manual CI runs, re-review scope NF-1..NF-4 (PBDIGIT-452) |
+| Commits | 2203 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-616 |
+| Next free decision number | D-617 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,19 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-20261214-10** (the combined R3 re-review) filed byte-exact: `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`.
+  - **All three ACCEPT WITH FINDINGS:** protocol Rev 5 (S1), the 455 plan Rev 4.1 (S2, up from REVISE AND RESUBMIT), the 456 plan Rev 1.2 (S3).
+  - **Before S1 is in force:**
+    - N-01 (MAJOR): the baseline cannot carry in-flight stories' stages, slices and authorisations;
+    - N-02: no machine form for provenance and effects (and S1 §4's "matches" over-claims);
+    - N-03: W-6 bounds;
+    - N-05: the sampling owner and cadence;
+    - N-06: G-18 has no way out.
+  - **Before the 456 Build Authorisation:** N-04 (indirectly run hook code), N-13, N-14.
+  - **N-07:** four of PDGE's effect lines go beyond the answer chosen (D-610 (1), D-611 (2), D-611 (3), D-613 (1)). The Principal confirms or corrects them by new rows.
+  - **N-15:** story texts for PDGE.
+  - Referrals 1–8 are put to the Principal.
 
 - **2026-12-14 (PDGE): D-616.** Named manual CI runs (dispatch) are allowed: once each, plus one re-run for an unrelated failure. The next PBDIGIT-452 re-review covers NF-1 … NF-4 only; PDGE checks NF-5 … NF-11. Rev 1.5 has been requested from Session A.
 
