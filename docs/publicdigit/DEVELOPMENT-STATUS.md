@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `9f2b5206d` (2026-12-14): docs(review): RV-20261214-07 run 2 filed byte-exact - S1 and S3 ACCEPT WITH FINDINGS, S2 REVISE AND RESUBMIT (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2178 ahead of `origin/election-flow-updated` |
+| HEAD | `85fca1de5` (2026-12-14): docs(governance): D-611 - RV-20261214-07 run 2 counts, verbatim provenance, baseline freeze, deliberate apply (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2180 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-611 |
+| Next free decision number | D-612 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-20261214-03** (the re-review of MEM-07 part 1 Rev 2.3, PD-Architect) filed byte-exact on the Principal's instruction ("…record the RV-20261214-03 report from that saved file? yes", relayed): `…-RV-20261214-03-mem07-part1-rev2-3-review-report.md`, sha256 `2bd8ca88…f3c9`.
+  - **Verdict: REVISE AND RESUBMIT.**
+  - **N-01 (MAJOR):** the person-record prerequisite is missing. A newcomer cannot hold the organisation reference T0 assumes.
+  - **N-02, N-03:** MODERATE. **N-04 … N-07:** MINOR.
+  - **Owner of the revision:** PD-Architect. N-01 ties MEM-07 to the person-record design under review (RV-20261214-06).
 
 - **2026-12-14 (PDGE): D-611.**
   - Run 2 of RV-20261214-07 counts; run 1's findings are corrections.
