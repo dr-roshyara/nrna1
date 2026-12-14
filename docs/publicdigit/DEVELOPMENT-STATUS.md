@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `45b21ff28` (2026-12-14): docs(backlog): machine-readable status lines for 46 stories (additions only, from each story's own status or the recorded decisions); roadmap rows and TODO brought up to date; invisible stories 48 -> 2 (PBDIGIT-455) |
-| Commits | 2123 ahead of `origin/election-flow-updated` |
+| HEAD | `17759f82a` (2026-12-14): docs(governance): D-598 - PBDIGIT-455 expanded into an automatic delivery-records process (planning only); status lines kept (PBDIGIT-455) |
+| Commits | 2124 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-598 |
+| Next free decision number | D-599 |
 | Backlog items | 301: open 225 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -216,7 +216,7 @@
 | 1.5b | ⛔ **Establish an organisation's time zone outside tests** (DEP-C1: today no real organisation has a "today", so no admission can be decided in production) | 1 | **none yet** (Q-CAL-2: when to plan it) | needed for production, not for development acceptance | an entry point used by the founding registrar; tested | found by the calendar design (`2d8b3e13a`) | **the Principal** (Q-CAL-2) |
 | 1.6 | Application: slice plan, then build | 1 | a Build Authorisation (D-579), not yet given | 1.1 … 1.5 | tests green; independent review; acceptance | not started | Session A (after 1.1 … 1.5) |
 | 1.7 | ⛔ **A newcomer gets an Organisation person record, a reference and a link to their sign-in BEFORE applying** (**PBDIGIT-454**). *The design (`6a1526d54`) found this is a prerequisite of applying at all, not only of the newsletter: an applicant must hold an organisation reference (D-562), and today a newcomer cannot get one without an officer-issued claim.* | 1 (and 1 → 2) | **design authorised, Organisation-owned (D-597)**; no second admission path; mechanism not prescribed | links step 1 to step 2 | a test: a newcomer can register, apply, and once admitted appears in K-4 with a usable contact | **design committed** (R2); open Q-P0 (self-registration A or officer-mediated B), Q-P1 (Identity self-link; amends "bindings only by redemption"), Q-P2, Q-P3, Q-P4 (retention, before production), Q-P5 (optional); referral R-M1 to MEM-07 (T0 requires a bound reference). Blocked for a slice plan; **review running** (RV-20261214-06) | **PD-Reviewer** → the Principal |
-| 2.1 | ⛔ Repair the test machines: PHP version (**PBDIGIT-452**) and the merge-gate tool path (**PBDIGIT-453**) | 2 Newsletter | D-588 (2) (planning only); R3: review, then Principal approval and risk acceptance | **blocks every merge** (2.2) | CI green on the chosen version | plan Rev 1.0 written; **version choice deferred (D-594)**: an 8.4-versus-8.5 assessment with deployment evidence is requested | **Session A** (the assessment); the Principal supplies the production hosting facts |
+| 2.1 | ⛔ Repair the test machines: PHP version (**PBDIGIT-452**) and the merge-gate tool path (**PBDIGIT-453**) | 2 Newsletter | D-588 (2) (planning only); R3: review, then Principal approval and risk acceptance | **blocks every merge** (2.2) | CI green on the chosen version | **assessment done** (plan Rev 1.1, `d98bf6045`, §12): recommends **8.5 if the hosting can run it**, else 8.4 with per-version pins; needs the Principal's hosting answers **H-1 … H-6** (production PHP and OS, who controls the server, other apps, staging, new or existing server) | **the Principal** (H-1 … H-6) |
 | 2.2 | Merge the accepted newsletter groundwork (C-1a guard, participation answers G-1b, Organisation "now" O-1) | 2 | D-561, D-553, D-554 (accepted); one merge decision each | needs 2.1 | merged and main-tree verified | accepted, not merged | the Principal (after 2.1) |
 | 2.3 | Newsletter domain foundation (C-1b): design review | 2 | D-588 (1); D-585 | design committed (`7de483131`); was paused during the application revision | review report | design done; review not commissioned | the Principal (approve a commission) |
 | 2.4 | C-1b: slice plan and build | 2 | Build Authorisation (D-579), not yet given | 2.3 | AC-1 … AC-11 | not started | Session A |
@@ -401,7 +401,7 @@
   - the PHP version assessment (D-594; the start line is with the Principal);
   - the permission-proposal review (RV-20261214-04);
   - the three design reviews (running);
-  - PBDIGIT-455, **expanded by D-598 into the automatic delivery-records process** (planning authorised; the implementation engineer plans it test-first; not built);
+  - PBDIGIT-455, **expanded by D-598 into the automatic delivery-records process**: **plan written** (`bcdb10bab`; five slices; overall R3, so a full review, then the Principal's approval and risk acceptance, then a Build Authorisation per slice). Q-455-1 … Q-455-8 are for the Principal. Slices 455-3 and 455-4 wait for the story-format decision (RV-20261214-04);
   - the status of PBDIGIT-31 and PBDIGIT-63.
 
 - **2026-12-14 (PDGE): three design reviews running** (MEM-07 Rev 2.3, the PL-13 calendar, the PBDIGIT-454 person record); the permission-proposal review (RV-20261214-04) running. **Record gap found:** 48 backlog stories are invisible in `TODO.md` because of their status-line format, including the journey stories PBDIGIT-402, 405, 406, 445 … 453; the repair waits for the Principal's decision on the governance proposal and PBDIGIT-455.
