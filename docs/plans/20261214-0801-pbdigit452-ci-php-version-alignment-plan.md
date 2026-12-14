@@ -1,6 +1,6 @@
 # PBDIGIT-452 — CI PHP version vs the PHP-pinned Architecture guard tests: EP-01 implementation slice plan
 
-- **Status:** PROPOSED, Rev 1.0, 2026-12-14. **Planning only** (D-588 (2)).
+- **Status:** PROPOSED, **Rev 1.1**, 2026-12-14: Rev 1.0 plus §12, the PHP 8.4-versus-8.5 assessment (D-594). **Q-452-1 open; plan not approved.** **Planning only** (D-588 (2)).
   - **No code, no CI change, no merge.**
   - Needs an independent review by tier (D-585). The tier is **R3**, so it also needs the Principal's approval of the reviewed plan and explicit risk acceptance.
   - Then a **Build Authorisation** (D-579) before any change.
@@ -176,3 +176,79 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 - **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2) (the slice plan is the implementer's), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan).
 - **Rules:** C1arR-6 (the L9 pins on 8.5.x).
 - **Story:** PBDIGIT-452. Discovered: PBDIGIT-453.
+
+---
+
+## 12 · Rev 1.1 — PHP 8.4 versus 8.5 compatibility assessment (D-594)
+
+- **Status:** assessment only, under D-594. **No version is selected; Q-452-1 stays open.**
+- **No code, CI, dependency or server change.**
+- **What it adds:** the repository and CI evidence of §2 stands. This section adds the **deployment and production-runtime** evidence.
+- **Evidence labels:** verified · source-declared · inferred · open.
+
+### 12.1 Deployment evidence found in the repository
+
+| # | Fact | Label | Source |
+|---|---|---|---|
+| P-1 | **No deployment configuration is versioned:** no Dockerfile, compose file, deploy script, deploy workflow, Forge/Envoy/Vapor/Nixpacks file. The 8 CI workflows test; none deploys | verified | `git ls-files` |
+| P-2 | The documented production procedure is a **manual `git pull` over SSH** into `/var/www/nrna-eu` on the `publicdigit.com` host (a 1-vCPU Frankfurt droplet, by its host name), deploying the **`public-digit`** branch, then `sudo systemctl restart php8.1-fpm  # Adjust version as needed` | source-declared (last edited 2026-08-01; describes an older bug-fix deployment) | `developer_guide/DEPLOY_TO_PRODUCTION.md:5-51` |
+| P-3 | `origin/public-digit` (last commit 2025-11-30) requires **Laravel 8** and `php: ^7.3|^8.0` | verified | `git show origin/public-digit:composer.json` |
+| P-4 | `origin/main` (last commit 2026-08-05) requires **Laravel 11**, `php: ^8.2` | verified | `git show origin/main:composer.json` |
+| P-5 | The current work branch `election-flow-updated` requires **Laravel 12**. Its lock has needed **PHP ≥ 8.4.1** since `2bd6240a5` (2026-10-16): seven Symfony 8.1 packages | verified | `composer.lock` history |
+| P-6 | A staging environment is referenced (`php artisan migrate --env=staging`, `systemctl restart php-fpm`) | source-declared | `developer_guide/DEPLOYMENT_CHECKLIST.md:85,183,189` |
+| P-7 | The production PHP version, OS release, FPM version and hosting control are **not recorded anywhere** in the repository | verified (absence) | searches of `docs/`, `developer_guide/`, `.claude/MEMORY.md` |
+
+**What the evidence implies (inferred):**
+- Production, as last documented, runs code two Laravel generations old (P-3) on PHP 8.1 (P-2).
+- **The current codebase cannot run there under either option.** Any production deployment of the current branch first needs a PHP upgrade to at least 8.4.1 (P-5).
+- **So the choice is not "keep production as it is" against "upgrade it".** It is which upgrade target: **8.4 or 8.5**. The upgrade work on the server is about the same for both.
+
+### 12.2 Compatibility comparison
+
+| Criterion | PHP 8.4 | PHP 8.5 | Label |
+|---|---|---|---|
+| Locked dependencies (≥ 8.4.1) | ✅ | ✅ | verified (§2 container runs) |
+| Laravel 12 support | ✅ | ✅ | source-declared (Laravel 12 supports PHP 8.2 – 8.5) |
+| C-1a scan suite, version-pinned tests (L9, K-P) | ❌ L9 fails (4 SplHeap-family `__unserialize` hits are 8.5-only) | ✅ | verified (8.4.28, 8.5.13 containers) |
+| Environment-coupled tests (N17 `pcre.jit`, L8 `de_DE.UTF-8`) | needs CI setup | needs CI setup | verified |
+| Extra work for the plan | variant 4 + 2: floor `^8.4`, CI on 8.4 **and** 8.5, L9 pinned per minor (a version switch inside a ratchet test, two maintained lists) | none beyond §4 | inferred from §3 |
+| Development parity | ❌ development runs 8.5.11 | ✅ | verified |
+| Upstream support window (PHP's 2 + 2-year policy) | active support ends **31 Dec 2026** (in about 2 weeks); security fixes to end of 2028 | active support to end of 2027; security fixes to end of 2029 | source-declared (php.net supported-versions policy; **not re-checked online in this session**) |
+| Availability on an Ubuntu server | packaged by the widely used ondrej/php PPA for supported LTS releases; not the default on 22.04 (8.1) or 24.04 (8.3) | same PPA; default only on newer releases | inferred (**open**: it depends on the server's OS release, H-2) |
+| Risk of a younger runtime | lower: one more year in the field | higher in principle; development has run on 8.5.11 with the full test suites | inferred |
+
+### 12.3 Questions only the Principal can answer (hosting)
+
+| # | Question | Why it matters | How to answer (read-only, on the server) |
+|---|---|---|---|
+| H-1 | Is `developer_guide/DEPLOY_TO_PRODUCTION.md` still accurate: production at `publicdigit.com`, `/var/www/nrna-eu`, deployed from the `public-digit` branch? | if production has moved (new host or branch), P-2 and P-3 no longer apply | your knowledge |
+| H-2 | **What PHP CLI and FPM versions and what OS release run in production today?** | decides whether 8.5 can be installed, and how | `php -v`, `ls /etc/php/`, `lsb_release -a` (paste the output) |
+| H-3 | Who controls the server (you, self-managed; a hosting provider; a managed panel)? Can its PHP be upgraded to 8.4 or 8.5, and by whom? | if the host offers only 8.4, the choice is made for us (variant 4 + 2) | your knowledge or the provider's documentation |
+| H-4 | Does the same server run other applications that need an older PHP? | an upgrade must not break them; several FPM versions can coexist | your knowledge |
+| H-5 | Is the staging environment real, and on which PHP? | a PHP upgrade should be rehearsed on staging first | same commands as H-2 |
+| H-6 | **Will the current codebase be deployed to that server, or to a new one?** When is the first production release of it planned? | a new server can start on 8.5 cleanly; an early date makes 8.4's support end in two weeks more relevant | your decision |
+
+### 12.4 Recommendation (to the Principal; not a decision)
+
+**Choose PHP 8.5**, under one condition: **H-3 must confirm the hosting can run 8.5.** If it can only run 8.4, choose 8.4 with variant 4 + 2.
+
+**Reasons:**
+1. **Production must be upgraded either way.** The current code needs at least 8.4.1, and production is documented on 8.1. The server work is the same for 8.4 and 8.5, so 8.4 buys no deployment saving.
+2. **8.4's active support ends on 31 Dec 2026**, about two weeks from now. 8.5 has active support for another year.
+3. **8.5 is the runtime on which everything has been built and verified.** Development runs on 8.5.11. All C-1a guard tests hold on 8.5 (after the two environment settings). On 8.4 one of them already fails.
+4. **8.5 keeps the guard simple:** one pinned list, no version switch inside a fail-closed ratchet.
+
+**What 8.4 would cost:** variant 4 + 2, meaning two CI runtimes, a per-minor L9 list, and a version switch inside a guard. It also means a runtime whose active support ends at once. It is the fallback, not the default.
+
+**What stays unchanged:** §3's choice of direction 4 and the R3 tier. If the Principal selects 8.5, §4 – §6 apply unchanged. If 8.4, §4 – §6 are revised for variant 4 + 2 before review.
+
+### 12.5 Start-rule check (D-593)
+
+| Question | Answer |
+|---|---|
+| Which minimum-capability step does it advance? | the Newsletter step: it unblocks a green CI gate to merge C-1a (D-561) and the other accepted branches |
+| Which decision authorises it? | D-594 (assessment); D-588 (2) (the plan) |
+| Which dependency does it satisfy? | Q-452-1 (the PHP version), which blocks PBDIGIT-452's Build Authorisation |
+| What evidence proves completion? | this section, with the verified sources above; the Principal's answers to H-1 … H-6 then settle Q-452-1 |
+
+**Revision:** Rev 1.0 (`7de483131`) → **Rev 1.1** (this section), 2026-12-14, Session A as PD-Implementation-Engineer, under D-594.
