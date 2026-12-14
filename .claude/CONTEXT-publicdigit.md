@@ -49,7 +49,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - 455 Rev 4.2 (`00a6a325b`) and 456 Rev 1.3 (`b753bcf2d`). **Session A is revising both for D-621 (455 Rev 4.3, 456 Rev 1.4).**
 - **Commissions** (drafts in the PDGE scratchpad, amended on the principal reviewer's advice 11-A … D and 12-A … D):
   - **RV-20261214-11** (452, NF-1 … NF-4): ready for the Principal's approval;
-  - **RV-20261214-12** (records: Rev 8, 455, 456): **held until 455 Rev 4.3 and 456 Rev 1.4 are re-pinned**.
+  - **RV-20261214-12** (records: protocol Rev 9 `490e3c0e4`, 455 Rev 4.3 `419a4ee68`, 456 Rev 1.4 `33a813511`): re-pinned. The principal reviewer's three corrections are applied. **It awaits the Principal's approval.**
+  - Baseline captured for both at `f3a6f212f`.
 - **Not authorised:** protocol adoption, the baseline act, plan acceptance, risk acceptance, any Build Authorisation.
 - **Next actor:** the Principal (approve RV-11); Session A (455/456 for D-621); then PD-Reviewer.
 - **Queued behind D-615:** person record Rev 1.2, calendar Rev 1.1, MEM-07 Rev 2.4 (all PD-Architect's, ready for re-review).

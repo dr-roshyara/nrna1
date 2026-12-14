@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `33a813511` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.4 - D-621: the slice's developer guide is a deliverable before acceptance, named by Guide:; planning only (PBDIGIT-456) |
-| Commits | 2219 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `f3a6f212f` (2026-12-14): docs(status): D-621 plan revisions received; protocol Rev 9; RV-12 draft re-pinned (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2221 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-622 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,17 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE):** the principal reviewer's second review was applied to the two commission drafts.
+  - **RV-12:**
+    - the stale "Rev 7 §1e" now reads Rev 9 §1e, with a disclosure that §1e names D-608 … D-620 but not the later D-621;
+    - T-10 and `Guide:` are compared across all three subjects;
+    - the file-not-directory rule is marked as PDGE's proposal, not a ruling;
+    - D-621 is checked to add only a precondition, never automatic acceptance.
+  - **Both:** plan statements, repository facts and register authority are kept apart.
+  - **TDD:** checks RED (7), then GREEN.
+  - **The issue-time baseline was captured** at `f3a6f212f`. All hashes matched, except the register, which was re-pinned after D-621.
+  - **Both commissions await the Principal's separate approvals.**
 
 - **2026-12-14 (PDGE):** Session A's D-621 revisions are in: 455 Rev 4.3 (`419a4ee68`) and 456 Rev 1.4 (`33a813511`). Protocol **Rev 9** (`490e3c0e4`, test-first) aligns the `Guide:` check: a file under `developer_guide/` that exists at the accepted commit. The RV-20261214-12 draft is re-pinned and its hold lifted. **Both commissions now await the Principal's approval.**
 
