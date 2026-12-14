@@ -1,30 +1,39 @@
-run: 2026-12-14T14:37Z · git version 2.56.0
-== A: clean C2 paths; another session has other.txt staged
-  read-tree exit 0
-  staged: [other.txt ] tree=C2 for C2 paths: yes · old path tracked: []
-  aside: 2 lines
+run: 2026-12-14T15:37Z · git version 2.56.0
+== A: clean C2 paths; another session has other.txt STAGED
+  (c) read-tree exit 0
+  staged: [other.txt ] unstaged: [] tree=C2 for C2 paths: yes
+== F: clean C2 paths; another session has an UNSTAGED change outside C2 (other.txt)
+  (c) read-tree exit 0
+  staged: [] unstaged: [other.txt ] tree=C2 for C2 paths: yes
+  other.txt last line: unsaved
 == B: an uncommitted edit on a C2 path (guide.md)
     git: error: Entry 'guide.md' not uptodate. Cannot merge.
-  read-tree exit 128
-  ref back to H1 by compare-and-swap; HEAD=base
-  old log moved back
+  (c) read-tree exit 128
+  ref back to H1 by compare-and-swap
+  old log moved back (l1 l2 )
   guide.md last line: unsaved work
-  staged: [] tree=C2 for C2 paths: no · old path tracked: [obs/log.jsonl]
+  staged: [] unstaged: [guide.md obs/log.jsonl ] tree=C2 for C2 paths: no
 == C: a staged edit on a C2 path (.gitignore)
     git: error: Entry '.gitignore' would be overwritten by merge. Cannot merge.
-  read-tree exit 128
-  ref back to H1 by compare-and-swap; HEAD=base
-  old log moved back
+  (c) read-tree exit 128
+  ref back to H1 by compare-and-swap
+  old log moved back (l1 l2 )
   .gitignore last line: x/
-  staged: [.gitignore ] tree=C2 for C2 paths: no · old path tracked: [obs/log.jsonl]
 == D: an untracked file where C2 adds a path (newtest.php)
     git: error: Untracked working tree file 'newtest.php' would be overwritten by merge.
-  read-tree exit 128
-  ref back to H1 by compare-and-swap; HEAD=base
-  old log moved back
+  (c) read-tree exit 128
+  ref back to H1 by compare-and-swap
+  old log moved back (l1 l2 )
   newtest.php: mine
-  staged: [] tree=C2 for C2 paths: no · old path tracked: [obs/log.jsonl]
-== E: a hook re-creates the old path after the move aside
+== G: a commit (with its hook line) between (a) and (b) -> (b) refused; put-back rule
+  (b) compare-and-swap REFUSED (branch moved: foreign commit in the window)
+  old path re-created meanwhile: STOP, both files kept (aside: l1 l2 | old path: l3-from-window-commit )
+== G': the same, with the Rev 1.9 unconditional mv (planted fault PF-14)
+  (b) compare-and-swap REFUSED (branch moved: foreign commit in the window)
+  PLANTED FAULT: unconditional mv back -> old path: l1 l2 
+  line 'l3-from-window-commit' present anywhere: 0
+== E: (c) refused AND the old path re-created (constructed: in the real main tree only a commit re-creates it, and a commit refuses (b) first)
     git: error: Entry 'obs/log.jsonl' not uptodate. Cannot merge.
-  read-tree exit 128
-  ref back to H1; STOP, both files kept: aside 2 lines, old path 1
+  (c) read-tree exit 128
+  ref back to H1 by compare-and-swap
+  old path re-created meanwhile: STOP, both files kept (aside: l1 l2 | old path: l3 )
