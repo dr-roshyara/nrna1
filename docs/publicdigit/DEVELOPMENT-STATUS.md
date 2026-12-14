@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ca19f398b` (2026-12-14): docs(plan): PBDIGIT-452 plan Rev 1.2 - RV-20261214-08 corrections F-1..F-15 and the D-608 rulings folded in: AC-7 first CI run (push authority and acceptance condition open), pcre.jit=0 in the merge-gate Architecture step only, PBDIGIT-453 folded with a Deptrac 4.7 pre-check, AC-6 one procedure, patch policy, risks, PBDIGIT-457 pointer; planning only (PBDIGIT-452) |
-| Commits | 2168 ahead of `origin/election-flow-updated` |
+| HEAD | `cfa0e7b0a` (2026-12-14): docs(review): PD-Architect D-608 (3) confirmation of the PBDIGIT-452 plan Rev 1.2 - (a) one PHP minor confirmed (Composer runtime check has no upper bound, so T4 is the only guard above the floor), (b) environment coupling confirmed as containment, root cause recorded, (c) T4 confirmed as the Architecture suite's runtime precondition; conditions A-1, B-1, C-1, C-2 (PBDIGIT-452) |
+| Commits | 2172 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
-| Next free decision number | D-609 |
-| Backlog items | 303: open 227 · done 74 · other 2 |
+| Next free decision number | D-610 |
+| Backlog items | 304: open 228 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
 ## 0b. Delivery flow (PDGE, measured; facts only, D-600)
@@ -403,6 +403,10 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.3** (`0f64265a0`, sha256 `57caf313…0dd0ee`) applies D-609.
+  - **Gap, verified by PDGE from the `on:` blocks:** frontend-quality and membership-architecture run on a slice branch only through a pull request to main/postgressql. D-609 (1) names a push only, so "six before merge" (D-609 (2)) needs the Build Authorisation to also name **opening, not merging,** one pull request.
+  - **PDGE's miss:** Session A's Rev 1.2 note said so, and PDGE's question to the Principal left it out. Put to the Principal.
 
 - **2026-12-14 (PDGE): D-609.** For PBDIGIT-452:
   - one CI push of the slice branch by the builder, named in the Build Authorisation;
