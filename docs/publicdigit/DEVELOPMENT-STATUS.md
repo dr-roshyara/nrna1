@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f3a6f212f` (2026-12-14): docs(status): D-621 plan revisions received; protocol Rev 9; RV-12 draft re-pinned (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2221 ahead of `origin/election-flow-updated` |
+| HEAD | `28ad67f82` (2026-12-14): docs(status): RV-11/RV-12 drafts amended per principal reviewer's second review; issue-time baseline captured (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2222 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-622 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-622: RV-20261214-11 and RV-20261214-12 are approved separately (review only), filed (`672263fd2`), and sent to the PD-Reviewer session.**
+  - The fingerprints were verified as approved, and the subjects were unchanged since baseline `f3a6f212f`.
+  - **Not authorised:** protocol adoption, the baseline act, plan or risk acceptance, Build Authorisation, implementation or CI changes.
+  - **Next:** PD-Reviewer reports to the Principal and PDGE.
 
 - **2026-12-14 (PDGE):** the principal reviewer's second review was applied to the two commission drafts.
   - **RV-12:**
