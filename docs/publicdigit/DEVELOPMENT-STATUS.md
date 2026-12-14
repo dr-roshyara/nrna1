@@ -404,6 +404,8 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): RV-20261214-09 (the delta re-review of the PBDIGIT-452 plan Rev 1.4) approved and filed.** The Principal starts PD-Reviewer, which reports to the Principal and PDGE (D-612).
+
 - **2026-12-14 (PDGE): three review reports filed byte-exact** (under D-612 (1); fingerprints checked):
   - **RV-20261214-06, the person record (PBDIGIT-454): REVISE AND RESUBMIT.** `d518e934…5d99`. **F-01 CRITICAL:** the recommended duplicate safeguard cannot work. Once a person self-links, the binding is unique and immutable, and no act undoes it. Four MAJOR findings (F-02 … F-05).
   - **RV-20261214-05, the organisation calendar (PL-13): REVISE AND RESUBMIT.** `5273f708…1571`. Four MAJOR findings; F-1: option A of Q-CAL-3 does not fit where CAL-2 places the decision date.
