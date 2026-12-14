@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `2d8b3e13a` (2026-12-14): docs(organisation): PL-13 minimum organisation calendar design (D-595) - authority, time-zone rules, date boundary; consumer side CAL-1..CAL-3; open Q-CAL-1..4 (PL-13: no story assigned) |
-| Commits | 2115 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `f60a35f9c` (2026-12-14): docs(session): interim governance instruction acknowledged; conflicts reported (no story applies: role governance) |
+| Commits | 2118 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-598 |
 | Backlog items | 301: open 182 · done 71 · other 48 |
 <!-- AUTO-STATUS:END -->
@@ -215,7 +215,7 @@
 | 1.5 | ⛔ Governance answers "may this person recommend / admit?" for applications (S3-1e, GOV-05, PBDIGIT-389) | 1 | D-238, D-278, D-355; **planning authorised (D-595)**, after 1.4's design | needs 1.4; **without it no application can be approved** | accepted slice; adapter answers `admit-member` | planning authorised; waits for 1.4's design (D-355 needs an "admit member" resolution-part type) | PD-Architect (after 1.4) |
 | 1.5b | ⛔ **Establish an organisation's time zone outside tests** (DEP-C1: today no real organisation has a "today", so no admission can be decided in production) | 1 | **none yet** (Q-CAL-2: when to plan it) | needed for production, not for development acceptance | an entry point used by the founding registrar; tested | found by the calendar design (`2d8b3e13a`) | **the Principal** (Q-CAL-2) |
 | 1.6 | Application: slice plan, then build | 1 | a Build Authorisation (D-579), not yet given | 1.1 … 1.5 | tests green; independent review; acceptance | not started | Session A (after 1.1 … 1.5) |
-| 1.7 | A member admitted by application gets an Organisation person record and contact, so the newsletter can reach them (**PBDIGIT-454**) | 1 → 2 | **design authorised, Organisation-owned (D-597)**; no second admission path; mechanism not prescribed | links step 1 to step 2 | a test: an applicant-admitted member appears in K-4 with a usable contact | design authorised | **PD-Architect** |
+| 1.7 | ⛔ **A newcomer gets an Organisation person record, a reference and a link to their sign-in BEFORE applying** (**PBDIGIT-454**). *The design (`6a1526d54`) found this is a prerequisite of applying at all, not only of the newsletter: an applicant must hold an organisation reference (D-562), and today a newcomer cannot get one without an officer-issued claim.* | 1 (and 1 → 2) | **design authorised, Organisation-owned (D-597)**; no second admission path; mechanism not prescribed | links step 1 to step 2 | a test: a newcomer can register, apply, and once admitted appears in K-4 with a usable contact | **design committed** (R2); open Q-P0 (self-registration A or officer-mediated B), Q-P1 (Identity self-link; amends "bindings only by redemption"), Q-P2, Q-P3, Q-P4 (retention, before production), Q-P5 (optional); referral R-M1 to MEM-07 (T0 requires a bound reference). Blocked for a slice plan | **the Principal** (approve the review; then rule) |
 | 2.1 | ⛔ Repair the test machines: PHP version (**PBDIGIT-452**) and the merge-gate tool path (**PBDIGIT-453**) | 2 Newsletter | D-588 (2) (planning only); R3: review, then Principal approval and risk acceptance | **blocks every merge** (2.2) | CI green on the chosen version | plan Rev 1.0 written; **version choice deferred (D-594)**: an 8.4-versus-8.5 assessment with deployment evidence is requested | **Session A** (the assessment); the Principal supplies the production hosting facts |
 | 2.2 | Merge the accepted newsletter groundwork (C-1a guard, participation answers G-1b, Organisation "now" O-1) | 2 | D-561, D-553, D-554 (accepted); one merge decision each | needs 2.1 | merged and main-tree verified | accepted, not merged | the Principal (after 2.1) |
 | 2.3 | Newsletter domain foundation (C-1b): design review | 2 | D-588 (1); D-585 | design committed (`7de483131`); was paused during the application revision | review report | design done; review not commissioned | the Principal (approve a commission) |
