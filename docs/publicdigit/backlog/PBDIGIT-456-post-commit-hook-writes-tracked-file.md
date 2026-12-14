@@ -1,0 +1,31 @@
+# PBDIGIT-456: the post-commit hook writes a tracked file after every commit, and other sessions' commits sweep it in (backlog)
+
+**Status:** PROPOSED · prepared by PDGE on the Principal's instruction (D-599 (3)); not authorised. It needs the Principal's authorisation, a plan by Session A, a review by tier and a Build Authorisation (D-579).
+
+| Field | Value |
+|---|---|
+| Owner when authorised | PD-Implementation-Engineer (Session A): engineering harness, `.husky/` and `scripts/observations/` |
+| Business objective | Each commit contains only the work its author chose (D-586). A hook must never leave changes in the shared working tree for another session to commit by accident. |
+| Q1 · Minimum-capability step (D-423) | **none: supporting work.** It protects the integrity of every commit on all three steps. |
+| Q2 · Authorising decision | **none yet.** D-599 (3) authorises preparing this proposal, not the work. |
+| Q3 · Dependency it satisfies | safe commits in a working tree shared by several sessions. It is also a precondition for PBDIGIT-455's "no post-commit write" rule (protocol X-1). |
+| Q4 · Evidence of completion | a test that a commit leaves the working tree exactly as clean as before the commit; the observation is still recorded, or deliberately moved; independent review; the Principal's acceptance. |
+| Separate from | PBDIGIT-455 (D-599 (3): "do not hide it inside PBDIGIT-455") |
+
+## The defect (evidence, verified by PDGE on 2026-12-14)
+- `.husky/post-commit` runs `scripts/observations/git-hooks/post-commit` after every commit. That script runs `scripts/observations/test-presence-observer.php HEAD~1..HEAD`, which appends one line to `engineering/verification/observations/test-presence.jsonl`.
+- That file is **tracked** (`git ls-files`), so every commit leaves it modified in the working tree.
+- The next commit that stages broadly sweeps it in, whatever its subject. Examples from `git log -- engineering/verification/observations/test-presence.jsonl`: `b66953842` (a KnowledgeOS document commit) and `08dd819f9`.
+- Commits that stage by explicit path avoid it, but the file stays permanently modified, which makes every session's "clean tree" check fail.
+- The hook's failures are also hidden (`2>/dev/null || true`), contrary to D-303 (1).
+
+## Options (for Session A's plan; the Principal decides; none chosen here)
+- **(a)** Write the observation stream to an untracked location (ignored by git), keeping the data.
+- **(b)** Stop tracking the file and add it to `.gitignore`. Its history stays in git.
+- **(c)** Record the observation in the commit itself, before the commit (pre-commit). This would also need an explicit-path rule.
+- **(d)** Remove the post-commit observation.
+
+**Who decides what:** whether the observation data must be kept, and where, is for its steward (the engineering-verification lane) and the Principal.
+
+## Traceability
+D-303 (1), D-586, D-599 (3). The protocol draft `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT.md`, evidence E-5 and E-6. Files: `.husky/post-commit`, `scripts/observations/git-hooks/post-commit`, `engineering/verification/observations/test-presence.jsonl`.

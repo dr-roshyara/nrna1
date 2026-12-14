@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ba5ca1d53` (2026-12-14): docs(session): draft commission RV-20261214-07 for the PBDIGIT-455 plan, not issued (PBDIGIT-455) |
-| Commits | 2128 ahead of `origin/election-flow-updated` |
+| HEAD | `3959f2f29` (2026-12-14): docs(governance): Project Change and State Synchronisation Protocol DRAFT - agreed parts of the principal reviewer's proposal, six disagreements, evidence E-1..E-9, reconciled with PBDIGIT-455; not in force (PBDIGIT-455) |
+| Commits | 2129 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-599 |
 | Backlog items | 301: open 225 · done 74 · other 2 |
@@ -390,6 +390,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-599 and D-600.** Protocol Revision 1 is not ready for approval and remains a draft. The order of work: PD-Architect's boundary review (read-only) → Session A revises the PBDIGIT-455 plan on ten points (planning only) → RV-20261214-07 revised into one full R3 review → the Principal. **D-600: automation maintains the truth of the records and never decides what the project does.** **PBDIGIT-456 prepared** (the post-commit hook writes a tracked file; separate from 455; PROPOSED, not authorised).
 
 - **2026-12-14 (PDGE): the Project Change and State Synchronisation Protocol drafted** (DRAFT, not in force; `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT.md`), from the principal reviewer's proposal. PDGE agreed with the core and disagreed on six points (X-1 … X-6). **New finding:** the commit-observation hook writes a tracked file after every commit, and other sessions' commits sweep it in (a live D-586 breach). Five questions for the Principal. The draft review RV-20261214-07 is held, to be widened to cover the protocol and the plan together.
 
