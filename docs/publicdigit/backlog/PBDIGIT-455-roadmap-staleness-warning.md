@@ -15,6 +15,7 @@
 
 ## The process the Principal asked for (the target)
 1. **Decisions are machine-actionable.** When PDGE records a decision, it adds a fixed **effect line** to the register entry, e.g. `Effect: PBDIGIT-454 → AUTHORISED (design)`. **This is the only manual step**, and it is PDGE's.
+   - *Annotated 2026-12-14 (RV-20261214-10 N-15): no longer the only manual step. Start records (by the working role) and blocker records (by PDGE) are manual too (D-605 (1)), and so is the deliberate apply step (D-611 (4)). Effect lines take the machine form `Effect (D-nnn (k)): …` (protocol Rev 6 §3.3a).*
 2. **Stories carry fixed fields:** status, journey step, path position, blockers, next actor (the §4 format of the governance proposal).
 3. **At every commit and at session end, automatically:**
    - *Amended by D-611 (4), 2026-12-14: (a) is **checked** automatically at every commit and session end, and **applied** only by the deliberate EV-11 step of the records role. (b)–(d) and the warnings are unchanged. The original text is kept for history.*
@@ -27,7 +28,9 @@
 ## Acceptance criteria (each needs a failing test first)
 1. **Parsing:** every story is classified, whether in the canonical format or a legacy variant found in the repository (bulleted `- **Status:**`, lower-case words, a status in a table cell). An unreadable story produces a **named diagnostic**, never a silent drop.
 2. **Effect application:** a register entry with `Effect: PBDIGIT-n → S (detail)` updates that story's status line to `S · detail (D-nnn)`, **changes nothing else in the story**, and is idempotent. An effect naming a missing story produces a warning.
+   - *Annotated 2026-12-14 (N-15; D-611 (3), D-617 (1)): effects apply only after the status baseline act. A legacy story with no later effect keeps its baseline lines byte for byte. The line format follows the PBDIGIT-455 plan's §6.3.*
 3. **Status/decision consistency:** a story whose latest decision effect differs from its status line produces a warning naming both.
+   - *Annotated 2026-12-14 (N-15; D-611 (3)): a legacy story carried by the baseline is not reported `[status-disagrees]`. The warning applies to effects recorded after the baseline act.*
 4. **Path generation:** the "ordered path to the goal" table is generated from story fields. Hand-written text **outside** the generated markers is never changed. *Regression:* `development-status-sync` changes nothing outside its markers.
 5. **Next to-dos:** `TODO.md` lists, per journey step, the next actionable rows and their next actor.
 6. **Freshness:** a roadmap older than the newest decision, or than the newest journey-tagged story, produces a warning.

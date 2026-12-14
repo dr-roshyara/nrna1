@@ -2,12 +2,14 @@
 
 **Status:** PROPOSED · prepared by PDGE on the Principal's instruction (D-599 (3)); not authorised. It needs the Principal's authorisation, a plan by Session A, a review by tier and a Build Authorisation (D-579).
 
+*Annotated 2026-12-14 (RV-20261214-10 N-15). The status line above is kept as written (D-598 (3)); the status baseline (D-617 (1)) carries the recorded decisions: planning authorised (D-601, corrected by D-604); option (b2), the commit-once and warning visibility (D-613 (2)–(3)); the sample run by the builder and confirmed by the Principal (D-618 (4)); indirectly run hook code needs the Principal's approval (D-617 (3)). Plan: Rev 1.2 `e4121bac5`.*
+
 | Field | Value |
 |---|---|
 | Owner when authorised | PD-Implementation-Engineer (Session A): engineering harness, `.husky/` and `scripts/observations/` |
 | Business objective | Each commit contains only the work its author chose (D-586). A hook must never leave changes in the shared working tree for another session to commit by accident. |
 | Q1 · Minimum-capability step (D-423) | **none: supporting work.** It protects the integrity of every commit on all three steps. |
-| Q2 · Authorising decision | **none yet.** D-599 (3) authorises preparing this proposal, not the work. |
+| Q2 · Authorising decision | **none yet.** D-599 (3) authorises preparing this proposal, not the work. *(Annotated 2026-12-14, N-15: planning was authorised by D-601 / D-604; there is no Build Authorisation yet.)* |
 | Q3 · Dependency it satisfies | safe commits in a working tree shared by several sessions. It is also a precondition for PBDIGIT-455's "no post-commit write" rule (protocol X-1). |
 | Q4 · Evidence of completion | a test that a commit leaves the working tree exactly as clean as before the commit; the observation is still recorded, or deliberately moved; independent review; the Principal's acceptance. |
 | Separate from | PBDIGIT-455 (D-599 (3): "do not hide it inside PBDIGIT-455") |

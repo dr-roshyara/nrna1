@@ -404,6 +404,19 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): records protocol Revision 6 (DRAFT, not in force).**
+  - Corrects RV-20261214-10's N-01, N-02, N-03, N-05, N-06, N-08, N-09 and N-10 under D-617 … D-619:
+    - the baseline carries the in-flight state;
+    - machine forms for provenance and effects, with prose not parsed;
+    - T-11c, the Principal confirming a merge;
+    - re-authorisation bounds;
+    - sampling in every records review.
+  - **TDD:** the checks were RED against no file and against Revision 5 (28 failures), then GREEN, and re-run Revision 5's checks. One wording fix was made to meet a case-sensitive check.
+  - **N-15:** the story texts are annotated, not rewritten.
+- **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.5** (`6015b84bf`) answers RV-09's NF-1 … NF-11.
+  - **New for the Principal:** Q-452-5 (the PR target), Q-452-6 (the merge target and the after-merge leg), Q-452-7 (the split path).
+  - PDGE checks NF-5 … NF-11 (D-616 (2)).
+
 - **2026-12-14 (PDGE): D-617 … D-619**, the Principal's rulings on RV-20261214-10's referrals:
   - the baseline records the in-flight state;
   - the Principal may confirm an unrecognised merge (G-18 way out);
