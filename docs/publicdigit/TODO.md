@@ -5,7 +5,7 @@
 *To change an item, change its source. The register and the decision record win over this view.*
 
 **Register:** 108 rows: 95 open · 13 finished (not listed).
-**Backlog:** 228 open stories.
+**Backlog:** 229 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
 
@@ -332,6 +332,7 @@
 | PBDIGIT-456 | the post-commit hook writes a tracked file after every commit, and other sessions' commits sweep it in (backlog) | PROPOSED |
 | PBDIGIT-457 | no release before the live server runs PHP 8.5; deployment guide brought up to date (backlog) | PROPOSED |
 | PBDIGIT-458 | the quality-gate script loads a Windows PHP 8.3 xdebug build (backlog) | PROPOSED |
+| PBDIGIT-459 | make the C-1a guard tests N17 and L8 independent of machine settings (backlog) | PROPOSED |
 | PBDIGIT-47 | A voter is sent to the organisation page during a live election | ✅ FIXED AND BROWSER-VERIFIED 2026-08-06/07 — closed by PBDIGIT-58B as designed (commits 2343b783 , b6e16a04 ) |
 | PBDIGIT-49 | Voter eligibility has two homes, and `PBDIGIT-35` named the wrong one | OPEN — not authorised |
 | PBDIGIT-50 | Election times are not converted to the viewer's timezone | OPEN — not authorised |

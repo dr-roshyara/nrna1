@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `4ae88a983` (2026-12-14): docs(status): PBDIGIT-452 plan Rev 1.3 recorded; pull-request gap in D-609 (1) put to the Principal (PBDIGIT-452) |
-| Commits | 2173 ahead of `origin/election-flow-updated` |
+| HEAD | `798721b65` (2026-12-14): docs(status): PD-Architect D-608 (3) confirmation of PBDIGIT-452 Rev 1.2 recorded (PBDIGIT-452) |
+| Commits | 2174 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-610 |
 | Backlog items | 304: open 228 · done 74 · other 2 |
@@ -403,6 +403,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-610.**
+  - One pull request may be opened for CI only, never merged; this closes the D-609 gap.
+  - The floor stays `^8.5`, with T4 guarding above it.
+  - **PBDIGIT-459** (make the C-1a guard tests N17/L8 hermetic; Communication lane) is PROPOSED.
+  - Session A is asked for one Rev 1.4 folding in D-610 and PD-Architect's conditions A-1, B-1, C-1, C-2. Then a delta re-review.
 
 - **2026-12-14 (PDGE): PD-Architect's D-608 (3) confirmation of PBDIGIT-452 Rev 1.2** (`cfa0e7b0a`, sha256 `09d3aa1a…208c`): all three points CONFIRMED, with conditions.
   - **Conditions:** A-1 keep the N-1 evidence; B-1 AC-6 shows L8 passing, with N17 alone failing as the control, otherwise stop; C-1 T4 is worded as the suite's runtime precondition; C-2 T4 fails closed on an unparseable floor.
