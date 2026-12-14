@@ -4012,4 +4012,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-641 | "Do you approve the tiny re-check request RV-20261214-16 (only the corrected step 4 (b) of the save-hook plan Rev 2.0, its new test, and the small fixes in the records plan Rev 4.7 and rules Rev 13; three separate verdicts; fingerprint 0cb49483…4138) as a review only, so that I file it and you can start the reviewer?" | **"Approve (Recommended)"**: "I file it with your approval recorded; you then start it in the reviewer session with /role-pd-reviewer RV-20261214-16. Review only: no acceptance, risk acceptance or build authorisation." *Effect:* RV-20261214-16 is issued as a review only (`docs/publicdigit/reviews/2026-12-14-RV-20261214-16-pbdigit456-tiny-recheck-commission.md`). |
 
-**Next free: D-642.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.412 Decision D-642 (PDGE relays the start of RV-20261214-16)
+**Provenance:** the Principal's direct words in the PDGE session, 2026-12-14.
+
+| # | Statement (verbatim) | Effect |
+|---|---|---|
+| D-642 | "send message to pd-reviewer to start RV-16" | **Principal-stated (D-642):** PDGE sends the PD-Reviewer session a message asking it to start RV-20261214-16. The message names only the filed commission; **no brief is added or amended (D-632 (6))**. Whether a relayed start suffices is for the reviewer session's rules. If it declines, the Principal starts the review with /role-pd-reviewer. Applies to RV-16 only. |
+
+**Next free: D-643.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
