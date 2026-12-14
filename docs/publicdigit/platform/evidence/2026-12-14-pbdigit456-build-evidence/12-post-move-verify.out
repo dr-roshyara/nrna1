@@ -1,0 +1,14 @@
+allowlist (B vs base): 13 paths
+PASS C2's parent is H1
+PASS (i) C2 = allowlist + old-path deletion
+PASS (i) the old path is deleted in C2
+PASS (i) C2's allowlist content equals B
+PASS (ii) no later commit changed C2 paths
+PASS (iv) the old path is untracked
+PASS (v) nothing swept into history
+PASS the new path is ignored
+PASS the new path was never tracked
+PASS step 7: exactly one line names C2
+PASS T10: the new path begins with 7823b93ac
+PASS no duplicate lines
+new path: 2924 lines

@@ -1,0 +1,123 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+FFFFF..F.F..FF                                                    14 / 14 (100%)
+
+Time: 00:01.529, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✘ T1 a clean tree stays clean after a commit
+   │
+   │ the hook left a change behind
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -''
+   │ +'M engineering/verification/observations/test-presence.jsonl'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:95
+   │
+ ✘ T2 the observation is recorded at the new path
+   │
+   │ Failed asserting that 0 is identical to 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:105
+   │
+ ✘ T3 the new path is ignored and never tracked
+   │
+   │ the new path is not ignored by .gitignore
+   │ Failed asserting that 1 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:114
+   │
+ ✘ T4 a write failure is visible
+   │
+   │ Failed asserting that '\n
+   │ == Test-presence observation (advisory — never blocks) ==\n
+   │ range: HEAD~1..HEAD · production files changed: 0 · test files changed: 0\n
+   │ · observation: no production behavior changed in this range\n
+   │ observation appended → engineering/verification/observations/test-presence.jsonl\n
+   │ ' [UTF-8](length: 281) contains "post-commit observation FAILED (exit 1): test-presence observation FAILED: cannot write engineering/verification/observations/local/test-presence.jsonl" [ASCII](length: 151).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:127
+   │
+ ✘ T4 the observer exits non zero on a failed write
+   │
+   │ Failed asserting that 0 is identical to 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:144
+   │
+ ✔ T5 a failure never aborts the commit
+ ✔ T6 the reader tolerates a missing stream
+ ✘ T6 the dashboard reads the new path
+   │
+   │ Failed asserting that '# Engineering Evidence Dashboard\n
+   │ \n
+   │ > **PROJECTION — derived, non-authoritative. Regenerate at will:** `php scripts/observations/dashboard-renderer.php`\n
+   │ > Measured subject: **engineering behavior and outcomes — never platform activity.**\n
+   │ \n
+   │ ## Observation streams\n
+   │ \n
+   │ - **Static metrics:** no snapshots yet\n
+   │ - **Test presence:** 3 observations · production-without-tests events: 0\n
+   │ - **LCOM4:** no snapshots yet\n
+   │ - **Operational evidence:** OE entries: 0\n
+   │ \n
+   │ ## Recommendations (advisory — the developer decides)\n
+   │ \n
+   │ - no recommendations yet\n
+   │ \n
+   │ ## Outcome questions — the loop is measured HERE\n
+   │ \n
+   │ | Question | Evidence | Fills from |\n
+   │ |---|---|---|\n
+   │ | Are recommendations accepted? | **NO DATA YET** | AI workflow log |\n
+   │ | Which recommendations are ignored? | **NO DATA YET** | AI workflow log |\n
+   │ | Do warnings change code (behavioral milestone)? | **NO DATA YET** | usage log (spike plan) |\n
+   │ | Which collectors never influence decisions? | **NO DATA YET** | usage log (spike plan) |\n
+   │ | Do recommendations prevent defects? | **NO DATA YET** | outcome tracking (Run 2 design) |\n
+   │ | Is delivery becoming faster? | **NO DATA YET** | trend across commits |\n
+   │ | Does engineering confidence increase? | **NO DATA YET** | workflow log (confidence field, staged) |\n
+   │ | Which governance rules actually matter? | **NO DATA YET** | OE register recurrence |\n
+   │ \n
+   │ *Empty cells are deliberate: the questions stand visible until real work fills them. The dashboard reports and asks; it never judges.*\n
+   │ ' [UTF-8](length: 1459) contains "- **Test presence:** 7 observations · production-without-tests events: 7" [UTF-8](length: 73).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:180
+   │
+ ✔ T7 the hook stages nothing and creates no commit
+ ✘ T8 checkout of an old commit and back keeps the stream
+   │
+   │ git checkout -q b0f66026d4b9d044c2f14f01ab9cf61821789b8b failed: error: The following untracked working tree files would be overwritten by checkout:
+   │ 	engineering/verification/observations/test-presence.jsonl
+   │ Please move or remove them before you switch branches.
+   │ Aborting
+   │
+   │ Failed asserting that 1 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:416
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:410
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:210
+   │
+ ✔ T9 a second worktree merges the untracking
+ ✔ T12 a refused merge then the procedure
+ ✘ T15 the commit field is the ranges right end
+   │
+   │ Failed asserting that file "<fixture>/repo/engineering/verification/observations/local/test-presence.jsonl" exists.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:392
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:278
+   │
+ ✘ T15 the default range names head
+   │
+   │ Failed asserting that file "<fixture>/repo/engineering/verification/observations/local/test-presence.jsonl" exists.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:392
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:286
+   │
+
+FAILURES!
+Tests: 14, Assertions: 183, Failures: 9.

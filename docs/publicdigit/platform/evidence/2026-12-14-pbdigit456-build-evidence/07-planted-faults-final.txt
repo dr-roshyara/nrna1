@@ -1,0 +1,79 @@
+=== PF-1: 21 failing
+ ✘ T1 a clean tree stays clean after a commit
+ ✘ T3 the new path is ignored and never tracked
+ ✘ T4 a write failure is visible
+ ✘ T6 the reader tolerates a missing stream
+ ✘ T12 a refused merge then the procedure
+ ✘ T11 the move from todays state keeps every line once
+ ✘ T10 the new path begins with the commit once
+ ✘ T13 i iv concurrent commits and a late write
+ ✘ T13 ii a late hook write is reconciled
+ ✘ T13 iii a foreign staged file and commit a
+ ✘ T13 v step 3b stops on an uncommitted edit
+ ✘ T13 v step 3b stops on a staged edit
+ ✘ T13 v step 3b stops on an untracked file at an added path
+ ✘ T13 vi step 4c refuses and rolls back
+ ✘ T13 vii a recreated old path before 4c
+ ✘ T13 viii a commit in the 4a 4b window
+ ✘ T13 viii b a second commit during r and a late write
+ ✘ T13 viii c r interrupted after r3 and resumed
+ ✘ T13 viii c r interrupted mid append and resumed
+ ✘ T14 the ignore precedes the copy
+ ✘ T15 step 7 names c2 after head moved
+=== PF-2: 1 failing
+ ✘ T4 a write failure is visible
+=== PF-3: 4 failing
+ ✘ T1 a clean tree stays clean after a commit
+ ✘ T3 the new path is ignored and never tracked
+ ✘ T7 the hook stages nothing and creates no commit
+ ✘ T8 checkout of an old commit and back keeps the stream
+=== PF-4: 0 failing
+=== PF-5: 5 failing
+ ✘ T1 a clean tree stays clean after a commit
+ ✘ T2 the observation is recorded at the new path
+ ✘ T4 a write failure is visible
+ ✘ T4 the observer exits non zero on a failed write
+ ✘ T8 checkout of an old commit and back keeps the stream
+=== PF-6: 2 failing
+ ✘ T4 a write failure is visible
+ ✘ T4 the observer exits non zero on a failed write
+=== PF-7: 11 failing
+ ✘ T11 the move from todays state keeps every line once
+ ✘ T10 the new path begins with the commit once
+ ✘ T13 i iv concurrent commits and a late write
+ ✘ T13 ii a late hook write is reconciled
+ ✘ T13 iii a foreign staged file and commit a
+ ✘ T13 viii a commit in the 4a 4b window
+ ✘ T13 viii b a second commit during r and a late write
+ ✘ T13 viii c r interrupted after r3 and resumed
+ ✘ T13 viii c r interrupted mid append and resumed
+ ✘ T14 the ignore precedes the copy
+ ✘ T15 step 7 names c2 after head moved
+=== PF-8: 3 failing
+ ✘ T11 the move from todays state keeps every line once
+ ✘ T13 i iv concurrent commits and a late write
+ ✘ T13 ii a late hook write is reconciled
+=== PF-9: 2 failing
+ ✘ T11 the move from todays state keeps every line once
+ ✘ T13 i iv concurrent commits and a late write
+=== PF-10: 1 failing
+ ✘ T13 iii a foreign staged file and commit a
+=== PF-11: 1 failing
+ ✘ T14 the ignore precedes the copy
+=== PF-12: 2 failing
+ ✘ T13 vi step 4c refuses and rolls back
+ ✘ T13 vii a recreated old path before 4c
+=== PF-13: 1 failing
+ ✘ T15 the commit field is the ranges right end
+=== PF-14: 4 failing
+ ✘ T13 viii a commit in the 4a 4b window
+ ✘ T13 viii b a second commit during r and a late write
+ ✘ T13 viii c r interrupted after r3 and resumed
+ ✘ T13 viii c r interrupted mid append and resumed
+=== PF-15: 1 failing
+ ✘ T13 viii b a second commit during r and a late write
+=== PF-16: 2 failing
+ ✘ T13 viii c r interrupted after r3 and resumed
+ ✘ T13 viii c r interrupted mid append and resumed
+=== PF-17: 1 failing
+ ✘ T13 viii b a second commit during r and a late write

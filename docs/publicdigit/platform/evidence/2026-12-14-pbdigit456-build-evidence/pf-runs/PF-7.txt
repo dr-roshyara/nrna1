@@ -1,0 +1,207 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+...............FFFFF.....FFFFFF                                   31 / 31 (100%)
+
+Time: 00:07.337, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✔ T1 a clean tree stays clean after a commit
+ ✔ T2 the observation is recorded at the new path
+ ✔ T3 the new path is ignored and never tracked
+ ✔ T4 a write failure is visible
+ ✔ T4 the observer exits non zero on a failed write
+ ✔ T5 a failure never aborts the commit
+ ✔ T6 the reader tolerates a missing stream
+ ✔ T6 the dashboard reads the new path
+ ✔ T7 the hook stages nothing and creates no commit
+ ✔ T8 checkout of an old commit and back keeps the stream
+ ✔ T9 a second worktree merges the untracking
+ ✔ T12 a refused merge then the procedure
+ ✔ T15 the commit field is the ranges right end
+ ✔ T15 the default range names head
+ ✔ T16 the recommendation observer reads the new path
+ ✘ T11 the move from todays state keeps every line once
+   │
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 50ecadb · H1 f981c633affb744582353596fd47191adb823e1d · C2 25321a8356e25857f0c20b1fddcab98acd27bbc9
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (6 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:338
+   │
+ ✘ T10 the new path begins with the commit once
+   │
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 25321a8 · H1 f981c633affb744582353596fd47191adb823e1d · C2 25321a8356e25857f0c20b1fddcab98acd27bbc9
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:354
+   │
+ ✘ T13 i iv concurrent commits and a late write
+   │
+   │ == Test-presence observation (advisory — never blocks) ==
+   │ range: HEAD~1..HEAD · production files changed: 0 · test files changed: 0
+   │ · observation: no production behavior changed in this range
+   │ observation appended → engineering/verification/observations/test-presence.jsonl
+   │ fatal: update_ref failed for ref 'refs/heads/main': cannot lock ref 'refs/heads/main': is at 510416166ed0f0fa6f148ebad50377d6e509dcc6 but expected f981c633affb744582353596fd47191adb823e1d
+   │ move: step 4 (b): the branch moved since step 1 (a commit); C2 not published
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch e6a340d · H1 510416166ed0f0fa6f148ebad50377d6e509dcc6 · C2 919ee7ef54de9f8519918652d14c3990863f16cb
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (7 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:374
+   │
+ ✘ T13 ii a late hook write is reconciled
+   │
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 25321a8 · H1 f981c633affb744582353596fd47191adb823e1d · C2 25321a8356e25857f0c20b1fddcab98acd27bbc9
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:386
+   │
+ ✘ T13 iii a foreign staged file and commit a
+   │
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 9416541 · H1 f981c633affb744582353596fd47191adb823e1d · C2 25321a8356e25857f0c20b1fddcab98acd27bbc9
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (6 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:401
+   │
+ ✔ T13 v step 3b stops on an uncommitted edit
+ ✔ T13 v step 3b stops on a staged edit
+ ✔ T13 v step 3b stops on an untracked file at an added path
+ ✔ T13 vi step 4c refuses and rolls back
+ ✔ T13 vii a recreated old path before 4c
+ ✘ T13 viii a commit in the 4a 4b window
+   │
+   │ == Test-presence observation (advisory — never blocks) ==
+   │ range: HEAD~1..HEAD · production files changed: 0 · test files changed: 0
+   │ · observation: no production behavior changed in this range
+   │ observation appended → engineering/verification/observations/test-presence.jsonl
+   │ fatal: update_ref failed for ref 'refs/heads/main': cannot lock ref 'refs/heads/main': is at 510416166ed0f0fa6f148ebad50377d6e509dcc6 but expected f981c633affb744582353596fd47191adb823e1d
+   │ move: step 4 (b): the branch moved since step 1 (a commit); C2 not published
+   │ move: the old path exists again; running recovery R
+   │ move: R: done (try 1)
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 919ee7e · H1 510416166ed0f0fa6f148ebad50377d6e509dcc6 · C2 919ee7ef54de9f8519918652d14c3990863f16cb
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (6 lines)
+   │ move: state: engineering/verification/observations/local/R-1.jsonl.merged (1 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:468
+   │
+ ✘ T13 viii b a second commit during r and a late write
+   │
+   │ == Test-presence observation (advisory — never blocks) ==
+   │ range: HEAD~1..HEAD · production files changed: 0 · test files changed: 0
+   │ · observation: no production behavior changed in this range
+   │ observation appended → engineering/verification/observations/test-presence.jsonl
+   │ fatal: update_ref failed for ref 'refs/heads/main': cannot lock ref 'refs/heads/main': is at 510416166ed0f0fa6f148ebad50377d6e509dcc6 but expected f981c633affb744582353596fd47191adb823e1d
+   │ move: step 4 (b): the branch moved since step 1 (a commit); C2 not published
+   │ move: the old path exists again; running recovery R
+   │
+   │ == Test-presence observation (advisory — never blocks) ==
+   │ range: HEAD~1..HEAD · production files changed: 0 · test files changed: 0
+   │ · observation: no production behavior changed in this range
+   │ observation appended → engineering/verification/observations/test-presence.jsonl
+   │ move: R5: the old path exists again (a commit during R); repeating from R1
+   │ move: R6: engineering/verification/observations/local/R-1.jsonl.merged grew after its merge; the late bytes were appended to the old path
+   │ move: R: done (try 2)
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch afcaef0 · H1 3bb193ba98a18a4a5017ace3c0be6dd12cc46423 · C2 afcaef0aaad05e54ebed603e5209fc5af5b79b10
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (8 lines)
+   │ move: state: engineering/verification/observations/local/R-1.jsonl.merged (2 lines)
+   │ move: state: engineering/verification/observations/local/R-2.jsonl.merged (1 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:485
+   │
+ ✘ T13 viii c r interrupted after r3 and resumed
+   │
+   │ move: an interrupted recovery R was found; resuming it
+   │ move: R resume: the append was complete; continuing at R4
+   │ move: R: done (try 1)
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 919ee7e · H1 510416166ed0f0fa6f148ebad50377d6e509dcc6 · C2 919ee7ef54de9f8519918652d14c3990863f16cb
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (6 lines)
+   │ move: state: engineering/verification/observations/local/R-1.jsonl.merged (1 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:618
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:494
+   │
+ ✘ T13 viii c r interrupted mid append and resumed
+   │
+   │ move: an interrupted recovery R was found; resuming it
+   │ move: R resume: A truncated to S0 = 915 (only R's own partial append lay beyond it); redoing R3
+   │ move: R: done (try 1)
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 919ee7e · H1 510416166ed0f0fa6f148ebad50377d6e509dcc6 · C2 919ee7ef54de9f8519918652d14c3990863f16cb
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (6 lines)
+   │ move: state: engineering/verification/observations/local/R-1.jsonl.merged (1 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:618
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:499
+   │
+ ✘ T14 the ignore precedes the copy
+   │
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 25321a8 · H1 f981c633affb744582353596fd47191adb823e1d · C2 25321a8356e25857f0c20b1fddcab98acd27bbc9
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:511
+   │
+ ✘ T15 step 7 names c2 after head moved
+   │
+   │ head: cannot open 'engineering/verification/observations/local/old-path-aside.jsonl' for reading: No such file or directory
+   │ move: STOP: step 5: the aside file does not begin with step 3's copy
+   │ move: state: branch 25321a8 · H1 f981c633affb744582353596fd47191adb823e1d · C2 25321a8356e25857f0c20b1fddcab98acd27bbc9
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:524
+   │
+
+FAILURES!
+Tests: 31, Assertions: 721, Failures: 11.

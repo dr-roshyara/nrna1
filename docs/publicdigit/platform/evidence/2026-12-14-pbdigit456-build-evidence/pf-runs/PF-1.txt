@@ -1,0 +1,286 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+F.FF.WF....F...FFFFFFFFFFFFFFFF                                   31 / 31 (100%)
+
+Time: 00:07.431, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✘ T1 a clean tree stays clean after a commit
+   │
+   │ precondition: clean before
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -''
+   │ +'M engineering/verification/observations/local/test-presence.jsonl'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:96
+   │
+ ✔ T2 the observation is recorded at the new path
+ ✘ T3 the new path is ignored and never tracked
+   │
+   │ the new path is not ignored by .gitignore
+   │ Failed asserting that 1 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:120
+   │
+ ✘ T4 a write failure is visible
+   │
+   │ precondition
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -''
+   │ +'M engineering/verification/observations/local/test-presence.jsonl'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:128
+   │
+ ✔ T4 the observer exits non zero on a failed write
+ ⚠ T5 a failure never aborts the commit
+ ✘ T6 the reader tolerates a missing stream
+   │
+   │ Failed asserting that file "<fixture>/repo/engineering/verification/observations/local/test-presence.jsonl" does not exist.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:171
+   │
+ ✔ T6 the dashboard reads the new path
+ ✔ T7 the hook stages nothing and creates no commit
+ ✔ T8 checkout of an old commit and back keeps the stream
+ ✔ T9 a second worktree merges the untracking
+ ✘ T12 a refused merge then the procedure
+   │
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'{"ts":"2001-02-03T04:05:06+00:00","range":"local1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │ +'{"ts":"2001-02-03T04:05:06+00:00","range":"pf11","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │ +{"ts":"2001-02-03T04:05:06+00:00","range":"local1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │  {"ts":"2001-02-03T04:05:06+00:00","range":"local2","commit":"abc2","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │  '
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:264
+   │
+ ✔ T15 the commit field is the ranges right end
+ ✔ T15 the default range names head
+ ✔ T16 the recommendation observer reads the new path
+ ✘ T11 the move from todays state keeps every line once
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch 6df25d7 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:338
+   │
+ ✘ T10 the new path begins with the commit once
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch 6df25d7 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:354
+   │
+ ✘ T13 i iv concurrent commits and a late write
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch 29121b0 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:374
+   │
+ ✘ T13 ii a late hook write is reconciled
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch 29121b0 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:386
+   │
+ ✘ T13 iii a foreign staged file and commit a
+   │
+   │ git ls-tree --name-only  -- foreign.txt failed: fatal: Not a valid object name foreign.txt
+   │
+   │ Failed asserting that 128 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:831
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:825
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:400
+   │
+ ✘ T13 v step 3b stops on an uncommitted edit
+   │
+   │ Failed asserting that 'move: STOP: step 1: the new path is not ignored\n
+   │ move: state: branch a0bbe17 · H1 ? · C2 ?\n
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)\n
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d\n
+   │ ' [UTF-8](length: 237) contains "step 3b:" [ASCII](length: 8).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:632
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:413
+   │
+ ✘ T13 v step 3b stops on a staged edit
+   │
+   │ Failed asserting that 'move: STOP: step 1: the new path is not ignored\n
+   │ move: state: branch a0bbe17 · H1 ? · C2 ?\n
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)\n
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d\n
+   │ ' [UTF-8](length: 237) contains "step 3b:" [ASCII](length: 8).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:632
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:418
+   │
+ ✘ T13 v step 3b stops on an untracked file at an added path
+   │
+   │ Failed asserting that 'move: STOP: step 1: the new path is not ignored\n
+   │ move: state: branch a0bbe17 · H1 ? · C2 ?\n
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)\n
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d\n
+   │ ' [UTF-8](length: 237) contains "step 3b:" [ASCII](length: 8).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:632
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:423
+   │
+ ✘ T13 vi step 4c refuses and rolls back
+   │
+   │ their edit was overwritten
+   │ Failed asserting that '/node_modules\n
+   │ /public/hot\n
+   │ /storage/*.key\n
+   │ /vendor\n
+   │ /test\n
+   │ .env\n
+   │ .env.testing\n
+   │ .env.backup\n
+   │ .phpunit.result.cache\n
+   │ docker-compose.override.yml\n
+   │ Homestead.json\n
+   │ Homestead.yaml \n
+   │ npm-debug.log\n
+   │ yarn-error.log\n
+   │ /.idea\n
+   │ /.vscode\n
+   │ .env_bak \n
+   │ storage/framework/\n
+   │ /bootstrap/cache/\n
+   │ /public/organisations/\n
+   │ /storage/app/private/\n
+   │ /storage/app/public/\n
+   │ /storage/app/exports/\n
+   │ .aider*\n
+   │ .worktrees/\n
+   │ .claude/runtime/\n
+   │ \n
+   │ # PB-007 quality/architecture gate artifacts (generated)\n
+   │ /infection-log.txt\n
+   │ /infection-summary.txt\n
+   │ /.deptrac.cache\n
+   │ /build/\n
+   │ .claude/runtime/\n
+   │ \n
+   │ # Python bytecode from research experiment code\n
+   │ __pycache__/\n
+   │ *.pyc\n
+   │ docs/knowledgeos/chronological-read/20-FAMILIES/_derived.json\n
+   │ docs/knowledgeos/chronological-read/P3B-ABSENCE-SEARCH.jsonl\n
+   │ \n
+   │ # PBDIGIT-274 isolated test database settings (holds a password; local only)\n
+   │ /.pbdigit274.env\n
+   │ \n
+   │ # EKS-85: the Engineering Briefing observation log is local operational evidence (Principal decision C)\n
+   │ /engineering/verification/observations/briefing.jsonl\n
+   │ \n
+   │ # Python (scripts/snf-research research runner; from kos-v11-ddd-refinement, 2026-11-29)\n
+   │ __pycache__/\n
+   │ *.pyc\n
+   │ ' ends with "# foreign
+   │ ".
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:437
+   │
+ ✘ T13 vii a recreated old path before 4c
+   │
+   │ a line was lost
+   │ Failed asserting that an array contains '{"ts":"2001-02-03T04:05:06+00:00","range":"t13vii-late1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}'.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:650
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:458
+   │
+ ✘ T13 viii a commit in the 4a 4b window
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch 16882d2 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:468
+   │
+ ✘ T13 viii b a second commit during r and a late write
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch 16882d2 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:485
+   │
+ ✘ T13 viii c r interrupted after r3 and resumed
+   │
+   │ the interruption did not happen
+   │ Failed asserting that 3 is identical to 99.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:615
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:494
+   │
+ ✘ T13 viii c r interrupted mid append and resumed
+   │
+   │ the interruption did not happen
+   │ Failed asserting that 3 is identical to 99.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:615
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:499
+   │
+ ✘ T14 the ignore precedes the copy
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch f9a935a · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:511
+   │
+ ✘ T15 step 7 names c2 after head moved
+   │
+   │ move: STOP: step 1: the new path is not ignored
+   │ move: state: branch d017285 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/test-presence.jsonl (5 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:524
+   │
+
+FAILURES!
+Tests: 31, Assertions: 722, Failures: 21, Warnings: 2.

@@ -1,0 +1,26 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+..............                                                    14 / 14 (100%)
+
+Time: 00:01.500, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✔ T1 a clean tree stays clean after a commit
+ ✔ T2 the observation is recorded at the new path
+ ✔ T3 the new path is ignored and never tracked
+ ✔ T4 a write failure is visible
+ ✔ T4 the observer exits non zero on a failed write
+ ✔ T5 a failure never aborts the commit
+ ✔ T6 the reader tolerates a missing stream
+ ✔ T6 the dashboard reads the new path
+ ✔ T7 the hook stages nothing and creates no commit
+ ✔ T8 checkout of an old commit and back keeps the stream
+ ✔ T9 a second worktree merges the untracking
+ ✔ T12 a refused merge then the procedure
+ ✔ T15 the commit field is the ranges right end
+ ✔ T15 the default range names head
+
+OK (14 tests, 195 assertions)

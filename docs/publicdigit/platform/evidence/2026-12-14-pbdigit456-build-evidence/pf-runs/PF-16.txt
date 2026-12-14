@@ -1,0 +1,76 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+...........................FF..                                   31 / 31 (100%)
+
+Time: 00:08.186, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✔ T1 a clean tree stays clean after a commit
+ ✔ T2 the observation is recorded at the new path
+ ✔ T3 the new path is ignored and never tracked
+ ✔ T4 a write failure is visible
+ ✔ T4 the observer exits non zero on a failed write
+ ✔ T5 a failure never aborts the commit
+ ✔ T6 the reader tolerates a missing stream
+ ✔ T6 the dashboard reads the new path
+ ✔ T7 the hook stages nothing and creates no commit
+ ✔ T8 checkout of an old commit and back keeps the stream
+ ✔ T9 a second worktree merges the untracking
+ ✔ T12 a refused merge then the procedure
+ ✔ T15 the commit field is the ranges right end
+ ✔ T15 the default range names head
+ ✔ T16 the recommendation observer reads the new path
+ ✔ T11 the move from todays state keeps every line once
+ ✔ T10 the new path begins with the commit once
+ ✔ T13 i iv concurrent commits and a late write
+ ✔ T13 ii a late hook write is reconciled
+ ✔ T13 iii a foreign staged file and commit a
+ ✔ T13 v step 3b stops on an uncommitted edit
+ ✔ T13 v step 3b stops on a staged edit
+ ✔ T13 v step 3b stops on an untracked file at an added path
+ ✔ T13 vi step 4c refuses and rolls back
+ ✔ T13 vii a recreated old path before 4c
+ ✔ T13 viii a commit in the 4a 4b window
+ ✔ T13 viii b a second commit during r and a late write
+ ✘ T13 viii c r interrupted after r3 and resumed
+   │
+   │ move: an interrupted recovery R was found; resuming it
+   │ move: R resume: A truncated to S0 = 915 (only R's own partial append lay beyond it); redoing R3
+   │ move: STOP: R3: A[S0:] is not exactly Rn's bytes
+   │ move: state: branch 5104161 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/local/old-path-aside.jsonl (7 lines)
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (5 lines)
+   │ move: state: engineering/verification/observations/local/R.journal (1 lines)
+   │ move: state: engineering/verification/observations/local/R-1.jsonl (1 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:618
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:494
+   │
+ ✘ T13 viii c r interrupted mid append and resumed
+   │
+   │ move: an interrupted recovery R was found; resuming it
+   │ move: R resume: A truncated to S0 = 915 (only R's own partial append lay beyond it); redoing R3
+   │ move: STOP: R3: A[S0:] is not exactly Rn's bytes
+   │ move: state: branch 5104161 · H1 ? · C2 ?
+   │ move: state: engineering/verification/observations/local/old-path-aside.jsonl (6 lines)
+   │ move: state: engineering/verification/observations/local/test-presence.jsonl (5 lines)
+   │ move: state: engineering/verification/observations/local/R.journal (1 lines)
+   │ move: state: engineering/verification/observations/local/R-1.jsonl (1 lines)
+   │ move: state: index entry for the old path: 100644 8ccded82bff3d
+   │
+   │ Failed asserting that 3 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:618
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:499
+   │
+ ✔ T14 the ignore precedes the copy
+ ✔ T15 step 7 names c2 after head moved
+
+FAILURES!
+Tests: 31, Assertions: 859, Failures: 2.

@@ -1,0 +1,112 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+.......................FF......                                   31 / 31 (100%)
+
+Time: 00:08.609, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✔ T1 a clean tree stays clean after a commit
+ ✔ T2 the observation is recorded at the new path
+ ✔ T3 the new path is ignored and never tracked
+ ✔ T4 a write failure is visible
+ ✔ T4 the observer exits non zero on a failed write
+ ✔ T5 a failure never aborts the commit
+ ✔ T6 the reader tolerates a missing stream
+ ✔ T6 the dashboard reads the new path
+ ✔ T7 the hook stages nothing and creates no commit
+ ✔ T8 checkout of an old commit and back keeps the stream
+ ✔ T9 a second worktree merges the untracking
+ ✔ T12 a refused merge then the procedure
+ ✔ T15 the commit field is the ranges right end
+ ✔ T15 the default range names head
+ ✔ T16 the recommendation observer reads the new path
+ ✔ T11 the move from todays state keeps every line once
+ ✔ T10 the new path begins with the commit once
+ ✔ T13 i iv concurrent commits and a late write
+ ✔ T13 ii a late hook write is reconciled
+ ✔ T13 iii a foreign staged file and commit a
+ ✔ T13 v step 3b stops on an uncommitted edit
+ ✔ T13 v step 3b stops on a staged edit
+ ✔ T13 v step 3b stops on an untracked file at an added path
+ ✘ T13 vi step 4c refuses and rolls back
+   │
+   │ their edit was overwritten
+   │ Failed asserting that '/node_modules\n
+   │ /public/hot\n
+   │ /storage/*.key\n
+   │ /vendor\n
+   │ /test\n
+   │ .env\n
+   │ .env.testing\n
+   │ .env.backup\n
+   │ .phpunit.result.cache\n
+   │ docker-compose.override.yml\n
+   │ Homestead.json\n
+   │ Homestead.yaml \n
+   │ npm-debug.log\n
+   │ yarn-error.log\n
+   │ /.idea\n
+   │ /.vscode\n
+   │ .env_bak \n
+   │ storage/framework/\n
+   │ /bootstrap/cache/\n
+   │ /public/organisations/\n
+   │ /storage/app/private/\n
+   │ /storage/app/public/\n
+   │ /storage/app/exports/\n
+   │ .aider*\n
+   │ .worktrees/\n
+   │ .claude/runtime/\n
+   │ \n
+   │ # PB-007 quality/architecture gate artifacts (generated)\n
+   │ /infection-log.txt\n
+   │ /infection-summary.txt\n
+   │ /.deptrac.cache\n
+   │ /build/\n
+   │ .claude/runtime/\n
+   │ \n
+   │ # Python bytecode from research experiment code\n
+   │ __pycache__/\n
+   │ *.pyc\n
+   │ docs/knowledgeos/chronological-read/20-FAMILIES/_derived.json\n
+   │ docs/knowledgeos/chronological-read/P3B-ABSENCE-SEARCH.jsonl\n
+   │ \n
+   │ # PBDIGIT-274 isolated test database settings (holds a password; local only)\n
+   │ /.pbdigit274.env\n
+   │ \n
+   │ # EKS-85: the Engineering Briefing observation log is local operational evidence (Principal decision C)\n
+   │ /engineering/verification/observations/briefing.jsonl\n
+   │ # PBDIGIT-456: the test-presence stream is local operational evidence, written by the post-commit hook; never tracked\n
+   │ /engineering/verification/observations/local/\n
+   │ \n
+   │ # Python (scripts/snf-research research runner; from kos-v11-ddd-refinement, 2026-11-29)\n
+   │ __pycache__/\n
+   │ *.pyc\n
+   │ ' ends with "# foreign
+   │ ".
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:437
+   │
+ ✘ T13 vii a recreated old path before 4c
+   │
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'f981c633affb744582353596fd47191adb823e1d'
+   │ +'25321a8356e25857f0c20b1fddcab98acd27bbc9'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:456
+   │
+ ✔ T13 viii a commit in the 4a 4b window
+ ✔ T13 viii b a second commit during r and a late write
+ ✔ T13 viii c r interrupted after r3 and resumed
+ ✔ T13 viii c r interrupted mid append and resumed
+ ✔ T14 the ignore precedes the copy
+ ✔ T15 step 7 names c2 after head moved
+
+FAILURES!
+Tests: 31, Assertions: 853, Failures: 2.

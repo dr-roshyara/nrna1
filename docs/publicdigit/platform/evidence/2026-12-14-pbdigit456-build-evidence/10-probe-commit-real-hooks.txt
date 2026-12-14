@@ -1,0 +1,7 @@
+
+╔══════════════════════════════════════════════════╗
+║  🎨 Design System Pre-Commit Gate                ║
+╚══════════════════════════════════════════════════╝
+
+→ lint-staged could not find any staged files matching configured tasks.
+✅ Pre-commit check complete.

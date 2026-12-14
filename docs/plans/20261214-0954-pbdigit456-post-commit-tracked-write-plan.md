@@ -388,3 +388,11 @@
 | D-645 (5) | `eks_briefing/02` line 194 joins §4; T9 does not catch PF-5, T8 does (shown in the build) | §4, §5 |
 
 *Planning only. No hook, script, CI or `.gitignore` change, no index change.*
+
+## 22 · Build progress (D-644 (5), D-645, D-646; progress lines only, D-645 (2))
+
+- **Built** on `platform/pbdigit456-hook` (base `8fb968dc8`): RED `74dbed4f6` → GREEN `acab41401`; guides `1c8c79348`; RED `c57b4a768` (move tests and T16 against a no-op stub) → GREEN `a56dfbd14`; **B = `b2ed7b66b`** (exactly the 13 §4 files). 31/31; PF-1 … PF-17 caught (PF-4 green by design; PF-5 by T8; PF-7 and PF-16 by the script's own guards).
+- **Moved** under the commit hold (D-646): **C2 = `a7e806b40`**, parent H1 `2628228d7`, attempt 1, exit 0; step 6 (i)–(v) and step 7 re-checked after the fact; the local stream holds 2,924 lines, its first 2,870 byte-identical to `7823b93ac`; verified independently by PDGE.
+- **Evidence:** `docs/publicdigit/platform/evidence/2026-12-14-pbdigit456-build-evidence/`.
+- **Next:** the independent build review (commissioned by the Principal), then the Principal's acceptance (`Guide:` `developer_guide/engineering_observations/12_test_presence_local_stream.md`). 455-1 waits for that acceptance (D-640 (4) (b)).
+- **The interim rule** in `.claude/CLAUDE.md` (D-632 (5)) can now be retired by its owner: the post-commit hook no longer writes a tracked file. Not changed here.

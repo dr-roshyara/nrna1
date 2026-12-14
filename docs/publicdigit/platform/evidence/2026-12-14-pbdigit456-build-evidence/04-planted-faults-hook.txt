@@ -1,0 +1,7 @@
+PF-1 exit=1 failing: T1 a clean tree stays clean after a commit;T3 the new path is ignored and never tracked;T4 a write failure is visible;T6 the reader tolerates a missing stream;T12 a refused merge then the procedure;
+PF-2 exit=1 failing: T4 a write failure is visible;
+PF-3 exit=1 failing: T1 a clean tree stays clean after a commit;T3 the new path is ignored and never tracked;T7 the hook stages nothing and creates no commit;T8 checkout of an old commit and back keeps the stream;
+PF-4 exit=0 failing: 
+PF-5 exit=1 failing: T1 a clean tree stays clean after a commit;T2 the observation is recorded at the new path;T4 a write failure is visible;T4 the observer exits non zero on a failed write;T8 checkout of an old commit and back keeps the stream;
+PF-6 exit=1 failing: T4 a write failure is visible;T4 the observer exits non zero on a failed write;
+PF-13 exit=1 failing: T15 the commit field is the ranges right end;

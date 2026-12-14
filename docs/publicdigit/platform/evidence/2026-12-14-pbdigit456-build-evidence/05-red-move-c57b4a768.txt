@@ -1,0 +1,176 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+..............FFFFFFFFFFFFFFFFF                                   31 / 31 (100%)
+
+Time: 00:05.379, Memory: 12.00 MB
+
+Post Commit Hook (Tests\Unit\Tooling\PostCommitHook)
+ ✔ T1 a clean tree stays clean after a commit
+ ✔ T2 the observation is recorded at the new path
+ ✔ T3 the new path is ignored and never tracked
+ ✔ T4 a write failure is visible
+ ✔ T4 the observer exits non zero on a failed write
+ ✔ T5 a failure never aborts the commit
+ ✔ T6 the reader tolerates a missing stream
+ ✔ T6 the dashboard reads the new path
+ ✔ T7 the hook stages nothing and creates no commit
+ ✔ T8 checkout of an old commit and back keeps the stream
+ ✔ T9 a second worktree merges the untracking
+ ✔ T12 a refused merge then the procedure
+ ✔ T15 the commit field is the ranges right end
+ ✔ T15 the default range names head
+ ✘ T16 the recommendation observer reads the new path
+   │
+   │ the test_presence fact was not assembled from the new path
+   │ Failed asserting that '\n
+   │ == Recommendation Engine v1 (advisory — the developer decides) ==\n
+   │ rules: 5 · facts sources: 1 · drafts: 0 · new (after dedup): 0\n
+   │ no new recommendations (all open items already issued)\n
+   │ decide with: php scripts/observations/recommendation-decide.php <id> accepted|ignored|deferred <reason_code> [comment]\n
+   │ ' [UTF-8](length: 309) contains "[R2] t16-2" [ASCII](length: 10).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:320
+   │
+ ✘ T11 the move from todays state keeps every line once
+   │
+   │ Failed asserting that file "<fixture>/repo/engineering/verification/observations/test-presence.jsonl" does not exist.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:339
+   │
+ ✘ T10 the new path begins with the commit once
+   │
+   │ Failed asserting that '' starts with "{"ts":"2001-02-03T04:05:06+00:00","range":"seed1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │ {"ts":"2001-02-03T04:05:06+00:00","range":"seed2","commit":"abc2","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │ {"ts":"2001-02-03T04:05:06+00:00","range":"seed3","commit":"abc3","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}
+   │ ".
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:357
+   │
+ ✘ T13 i iv concurrent commits and a late write
+   │
+   │ (i): the compare-and-swap was not refused
+   │ Failed asserting that 'move: not implemented\n
+   │ ' [ASCII](length: 22) contains "step 4 (b): the branch moved" [ASCII](length: 28).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:373
+   │
+ ✘ T13 ii a late hook write is reconciled
+   │
+   │ a line was lost
+   │ Failed asserting that an array contains '{"ts":"2001-02-03T04:05:06+00:00","range":"seed1","commit":"abc1","production_changed":0,"tests_changed":0,"production_without_tests":false,"production_files":[],"test_files":[]}'.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:649
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:386
+   │
+ ✘ T13 iii a foreign staged file and commit a
+   │
+   │ git ls-tree --name-only  -- foreign.txt failed: fatal: Not a valid object name foreign.txt
+   │
+   │ Failed asserting that 128 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:830
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:824
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:400
+   │
+ ✘ T13 v step 3b stops on an uncommitted edit
+   │
+   │ move: not implemented
+   │
+   │ Failed asserting that 0 is identical to 3.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:630
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:412
+   │
+ ✘ T13 v step 3b stops on a staged edit
+   │
+   │ move: not implemented
+   │
+   │ Failed asserting that 0 is identical to 3.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:630
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:417
+   │
+ ✘ T13 v step 3b stops on an untracked file at an added path
+   │
+   │ move: not implemented
+   │
+   │ Failed asserting that 0 is identical to 3.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:630
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:422
+   │
+ ✘ T13 vi step 4c refuses and rolls back
+   │
+   │ move: not implemented
+   │
+   │ Failed asserting that 0 is identical to 3.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:436
+   │
+ ✘ T13 vii a recreated old path before 4c
+   │
+   │ move: not implemented
+   │
+   │ Failed asserting that 0 is identical to 3.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:454
+   │
+ ✘ T13 viii a commit in the 4a 4b window
+   │
+   │ Failed asserting that 'move: not implemented\n
+   │ ' [ASCII](length: 22) contains "running recovery R" [ASCII](length: 18).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:468
+   │
+ ✘ T13 viii b a second commit during r and a late write
+   │
+   │ Failed asserting that 'move: not implemented\n
+   │ ' [ASCII](length: 22) contains "repeating from R1" [ASCII](length: 17).
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:485
+   │
+ ✘ T13 viii c r interrupted after r3 and resumed
+   │
+   │ the interruption did not happen
+   │ Failed asserting that 0 is identical to 99.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:614
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:493
+   │
+ ✘ T13 viii c r interrupted mid append and resumed
+   │
+   │ the interruption did not happen
+   │ Failed asserting that 0 is identical to 99.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:614
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:498
+   │
+ ✘ T14 the ignore precedes the copy
+   │
+   │ git add -A staged something after the move
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -''
+   │ +'engineering/verification/observations/test-presence.jsonl'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:513
+   │
+ ✘ T15 step 7 names c2 after head moved
+   │
+   │ git rev-parse --short  failed: fatal: Needed a single revision
+   │
+   │ Failed asserting that 128 is identical to 0.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:830
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:824
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:667
+   │ <build-worktree>/tests/Unit/Tooling/PostCommitHookTest.php:525
+   │
+
+FAILURES!
+Tests: 31, Assertions: 680, Failures: 17, Warnings: 3.

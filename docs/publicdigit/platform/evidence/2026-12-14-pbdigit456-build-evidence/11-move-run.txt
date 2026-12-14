@@ -1,0 +1,18 @@
+# the move, main tree, 2026-12-14T16:56:39Z
+# HEAD before (H1): 2628228d7102b02a1fc12a73874bf797108d1d04
+# command: bash ../nrna1-pbdigit456-build/scripts/observations/move-test-presence-stream.sh --branch election-flow-updated --build b2ed7b66b --message-file <scratch>/c2-message.txt
+# exit=0
+## stdout
+## stderr
+move: attempt 1: step 1
+move: done: C2 a7e806b40 published; the stream is engineering/verification/observations/local/test-presence.jsonl (2924 lines)
+## C2 message
+fix(tooling): PBDIGIT-456 C2 - the post-commit test-presence stream moves to the never-tracked local path; failures visible; the old path leaves the index
+
+Published by scripts/observations/move-test-presence-stream.sh (plan Rev 2.2 section 3 steps 1-7, 3b, R; D-644 (5), D-645).
+Tree = H1 plus exactly the section 4 allowlist from the accepted build commit b2ed7b66b
+(branch platform/pbdigit456-hook: RED 74dbed4f6 -> GREEN acab41401; RED c57b4a768 -> GREEN a56dfbd14),
+minus engineering/verification/observations/test-presence.jsonl (history kept at 7823b93ac).
+Built in a private index by commit-tree: no hook ran for this commit; step 7 writes its observation line.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
