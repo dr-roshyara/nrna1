@@ -9,9 +9,10 @@
 | File | Role |
 |---|---|
 | `.claude/scripts/development-status-sync.php` | regenerates the block between `<!-- AUTO-STATUS:BEGIN -->` and `<!-- AUTO-STATUS:END -->` |
-| `.claude/scripts/development-status-sync.sh` | the Stop-hook wrapper; never fails the session |
+| `.claude/scripts/development-status-sync.sh` | the Stop-hook wrapper; **never swallows a failure** (PBDIGIT-455 slice 455-1, AC-9): a non-zero exit is reported on stderr with exit 1, a non-blocking hook error; never exit 2 |
 | `.claude/settings.json` | `Stop` hook entry (timeout 20 s) |
 | `tests/Unit/Tooling/DevelopmentStatusSyncTest.php` | 10 hermetic tests; each builds its own temporary git repository |
+| `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` | the wrapper's three tests (failure, crash, success) and the backlog parser's tests; see [guide 04](04_records_parser_and_isolation.md) |
 
 ## What the block contains
 
@@ -25,7 +26,7 @@
 | Backlog items | total, open, done and other, read from each item's status field |
 
 **Backlog classification.**
-- The status field is a line starting with `**Status` or `| **Status`; a title that mentions "status" is ignored.
+- The status field is a line starting with `**Status` or `| **Status`, also after a bullet (`- **Status:**`), or a table row whose first cell is a plain `Status` (PBDIGIT-455 slice 455-1); a title that mentions "status" is ignored. The first such line wins. Unreadable stories and duplicate ids are named by `publicdigit_backlog_diagnostics()` ([guide 04](04_records_parser_and_isolation.md)).
 - The current state is read before the first `·`, since history follows it.
 - **Open:** OPEN, IN PROGRESS, PROPOSED, AWAITING, BLOCKED, PAUSED, BACKLOG, NOT SCHEDULED, REQUIRED, AUTHORISED, PARTIALLY. These words win over done words.
 - **Done:** DONE, ACCEPTED, CLOSED, RETIRED, SUPERSEDED, RESOLVED, FIXED, REPAIRED, IMPLEMENTED, GREEN.
@@ -37,6 +38,13 @@
 2. It builds the block. The block contains no clock time, only facts, so a second run changes nothing.
 3. It writes only if the block changed. Text outside the markers is never touched.
 4. **Reminder:** if there are commits today but the change log has no line starting `- **<today>`, it prints a reminder to update the manual sections.
+5. **The Stop-hook wrapper** runs the script with its output visible. If the script exits non-zero (exit 2 for a missing file or markers, or a PHP crash), the wrapper prints one line and exits 1, which the hook shows without blocking:
+
+```
+PBDIGIT-455 WARNING [status-sync-failed] development-status-sync: exit 2; docs/publicdigit/DEVELOPMENT-STATUS.md may be stale — run: php .claude/scripts/development-status-sync.php
+```
+
+Until slice 455-1 the wrapper discarded stderr and every exit code (`2>/dev/null || true`), so a broken script went unnoticed (D-303 (1)).
 
 ```bash
 php .claude/scripts/development-status-sync.php            # write the block
@@ -68,4 +76,4 @@ php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/
 
 **Administrator instructions:** none. Developer tooling only; nothing runs in production.
 
-**Traceability:** Principal instruction 2026-11-18 ("DEVELOPMENT-STATUS.md should be updated automatically") · `.claude/MEMORY.md` "Living development status" · `docs/publicdigit/DEVELOPMENT-STATUS.md`.
+**Traceability:** Principal instruction 2026-11-18 ("DEVELOPMENT-STATUS.md should be updated automatically") · `.claude/MEMORY.md` "Living development status" · `docs/publicdigit/DEVELOPMENT-STATUS.md` · PBDIGIT-455 slice 455-1 (the visible wrapper, the legacy status forms; plan Rev 4.8, D-650, D-651).
