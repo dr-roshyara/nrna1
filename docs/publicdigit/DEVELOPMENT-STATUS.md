@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `bbe54b5cb` (2026-12-14): docs(status): PBDIGIT-455 plan Rev 3.2 (reverse isolation test AC-19b) recorded (PBDIGIT-455) |
-| Commits | 2161 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
+| HEAD | `34d59a96c` (2026-12-14): docs(status): PBDIGIT-455 plan Rev 3.3 (AC-19b specified in full) recorded; scope confirmation routed to PD-Architect (PBDIGIT-455) |
+| Commits | 2163 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 101 (count only) |
 | Next free decision number | D-608 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,21 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-20261214-08 (the R3 review of the CI repair plan, PBDIGIT-452) returned REVISE AND RESUBMIT.**
+  - Filed byte-exact: `docs/publicdigit/reviews/2026-12-14-RV-20261214-08-pbdigit452-ci-repair-plan-review-report.md`, sha256 `03b426a6…f491`.
+  - Findings: 3 MAJOR, 5 MODERATE, 7 MINOR; no blocker.
+    - **F-1:** the acceptance criteria do not prove CI green; no real CI run is required.
+    - **F-2:** the merge gate's "nor this workflow does" clause.
+    - **F-3:** no control stops a release reaching a server below 8.5. The deploy guide is out of date (php8.1-fpm, no composer step).
+  - **Routed:** Session A revises the plan to Rev 1.2 (planning only).
+  - **The Principal decides:**
+    - Q-452-2 (the merge-gate workflow edit);
+    - Q-452-3 (fold PBDIGIT-453, with a Deptrac 4.7 pre-check and a stop-and-split rule);
+    - Q-452-4 (an exception to D-581 (5), or PD-Architect's narrow confirmation);
+    - where the release precondition lives;
+    - who authorises the first CI push, and whether a green run of all eight workflows is an acceptance condition.
+  - **Path 2.1 stays blocked.**
 
 - **2026-12-14 (PDGE): PBDIGIT-455 plan Rev 3.3** (`f790660f0`, sha256 `af626a82…`) specifies the reverse test AC-19b in full (§13.4).
   - It covers the scan set and exclusions, and four detection layers: derived identifiers, PHP tokens, composer and npm manifests.
