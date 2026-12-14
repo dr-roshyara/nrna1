@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3b293e98f` (2026-12-14): docs(organisation): PBDIGIT-454 person-record design Rev 1.2 - cites D-614 (B' ruled; officer review is the duplicate safeguard; applicant records allowed; contact verified by redeemed code); RF-1 parts 1-2 assessed as not needing a ruling under B'; Q-P2 and DEP-P6 restated as business questions BQ-1, BQ-2 with recommendations (PBDIGIT-454) |
-| Commits | 2194 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
-| Next free decision number | D-615 |
+| HEAD | `ed0bb315d` (2026-12-14): docs(membership): MEM-07 part 1 Rev 2.4 - answers RV-20261214-03: N-01 T0 requires Bound(R) via a Membership port over Identity I-4 (B-5), person record a T0 prerequisite under D-614 B', R-X1/R-X2 per R; N-02 AC-S-3 follows Q-R6; N-03 remaining lock-out disclosed; N-04..N-07 fixed; P-1..P-5 for the Principal (PBDIGIT-402) |
+| Commits | 2197 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 101 (count only) |
+| Next free decision number | D-616 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,19 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): records protocol Revision 5 (DRAFT, not in force)**: `docs/publicdigit/governance/…-DRAFT-rev5.md`.
+  - **Corrects** run 2's F-01 … F-05, F-07 and F-12, and run 1's S1-M1, S1-M2 and S1-D1 … D3:
+    - verbatim provenance;
+    - the merge contract by ancestry, with `Accepted:` and the authority disclosed as unchecked;
+    - the status baseline (T-0);
+    - slice states, ties, the BLOCKED overlay and stage combinations;
+    - check at commit, apply at EV-11;
+    - hook scripts as shared configuration;
+    - disclosed unenforced controls.
+  - **TDD:** the checks were RED against no file and against Revision 4 (37 failures), then GREEN; they also re-run Revision 4's checks. Disagreements W-5 and W-6.
+  - **Next:** the re-commission of RV-20261214-07.
+- **2026-12-14 (PDGE): MEM-07 part 1 Rev 2.4** (PD-Architect, `ed0bb315d`, `b95629a6…6e23`). N-01 … N-07 are accepted. T0 requires `Bound(R)`. All three design revisions are ready for re-review. **P-1 … P-5 are queued behind D-615.**
 
 - **2026-12-14 (PDGE): D-615.** The automatic records process has the highest priority. PDGE is writing protocol Rev 5 now.
 - **2026-12-14 (PDGE): PD-Architect's design revisions received.**
