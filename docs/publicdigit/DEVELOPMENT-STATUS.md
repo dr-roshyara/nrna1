@@ -404,6 +404,13 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): D-605; protocol Revision 4** (`…-protocol-DRAFT-rev4.md`; Revision 3 unchanged).
+  - Blockers backed by evidence are kept as **separate blocker records**; the decision register holds decisions only.
+  - Build steps move **per slice**, and any order between them comes only from the Principal's words.
+  - Merges are **visible (`--no-ff`)**; other merges are reported, never guessed.
+  - Start and blocker records go in `docs/publicdigit/records/`.
+  - **Next:** Session A aligns the 455 plan; PDGE prepares the combined R3 commission.
+
 - **2026-12-14 (PDGE): PD-Architect confirmed protocol Rev 3, the 455 plan Rev 3.0 and the 456 plan** (`26b9da6f3`): **CONFIRMED**, with consistency points C-1 … C-3 and notes N-1 … N-4.
   - The start-record form is confirmed; its folder (Q-455-14) is PENDING.
   - **C-1:** evidence-backed blockers would otherwise sit in the decision register as non-decisions.
