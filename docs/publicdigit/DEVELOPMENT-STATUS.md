@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `c36cbf0fa` (2026-12-14): docs(plan): PBDIGIT-455 plan Rev 2.1 - aligned to protocol Rev 2 (D-602): T-1..T-15 as data, DONE unqualified (E-10 regression), effect provenance, EV-10 check-only and EV-11 apply step, path order from effects, G-1..G-13 negative suite, records-tooling isolation fitness test; planning only (PBDIGIT-455) |
-| Commits | 2136 ahead of `origin/election-flow-updated` |
+| HEAD | `bff6486af` (2026-12-14): docs(review): PD-Architect confirmation of corrections B-1..B-6 in protocol Rev 2 and PBDIGIT-455 plan Rev 2.1 (D-602 (2)) - confirmed with residual points R-1..R-4 (PBDIGIT-455) |
+| Commits | 2138 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
 | Next free decision number | D-603 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
@@ -390,6 +390,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PD-Architect confirmed the corrections** (`bff6486af`): **CONFIRMED WITH FOUR RESIDUAL POINTS.**
+  - R-1: the position of non-story path rows; the roadmap and the path can drift apart.
+  - R-2: does every blocker need a Principal decision?
+  - R-3: plan §19 is stale; the protocol's G-4 and G-8 wording claims too much.
+  - R-4: a guard against later re-enabling apply-at-session-end.
+  - B-1 … B-6 are confirmed; the boundaries are preserved; D-600 conforms.
+  - **The Principal decides:** fix before RV-20261214-07, or hand the points to it.
 
 - **2026-12-14 (PDGE): both builder plans are in.**
   - **PBDIGIT-455, Rev 2.1** (`c36cbf0fa`) follows protocol Rev 2. It raises new questions Q-455-1a, 9, 11, 12 and 13.
