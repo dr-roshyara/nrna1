@@ -4190,4 +4190,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-661 | "The 8 branches were already deleted before your 'dont delete yet' arrived (you had approved them in D-660, and the builder finished a few minutes ago). No work is lost: every commit is still inside election-flow-updated, so each branch can be recreated exactly at its old tip. I have told the builder to delete nothing further. What do you want?" | **"Restore the 8 branches (Recommended)"**: "The builder recreates all 8 branch names at their exact former tips (a safe, purely local act), without recreating the 7 working copies. Nothing else changes; further deletion waits for your go." *Effect:* Session A recreates `membership/pbdigit445-m1-tests` `78418c0c0`, `organisation/pbdigit445-k4a1` `e66666c76`, `organisation/pbdigit445-k4a2` `02c7ae6a4`, `communication/pbdigit446-c0` `21876577d`, `communication/pbdigit446-c1a` `d75dbe391`, `governance/pbdigit447-g1b` `49d6ca4d1`, `organisation/pbdigit448-o1` `c0ed33a18` and `organisation/s5-thin-import-coordinator` `75f84d1f2` with `git branch <name> <sha>`. The working copies are not recreated. **No branch or worktree is deleted until the Principal says so again; D-660's authority is spent.** |
 
-**Next free: D-662.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.432 Decision D-662 (PDGE asks PD-Architect which product slice comes first)
+**Provenance:** the Principal's direct words in the PDGE session, 2026-12-14, choosing between (1) putting PD-Architect's 8 provider questions and (2) first asking PD-Architect which slice comes first.
+
+| # | Statement (verbatim) | Effect |
+|---|---|---|
+| D-662 | "ask PD-Architect which product slice comes first" | **Principal-stated (D-662):** PDGE asks PD-Architect for a **recommendation, with reasons**, on the first product-development slice on `election-flow-updated` (Laravel 12; D-658, D-659). The candidates include PBDIGIT-461 and PBDIGIT-462 (plans on hold, 8 open questions) and C-2. The recommendation decides nothing: the choice is the Principal's, and any build still needs a slice-specific Build Authorisation (D-659 (2)). |
+
+**Next free: D-663.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
