@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f1dbd5294` (2026-12-14): docs(session): RV-20261214-08 (PBDIGIT-452 CI repair plan) drafted, not issued (PBDIGIT-452) |
-| Commits | 2151 ahead of `origin/election-flow-updated` |
+| HEAD | `a5afcc49d` (2026-12-14): docs(review): RV-20261214-08 Amendment 1 - approval block; Q-452-3/4 assessed not exempted; release-before-server-upgrade question (PBDIGIT-452) |
+| Commits | 2153 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-607 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PD-Architect reviewed the principal reviewer's "engineering governance automation context map"** (`92730a871`, on the Principal's instruction; DRAFT, decides nothing).
+  - Seven disagreements, DA-1 … DA-7: a map of roles is a responsibility map, not a DDD context map, and is not added to the product context map; there is no umbrella capability.
+  - It is **consistent with protocol Rev 4 and the plans.** Gap **G-A1:** the reverse isolation test (no product code references the tooling) is untested; verified today, no `app/` or `routes/` file references `.claude/scripts`.
+  - **Open for the Principal:** the responsibility-map framing; G-A1; the harness maintainer; whether it is reviewed as an addendum to RV-20261214-07.
 
 - **2026-12-14 (PDGE): the R3 review of the CI repair plan, RV-20261214-08 (PBDIGIT-452), was approved and filed.** The Principal starts PD-Reviewer. Q-452-3 (fold PBDIGIT-453) and Q-452-4 (no PD-Architect confirmation) remain with the Principal.
 
