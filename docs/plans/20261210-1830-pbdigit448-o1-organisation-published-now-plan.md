@@ -109,7 +109,7 @@ D-418 and the code disagree; **any path that reads the clock before a routed his
 `today()`/`localDateAt()` changes; any time-zone change; Communication's `SendClock` port and adapter (C-2); G-1; production.
 
 ## 12. Next actions
-1. The Principal's decision (Q-O1-1, Q-O1-2). 2. A separate implementation GO (strict TDD first).
+1. ~~The Principal's decision (Q-O1-1, Q-O1-2)~~ — D-551. 2. ~~A separate implementation GO~~ — **GO-2, D-552**. 3. **Implemented test-first (2026-12-11), branch `organisation/pbdigit448-o1`, base `e7eff1cae`** — O-T1 … O-T7, O-T7b, O-T9, O-T10 (and X-8) each with a recorded assertion RED; four planted faults caught; O-T11 regression green; nothing listed in `published-language.json` (Q-O1-2 (b)). **Step 0 note:** the tests were run first (pre-RED: missing class, recorded, not counted); a declaration-only scaffold (placeholder bodies, no read, no condition) then gave the behavioural RED. 4. Independent review → the Principal's acceptance.
 
 **Traceability:** D-418 · D-548 (Q-1 (d)) · S-7 plan §4, §8 (O-1), S7R23-8 · PL-13 P2 · PBDIGIT-446 journey step 2 · CLAUDE.md Rule 9.
 

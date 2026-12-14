@@ -1,0 +1,17 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.026, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_the_clock_is_read_exactly_once_per_call
+Failed asserting that 0 is identical to 1.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:167
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1.

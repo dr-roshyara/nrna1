@@ -1,0 +1,67 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEE                                                       11 / 11 (100%)
+
+Time: 00:00.027, Memory: 14.00 MB
+
+There were 11 errors:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_now_answers_the_organisation_clock_reading_in_epoch_microseconds
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:77
+
+2) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_history_side_not_routed_organisation_propagates_before_any_clock_read
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:90
+
+3) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_clock_side_not_routed_organisation_propagates_and_is_never_unavailable
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:112
+
+4) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_an_unreadable_history_is_unavailable_and_the_clock_is_not_read
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:125
+
+5) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_an_unreadable_clock_is_unavailable
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:140
+
+6) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_no_stored_time_zone_is_not_established_and_the_clock_is_not_read
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:152
+
+7) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_the_clock_is_read_exactly_once_per_call
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:166
+
+8) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_tenant_isolation_the_answer_depends_on_the_asked_organisation_history
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:181
+
+9) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_zone_the_installed_rules_cannot_use_does_not_stop_now_and_local_date_at_refuses_explicitly
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:207
+
+10) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_now_never_refuses_before_calendar_and_local_date_at_reports_it
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::now()
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:219
+
+11) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_the_now_answer_is_a_published_type_exposing_no_domain_type_and_no_zone
+ReflectionException: Class "App\Contexts\Organisation\Application\Published\OrganisationNowAnswer" does not exist
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:230
+
+ERRORS!
+Tests: 11, Assertions: 1, Errors: 11.

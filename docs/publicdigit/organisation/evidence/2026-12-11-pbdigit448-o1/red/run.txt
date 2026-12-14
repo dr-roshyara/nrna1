@@ -1,0 +1,93 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFFFFFFF                                                       11 / 11 (100%)
+
+Time: 00:00.030, Memory: 14.00 MB
+
+There were 11 failures:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_now_answers_the_organisation_clock_reading_in_epoch_microseconds
+Failed asserting that null is identical to 541832767000000.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:81
+
+2) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_history_side_not_routed_organisation_propagates_before_any_clock_read
+expected NotTheRoutedOrganisation
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:91
+
+3) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_clock_side_not_routed_organisation_propagates_and_is_never_unavailable
+expected NotTheRoutedOrganisation, got an instant
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:113
+
+4) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_an_unreadable_history_is_unavailable_and_the_clock_is_not_read
+the history is read first
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'find',
+-]
++Array &0 []
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:127
+
+5) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_an_unreadable_clock_is_unavailable
+the clock was read
+Failed asserting that 0 is identical to 1.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:142
+
+6) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_no_stored_time_zone_is_not_established_and_the_clock_is_not_read
+the history is read
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'find',
+-]
++Array &0 []
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:154
+
+7) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_the_clock_is_read_exactly_once_per_call
+Failed asserting that 0 is identical to 1.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:167
+
+8) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_tenant_isolation_the_answer_depends_on_the_asked_organisation_history
+Failed asserting that null is identical to an object of class "App\Contexts\Organisation\Application\Published\CalendarRefusal".
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:182
+
+9) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_a_zone_the_installed_rules_cannot_use_does_not_stop_now_and_local_date_at_refuses_explicitly
+Failed asserting that null is identical to 541832767000000.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:209
+
+10) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_now_never_refuses_before_calendar_and_local_date_at_reports_it
+Failed asserting that null is identical to 541832767000000.
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:221
+
+11) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarNowTest::test_the_now_answer_is_a_published_type_exposing_no_domain_type_and_no_zone
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => false,
+-    1 => 42,
++    1 => null,
+     2 => null,
+ ]
+
+<o1-worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarNowTest.php:246
+
+FAILURES!
+Tests: 11, Assertions: 31, Failures: 11.
