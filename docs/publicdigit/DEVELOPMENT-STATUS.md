@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `7a17aadf7` (2026-12-14): docs(review): RV-20261214-13 records re-review commission issued (protocol Rev 10, PBDIGIT-455 Rev 4.4, PBDIGIT-456 Rev 1.7), D-629 - review only (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2284 ahead of `origin/election-flow-updated` |
+| HEAD | `3e71415ab` (2026-12-14): docs(status): RV-20261214-13 issued (D-629); filing traceability verified (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2285 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
 | Next free decision number | D-630 |
 | Backlog items | 308: open 232 · done 74 · other 2 |
@@ -403,6 +403,9 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): RV-20261214-01 filing fidelity checked.**
+  - The filed report (`76e54b474`, `d6a3b862…5f91`, 27,326 bytes) equals the reviewer's raw return (`a1e9ac1c…4fbc`, 27,325 bytes) plus **one final newline**. The reviewer session added it when saving; PDGE verified this with `cmp`.
+  - Content unaltered; the filed file is left unchanged. The raw original stays in the reviewer session's scratch folder.
 - **2026-12-14 (PDGE): RV-20261214-13 issued (D-629, review only).**
   - Traceability, verified:
     - the issue-time HEAD `81fd56643` is the parent of the filing commit `7a17aadf7`;
