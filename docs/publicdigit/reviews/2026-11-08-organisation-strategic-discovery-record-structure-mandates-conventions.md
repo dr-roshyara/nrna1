@@ -3637,4 +3637,15 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 
 **Open, not decided here:** which run of RV-20261214-07 counts (a second run on the amended commission is in progress); who authorises the first CI push, and whether a green run of all eight workflows is an acceptance condition (F-1); RV-20261214-07's referrals P-A … P-F.
 
-**Next free: D-609.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.379 Decision D-609 (PBDIGIT-452: the first CI push, the acceptance condition, the re-review scope)
+**Scope:** PBDIGIT-452 planning and review. No implementation and no Build Authorisation.
+
+Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-12-14). **The wording is PDGE's.**
+
+| # | Question put (verbatim) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-609 (1) | "Sending the repair to the shared test machines for its first real run means uploading it to GitHub. Who may do that?" | **"Builder, within permission (Recommended)"**: "Your permission to build names one upload of the repair branch, to run the checks. The builder does it, and nothing else is uploaded or merged." *Effect:* the PBDIGIT-452 Build Authorisation may name **one push of the slice branch** by PD-Implementation-Engineer, for CI only. No other push, no merge, no force-push. |
+| D-609 (2) | "Which checks must pass before the repair counts as done?" | **"6 before, 2 after (Recommended)"**: "Six checks must pass before merging. The two that only run on the main line or nightly must pass right after merging, or the repair is reopened." *Effect:* F-1 / AC-7 is settled as Rev 1.2 proposes. knowledge-lint and regression-detector are evidenced after merge; a failure there reopens PBDIGIT-452. |
+| D-609 (3) | "After the designer's check, how much should the reviewer look at again?" | **"Changes only (Recommended)"**: "The reviewer checks that each of the fifteen findings is properly closed, and reviews whatever is new. Quicker, and enough, because the direction was already judged sound." *Effect:* RV-20261214-08 is re-commissioned as a delta review of Rev 1.2 (closure of F-1 … F-15, and anything new), after PD-Architect's D-608 (3) confirmation. |
+
+**Next free: D-610.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

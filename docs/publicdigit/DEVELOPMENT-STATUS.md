@@ -404,6 +404,11 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): D-609.** For PBDIGIT-452:
+  - one CI push of the slice branch by the builder, named in the Build Authorisation;
+  - done means six workflows green before merge and two after, or the item is reopened;
+  - the re-review is a delta review, after PD-Architect's three-point confirmation.
+
 - **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.2** (`ca19f398b`, sha256 `f2b47b0c…dfcef`) answers RV-20261214-08 F-1 … F-15 and D-608 (1)–(4).
   - **Partial disagreement, F-1, verified by PDGE:** knowledge-lint runs only on docs/knowledge path changes, and regression-detector only on main/postgressql or its schedule. So six workflows are evidenced before merge and two after.
   - **pcre.jit:** set on the merge-gate Architecture step only (narrowest scope).
