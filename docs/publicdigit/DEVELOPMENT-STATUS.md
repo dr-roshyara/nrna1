@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `dbeea5092` (2026-12-14): docs(session): RV-20261214-10 drafted (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2199 ahead of `origin/election-flow-updated` |
+| HEAD | `aab323555` (2026-12-14): docs(session): RV-20261214-10 started by the Principal (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2201 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-616 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
@@ -403,6 +403,15 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-20261214-09** (the delta re-review of the PBDIGIT-452 plan Rev 1.4) filed byte-exact: `…-RV-20261214-09-pbdigit452-delta-re-review-report.md`, sha256 `d1596ee6…38c8`.
+  - **Verdict: REVISE AND RESUBMIT, narrow.** 13 of 15 earlier findings are closed, and 2 partly closed.
+  - **NF-1 MAJOR:** quality-tier starts only by `workflow_dispatch` or its schedule, and no dispatch is authorised (D-609 and D-610 cover one push and one pull request).
+    - **PDGE checked the reviewer's open point by reading git:** `greenfield-quality-tier.yml` **exists on `main` and on `origin/main`** (the last fetch shows origin/main at `e698cfdbb`, 2026-08-05), so a dispatch is possible.
+    - **Side fact:** `architecture-ratchet.yml` is **not** on main or origin/main.
+  - **NF-2 … NF-4 MODERATE:** the pull request's target and merge ref; where `vendor/` comes from in scratch environments; stop-and-split against T6.
+  - **NF-5 … NF-11 MINOR.**
+  - **For the Principal:** authorise the dispatch runs; the scope of the next re-review.
 
 - **2026-12-14 (PDGE): RV-20261214-10 (the combined R3 re-review of protocol Rev 5, the 455 plan Rev 4.1 and the 456 plan Rev 1.2) approved and filed.** The Principal starts PD-Reviewer, which reports to the Principal and PDGE (D-612).
 
