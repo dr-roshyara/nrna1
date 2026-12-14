@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `205e12888` (2026-12-14): docs(governance): D-589 ... D-592 carry the Principal's full ruling text (same decisions; supplied after the first recording) (PBDIGIT-402) |
-| Commits | 2099 ahead of `origin/election-flow-updated` |
+| HEAD | `bee2b44e8` (2026-12-14): docs(status): MEM-07 part 1 revision started by PD-Architect on the Principal's instruction; C-1b paused (PBDIGIT-402) |
+| Commits | 2100 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-594 |
 | Backlog items | 299: open 180 · done 71 · other 48 |
@@ -157,8 +157,8 @@
 - [x] O-1 Organisation's published "now" (PBDIGIT-448): accepted (D-554, two permanent deviations), **not merged**
 - [x] C-1a name-resolving guard: **accepted for development and test (D-561)** after C-1a-f and C-1a-g; limits L-b … L-f stated; not merged (PBDIGIT-452 first)
 - [ ] PBDIGIT-450 series establishment (Governance): plan Rev 1.4 **accepted with Q-450-1 … 7 ruled (D-552 GO-4 (i), 2026-12-11; Q-450-5 under reading (i))**; **GO-4 (ii)** (implementation) is **open** and follows the reviewed revision of GO request §5a (2)/(3). *(Corrected 2026-12-13 by PDGE, Stage 3: this line said GO-4 (i) was open.)*
-- [ ] **C-1b Communication domain design** *(2026-12-14, PDGE)*: drafted by PD-Architect (D-588 (1)), `docs/publicdigit/communication/2026-12-14-c1b-communication-domain-foundation-design.md`; **commit pending (blocked; the Principal decides)**; five optional questions Q-C1b-1 … 5. Then its review (R2, D-585) and the implementer's slice plan (D-581). **Paused if MEM-07 findings need PD-Architect**
-- [ ] **PBDIGIT-452** (CI PHP versions vs the PHP-pinned guard tests; blocks the C-1a, G-1b and O-1 merges): **plan requested from Session A** (D-588 (2); planning only)
+- [ ] **C-1b Communication domain design** *(2026-12-14, PDGE)*: drafted by PD-Architect (D-588 (1)), `docs/publicdigit/communication/2026-12-14-c1b-communication-domain-foundation-design.md`; **committed** (it was swept into Session A's commit `7de483131` with an unrelated subject; content verified unchanged, SHA `02d352e0…798b`); five optional questions Q-C1b-1 … 5. Then its review (R2, D-585) and the implementer's slice plan (D-581). **Paused if MEM-07 findings need PD-Architect**
+- [ ] **PBDIGIT-452** (CI PHP versions vs the PHP-pinned guard tests; blocks the C-1a, G-1b and O-1 merges): **plan written** (`docs/plans/20261214-0801-pbdigit452-ci-php-version-alignment-plan.md`, Rev 1.0, PROPOSED, `7de483131`). It proposes raising the minimum PHP version to 8.5 and moving CI to 8.5; it found that **every CI job on 8.3 is already broken** (the locked packages need PHP ≥ 8.4.1). Risk tier **R3**: it needs an independent review, then the Principal's approval and risk acceptance (**Q-452-1: will production run PHP 8.5?**), then a Build Authorisation
 - [ ] G-1a send authority · G-1c editor designation · C-2 use cases · C-3 delivery · C-4 opt-out · C-5 end to end — each its own plan/GO (see "Remaining to-dos")
 - [ ] Before Communication consumes K-4 or `PersonContactQuery`: both must be admitted to Communication's published-language list (A-3) with consumer-owned ports and architecture tests; **Communication never reads Membership** (D-210 §4)
 - [ ] Recipients and authority (`sendNewsletter`), sending, failures, audit → verified
