@@ -4114,4 +4114,16 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-652 | "keep all the automation related branch dont delete them. you merge them as planned into election-flow-updated but dotn delete them" | **Principal-stated (D-652):** every automation branch is **kept and never deleted**: `platform/pbdigit456-hook`, `platform/pbdigit455-1`, and any later PBDIGIT-455/456 slice branch. This includes the post-merge branch clean-up (D-631 (2)), which **excludes them**. Each is merged into `election-flow-updated` as planned: locally, after the slice's acceptance, with the Principal's go. 456 is already merged (`faf2b9443`, D-651). The merge is carried out by the building role (Session A), as for `faf2b9443`. PDGE verifies it and implements nothing. |
 
-**Next free: D-653.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.423 Decision D-653 (slice 455-1: build review RV-20261214-18 approved; one index row authorised)
+**Provenance:**
+- Session A's build handover (branch `platform/pbdigit455-1`, base `f2a1bb7c0`, head `ad1cafd42`; evidence `552cee57a`);
+- PDGE's scope and evidence checks;
+- the draft (SHA-256 `73e1e1f2…54f8`);
+- the questions below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-653 (1) RV-18 | "The first records slice (455-1) is built: exactly the six permitted files, failing tests committed before the code this time, all tests passing, and no change to any story's status on the real backlog (I checked scope and evidence). Do you approve the build review request RV-20261214-18 (full independent read-only review; fingerprint 73e1e1f2…54f8) as a review only, so that I file it and you can start the reviewer?" | **"Approve (Recommended)"**: "I file it; you then type /role-pd-reviewer RV-20261214-18 in the reviewer session. Review only: not your acceptance." *Effect:* Approved as a review only. **Because of (2), the draft pins the six-file build. PDGE will put a one-line amended draft (adding the index-row commit to S1) for re-approval before filing.** |
+| D-653 (2) index row | "The builder flagged that the plan says each slice's new developer guide gets a row in developer_guide/project_status/00_index.md, but that index file wasn't in the six files you authorised, so guide 04 has no index row yet. How should it be handled?" | **"Authorise the one row (Recommended)"**: "Session A adds one line to 00_index.md for guide 04 on the slice branch, in its own docs commit; the reviewer sees it as part of the build." *Effect:* D-650 (4)'s allowlist gains `developer_guide/project_status/00_index.md`, one row for guide 04 only. |
+
+**Next free: D-654.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
