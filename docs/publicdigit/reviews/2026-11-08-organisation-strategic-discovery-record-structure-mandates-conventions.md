@@ -3769,4 +3769,24 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 
 **With D-617 (3) (session end), all four N-07 points are settled.**
 
-**Next free: D-620.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.390 Decision D-620 (PBDIGIT-452: the pull-request target, the merge target, the split path)
+**Scope:** PBDIGIT-452 planning (Rev 1.5, `6015b84bf`). No implementation and no Build Authorisation.
+
+Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-12-14). **The wording is PDGE's.**
+
+| # | Question put (verbatim) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-620 (1) | "Test-machine repair: the one merge request (opened only to run the checks, never merged by the builder) should target which branch? The builder proposes main: the repair branch already contains main's history, there are no conflicts, and the check files are there." | **"main (Recommended)"**: "Open the request against main, as the builder proposes. Within what you already allowed (main or postgressql)." *Effect:* Q-452-5. The D-610 (1) pull request targets `main`. |
+| D-620 (2) | "When the repair is accepted, which branch should it finally be merged into? Today's work happens on 'election-flow-updated', which isn't the main line; two of the after-merge checks only run on main. (You or your authorised role do the merge, as always.)" | **"main, checks then run (Recommended)"**: "Merge the repair into main, so the two after-merge checks run within 48 hours and the repair can be fully proven. Bringing the working line up to main is a separate matter." *Effect:* Q-452-6. PBDIGIT-452's merge target is `main`. The after-merge leg (knowledge-lint, regression-detector) is evidenced there within 48 hours. Bringing `election-flow-updated` to main is not part of this decision. Under the records protocol, a merge into main is counted by the Principal's T-11p decision (D-617 (2)). |
+| D-620 (3) | "If the trial run of the merge check's tool fails for an unexpected reason, the tool fix is split off as its own item. Until that item is done, the merge check stays red, so the repair can't be accepted. Agree?" | **"Yes, as proposed (Recommended)"**: "The repair waits for the split-off tool fix before it can be accepted. Nothing is accepted while a required check is red." *Effect:* Q-452-7, the split path as in plan §6 step 0. PBDIGIT-452 is not accepted until the split PBDIGIT-453 lands. |
+
+**PDGE's check of NF-5 … NF-11 (D-616 (2))** against each finding's closure check in RV-20261214-09, on Rev 1.5 (`6015b84bf`):
+- NF-5: closed, line 74.
+- NF-6: closed; the label is not renamed (line 71).
+- NF-7: closed, line 234.
+- NF-8: closed; PF-2 expects T2 to fail (line 182).
+- NF-9: closed, line 98.
+- NF-10: closed; `--no-scripts`, with the git status restore (lines 70, 166, 269).
+- NF-11: closed; the start-up and phpunit-configuration wording agree (line 45).
+
+**Next free: D-621.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
