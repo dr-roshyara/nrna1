@@ -1,8 +1,8 @@
 # PBDIGIT-456: the post-commit hook must not leave tracked changes behind — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 1.4**, 2026-12-14: Rev 1.3 plus **D-621** (the slice's developer guide is a deliverable, before acceptance; named by `Guide:` in the acceptance effect, protocol Rev 8 `4870e78db`); §1 Q4, §4, §12. Rev 1.3: answers RV-20261214-10 (ACCEPT WITH FINDINGS; `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified): N-04 (D-617 (3)), N-13, N-14 (D-618 (4)), N-11; dispositions in §11. Rev 1.2: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
+- **Status:** PROPOSED, **Rev 1.5**, 2026-12-14: answers **RV-20261214-12** (ACCEPT WITH FINDINGS; `…-RV-20261214-12-records-rereview-report.md`, sha256 `45d23e0f…565c`, verified): R12-10, R12-11, R12-14; dispositions in §13. Rev 1.4: Rev 1.3 plus **D-621** (the slice's developer guide is a deliverable, before acceptance; named by `Guide:` in the acceptance effect, protocol Rev 8 `4870e78db`); §1 Q4, §4, §12. Rev 1.3: answers RV-20261214-10 (ACCEPT WITH FINDINGS; `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified): N-04 (D-617 (3)), N-13, N-14 (D-618 (4)), N-11; dispositions in §11. Rev 1.2: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
   - Rev 1.1 answers RV-20261214-07, which D-611 (1) says counts by its run 2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-07-combined-R3-review-report-run2.md`, sha256 `5ce68684…37aa6`, verified). Run 2's verdict on this plan: **ACCEPT WITH FINDINGS**, with F-08 (MAJOR) and F-09. Run 1's S3-D1 … S3-D3 (`…-report-run1.md`, `9070285f…683a`) are corrections. **Dispositions are in §10.**
-  - **No hook, script, CI or `.gitignore` change. No index change** (no `git rm --cached`).
+  - **No hook, script, CI or `.gitignore` change. No index change** (no `git rm`).
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-456 (`docs/publicdigit/backlog/PBDIGIT-456-post-commit-hook-writes-tracked-file.md`). **Separate from PBDIGIT-455** (D-599 (3)).
 - **Base commit:** `85fca1de5` (`election-flow-updated`). Rev 1.0's base was `b631d30c6`.
@@ -11,7 +11,7 @@
   - R0: `tests/Unit/Tooling/PostCommitHookTest.php`.
   - **`.husky/post-commit` is no longer changed** (F-09: its `|| true` does not silence stderr), so the R3 path is gone.
   - **Shared configuration, routed to the Principal (D-603 (1); D-613 (1); D-617 (3); PD-Architect N-3):** **both** `scripts/observations/git-hooks/post-commit` (the hook body) **and `scripts/observations/test-presence-observer.php`** (run by it on every commit, `post-commit:16`) need **the Principal's explicit approval**, whatever the tier. D-617 (3) extends the rule to code that shared hooks run **indirectly** (N-04).
-  - **Review depth:** this plan has already had a full review (RV-20261214-07). The re-review comes in PDGE's single re-commission.
+  - **Review depth:** full review RV-20261214-07, re-reviewed in RV-20261214-10 and RV-20261214-12. Any further review is the Principal's call.
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
 
 ## 1 · Objective
@@ -59,7 +59,7 @@
 
 | Step | Action | Where this step's commit's observation line lands |
 |---|---|---|
-| 0 | **The sample** (D-618 (4)): PD-Implementation-Engineer samples the old-path lines and records the result in the slice's evidence (`docs/publicdigit/platform/evidence/<date>-pbdigit456/sample.md`: the machine check of F-9 plus 50 lines picked at fixed positions and read). **The Principal confirms it before step 3.** Stop here until confirmed | — (no commit) |
+| 0 | **The sample** (D-618 (4)): PD-Implementation-Engineer samples the old-path lines and records the result in the slice's evidence (`docs/publicdigit/platform/evidence/<date>-pbdigit456/sample.md`: the machine check of F-9 plus 50 lines picked at fixed positions and read), and commits that file. **The Principal confirms it before step 3. Where the confirmation is recorded (R12-14):** a **register row** (a new D-number, written by PDGE from the Principal's answer) that cites `sample.md` by **path, commit and SHA-256**. Step 3 checks that the row exists and that the SHA-256 matches the file; if not, it stops. Stop here until confirmed | — (no commit of the stream) |
 | 1 | **Copy** the old-path file to the new path `engineering/verification/observations/local/test-presence.jsonl` (`cp`, never `mv` yet). The new path now holds every old line | — |
 | 2 | Change, **in the working tree only**: the observer writes to the new path, and the reader reads it; `.gitignore` ignores `/engineering/verification/observations/local/` | — |
 | 3 | **Commit-once (C1)**, staging **only the old path** by explicit path: its 2,747 accumulated lines enter history (Q-456-2) | the **new** path (the working-tree observer already points there); the old path gets **no** stray line |
@@ -148,7 +148,7 @@
 | **Other worktrees and clones** (F-10 (B)): the merge deletes an unmodified old-path copy, and refuses a modified one | today no other worktree holds local lines (F-5); the deleted content is in history (commit-once); a refused merge is resolved by the documented move-then-merge step. **Not a loss**; T9 |
 | **The only copy of four months of observations** (2,747 lines) | **Q-456-2's commit-once is what makes the data recoverable**; the working file is moved, never deleted; T10 |
 | **Personal data in the committed lines** (N-4) | machine check clean (F-9); **PD-Implementation-Engineer records a sample in the evidence and the Principal confirms it before the commit-once** (D-618 (4)) |
-| `git rm --cached` looks like a deletion in the diff | the commit message and the guide say "untracked and moved, not deleted"; T10 |
+| `git rm` of the old path looks like a deletion in the diff | the commit message and the guide say "untracked and moved, not deleted" (the content is in C1 and in the new path); T10. *The index-only form is not used (R12-11): it would leave the old path as an untracked, unignored file, failing T1 and T11* |
 | Changing another lane's scripts (the observer, the reader, the wrapper) | Q-456-1 ruled (D-613 (2)); the observer and wrapper changes need the Principal's explicit approval (D-617 (3)); the changes are limited to the path and failure visibility; the hook-body change is routed under D-603 (1) |
 
 ## 7 · Questions still with the Principal
@@ -162,11 +162,11 @@
 
 ## 8 · Next actions
 
-1. PDGE records Rev 1.1 and includes it in the single re-commission of RV-20261214-07.
-2. ~~The Principal answers Q-456-1 … Q-456-3~~ **ruled, D-613**; the sample (step 0) is recorded by Session A and **confirmed by the Principal** before the commit-once (D-618 (4)).
-3. **The Principal** approves, routing the hook-body change under D-603 (1), and issues a **Build Authorisation** naming:
+1. PDGE records Rev 1.5. Any further review is the Principal's call.
+2. ~~The Principal answers Q-456-1 … Q-456-3~~ **ruled, D-613**; the sample (step 0) is recorded by Session A and **confirmed by the Principal** before the commit-once (D-618 (4)), in a register row citing `sample.md`'s SHA-256 (R12-14).
+3. **The Principal** approves, routing the hook body **and the observer** under D-603 (1) and D-617 (3), and issues a **Build Authorisation** naming:
    - the plan revision, base commit and allowlist (§4);
-   - the operations, including the commit-once, the move and `git rm --cached` of the old path;
+   - the operations **in §3's step order**: the copy, the commit-once of the old path, and **`git rm` of the old path (index and working tree; R12-11)**;
    - the test plan (§5).
 4. Session A builds test-first and hands it to review.
 
@@ -175,7 +175,8 @@
 - **Reviews:** RV-20261214-07 run 2 (counts) and run 1 (corrections).
 - **PD-Architect:** `2026-12-14-D603-pd-architect-confirmation-rev3-and-plans.md`, notes N-3 and N-4.
 - **Stories:** PBDIGIT-456; PBDIGIT-455 (which depends on it, AC-12).
-- **Protocol:** Rev 5 `8e379cd7e` (DRAFT, reviewed in RV-20261214-10); **Rev 6** in progress (PDGE, `9771385a7`) (N-11). *Rev 1.0 cited Rev 1 `3959f2f29`.*
+- **Protocol:** **Rev 9 `490e3c0e4`** (DRAFT, reviewed in RV-20261214-12; its T-10 carries `Guide:`). Earlier: Rev 8 `4870e78db`, Rev 5 `8e379cd7e`. *Rev 1.0 cited Rev 1 `3959f2f29`.*
+- **Reviews:** RV-20261214-07, RV-20261214-10 (`db95f463…d37b`), RV-20261214-12 (`45d23e0f…565c`).
 - **Precedent:** `a589db3f8` (`briefing.jsonl` ignored).
 
 ## 9 · Revision history
@@ -212,3 +213,14 @@
 ## 12 · Rev 1.4 dispositions (D-621)
 
 **Disagreement: none.** The guide is a slice deliverable, written before acceptance and named in the acceptance effect's `Guide:` field (§4). Area: `developer_guide/engineering_observations/`, which already holds the collector's guide 02; it is extended with a new step guide 12 and an index row, never duplicated. Placement confirmed with `php scripts/doc-placement.php` at build time.
+- **Rev 1.5:** RV-20261214-12 (R12-10, R12-11, R12-14).
+
+## 13 · Rev 1.5 dispositions (RV-20261214-12)
+
+**Disagreement: none.** Checked test-first: a plan check (RED: 6 failures on Rev 1.4, each for the intended reason; then GREEN).
+
+| Finding | Disposition | Where |
+|---|---|---|
+| R12-11 | `git rm` (index and working tree) throughout: the header, the §6 risk row and the §8 Build Authorisation wording all match §3 step 5; the index-only form is named only to say why it is not used | header, §6, §8 |
+| R12-14 | the Principal's confirmation is a register row citing `sample.md` by path, commit and SHA-256; step 3 checks it | §3 step 0, §8 |
+| R12-10 | the review-depth line, §8 item 1 and the traceability updated; protocol Rev 9 cited | header, §8, traceability |
