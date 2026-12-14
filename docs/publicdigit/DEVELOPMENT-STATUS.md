@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `a34cd4556` (2026-12-14): docs(session): combined R3 commission RV-20261214-07 Rev 2 drafted, not issued (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2149 ahead of `origin/election-flow-updated` |
+| HEAD | `f1dbd5294` (2026-12-14): docs(session): RV-20261214-08 (PBDIGIT-452 CI repair plan) drafted, not issued (PBDIGIT-452) |
+| Commits | 2151 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-607 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
@@ -403,6 +403,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): the R3 review of the CI repair plan, RV-20261214-08 (PBDIGIT-452), was approved and filed.** The Principal starts PD-Reviewer. Q-452-3 (fold PBDIGIT-453) and Q-452-4 (no PD-Architect confirmation) remain with the Principal.
 
 - **2026-12-14 (PDGE): the combined R3 review RV-20261214-07 was approved and filed** (protocol Rev 4, the 455 plan, the 456 plan; separate verdicts). **The Principal starts PD-Reviewer.**
 
