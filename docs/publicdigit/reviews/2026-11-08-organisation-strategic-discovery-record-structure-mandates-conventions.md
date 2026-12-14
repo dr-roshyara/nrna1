@@ -3850,4 +3850,18 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 
 **With D-623 (3), all four R12-13 points are settled.**
 
-**Next free: D-625.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.395 Decision D-625 (consolidating the three accepted slices into `election-flow-updated`, locally)
+**Scope:** local merges only. **No push, no change to `main`, no Build Authorisation, and the PBDIGIT-452 repair is not started.**
+
+**Provenance:**
+- The Principal's instruction, pasted in the PDGE session, 2026-12-14: "PDGE — Consolidate development work into `election-flow-updated` before the test-machine repair decision".
+- PDGE's read-only inventory: `docs/publicdigit/reviews/2026-12-14-election-flow-updated-consolidation-inventory.md` (`eaeab436d`).
+- The questions below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-625 (1) | "Consolidation: three accepted newsletter building blocks (the newsletter safety check C-1a, the 'who may take part' answers G-1b, the organisation's 'now' O-1) are not merged into the working line. Today's plan says they merge only after the test machines are repaired, one decision each. May they be merged now, locally only (no upload, main untouched), as you did for the import (D-532)?" | **"Yes, locally, all three (Recommended)"**: "Merge all three now into election-flow-updated, one at a time, each proven by the full local test suites. No upload, main untouched. This is your merge decision for each." *Effect:* The Principal's merge decision for C-1a (`communication/pbdigit446-c1a`, accepted D-561), G-1b (`governance/pbdigit447-g1b`, D-553) and O-1 (`organisation/pbdigit448-o1`, D-554). Each merges into `election-flow-updated`, locally, one at a time, and is proven by the full local test suites after each merge. **No push, and `main` untouched.** This changes the order in DEVELOPMENT-STATUS row 2.2 ("after 2.1") for local merges only. |
+| D-625 (2) | "Who performs the merges? Two of them conflict with the working line, so product code must be edited and all tests run. My role (PDGE) excludes implementing." | **"The builder; PDGE verifies (Recommended)"**: "The implementation engineer (Session A) merges, resolves the conflicts test-first and records evidence; I check ancestry, scope and evidence and record it." *Effect:* PD-Implementation-Engineer performs the three merges and resolves the G-1b and O-1 conflicts test-first, with evidence. **Conflict resolution only, no new behaviour.** PDGE verifies ancestry, scope and evidence. |
+| D-625 (3) | "Scope of 'the development work': should the consolidation also take in the KnowledgeOS trial branch (143 commits, another lane) and the 100 unsaved changes other sessions have left in the working folder?" | **"No, PublicDigit only (Recommended)"**: "Only the three accepted PublicDigit slices. Other lanes' branches and unsaved changes stay with their owning sessions, untouched." *Effect:* The consolidation is limited to the three slices. `kos/trial-8196-delta-verification` and other sessions' uncommitted changes are untouched. |
+
+**Next free: D-626.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
