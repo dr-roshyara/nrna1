@@ -1,0 +1,30 @@
+# runner output BEFORE the Rev 2.1 edits (RED), 2026-12-14, exit 1
+OK rv12_check.py: failing 2, expected 2
+OK d627_check.py: failing 3, expected 3
+OK rev17_check.py: failing 1, expected 1
+OK rev18_check.py: failing 1, expected 1
+OK rev19_check.py: failing 1, expected 1
+FAIL rev20_check.py: failing 0, expected 1
+   unexpected pass (expected failure gone): status not Rev 2.0
+FAIL rev21_check.py: failing 21, expected 0
+   NEW failure: O-1: row 2 not excluded explicitly
+   NEW failure: O-2: cause stated as fact
+   NEW failure: R16-01: 'verify both multisets' not defined (aside after = aside before ⊎ re-created)
+   NEW failure: R16-01: R does not put the aside file back by a non-overwriting link
+   NEW failure: R16-01: R still relies on the commit hold
+   NEW failure: R16-01: Rev 2.0's overwriting 'move back' still in the plan
+   NEW failure: R16-01: in-flight late write not handled
+   NEW failure: R16-01: no T13 (viii) variant with a second commit during R
+   NEW failure: R16-01: planted faults PF-15..PF-17 (overwrite, blind resume, missed late write) missing
+   NEW failure: R16-01: recovery (R) not a step of its own under D-643 (1)
+   NEW failure: R16-01: recovery evidence not filed/cited
+   NEW failure: R16-01: resume after interruption not defined
+   NEW failure: R16-01: §8's 'does not depend on the hold' not corrected
+   NEW failure: R16-02: case E's reason incomplete
+   NEW failure: R16-02: diagnostic omits the old path
+   NEW failure: R16-02: refused-rollback state omits the re-created old-path file
+   NEW failure: R16-03: 'Reviews:' listed more than once
+   NEW failure: R16-03: protocol Rev 13 not current in traceability
+   NEW failure: R16-03: review-depth line omits RV-15/RV-16
+   NEW failure: rev21 check not in the set
+   NEW failure: status not Rev 2.1

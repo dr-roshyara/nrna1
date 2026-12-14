@@ -1,0 +1,30 @@
+run: 2026-12-14T15:57Z
+== R-a: plain recovery (aside c1 c2; re-created O holds x1)
+    R3 verified: A[0:S0] unchanged, A[S0:] = local/R-1.jsonl
+    R5 linked A back to O
+  O: c1 c2 x1 
+== R-b (T13 (viii) variant): a second commit's hook re-creates O between R4 and R5
+    R3 verified: A[0:S0] unchanged, A[S0:] = local/R-1.jsonl
+    R5 refused: O exists again
+    R3 verified: A[0:S0] unchanged, A[S0:] = local/R-2.jsonl
+    R5 linked A back to O
+  O: c1 c2 x1 x2 | every line once: 0 duplicates
+== R-b' (planted fault PF-15): R5 uses mv (overwrite) instead of ln
+    R3 verified: A[0:S0] unchanged, A[S0:] = local/R-1.jsonl
+  O: c1 c2 x1 | x2 present: 0
+== R-c: interrupted after R3's append, before R4; resume by the journal (no double append)
+  [interrupted]
+  resume: append already complete -> R4
+    R5 linked A back to O
+  O: c1 c2 x1 | duplicates: 0
+== R-c' (planted fault PF-16): resume by re-running R3 blindly
+  A: c1 c2 x1 x1 | duplicates: 1
+== R-d: interrupted in the middle of R3's append (partial); resume truncates to S0 and re-appends
+  [partial append, A size 10, S0 6]
+    R3 verified: A[0:S0] unchanged, A[S0:] = local/R-1.jsonl
+    R5 linked A back to O
+  O: c1 c2 x1-long-line 
+== R-e: an in-flight hook write lands in the renamed file after R3 read it (late write); R6 appends the tail
+    R5 linked A back to O
+    R6: local/R-1.jsonl.merged grew after the merge (late write); its tail appended to O
+  O: c1 c2 x1 x9-late 

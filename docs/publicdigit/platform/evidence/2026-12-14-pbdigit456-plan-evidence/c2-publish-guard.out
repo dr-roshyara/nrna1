@@ -1,4 +1,4 @@
-run: 2026-12-14T15:37Z · git version 2.56.0
+run: 2026-12-14T15:57Z · git version 2.56.0
 == A: clean C2 paths; another session has other.txt STAGED
   (c) read-tree exit 0
   staged: [other.txt ] unstaged: [] tree=C2 for C2 paths: yes
@@ -32,7 +32,7 @@ run: 2026-12-14T15:37Z · git version 2.56.0
   (b) compare-and-swap REFUSED (branch moved: foreign commit in the window)
   PLANTED FAULT: unconditional mv back -> old path: l1 l2 
   line 'l3-from-window-commit' present anywhere: 0
-== E: (c) refused AND the old path re-created (constructed: in the real main tree only a commit re-creates it, and a commit refuses (b) first)
+== E: (c) refused AND the old path re-created (constructed: in the real main tree only a commit re-creates the old path; a commit before (b) refuses (b) (case G), and a commit between (b) and (c) makes the rollback itself refused, the R16-02 state, so rollback succeeds with a re-created old path does not arise from a real hook)
     git: error: Entry 'obs/log.jsonl' not uptodate. Cannot merge.
   (c) read-tree exit 128
   ref back to H1 by compare-and-swap
