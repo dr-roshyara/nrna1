@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `bff6486af` (2026-12-14): docs(review): PD-Architect confirmation of corrections B-1..B-6 in protocol Rev 2 and PBDIGIT-455 plan Rev 2.1 (D-602 (2)) - confirmed with residual points R-1..R-4 (PBDIGIT-455) |
-| Commits | 2138 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `e8bf30856` (2026-12-14): docs(status): PD-Architect confirmation of protocol Rev 2 and plan Rev 2.1 - confirmed with residuals R-1..R-4 (PBDIGIT-455) |
+| Commits | 2139 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-603 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -390,6 +390,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-603, D-604; protocol Revision 3 drafted** (`…-protocol-DRAFT-rev3.md`; Revisions 1 and 2 unchanged).
+  - **The Principal settled:** ownership (the Principal approves shared-hook changes; the harness maintainer is to be confirmed); the deliberate apply step; DONE means the whole work item; the standing rule for evidence-backed blockers.
+  - **D-601's wording corrected** by D-604, with no wider authority.
+  - **Revision 3 resolves:** the principal reviewer's F-01 … F-07 (no ordinary commit changes a status; code is DONE only when every slice is merged; slices; required stages; blockers by reference; reliability guarantees) and PD-Architect's R-1 … R-3. R-4 is carried.
+  - **Its checks are carried in the document**, so they are reproducible.
+  - **Next:** Session A revises the 455 plan → PD-Architect confirms the protocol and both plans → the combined R3 commission.
+  - **Waiting with the Principal:** the drafted baseline delivery order.
 
 - **2026-12-14 (PDGE): PD-Architect confirmed the corrections** (`bff6486af`): **CONFIRMED WITH FOUR RESIDUAL POINTS.**
   - R-1: the position of non-story path rows; the roadmap and the path can drift apart.
