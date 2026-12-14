@@ -3954,4 +3954,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-634 | "The builder's corrections for the records automation are in: save-hook plan Rev 1.8, records plan Rev 4.5, and my rules Rev 11. I checked fingerprints and re-ran the save-hook plan's checks myself (all as expected). The save-hook plan now uses a new protection mechanism for the file move (a private commit published only if nothing else moved meanwhile). How deep should the independent re-check be?" | **"Narrow, all three (Recommended)"**: "The reviewer checks only that each RV-13 finding is closed and that the corrections introduce no new problem, with explicit attention to the new file-move mechanism. Fastest route to your build decisions for 456 and 455-1." *Effect:* PDGE drafts a narrow re-review commission (RV-20261214-14) covering all three subjects, for the Principal's approval. |
 
-**Next free: D-635.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.405 Decision D-635 (RV-20261214-14 narrow re-check commission approved, review only)
+**Provenance:** the commission draft (SHA-256 `185627f2…e023`) and the question below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-635 | "Do you approve the narrow re-check request RV-20261214-14 (rules Rev 11, records plan Rev 4.5, save-hook plan Rev 1.8; closure of the 12 RV-13 findings, the new file-move mechanism, and 455-1's build-readiness; three separate verdicts; fingerprint 185627f2…e023) as a review only, so that I file it and you can start the reviewer?" | **"Approve (Recommended)"**: "I file it with your approval recorded; you then start it in the reviewer session with /role-pd-reviewer RV-20261214-14. Review only: no adoption, acceptance, risk acceptance or build authorisation." *Effect:* RV-20261214-14 is issued as a review only (`docs/publicdigit/reviews/2026-12-14-RV-20261214-14-records-recheck-commission.md`). |
+
+**Next free: D-636.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
