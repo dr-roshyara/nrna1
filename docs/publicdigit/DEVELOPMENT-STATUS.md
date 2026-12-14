@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3959f2f29` (2026-12-14): docs(governance): Project Change and State Synchronisation Protocol DRAFT - agreed parts of the principal reviewer's proposal, six disagreements, evidence E-1..E-9, reconciled with PBDIGIT-455; not in force (PBDIGIT-455) |
-| Commits | 2129 ahead of `origin/election-flow-updated` |
+| HEAD | `c1d30695c` (2026-12-14): docs(governance): D-599 protocol Rev 1 not ready - order of work; D-600 automation never decides; PBDIGIT-456 proposed (separate post-commit defect) (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2130 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-599 |
-| Backlog items | 301: open 225 · done 74 · other 2 |
+| Next free decision number | D-601 |
+| Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -390,6 +390,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-601.** PBDIGIT-456 planning authorised (Session A). Session-end record updates are applied and committed only by the records role; other sessions check and warn. **PD-Architect's boundary review of protocol Rev 1 was delivered to the Principal directly**; nothing was modified. Session A's revision of the 455 plan is still pending.
 
 - **2026-12-14 (PDGE): D-599 and D-600.** Protocol Revision 1 is not ready for approval and remains a draft. The order of work: PD-Architect's boundary review (read-only) → Session A revises the PBDIGIT-455 plan on ten points (planning only) → RV-20261214-07 revised into one full R3 review → the Principal. **D-600: automation maintains the truth of the records and never decides what the project does.** **PBDIGIT-456 prepared** (the post-commit hook writes a tracked file; separate from 455; PROPOSED, not authorised).
 

@@ -3575,4 +3575,11 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-600 | **"Automation may maintain the truth of the project records, but it must never become the authority that decides what the project should do."** Automation may record, derive, regenerate, check and warn. It may not decide scope, priority, order, authorisation, acceptance or business rules; those come only from recorded decisions of those holding the authority. The protocol (D-599), the PBDIGIT-455 plan, the PD-Architect boundary review and the RV-20261214-07 review assess conformance with this principle. | the Principal, 2026-12-14, PDGE session, verbatim (sent during the recording of D-599) |
 
-**Next free: D-601.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.371 Decision D-601 (PBDIGIT-456 planning authorised; who saves session-end record updates)
+**Scope:** governance tooling. Planning only.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-601 | **(1) PBDIGIT-456** (the post-commit hook writes a tracked file): **planning authorised now**, by PD-Implementation-Engineer (Session A), separately from PBDIGIT-455. No implementation; review by tier, then a Build Authorisation (D-579). **(2) Q-455-1 / protocol §6 question 2:** only the session holding authority over the records (today PDGE) applies and commits the automatic session-end record updates. **Every other session only checks and warns.** **(3)** Protocol §6 questions 3–5 are settled by D-599: warning-only first; the order of work; the protocol replacing the conflicting Stage 3c Rev 2 provisions. Effect: PBDIGIT-456 → AUTHORISED (planning only) | the Principal, 2026-12-14, PDGE session, answering PDGE's questions: "Plan now (Recommended)"; "Records role only (Recommended)" |
+
+**Next free: D-602.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
