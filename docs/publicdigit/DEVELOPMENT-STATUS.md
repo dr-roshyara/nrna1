@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3e71415ab` (2026-12-14): docs(status): RV-20261214-13 issued (D-629); filing traceability verified (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2285 ahead of `origin/election-flow-updated` |
+| HEAD | `0162b7665` (2026-12-14): docs(governance): D-630 - Principal instructs PDGE to message PD-Reviewer to start RV-20261214-13 (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2287 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
-| Next free decision number | D-630 |
+| Next free decision number | D-631 |
 | Backlog items | 308: open 232 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,9 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): D-630, D-631.**
+  - The PD-Reviewer session declined the relayed start (D-630), as foreseen; the Principal starts RV-13.
+  - **D-631, the order of work:** records automation → `election-flow-updated` into `main` (local, checked, then uploaded; the R11 questions first) → delete the local merged PublicDigit branches (verified, final commits recorded) → product development.
 - **2026-12-14 (PDGE): RV-20261214-01 filing fidelity checked.**
   - The filed report (`76e54b474`, `d6a3b862…5f91`, 27,326 bytes) equals the reviewer's raw return (`a1e9ac1c…4fbc`, 27,325 bytes) plus **one final newline**. The reviewer session added it when saving; PDGE verified this with `cmp`.
   - Content unaltered; the filed file is left unchanged. The raw original stays in the reviewer session's scratch folder.
