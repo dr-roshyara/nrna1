@@ -1,6 +1,6 @@
 # PBDIGIT-455: the automatic delivery-records process — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 4.0**, 2026-12-14: the consolidated revision under **D-611** after RV-20261214-07 (run 2 counts, `…-report-run2.md`, sha256 `5ce68684…37aa6`, verified: **S2 REVISE AND RESUBMIT**; run 1's findings are corrections, `…-report-run1.md`, `9070285f…683a`, verified). Folds in run 2's F-02, F-03, F-04, F-06, F-07, F-10 … F-13; run 1's S2-M1, S2-M2, S2-D1 … S2-D5; D-611 (3), (4); and PD-Architect's AC-19b conditions C-1 … C-4 (`3de91424e`). **Dispositions in §21.** Rev 3.3 (`f790660f0`) specified AC-19b; Rev 3.1 aligned with protocol Rev 4 (D-605).
+- **Status:** PROPOSED, **Rev 4.1**, 2026-12-14: Rev 4.0 plus the **D-613** rulings (§17, §13); nothing else changes. Rev 4.0: the consolidated revision under **D-611** after RV-20261214-07 (run 2 counts, `…-report-run2.md`, sha256 `5ce68684…37aa6`, verified: **S2 REVISE AND RESUBMIT**; run 1's findings are corrections, `…-report-run1.md`, `9070285f…683a`, verified). Folds in run 2's F-02, F-03, F-04, F-06, F-07, F-10 … F-13; run 1's S2-M1, S2-M2, S2-D1 … S2-D5; D-611 (3), (4); and PD-Architect's AC-19b conditions C-1 … C-4 (`3de91424e`). **Dispositions in §21.** Rev 3.3 (`f790660f0`) specified AC-19b; Rev 3.1 aligned with protocol Rev 4 (D-605).
   - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6), D-605 (5)).
   - **No script, hook, CI or workflow change; no new commit permission.**
 - **Follows protocol Revision 4; Revision 5 is being written by PDGE in parallel** (F-01, F-02 T-10/T-11, F-03, D-611). Where this plan goes beyond Rev 4 (§6.3 acceptance grammar, §6.5, §6.6), it states the rule Rev 5 is expected to mirror; **the grammar change needs PDGE's drafting and the Principal's acceptance**.
@@ -415,11 +415,11 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 
 | Slice | Content | Criteria | Files (allowlist) | Tier → review (D-585) |
 |---|---|---|---|---|
-| **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test, both directions** | AC-1, AC-9 (wrapper), AC-19, **AC-19b** | `lib/publicdigit-backlog.php` · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full**; **plus, for the `development-status-sync.sh` change (a Stop-hook body that runs in every session): routed to the Principal as shared configuration under D-603 (1), pending the Principal's view (F-07)** |
-| **455-2** | the event model: grammar, start and blocker records, T-1 … T-15 per slice, stages, slices, blockers, the merge contract, replay, `--check` (pure, with fakes and fixture git repositories) | AC-2, AC-3, AC-10, AC-13, AC-19c, AC-20 … AC-23, AC-25 … AC-27 | new `lib/publicdigit-records.php` · new `publicdigit-records-sync.php` (check mode, `--baseline-draft`) · tests | R1 → **full (proposed, run 1 S2-D5; raising depth only)** |
-| **455-3** | the apply engine: guarantees R1 – R8, journal, recovery, audit | AC-11, AC-12, AC-14, AC-24 | the same files · tests | R1 → **full (proposed, run 1 S2-D5)** |
+| **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test, both directions** | AC-1, AC-9 (wrapper), AC-19, **AC-19b** | `lib/publicdigit-backlog.php` · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full**; **plus, for the `development-status-sync.sh` change (a Stop-hook body that runs in every session): routed to the Principal as shared configuration: **explicit approval under D-603 (1), ruled D-613 (1)** |
+| **455-2** | the event model: grammar, start and blocker records, T-1 … T-15 per slice, stages, slices, blockers, the merge contract, replay, `--check` (pure, with fakes and fixture git repositories) | AC-2, AC-3, AC-10, AC-13, AC-19c, AC-20 … AC-23, AC-25 … AC-27 | new `lib/publicdigit-records.php` · new `publicdigit-records-sync.php` (check mode, `--baseline-draft`) · tests | R1 → **full (D-613 (4))** |
+| **455-3** | the apply engine: guarantees R1 – R8, journal, recovery, audit | AC-11, AC-12, AC-14, AC-24 | the same files · tests | R1 → **full (D-613 (4))** |
 | **455-4** | checks: template, missing and duplicate ids, freshness, journey, drift | AC-6, AC-7, AC-15 | the same files · tests | R1 → light |
-| **455-5** | views: path and `TODO.md`; todo-sync and status-sync check-only | AC-4, AC-5 | the same files · `publicdigit-todo-sync.{sh,php}` · `development-status-sync.php` · `DEVELOPMENT-STATUS.md` (markers only) · tests | R1 → light; **plus routing to the Principal as shared configuration (D-603 (1)), pending the Principal's view (F-07): it stops all Stop-hook writes in every session. No hook behaviour changes outside that route** |
+| **455-5** | views: path and `TODO.md`; todo-sync and status-sync check-only | AC-4, AC-5 | the same files · `publicdigit-todo-sync.{sh,php}` · `development-status-sync.php` · `DEVELOPMENT-STATUS.md` (markers only) · tests | R1 → light; **plus **the Principal's explicit approval as shared configuration (D-603 (1), ruled D-613 (1))**: it stops all Stop-hook writes in every session. No hook behaviour changes outside that route** |
 | **455-6** | `--new-story` template filling | AC-16 | new `publicdigit-story-new.php` · tests | R1 → light |
 | **455-7** | triggers: Stop hooks check-only, a pre-commit check, a CI reporting job | AC-8, AC-9 | `.claude/settings.json` · `.husky/pre-commit` · new `.github/workflows/publicdigit-records-check.yml` · new `publicdigit-records-sync.sh` · tests | **R3 → full + Principal approval of the shared-hook change (D-603 (1)) + risk acceptance** |
 
@@ -692,10 +692,10 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | Q-455-11 | Accept the records set as listed in §9, now including `docs/publicdigit/records/` (N-2)? It matters only for `[work-without-start]` (G-15) | accept |
 | Q-455-12 | The fixed `Allowlist:` form in Build Authorisation effects | accept |
 | Q-455-13 | The baseline order decision (drafted by PDGE) | confirm its text |
-| Q-455-15 | **Do hook-body scripts count as shared configuration (D-603 (1))?** (F-07; affects 455-1 and 455-5) | yes: route both slices' hook-body changes to the Principal |
+| ~~Q-455-15~~ | hook-body scripts as shared configuration | **ruled, D-613 (1): yes**; 455-1 and 455-5 each need the Principal's explicit approval |
 | Q-455-16 | The `Accepted:` field in acceptance effects and the §6.5 merge contract (grammar; F-02) | accept, mirrored in protocol Rev 5 |
 | Q-455-17 | Layer B's width: any `.claude/` path, or the records tooling only (F-13 (2)) | keep it wide |
-| Q-455-18 | Review depth **full** for 455-2 and 455-3 (run 1 S2-D5, referral P-D) | yes |
+| ~~Q-455-18~~ | review depth for 455-2 and 455-3 | **ruled, D-613 (4): full** |
 
 *(Settled by D-611: F-05 application at commit (D-611 (4)); adopting the existing estate, by the baseline rule (D-611 (3)). Settled and removed earlier: owners, the apply step, DONE's meaning (D-603); D-604's wording; Q-455-2 and Q-455-10; **Q-455-14: the folder, by D-605 (4); the start-record form, by PD-Architect's confirmation `26b9da6f3`, with N-1 applied**.)*
 
@@ -706,7 +706,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 3. The Principal rules Q-455-15 … Q-455-18; approves with risk acceptance; authorises slices one by one, starting with **455-1** (R2).
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607, **D-611**.
+- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607, **D-611**, **D-613**.
 - **Reviews:** RV-20261214-07 run 2 (counts; `5ce68684…37aa6`) and run 1 (corrections; `9070285f…683a`).
 - **PD-Architect's AC-19b confirmation:** `3de91424e` (C-1 … C-4).
 - **Design:** the responsibility map and reverse test, `docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md` §5a (`60a82eb66`).
@@ -803,3 +803,5 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | Q9 residuals | duplicate effect: lowest D-number applied; broad `git add` sweep disclosed | §4, §6.3 |
 
 **Not in this plan (PDGE's):** F-01 (provenance standard, D-611 (2)), the protocol text of Rev 5, the story file's AC-8 wording, the `session-changes-logger.sh` observation (a backlog item, run 2).
+
+**Revision 4.1 (D-613):** Q-455-15 ruled (hook-invoked scripts are shared configuration; 455-1 and 455-5 need the Principal's explicit approval); Q-455-18 ruled (full review for 455-2 and 455-3). Still open: Q-455-16 (`Accepted:` grammar, via protocol Rev 5) and Q-455-17 (Layer B's width).
