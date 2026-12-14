@@ -81,10 +81,10 @@
 | ORG-01 | Organisation bounded context (S4) | Organisation | `NEEDS_TACTICAL_DESIGN` | S3 | PBDIGIT-403 (epic) |
 | ORG-02 | Units, root unit (identity derived from the organisation id), hierarchy, unit lifecycle | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-01 | — |
 | ORG-04 | Belonging and placement; initial placement after admission; official placement from unconfirmed supplied information (Option A); read models show two independent dimensions: belonging basis (default / by act) and supplied information (none / unresolved / resolved) (IR-P-04) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-02, GOV authority | PBDIGIT-403 (S4-e) |
-| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | PBDIGIT-445 |
+| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | PBDIGIT-445; PBDIGIT-454 (person record for applicant-admitted members: design authorised, D-597) |
 | ORG-08 | Legacy committee screens: retire when S3/S4 replace them | Organisation / Governance | `BLOCKED_BY_DEPENDENCY` | GOV-*, ORG-* | PBDIGIT-383, 384 |
 | ORG-10 | Unit lifecycle events `UnitEstablished` / `UnitEnded` (full state, per-unit sequence) for Deliberation and Communication | Organisation | `NEEDS_ARCHITECTURE_DESIGN` | ORG-02 | PBDIGIT-403 (S4-g) |
-| GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `NEEDS_TACTICAL_DESIGN` | GOV-04; PL-13 (D-356) | — |
+| GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `NEEDS_TACTICAL_DESIGN` | GOV-04; PL-13 (D-356) | PBDIGIT-389 |
 | GOV-06 | Acting responsibility (rule or designation only) | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-04 | — |
 | GOV-07 | S3-2: recording organisation-specific (written) participation rules, mandate events, delegation. *(The K-7 query itself moved to S3-1d, GOV-04, by P-2 = C, [PA] 2026-11-21)* | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |
 | GOV-08 | Governance push producer of exclusions and renewals | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |

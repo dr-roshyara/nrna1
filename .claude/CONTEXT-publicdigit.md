@@ -37,6 +37,23 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-14, PDGE, end of day): **the MEM-07 rulings D-589 … D-592; the start rule D-593; D-594 … D-597; Rev 2.3 awaits re-review** (CURRENT for PublicDigit delivery)
+- **The ordered path to the goal** is in DEVELOPMENT-STATUS ("Minimum capability: the ordered path to the goal"). It is the single delivery view, and **every row answers D-593's four questions.**
+- **Membership:**
+  - MEM-07 part 1 **Rev 2.3** is committed (`fcf8caa2c`, PD-Architect).
+  - **Next:** file the RV-20261214-01 report (the Principal instructed PD-Architect; the reviewer session was asked to send its original), then the Principal approves the re-review. The draft commission is in the PDGE scratchpad, reserved as RV-20261214-03.
+  - **Prerequisites with planning authorised (D-595):** the calendar PL-13 first, then the admission-authority link S3-1e.
+- **Newsletter:**
+  - C-1b design committed (`7de483131`); its review is not commissioned yet.
+  - The PBDIGIT-452 plan is written. **The PHP version is deferred (D-594):** an 8.4-versus-8.5 assessment with deployment evidence is requested from Session A.
+  - **The PBDIGIT-454 person-record design is authorised (D-597, Organisation-owned).**
+- **Forum:** in the master plan after Newsletter R1 (D-596). Its design is not yet instructed.
+- **Governance repair:**
+  - Stage 3c draft Rev 1 is under review (RV-20261214-04).
+  - **Rev 2 proposal** is committed (`a327c3092`): sources of truth, a responsibility matrix, the story template proven against the classifier, PBDIGIT-455 criteria, the migration plan, and Q-G1 … Q-G7. **The Principal chooses** whether RV-04 is re-pointed to Rev 2.
+  - **Until it is issued, PDGE works only within Stage 3b plus individual instructions.**
+- **No implementation is authorised anywhere on the path.**
+
 ## 📍 UPDATE (2026-12-14, PDGE, journey focus): **D-588: C-1b design started; PBDIGIT-452 plan requested; MEM-07 review running**
 - **Membership:**
   - MEM-07 part 1 Rev 2.2 committed (`2820a79c2`).
