@@ -404,6 +404,8 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): D-616.** Named manual CI runs (dispatch) are allowed: once each, plus one re-run for an unrelated failure. The next PBDIGIT-452 re-review covers NF-1 … NF-4 only; PDGE checks NF-5 … NF-11. Rev 1.5 has been requested from Session A.
+
 - **2026-12-14 (PDGE): RV-20261214-09** (the delta re-review of the PBDIGIT-452 plan Rev 1.4) filed byte-exact: `…-RV-20261214-09-pbdigit452-delta-re-review-report.md`, sha256 `d1596ee6…38c8`.
   - **Verdict: REVISE AND RESUBMIT, narrow.** 13 of 15 earlier findings are closed, and 2 partly closed.
   - **NF-1 MAJOR:** quality-tier starts only by `workflow_dispatch` or its schedule, and no dispatch is authorised (D-609 and D-610 cover one push and one pull request).

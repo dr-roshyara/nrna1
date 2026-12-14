@@ -3720,4 +3720,16 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-615 | **The automatic delivery-records process (records protocol, PBDIGIT-455, PBDIGIT-456) has the highest priority, and is finished first, to regulate the development process.** *Effect:* PDGE's protocol Rev 5 and the re-commission of RV-20261214-07 come before PDGE's other work. **Not changed:** reviews already approved and running independently (RV-20261214-09) continue; PD-Architect's design revisions continue in its own session; no Build Authorisation is implied. | the Principal, 2026-12-14, in the PDGE session: "automation process has highest priority . So we first finish this to regulate the development proces" |
 
-**Next free: D-616.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.386 Decision D-616 (PBDIGIT-452: named manual CI runs; the scope of the next re-review)
+**Scope:** PBDIGIT-452 planning and review (RV-20261214-09, NF-1). No implementation and no Build Authorisation.
+
+Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-12-14). **The wording is PDGE's.**
+
+| # | Question put (verbatim) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-616 (1) | "Test-machine repair: some checks can only be started by pressing 'run' on GitHub for the repair branch; you've allowed only an upload and a merge request so far. May the builder manually start those checks?" | **"Yes, named runs only (Recommended)"**: "The permission to build lists each check to be started by hand, once each, plus one re-run if a run fails for reasons unrelated to the repair. Nothing else is started, uploaded or merged." *Effect:* answers NF-1. The PBDIGIT-452 Build Authorisation may name **`workflow_dispatch` runs on the slice branch, each workflow by name, once each, plus at most one re-run per workflow** for a failure unrelated to the slice, recorded with its reason. No other dispatch, push, pull request or merge. D-609 (1) and D-610 (1) stand. |
+| D-616 (2) | "After the builder fixes the remaining gaps, how much should the reviewer look at again?" | **"Only the 4 main gaps (Recommended)"**: "The reviewer checks the serious gap and the three moderate ones, plus anything changed to fix them. The seven small ones are fixed by the builder and checked by me. This is what the reviewer itself suggested." *Effect:* the next re-review covers NF-1 … NF-4 and any text changed to fix them. NF-5 … NF-11 are corrected by Session A and checked by PDGE against each finding's closure check; the check is recorded. |
+
+**Fact verified by PDGE (git, read-only), for NF-1:** `greenfield-quality-tier.yml` exists on `main` and on `origin/main` (as last fetched, `e698cfdbb`). `architecture-ratchet.yml` exists on neither.
+
+**Next free: D-617.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
