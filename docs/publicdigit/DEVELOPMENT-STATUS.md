@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `b149da11b` (2026-12-14): docs(status): MEM-07 part 1 Revision 2.3 committed (fcf8caa2c); re-review next; journey gap DEP-J1 noted (PBDIGIT-402) |
-| Commits | 2103 ahead of `origin/election-flow-updated` |
+| HEAD | `7d95c4e89` (2026-12-14): docs(backlog): PBDIGIT-454/455 status lines made machine-readable; PBDIGIT-455 records the classifier defect hiding bulleted stories (PBDIGIT-450...453) from TODO; TODO regenerated (PBDIGIT-455) |
+| Commits | 2105 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-594 |
-| Backlog items | 299: open 180 · done 71 · other 48 |
+| Backlog items | 301: open 182 · done 71 · other 48 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -202,20 +202,33 @@
 
 **What consumes what (traceability of the accepted Newsletter prerequisites):** G-1b → G-1a/G-1c and C-2 (participation answers, journey step 3); O-1 → C-2 (the audience moment, step 2); K-4 → C-2 (audience; Communication reads standing only through K-4, never Membership); C-0/C-1a → every Communication slice (step 9 and Domain purity).
 
-### Minimum capability: remaining to-dos (added 2026-12-12; authorises nothing)
-| # | Item | Prerequisite / blocker | GO status | Responsible | Next action | Acceptance condition |
-|---|---|---|---|---|---|---|
-| 1 | **C-1b design** (the newsletter's own domain foundation); C-1a **accepted** (D-561) | C-1a accepted | design only (**D-576, D-588 (1)**) | **PD-Architect** (not Session A: D-576, D-581) → PD-Reviewer → the Principal | *(2026-12-14)* design drafted; commit pending; then the review commission | design reviewed and accepted |
-| 2 | PBDIGIT-450 (series establishment by the competent Governance decision) | plan Rev 1.4 **accepted; Q-450-1 … 7 ruled (D-552 GO-4 (i))** | GO-4 (ii) open | the Principal | GO-4 (ii) after the reviewed revision of GO request §5a (2)/(3) *(corrected 2026-12-13, PDGE: was "rule Q-450-1 … 7")* | later implementation accepted |
-| 3 | **MEM-07 membership application journey** | strategic discovery done; E1–E8 decided and registered (D-562 … D-569); tactical design part 1 written (`d6dcab881`), reviewed **REVISE AND RESUBMIT** (RV-20261213-01, `96b1d4648`); referrals ruled (D-570 … D-575); *(2026-12-14, PDGE)* Rev 2.2 (`2820a79c2`) reviewed **REVISE AND RESUBMIT** (RV-20261214-01: F-01 … F-11; referrals R-1 … R-5); no route to the ledger | design only | *(rulings made, D-589 … D-592)* **PD-Architect** (revise F-01 … F-08), then a new review | revise part 1 → re-review → part 2 (decisions 4–8) → slice plan → Build Authorisation | a person applies, the organisation decides, the membership is recorded authoritatively |
-| 4 | C-1b Communication domain: **build** | C-1b design accepted (item 1) | none | Session A (the implementer's slice plan, D-581), then PD-Reviewer, then a Build Authorisation (D-579) | after item 1 | C-1 plan C-1b criteria; design AC-1 … AC-11 |
-| 5 | G-1a send authority · G-1c editor designation | PBDIGIT-450 accepted; G-1 Rev 2.8 accepted | none | Session A | after item 2 | G-1 plan |
-| 6 | A-3 admission of K-4 and `PersonContactQuery` for Communication | Principal approval of the published-language list | none | the Principal | decide with C-2/C-3 planning | consumer-owned ports and architecture tests |
-| 7 | C-2 use cases (establishment by decision, drafting, send with frozen audience) | O-1, G-1a, G-1b, G-1c, PBDIGIT-450 accepted | none | Session A | own plan and GO | journey steps 1–3, 5, 6 |
-| 8 | C-3 delivery · C-4 opt-out · C-5 end to end | C-2 | none (no detailed plans yet) | Session A | own plans and GOs | steps 4, 7, 8, 9; Newsletter R1 end to end |
-| 9 | Merges of accepted branches (G-1b, O-1, C-1a, all accepted) | **PBDIGIT-452** (CI PHP versions vs the PHP-pinned guard tests); plan requested from Session A (D-588 (2)) | none | Session A (PBDIGIT-452 plan), then the Principal | one merge decision each, fresh regression baseline | merged and main-tree verified |
-| 10 | Root-level Forum (in the minimum target by D-423; not started) | a Deliberation plan (the master plan D-411 has no Forum row yet) | none | the Principal, then Session A | Deliberation plan, then a separate GO | root-level read/post by eligible members; moderator coverage |
-| 11 | End-to-end Membership → Newsletter → Forum | items 1–10 | none | all | — | the Principal declares minimum capability acceptance |
+### Minimum capability: the ordered path to the goal (replaces the 2026-12-12 "remaining to-dos" table; PDGE, 2026-12-14; authorises nothing)
+
+**The goal (D-423):** Membership → Newsletter → root-level Forum. **Every row answers the four questions of D-593:** the step it advances, the decision that authorises it, the dependency it satisfies, and the evidence of completion. **A row without an authorising decision must not start.** ⛔ marks the row that blocks the next one. The table is kept current after every step (the Principal, 2026-12-14).
+
+| # | Work (plain words) | Step | Authorising decision | Dependency it satisfies / waits for | Evidence of completion | State now | Next actor |
+|---|---|---|---|---|---|---|---|
+| 1.1 | ⛔ Independent re-review of the membership application design (part 1, Rev 2.3, `fcf8caa2c`) | 1 Membership | D-589 … D-593; D-585 (full review) | waits for the first review report to be filed, then the Principal's approval of the commission | review report; verdict | commission drafted by PDGE | **the Principal** |
+| 1.2 | Rulings on the open application questions: how stuck applications close (D-591), an applicant who became a member another way (Q-R1), how an applicant names a branch (Q-R6), verified approvers (R-5, optional) | 1 | D-591 requires a separate ruling | after 1.1 | register entries | open | the Principal (after 1.1) |
+| 1.3 | Application design part 2 (decisions 4–8) | 1 | D-576 (PD-Architect designs); to be confirmed when part 1 is accepted | part 1 accepted | design accepted after review | not started | PD-Architect |
+| 1.4 | ⛔ Organisation calendar ("the date has arrived", time zone), the minimum form (PL-13) | 1 | D-356 brings it forward; **no plan authorised** | needed by 1.5 (D-356) | accepted slice | `NEEDS_TACTICAL_DESIGN`, no plan | **the Principal** (authorise planning) |
+| 1.5 | ⛔ Governance answers "may this person recommend / admit?" for applications (S3-1e, GOV-05, PBDIGIT-389) | 1 | D-238, D-278, D-355; **no plan authorised** | needs 1.4; **without it no application can be approved** | accepted slice; adapter answers `admit-member` | `NEEDS_TACTICAL_DESIGN` (D-355 needs an "admit member" resolution-part type) | **the Principal** (authorise planning) |
+| 1.6 | Application: slice plan, then build | 1 | a Build Authorisation (D-579), not yet given | 1.1 … 1.5 | tests green; independent review; acceptance | not started | Session A (after 1.1 … 1.5) |
+| 1.7 | A member admitted by application gets an Organisation person record and contact, so the newsletter can reach them (**PBDIGIT-454**) | 1 → 2 | **none yet** (proposed backlog) | links step 1 to step 2 | a test: an applicant-admitted member appears in K-4 with a usable contact | proposed | the Principal (authorise design), then PD-Architect |
+| 2.1 | ⛔ Repair the test machines: PHP version (**PBDIGIT-452**) and the merge-gate tool path (**PBDIGIT-453**) | 2 Newsletter | D-588 (2) (planning only); R3: review, then Principal approval and risk acceptance | **blocks every merge** (2.2) | CI green on the chosen version | plan Rev 1.0 written; **Q-452-1 open: will production run PHP 8.5?** | **the Principal** (Q-452-1) |
+| 2.2 | Merge the accepted newsletter groundwork (C-1a guard, participation answers G-1b, Organisation "now" O-1) | 2 | D-561, D-553, D-554 (accepted); one merge decision each | needs 2.1 | merged and main-tree verified | accepted, not merged | the Principal (after 2.1) |
+| 2.3 | Newsletter domain foundation (C-1b): design review | 2 | D-588 (1); D-585 | design committed (`7de483131`); was paused during the application revision | review report | design done; review not commissioned | the Principal (approve a commission) |
+| 2.4 | C-1b: slice plan and build | 2 | Build Authorisation (D-579), not yet given | 2.3 | AC-1 … AC-11 | not started | Session A |
+| 2.5 | Newsletter series establishment by Governance decision (**PBDIGIT-450**) | 2 | D-552 GO-4 (i); **GO-4 (ii) open** | needed by 2.7 | accepted implementation | plan accepted | the Principal (GO-4 (ii)) |
+| 2.6 | Send authority and editor designation (G-1a, G-1c) | 2 | G-1 plan Rev 2.8 accepted; own GOs | needs 2.5 | accepted slices | not started | Session A |
+| 2.7 | Admit the member list (K-4) and contacts to the newsletter's permitted inputs (A-3) | 2 | Principal approval of the published-language list | needed by 2.8 | consumer ports with architecture tests | not decided | the Principal |
+| 2.8 | Newsletter use cases, delivery, opt-out, end to end (C-2 … C-5) | 2 | own plans and GOs | 2.2 … 2.7, and 1.7 for applicant members | Newsletter R1 end to end | not started | Session A |
+| 3.1 | ⛔ Add the root-level Forum to the master plan (FOR-00) | 3 Forum | D-423's amendment path; **no decision yet** | none; it can be decided now | a recorded decision | not started | **the Principal** |
+| 3.2 | Forum design: reading and posting by eligible members; moderator coverage (S3-1d-3, D-360) | 3 | after 3.1 | 3.1 | design accepted | not started | PD-Architect |
+| 3.3 | Forum: plan and build | 3 | Build Authorisation | 3.2 | Membership → Forum verified | not started | Session A |
+| 4 | Membership → Newsletter → Forum end to end; the Principal declares the minimum capability accepted | all | the Principal | all rows | acceptance record | — | all |
+
+**Decisions the Principal can take now to keep the path moving:** 1.1 (file the report, approve the re-review); 2.1 (Q-452-1, the PHP version); 1.4 and 1.5 (authorise planning of the calendar and of Governance's admission answers); 3.1 (put the Forum into the master plan); 1.7 (authorise the design of the person-record link).
 
 **Not blocking the minimum capability:** PBDIGIT-449 (open backlog: remaining F2/F7 wording of the S3-1d-4 review); PBDIGIT-451 (Governance-wide strict evidence bound; Q-450-7 (c) limits the fix to G-1a/G-1c). **Newsletter R1 completing (C-5) does not by itself complete the minimum capability** (Membership application and Forum remain).
 
@@ -376,6 +389,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): one ordered path to the goal.** The "remaining to-dos" table is replaced by an ordered path in which every row answers D-593's four questions. **Added rows:** Governance's admission answers (S3-1e) and the organisation calendar (PL-13), both prerequisites of approving any application, and both without an authorised plan; the person-record link (PBDIGIT-454); the merge-gate fault (PBDIGIT-453); the Forum master-plan decision. **Drafted for review:** the PDGE Stage 3c act (list upkeep; the standard story format).
 
 - **2026-12-14 (PDGE): MEM-07 rulings D-589 … D-592 and the four-question start rule D-593.** Admission is recorded through the older rules (D-1, D-2, D-163), not S-4. The effective date is the approval date (D-205 governs). R1 needs a closing step for stuck applications. INV-7 is deferred to decision 8. **Every task must name the minimum-capability step, the authorising decision, the dependency and the completion evidence, or it does not start (D-593).**
 
