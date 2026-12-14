@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `76e54b474` (2026-12-14): docs(review): file RV-20261214-01 report verbatim, as sent by the reviewer session (no story applies: role governance) |
-| Commits | 2113 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
+| HEAD | `2d8b3e13a` (2026-12-14): docs(organisation): PL-13 minimum organisation calendar design (D-595) - authority, time-zone rules, date boundary; consumer side CAL-1..CAL-3; open Q-CAL-1..4 (PL-13: no story assigned) |
+| Commits | 2115 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
 | Next free decision number | D-598 |
 | Backlog items | 301: open 182 · done 71 · other 48 |
 <!-- AUTO-STATUS:END -->
@@ -211,8 +211,9 @@
 | 1.1 | ⛔ Independent re-review of the membership application design (part 1, Rev 2.3, `fcf8caa2c`) | 1 Membership | D-589 … D-593; D-585 (full review) | the first report is **filed** (`76e54b474`); waits for the Principal's approval of the commission, then the Principal starts the reviewer | review report; verdict | commission drafted by PDGE, ready | **the Principal** |
 | 1.2 | Rulings on the open application questions: how stuck applications close (D-591), an applicant who became a member another way (Q-R1), how an applicant names a branch (Q-R6), verified approvers (R-5, optional) | 1 | D-591 requires a separate ruling | after 1.1 | register entries | open | the Principal (after 1.1) |
 | 1.3 | Application design part 2 (decisions 4–8) | 1 | D-576 (PD-Architect designs); to be confirmed when part 1 is accepted | part 1 accepted | design accepted after review | not started | PD-Architect |
-| 1.4 | ⛔ Organisation calendar ("the date has arrived", time zone), the minimum form (PL-13) | 1 | D-356; **planning authorised (D-595)**: authority, time zone and date boundary first | needed by 1.5 (D-356) | design accepted, then slice plan, then accepted slice | **design started** by PD-Architect (2026-12-14) | **PD-Architect** (design) |
+| 1.4 | ⛔ Organisation calendar ("the date has arrived", time zone), the minimum form (PL-13) | 1 | D-356; **planning authorised (D-595)**: authority, time zone and date boundary first | needed by 1.5 (D-356) | design accepted, then slice plan, then accepted slice | **design committed** (`2d8b3e13a`, `docs/publicdigit/organisation/2026-12-14-pl13-minimum-organisation-calendar-design.md`, R2). It finds most of the calendar already built; what remains is the Membership side (CAL-1 … CAL-3). **Open: Q-CAL-1** (who may change a time zone), **Q-CAL-3** (the shape of Membership's answer), Q-CAL-2, Q-CAL-4 (optional). Blocked for a slice plan until reviewed and ruled | **the Principal** (approve the review; then rule) |
 | 1.5 | ⛔ Governance answers "may this person recommend / admit?" for applications (S3-1e, GOV-05, PBDIGIT-389) | 1 | D-238, D-278, D-355; **planning authorised (D-595)**, after 1.4's design | needs 1.4; **without it no application can be approved** | accepted slice; adapter answers `admit-member` | planning authorised; waits for 1.4's design (D-355 needs an "admit member" resolution-part type) | PD-Architect (after 1.4) |
+| 1.5b | ⛔ **Establish an organisation's time zone outside tests** (DEP-C1: today no real organisation has a "today", so no admission can be decided in production) | 1 | **none yet** (Q-CAL-2: when to plan it) | needed for production, not for development acceptance | an entry point used by the founding registrar; tested | found by the calendar design (`2d8b3e13a`) | **the Principal** (Q-CAL-2) |
 | 1.6 | Application: slice plan, then build | 1 | a Build Authorisation (D-579), not yet given | 1.1 … 1.5 | tests green; independent review; acceptance | not started | Session A (after 1.1 … 1.5) |
 | 1.7 | A member admitted by application gets an Organisation person record and contact, so the newsletter can reach them (**PBDIGIT-454**) | 1 → 2 | **design authorised, Organisation-owned (D-597)**; no second admission path; mechanism not prescribed | links step 1 to step 2 | a test: an applicant-admitted member appears in K-4 with a usable contact | design authorised | **PD-Architect** |
 | 2.1 | ⛔ Repair the test machines: PHP version (**PBDIGIT-452**) and the merge-gate tool path (**PBDIGIT-453**) | 2 Newsletter | D-588 (2) (planning only); R3: review, then Principal approval and risk acceptance | **blocks every merge** (2.2) | CI green on the chosen version | plan Rev 1.0 written; **version choice deferred (D-594)**: an 8.4-versus-8.5 assessment with deployment evidence is requested | **Session A** (the assessment); the Principal supplies the production hosting facts |
