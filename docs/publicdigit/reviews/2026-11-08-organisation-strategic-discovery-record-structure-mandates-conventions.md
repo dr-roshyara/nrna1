@@ -3713,4 +3713,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 - RF-4: recommended no, and not needed;
 - RF-1's first two parts.
 
-**Next free: D-615.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.385 Decision D-615 (priority: the automatic delivery-records process first)
+**Scope:** the order of engineering-process work. It does not change D-423's business goal (Membership → Newsletter Release 1 → Forum).
+
+| # | Decision | Provenance (verbatim) |
+|---|---|---|
+| D-615 | **The automatic delivery-records process (records protocol, PBDIGIT-455, PBDIGIT-456) has the highest priority, and is finished first, to regulate the development process.** *Effect:* PDGE's protocol Rev 5 and the re-commission of RV-20261214-07 come before PDGE's other work. **Not changed:** reviews already approved and running independently (RV-20261214-09) continue; PD-Architect's design revisions continue in its own session; no Build Authorisation is implied. | the Principal, 2026-12-14, in the PDGE session: "automation process has highest priority . So we first finish this to regulate the development proces" |
+
+**Next free: D-616.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
