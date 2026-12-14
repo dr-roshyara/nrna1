@@ -1,6 +1,6 @@
 # PBDIGIT-455: the automatic delivery-records process — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 3.2**, 2026-12-14: adds the reverse isolation test **AC-19b** (D-607 (2); PD-Architect's design §5a, `60a82eb66`). Rev 3.1 was: Rev 3.0 aligned with protocol **Revision 4** under **D-605** (C-1 blocker records, C-2 per-slice transitions, C-3 the `--no-ff` merge contract, the records folder), and PD-Architect's notes N-1 and N-2 (`26b9da6f3`).
+- **Status:** PROPOSED, **Rev 3.3**, 2026-12-14: AC-19b specified in full in **§13.4** (the principal reviewer's finding 1, relayed by PDGE). Rev 3.2 added AC-19b (D-607 (2); PD-Architect's design §5a, `60a82eb66`). Rev 3.1 was: Rev 3.0 aligned with protocol **Revision 4** under **D-605** (C-1 blocker records, C-2 per-slice transitions, C-3 the `--no-ff` merge contract, the records folder), and PD-Architect's notes N-1 and N-2 (`26b9da6f3`).
   - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6), D-605 (5)).
   - **No script, hook, CI or workflow change; no new commit permission.**
 - **Follows protocol Revision 4:**
@@ -393,7 +393,93 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | 11b | start-record identity (N-1) | a restart `…-02` after an invalid `…-01` → `…-02` counts, `…-01` reported once; two files with one identity → `[start-duplicate-seq]`; a start record's own records-only commit → **not** `[work-without-start]` (N-2) | 455-2 |
 | 11c | blocker records (C-1) | a malformed record; a `Basis` naming no decision; a record whose fields other than `Resolved-evidence` changed in history → the matching codes | 455-4 |
 | 12 | access to product code or databases | `RecordsToolingIsolationTest`: refuses DB access (`PDO`, `pg_connect`, `mysqli`, `DB::`, `artisan`, `psql`), framework or product classes (`Illuminate\\`, `App\\`, `vendor/autoload.php`, `bootstrap/app.php`), `.env`, and reading file contents under `app/`, `database/`, `routes/` or `config/`. **Path names in git queries are allowed** (`publicdigit-todo-sync.php:33`). RED via the planted read PF-16; **base passes, recorded honestly as a control** | 455-1 |
-| 12b | **reverse direction: the product does not reference the tooling** (D-607 (2); design §5a, `60a82eb66`) | A **second test method in the same `RecordsToolingIsolationTest`**, so both directions sit in one test.<br>• **Scan set:** `app/`, `routes/`, `config/`, `database/`, `bootstrap/`, `resources/`, `composer.json`, `package.json`.<br>• **Refused:** `.claude/scripts`; the tooling's file names (`publicdigit-backlog`, `publicdigit-records`, `publicdigit-todo-sync`, `publicdigit-story-new`, `development-status-sync`); the function prefix `publicdigit_backlog_`; and an `include` / `require` (`_once` too) of any path under `.claude/`.<br>• **Allowlist: empty.**<br>• **RED:** a planted product file in a scratch worktree containing `require '.claude/scripts/lib/publicdigit-backlog.php'` (**PF-23**). **The base passes, recorded honestly as a control, not as RED.**<br>• **Negative case:** a planted product file whose comment names `.claude/sessions/2026-12-14.md` → **allowed**. The two **real** comment mentions in A-11 (`.claude/MEMORY.md`, `.claude/plans/…`) must also stay allowed. This proves the scan targets the tooling, not the word `.claude` | 455-1 (R2) |
+| 12b | **reverse direction: the product does not reference the tooling** (D-607 (2); design §5a, `60a82eb66`) | specified in full in **§13.4** (the principal reviewer's finding 1) | 455-1 (R2) |
+
+### 13.4 AC-19b, the reverse isolation test, specified (D-607 (2); design §5a; the principal reviewer's finding 1, relayed by PDGE)
+
+**Home:** a second test method in `tests/Architecture/RecordsToolingIsolationTest.php`, beside AC-19 (R2, slice 455-1).
+
+**The rule (§5a):** no product code, configuration or build file references the records tooling. The product must run unchanged without `.claude/scripts/`.
+
+**1 · Scanned: tracked files only** (`git ls-files`, so untracked local files cannot make the result differ between machines).
+
+| Group | Paths | Source |
+|---|---|---|
+| product source | `app/`, `routes/`, `database/`, `resources/` | §5a |
+| configuration and bootstrap | `config/`, `bootstrap/app.php` | §5a |
+| build and dependency manifests | `composer.json`, `package.json` | §5a |
+| **entry points and build configuration** | `artisan`, `public/index.php`, `server.php`, `vite.config.js`, `webpack.config.js`, `webpack.mix.js`, `tailwind.config.js`, `tsconfig.json` | **proposed addition** to §5a: they are product runtime or build inputs as much as `composer.json`. **For PD-Architect to confirm** |
+
+Today these are 4,152 tracked files under the §5a directories, plus the root files.
+
+**2 · Deliberately excluded, and why:**
+
+| Excluded | Why |
+|---|---|
+| `bootstrap/cache/` | generated and environment-local (`services.php`, `packages.php`), so it is not a source |
+| `vendor/`, `node_modules/` | third-party; a dependency referencing the tooling is impossible, because the tooling is not a package |
+| `public/build/` | compiled output of `resources/`, which is scanned |
+| `storage/` | runtime data; **reading it is refused by policy** |
+| `.env*` | secrets, not tracked, **refused by policy**. Limitation L-3 below |
+| `tests/` | **tests may reference the tooling by design** (the tooling tests); they are not product |
+| `scripts/`, `.claude/` | the engineering tooling itself, the other side of the boundary |
+| `docs/`, `developer_guide/`, root `*.md`, logs, `*.sql` backups and other stray root files | documentation and debris, not product runtime or build inputs |
+
+**3 · How references are detected: four layers, not one word.**
+
+| Layer | What | How |
+|---|---|---|
+| **A · identifiers anywhere** | every scanned file, any type, including comments | refused on any occurrence (§5a): `.claude/scripts`; the tooling's file names (`publicdigit-backlog`, `publicdigit-records`, `publicdigit-todo-sync`, `publicdigit-story-new`, `development-status-sync`); and the **identifiers derived from the tooling itself**. The test reads the tooling files with `token_get_all` and collects every declared function name (today `publicdigit_backlog_items`, `publicdigit_backlog_class`, `publicdigit_backlog_status_text`) and every constant prefixed `PUBLICDIGIT_`. **New functions are covered automatically.** Generic constants (`REGISTER`, `GROUPS`, `FINISHED`) are not derived, because they would match unrelated product code (§4) |
+| **B · PHP code tokens** | every scanned `.php` file and `artisan` | `token_get_all`. Refused: an `include`, `include_once`, `require` or `require_once` whose operand contains a string token with any `.claude/` path; and any **non-comment** string token containing `.claude/`. This catches `base_path('.claude/…')`, `Process::run('php .claude/…')` and config values. **Comment tokens are ignored by this layer**, which is what allows the existing comment mentions |
+| **C · `composer.json` (parsed as JSON)** | `autoload` and `autoload-dev` (`psr-4`, `psr-0`, `classmap`, `files`, `exclude-from-classmap`); `scripts`; `extra.laravel.providers` and `extra.laravel.aliases` | refused: any entry pointing under `.claude/`, or naming a Layer-A identifier. *Observed, not refused:* `autoload.psr-4` maps `EngineeringKnowledge\` → `scripts/lib/EngineeringKnowledge/`. That is the EKS tooling, **not the records tooling**, so it is outside AC-19b. It is reported to PD-Architect as an observation for the boundary check (§13.4 (7)) |
+| **D · `package.json` (parsed as JSON)** | `scripts`, `main`, `bin`, `exports`, `workspaces` | refused: any value pointing under `.claude/`, or naming a Layer-A identifier. **Today none of the 30 npm scripts references `.claude/`** (verified 2026-12-14) |
+
+**Service providers and container wiring:**
+- `config/app.php` providers, `bootstrap/app.php` `withProviders` / `withCommands`, and any class reference are PHP code, so they are covered by Layers A and B. The tooling declares **no namespace or class** today.
+- If it ever declares one, Layer A derives the namespace from the tooling's `namespace` token and refuses it.
+
+**4 · How false positives are avoided:**
+- Layer B ignores comment tokens.
+- Layer A refuses only the **tooling's** paths and names, **never** the bare word `.claude`.
+- Generic constant names are not derived.
+- **Negative cases that must pass:**
+  - the two **real** comment mentions (`resources/js/locales/platformPositioning.spec.js:1`, `.claude/MEMORY.md`; `app/Contexts/Adjudication/Application/ChallengeRoutedReactionHandler.php:46`, `.claude/plans/…`);
+  - a planted comment naming `.claude/sessions/2026-12-14.md`;
+  - a planted product constant named `REGISTER`.
+- **Not exempt:** an `include` of a non-tooling `.claude/` file (e.g. `.claude/MEMORY.md`) is still **refused** by Layer B. The product must not depend on anything under `.claude/`.
+
+**5 · RED (in a scratch worktree, never the main tree). One planted fault per layer:**
+
+| Fault | Planted in a product file | Layer | Expected |
+|---|---|---|---|
+| PF-23 | `require '.claude/scripts/lib/publicdigit-backlog.php';` in an `app/` file | B (and A) | RED, naming file and line |
+| PF-25 | a call `publicdigit_backlog_items(base_path())` in an `app/` file, no path at all | A, via the **derived** identifier | RED |
+| PF-26 | `"files": [".claude/scripts/lib/publicdigit-backlog.php"]` in `composer.json` autoload | C | RED |
+| PF-27 | `"records": "php .claude/scripts/publicdigit-records-sync.php --check"` in `package.json` scripts | D | RED |
+| PF-28 | a `config/` value `'records_script' => base_path('.claude/scripts/x.php')` | B | RED |
+| PF-24 | the scan widened to the bare word `.claude` | — | caught by the negative cases (§4) failing |
+
+**The base is the control:** expected to pass, recorded as a control and **not presented as RED** (§5a).
+
+**6 · GREEN evidence required:**
+- the test output on the base;
+- **non-vacuity counts printed by the test and asserted:** the files scanned per layer (Layer B ≥ 1,000 PHP files; Layers C and D exactly one file each); the derived identifier list, **non-empty** (the test fails if the tooling files cannot be found, rather than passing on nothing);
+- each planted fault's RED output, with the fault reverted afterwards;
+- the negative cases passing;
+- **one runtime evidence run (evidence pack only, not a permanent test):** in a scratch worktree with `.claude/scripts/` moved aside (never deleted), with no `.env` copied, the application boots (`php artisan list` exits 0) and the GreenfieldCore and Architecture suites run by name. Their results are compared with the baseline by test name. This is the only direct evidence for "the product runs unchanged without `.claude/scripts/`", and it covers the exercised paths only.
+
+**7 · What it proves, and what it does not:**
+
+| It proves | It does not prove |
+|---|---|
+| no **tracked** product source, configuration, entry point or build manifest **statically** references the records tooling: by path, by the tooling's derived identifiers, by include or require, by composer autoload, scripts or providers, or by npm scripts | **L-1:** references built at run time by string construction (e.g. `'.cla'.'ude/scripts'`). No static test can see them |
+| — | **L-2:** references inside untracked or generated files |
+| — | **L-3:** values supplied through `.env` (not read, by policy). Only `config/` defaults are checked |
+| — | **L-4:** that the product **behaves** identically without the tooling. Only the one-off runtime run of (6) gives evidence, and only for the exercised paths |
+| — | **L-5:** anything about the **EKS** tooling (`scripts/lib/EngineeringKnowledge/`, autoloaded by the product). That is a separate boundary question for PD-Architect (the Layer-C observation) |
+| — | **the Hexagonal layering inside the product.** That is Deptrac's and the other Architecture tests' job |
+
+**8 · Confirmation:** **PD-Architect confirms** this scope against the dependency rule and the Hexagonal boundary, in particular the proposed root additions (§1), the exclusions (§2) and the EKS observation (L-5). Until then, §13.4 is the implementer's proposal.
 
 ### 13.2 One negative test per stop condition (G-1 … G-17)
 
@@ -455,7 +541,8 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | PF-21 | infer a merge from a matching patch or commit subject → caught by row 11a |
 | PF-22 | let the script write a blocker record → caught by AC-17 / N-7 |
 | PF-23 | a product file requires `.claude/scripts/lib/publicdigit-backlog.php` → caught by row 12b |
-| PF-24 | widen the reverse scan to the bare word `.claude` → caught by row 12b's negative case (the comment mentions must stay allowed) |
+| PF-24 | widen the reverse scan to the bare word `.claude` → caught by §13.4 (4)'s negative cases |
+| PF-25 … PF-28 | §13.4 (5): a derived-identifier call, a composer autoload entry, an npm script, a config value |
 
 **Operational dry run** before any switch-on: `--apply` on a **copy** of the repository. It reports every file that would change and the warning counts by code; the Principal sees the volume first.
 
@@ -598,4 +685,9 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 - adds PF-23 and PF-24;
 - records the A-11 evidence: no product reference to the tooling; two real comment mentions of `.claude/`, kept allowed;
 - base `e3d2c3dfc`;
+- nothing else changes.
+
+**Revision 3.3 (the principal reviewer's finding 1, relayed by PDGE):**
+- AC-19b is specified in full in §13.4: what is scanned (with proposed root additions); what is excluded and why; four detection layers, including identifiers derived from the tooling, PHP tokens, the composer and npm manifests, and providers; false-positive control; RED faults PF-23 … PF-28; the GREEN evidence, with non-vacuity counts and one runtime run; and what the test proves and does not prove (L-1 … L-5);
+- **an observation for PD-Architect:** the product autoloads the EKS tooling namespace (`EngineeringKnowledge\` → `scripts/lib/`);
 - nothing else changes.
