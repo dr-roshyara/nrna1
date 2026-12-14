@@ -1,6 +1,6 @@
 # PBDIGIT-455: the automatic delivery-records process — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 3.1**, 2026-12-14: Rev 3.0 aligned with protocol **Revision 4** under **D-605** (C-1 blocker records, C-2 per-slice transitions, C-3 the `--no-ff` merge contract, the records folder), and PD-Architect's notes N-1 and N-2 (`26b9da6f3`).
+- **Status:** PROPOSED, **Rev 3.2**, 2026-12-14: adds the reverse isolation test **AC-19b** (D-607 (2); PD-Architect's design §5a, `60a82eb66`). Rev 3.1 was: Rev 3.0 aligned with protocol **Revision 4** under **D-605** (C-1 blocker records, C-2 per-slice transitions, C-3 the `--no-ff` merge contract, the records folder), and PD-Architect's notes N-1 and N-2 (`26b9da6f3`).
   - **Planning only** (D-598 (2), D-599 (2), D-602 (2), D-603 (6), D-605 (5)).
   - **No script, hook, CI or workflow change; no new commit permission.**
 - **Follows protocol Revision 4:**
@@ -16,7 +16,7 @@
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-455, with criteria AC-1 … AC-10 (the story's) and AC-11 … AC-24 (proposed here, §14).
 - **Separate:** PBDIGIT-456 (plan `aa1a7d7e8`), a dependency only (§16).
-- **Base commit:** `87c68f537` (`election-flow-updated`).
+- **Base commit:** `e3d2c3dfc` (`election-flow-updated`).
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
 
 ---
@@ -64,7 +64,7 @@ The records stay true without hand edits (D-598 (4)):
 | A-8 | the backlog | **duplicate ids** PBDIGIT-355 and PBDIGIT-69; only 2 stories carry `Q1` | refuse ambiguous effects (Q-455-9) |
 | A-9 | working trees | the main tree is shared by several sessions; 20 worktrees; **work happens on branches**, the records on `election-flow-updated` | shapes the start record (§5) |
 | A-10 | tests | hermetic temporary git repositories (`tests/Unit/Tooling/*SyncTest.php`) | house style |
-| A-11 | the scripts and the product | **they import no `app/` code, framework or database** (PD-Architect B-3, `0a36f7e0e`) | pinned by a fitness test (AC-19) |
+| A-11 | the scripts and the product | **they import no `app/` code, framework or database** (PD-Architect B-3, `0a36f7e0e`). **And no product file references the tooling** (a search of the §13.1 row 12b scan set, 2026-12-14: no match). Two product files mention `.claude/` **in comments only**: `resources/js/locales/platformPositioning.spec.js:1` (`.claude/MEMORY.md`) and `app/Contexts/Adjudication/Application/ChallengeRoutedReactionHandler.php:46` (`.claude/plans/…`) | pinned in **both directions**: AC-19 (tooling → product) and **AC-19b** (product → tooling, D-607 (2)) |
 
 ## 3 · Conformance with D-600
 
@@ -366,7 +366,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 
 | Slice | Content | Criteria | Files (allowlist) | Tier → review (D-585) |
 |---|---|---|---|---|
-| **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test** | AC-1, AC-9 (wrapper), AC-19 | `lib/publicdigit-backlog.php` · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full** |
+| **455-1** | parse and diagnose; the status-sync wrapper made visible; **records-tooling isolation fitness test, both directions** | AC-1, AC-9 (wrapper), AC-19, **AC-19b** | `lib/publicdigit-backlog.php` · `development-status-sync.sh` · `tests/Unit/Tooling/PublicDigitBacklogParserTest.php` · `tests/Architecture/RecordsToolingIsolationTest.php` | **R2 → full** |
 | **455-2** | the event model: grammar, start and blocker records, T-1 … T-15 per slice, stages, slices, blockers, the merge contract, replay, `--check` (pure, with fakes and fixture git repositories) | AC-2, AC-3, AC-10, AC-13, AC-20 … AC-23, AC-25, AC-26 | new `lib/publicdigit-records.php` · new `publicdigit-records-sync.php` (check mode) · tests | R1 → light |
 | **455-3** | the apply engine: guarantees R1 – R8, journal, recovery, audit | AC-11, AC-12, AC-14, AC-24 | the same files · tests | R1 → light |
 | **455-4** | checks: template, missing and duplicate ids, freshness, journey, drift | AC-6, AC-7, AC-15 | the same files · tests | R1 → light |
@@ -393,6 +393,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | 11b | start-record identity (N-1) | a restart `…-02` after an invalid `…-01` → `…-02` counts, `…-01` reported once; two files with one identity → `[start-duplicate-seq]`; a start record's own records-only commit → **not** `[work-without-start]` (N-2) | 455-2 |
 | 11c | blocker records (C-1) | a malformed record; a `Basis` naming no decision; a record whose fields other than `Resolved-evidence` changed in history → the matching codes | 455-4 |
 | 12 | access to product code or databases | `RecordsToolingIsolationTest`: refuses DB access (`PDO`, `pg_connect`, `mysqli`, `DB::`, `artisan`, `psql`), framework or product classes (`Illuminate\\`, `App\\`, `vendor/autoload.php`, `bootstrap/app.php`), `.env`, and reading file contents under `app/`, `database/`, `routes/` or `config/`. **Path names in git queries are allowed** (`publicdigit-todo-sync.php:33`). RED via the planted read PF-16; **base passes, recorded honestly as a control** | 455-1 |
+| 12b | **reverse direction: the product does not reference the tooling** (D-607 (2); design §5a, `60a82eb66`) | A **second test method in the same `RecordsToolingIsolationTest`**, so both directions sit in one test.<br>• **Scan set:** `app/`, `routes/`, `config/`, `database/`, `bootstrap/`, `resources/`, `composer.json`, `package.json`.<br>• **Refused:** `.claude/scripts`; the tooling's file names (`publicdigit-backlog`, `publicdigit-records`, `publicdigit-todo-sync`, `publicdigit-story-new`, `development-status-sync`); the function prefix `publicdigit_backlog_`; and an `include` / `require` (`_once` too) of any path under `.claude/`.<br>• **Allowlist: empty.**<br>• **RED:** a planted product file in a scratch worktree containing `require '.claude/scripts/lib/publicdigit-backlog.php'` (**PF-23**). **The base passes, recorded honestly as a control, not as RED.**<br>• **Negative case:** a planted product file whose comment names `.claude/sessions/2026-12-14.md` → **allowed**. The two **real** comment mentions in A-11 (`.claude/MEMORY.md`, `.claude/plans/…`) must also stay allowed. This proves the scan targets the tooling, not the word `.claude` | 455-1 (R2) |
 
 ### 13.2 One negative test per stop condition (G-1 … G-17)
 
@@ -453,6 +454,8 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | PF-20 | refuse a slice's authorisation while an earlier slice is unmerged → caught by the parallel-slices test (row 11) |
 | PF-21 | infer a merge from a matching patch or commit subject → caught by row 11a |
 | PF-22 | let the script write a blocker record → caught by AC-17 / N-7 |
+| PF-23 | a product file requires `.claude/scripts/lib/publicdigit-backlog.php` → caught by row 12b |
+| PF-24 | widen the reverse scan to the bare word `.claude` → caught by row 12b's negative case (the comment mentions must stay allowed) |
 
 **Operational dry run** before any switch-on: `--apply` on a **copy** of the repository. It reports every file that would change and the warning counts by code; the Principal sees the volume first.
 
@@ -474,6 +477,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 - **AC-17** Register, roadmap, start records and blocker records read-only for the script.
 - **AC-18** N-1 … N-10 and G-1 … G-17 pass.
 - **AC-19** No product code or database access.
+- **AC-19b** No product code, configuration or build file references the records tooling (the reverse direction of AC-19; D-607 (2)). *Wording from PD-Architect's design §5a; adopted by the Principal's ruling, to be confirmed as a criterion with the others.*
 - **AC-20** E-10 holds; a qualified DONE is refused.
 - **AC-21** Start records (§5) are the only route into IN PROGRESS.
 - **AC-22** Least-advanced-slice status; DONE needs every required slice merged (T-12b) or the declared final stage (T-12a).
@@ -535,7 +539,8 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 3. PD-Reviewer reviews; **the Principal** decides and authorises slices one by one, starting with **455-1** (R2) and **455-2**.
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605.
+- **Decisions:** D-303 (1), D-423, D-579, D-581, D-585, D-586, D-593, D-598 … D-605, D-607.
+- **Design:** the responsibility map and reverse test, `docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md` §5a (`60a82eb66`).
 - **Protocol:** Rev 1 `3959f2f29`, Rev 2 `d0e91eab9`, Rev 3 `573d35810`, **Rev 4 `87c68f537`**.
 - **PD-Architect's confirmation:** `26b9da6f3` (C-1 … C-3, N-1 … N-4).
 - **Reviews:** the boundary review `0a36f7e0e`; the confirmation `bff6486af`.
@@ -587,3 +592,10 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | start records named `S-…`, folder pending | named `start-…-<seq>` (N-1), in the **settled** folder (D-605 (4)); records folder in the records set (N-2) |
 
 **Also new:** tests 11, 11a – 11c; PF-20 … PF-22; AC-25, AC-26; Q-455-14 closed.
+
+**Revision 3.2 (D-607 (2)):**
+- adds AC-19b, the reverse isolation test (§13.1 row 12b), to slice 455-1, beside AC-19, with tier R2;
+- adds PF-23 and PF-24;
+- records the A-11 evidence: no product reference to the tooling; two real comment mentions of `.claude/`, kept allowed;
+- base `e3d2c3dfc`;
+- nothing else changes.
