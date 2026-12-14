@@ -153,10 +153,24 @@ check stops the move) · PF-17 no R6 → T13 (viii-b).
 - Never re-add the old path to `.gitignore`: an ignored file at a path history tracks is silently overwritten
   on checkout (plan F-10 (A)).
 - **Recovery leftovers are kept on purpose:** `local/R-<n>.jsonl.merged` and its `.meta` stay after a recovery R;
-  their lines are already in the stream. R6 appends a late write and then records the new size: a crash between
-  those two steps would append those late bytes twice on the next run (a duplicate, never a loss).
+  their lines are already in the stream.
+- **Accepted residuals of recovery R (D-648 (1); RV-20261214-17 F-01, F-02, F-09).** None ran in the real move
+  (attempt 1, no R), nothing is ever deleted, and the script refuses to run once the move is done. After a crash
+  at one of these instants, a restart does **not** finish the job by itself:
+  - **a crash after R1, before R2** (Rn exists, no journal): a restart sees no journal and the old path absent,
+    goes straight to R5 and puts A back **without merging Rn**. The move can then finish with "done" while Rn's
+    lines sit outside the stream in `local/R-<n>.jsonl`. They must be appended by hand.
+  - **a crash after R5, before or during R6** (A back in place, only `.merged` files left): the restart check
+    needs a journal, an unmerged `R-*.jsonl` or the aside file, so it does **not** re-run R6. Late bytes stay in
+    the `.merged` file, beyond the size its `.meta` records.
+  - **R6's duplicate:** R6 appends the late bytes and then records the new size. A crash between those two steps
+    duplicates the late bytes only if **a later run of R** reaches R6 again; a plain restart does not (above),
+    so the likelier result is that the bytes stay unmerged.
+  - **R2's two reads:** the journal reads Rn's hash and its size separately. A late write between the two reads
+    makes them disagree; R3's byte check then stops, and every restart truncates and redoes R3 against the same
+    journal, so the script **stops permanently** and needs manual correction (fail-closed, no loss).
 - The journal records Rn's size as well as its hash, so R3 appends exactly the journalled bytes even if a late
-  write grows Rn in the meantime (R6 then carries the rest).
+  write grows Rn after R2 (R6 then carries the rest).
 - The local stream is **per working tree**: each worktree writes its own `local/test-presence.jsonl`
   (only commits made in that worktree; merges run `post-merge`, not `post-commit`). It is not backed up by git.
 
