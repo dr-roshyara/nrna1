@@ -404,6 +404,14 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): the principal reviewer's verdict on PD-Architect's automation architecture is ACCEPT WITH FINDINGS (advisory).**
+  - **Already done:** D-607 recorded; RV-20261214-07 Amendment 1 covers the reverse test.
+  - **Pointer verified by PDGE** (`81a790196`, sha256 `04b0f888…dfc`): all five required statements are present, and `context-map.md` is untouched (last change before today). One line is stale: "not yet recorded" (now D-607).
+  - **Routed:**
+    - to PD-Architect: the precise wording that the pure replay does not depend on `RecordsRepository`; render and check both diagrams; refresh the pointer's line;
+    - to Session A: the full scope of the reverse test (files, exclusions, indirect includes, false positives, RED by a planted reference, the allowed `.claude` reference).
+  - **Open for the Principal:** whether the architecture draft and pointer join RV-20261214-07 as a fourth subject (Amendment 2, with fingerprints) or get their own review.
+
 - **2026-12-14 (PDGE): D-607.** The responsibility map is adopted (not a DDD context map); the reverse isolation test (AC-19b) is required. RV-20261214-07 is amended to check its design. Session A adds AC-19b to the 455 plan.
 
 - **2026-12-14 (PDGE): PD-Architect reviewed the principal reviewer's "engineering governance automation context map"** (`92730a871`, on the Principal's instruction; DRAFT, decides nothing).
