@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `6567ccf91` (2026-12-14): docs(review): PD-Architect conformance assessment of the consolidated working line e17fb29bd - C-1a, G-1b, O-1 conform; C-2 gaps: A-3 listing of 15 consumed types, GOVERNANCE_ADMISSION null, G-1a absent (PBDIGIT-450), C-1b paused (PBDIGIT-446, PBDIGIT-447, PBDIGIT-448) |
-| Commits | 2274 ahead of `origin/election-flow-updated` |
+| HEAD | `3ff5d744d` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.6 - D-627 (2): re-based on 7823b93ac as the commit-once; interim tracked-log appends stated; copy, byte check, then git rm -f; T10/T11/PF-7 revised; planning only (PBDIGIT-456) |
+| Commits | 2277 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-627 |
+| Next free decision number | D-628 |
 | Backlog items | 306: open 230 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): D-628, C-2 readiness.**
+  - Organisation and Governance first list their published types (two small items, before C-2).
+  - Governance admission is per accepted slice (K-7 now, on D-553).
+  - C-2 is split: the audience part comes after C-1b; the editor part waits for PBDIGIT-450.
+  - One day per send: check and refuse (option A).
+  - C-1b stays after MEM-07 (D-588 (1)). GA-5 is accepted.
+  - PBDIGIT-456 plan Rev 1.6 received (`3ff5d744d`), for review.
 - **2026-12-14 (PDGE): D-627; consolidation evidence and the architect's assessment filed.**
   - Evidence pack `c6b2fc899` (SHA256SUMS verified). PBDIGIT-447/448 status lines updated in `aa3ac7031`. `7823b93ac` counts as PBDIGIT-456's commit-once; the plan is to be revised.
   - PD-Architect's assessment `6567ccf91` (b75e0286…): the three slices **conform**. **C-2 is not ready:** GA-1 the shared-language list lacks 15 types; GA-2 the Governance admission is unset; GA-3 G-1a/G-1c are absent (PBDIGIT-450); GA-6 C-1b is paused. Q-1 … Q-6 go to the Principal.
