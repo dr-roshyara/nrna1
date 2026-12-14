@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `651a2cbdc` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.1 - F-08 data loss shown by experiment, option (b) withdrawn, (b2) never-tracked ignored path with commit-once; F-09 observer fails visibly, T4 on the real failure; T8-T10, PF-5/PF-6; N-3 routing, N-4 check, base and tier updated; planning only (PBDIGIT-456) |
-| Commits | 2186 ahead of `origin/election-flow-updated` |
+| HEAD | `e4121bac5` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.2 - D-613 rulings cited; planning only (PBDIGIT-456) |
+| Commits | 2191 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
-| Next free decision number | D-613 |
+| Next free decision number | D-614 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-614 (person record).**
+  - **B′:** an officer reviews the request and issues the existing claim before the person applies. This is the duplicate safeguard.
+  - Records of never-admitted applicants are allowed; retention must be decided before production.
+  - The contact counts as verified when the claim is redeemed.
+  - **Open:** Q-P2, DEP-P6, RF-1 parts 1–2, R-M1.
+- **2026-12-14 (PDGE): PBDIGIT-455 Rev 4.1** (`1c7e12657`) and **PBDIGIT-456 Rev 1.2** (`e4121bac5`) cite D-613. They are ready for the RV-20261214-07 re-commission, which waits for PDGE's protocol Rev 5.
 
 - **2026-12-14 (PDGE): D-613.**
   - Hook-invoked scripts are shared configuration, so they need the Principal's approval.

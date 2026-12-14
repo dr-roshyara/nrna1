@@ -3695,4 +3695,22 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 
 **Still open:** Q-455-16 (the `Accepted:` grammar) and Q-455-17 (Layer B's width). PDGE takes Q-455-16 into protocol Rev 5, for review in the re-commissioned RV-20261214-07.
 
-**Next free: D-614.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.384 Decision D-614 (PBDIGIT-454 person record: option B′, applicant records, contact confirmation)
+**Scope:** the PBDIGIT-454 design Rev 1.1 (PD-Architect, `794d4ec0f`, sha256 `d9ad8f26…9c65`). Design only; no slice plan and no Build Authorisation.
+
+Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-12-14). **The wording is PDGE's.**
+
+| # | Question put (verbatim) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-614 (1) | "Person record: a newcomer who isn't yet known to an organisation sends a request, and an officer checks it and sends them an invitation code before they can apply for membership. Is an officer step before applying acceptable?" | **"Yes, use B′ (Recommended)"**: "An officer checks every newcomer's request before they can apply. It prevents permanent duplicates and needs no changes to the identity part of the system. Joining takes one extra human step." *Effect:* **Q-P0 = B′.** RF-1's third part is ruled: an officer step may precede an application. Q-P1/RF-3 lapse (A only). **Q-P5:** the officer review is the duplicate safeguard (option (a) with B′), as the option text states; the re-review confirms it. **Not ruled:** RF-1's first two parts (did D-562 mean to cover a person with no reference in O; is a self-service request E1's rejected "second way to become known"). The Identity steward's advice was not obtained; these go to the re-review. |
+| D-614 (2) | "Under this design, the organisation keeps a record of people who asked to join but may never be admitted. Is that allowed?" | **"Yes, with retention rules (Recommended)"**: "Keep records of applicants who were never admitted, but how long they're kept must be decided before going live, under the existing privacy item." *Effect:* **RF-2 = yes** for Organisation records of never-admitted applicants. **Q-P4** (retention) stays essential before production, with DEP-P2. The Identity-operation part of RF-2 lapses with A. |
+| D-614 (3) | "When should a newcomer's e-mail address count as confirmed?" | **"When they use the code (Recommended)"**: "The invitation code is sent to that address. Using it proves the person controls the address, so no separate confirmation e-mail is needed." *Effect:* **Q-P3:** under B′ the contact counts as verified once a claim delivered to it is redeemed. |
+
+**Still open:**
+- Q-P2: a self-service caller for `RecordPerson`, and `ContactSource`'s change of meaning;
+- DEP-P6: who builds claim delivery;
+- R-M1: MEM-07 T0 needs `Bound(R)`, which is a MEM-07 matter;
+- RF-4: recommended no, and not needed;
+- RF-1's first two parts.
+
+**Next free: D-615.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
