@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f212c80a6` (2026-12-14): docs(status): PHP assessment (d98bf6045) and PBDIGIT-455 plan (bcdb10bab) written; questions for the Principal (PBDIGIT-455) |
-| Commits | 2126 ahead of `origin/election-flow-updated` |
+| HEAD | `ba5ca1d53` (2026-12-14): docs(session): draft commission RV-20261214-07 for the PBDIGIT-455 plan, not issued (PBDIGIT-455) |
+| Commits | 2128 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-599 |
 | Backlog items | 301: open 225 · done 74 · other 2 |
@@ -390,6 +390,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): the Project Change and State Synchronisation Protocol drafted** (DRAFT, not in force; `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT.md`), from the principal reviewer's proposal. PDGE agreed with the core and disagreed on six points (X-1 … X-6). **New finding:** the commit-observation hook writes a tracked file after every commit, and other sessions' commits sweep it in (a live D-586 breach). Five questions for the Principal. The draft review RV-20261214-07 is held, to be widened to cover the protocol and the plan together.
 
 - **2026-12-14 (PDGE): D-598.** An automatic process will update stories, this page and the next to-dos at every stage. **Planning only, by the implementation engineer.** The 46 status lines are kept. **Stories are not updated by hand as a method**: until the process exists, PDGE checks and reports staleness. **Checked today: the existing automation only copies;** it updates no story and no status narrative, and warns about nothing.
 
