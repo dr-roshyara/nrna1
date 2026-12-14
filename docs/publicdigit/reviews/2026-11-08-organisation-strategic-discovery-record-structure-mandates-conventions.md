@@ -3981,4 +3981,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-637 | "The builder's fixes for the re-check findings are in (save-hook plan Rev 1.9, records plan Rev 4.6; my rules Rev 12). I verified fingerprints and re-ran both plans' checks myself: all pass with only the expected, named failures. The save-hook move changed again (it now uses git's own refusing update and stops if any shared file has unsaved edits). Before your build decision for the save-hook fix, do you want another independent re-check?" | **"Short re-check, save-hook only (Recommended)"**: "The reviewer checks only that R14-01 and R14-02 are closed and the changed move brings no new risk (it changed twice in a row); rules Rev 12 and records Rev 4.6 are included only for their one-line fixes. Then your build decision for the save-hook fix." *Effect:* PDGE drafts RV-20261214-15 for the Principal's approval. |
 
-**Next free: D-638.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.408 Decision D-638 (RV-20261214-15 short re-check commission approved, review only)
+**Provenance:** the commission draft (SHA-256 `67a1746b…2c19`) and the question below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-638 | "Do you approve the short re-check request RV-20261214-15 (focused on the save-hook plan Rev 1.9 and its changed file move; rules Rev 12 and records Rev 4.6 only for their one-line fixes; three separate verdicts; fingerprint 67a1746b…2c19) as a review only, so that I file it and you can start the reviewer?" | **"Approve (Recommended)"**: "I file it with your approval recorded; you then start it in the reviewer session with /role-pd-reviewer RV-20261214-15. Review only: no acceptance, risk acceptance or build authorisation." *Effect:* RV-20261214-15 is issued as a review only (`docs/publicdigit/reviews/2026-12-14-RV-20261214-15-pbdigit456-recheck-commission.md`). |
+
+**Next free: D-639.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
