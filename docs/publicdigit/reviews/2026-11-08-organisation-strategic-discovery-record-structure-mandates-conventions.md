@@ -3615,4 +3615,11 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-606 | **PublicDigit targets PHP 8.5**: the test machines (CI), the project's declared minimum version, and the live server (Q-452-1, answering D-594). **Hosting facts given by the Principal:** the code goes live on the **existing** server (H-6); the Principal controls that server's software (H-3); no other application on it needs an older PHP (H-4). The Principal upgrades the live server to 8.5 before the first release of this code. **Not yet given:** the server's current PHP and OS release (H-2), and whether a staging server exists (H-5). Neither blocks the CI repair. | the Principal, 2026-12-14, PDGE session, answering PDGE's questions: "The existing server"; "I do"; "PHP 8.5 (Recommended)"; "No" |
 
-**Next free: D-607.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.377 Decision D-607 (the responsibility map adopted; the reverse isolation test required)
+**Scope:** engineering governance; planning only. No implementation.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-607 | **(1)** The principal reviewer's "engineering governance automation context map" is adopted as a **responsibility map**, framed as PD-Architect's DA-1 proposes (`docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md`, `92730a871`, `60a82eb66`). **It is not a DDD context map, and is not added to the product context map.** **(2)** The **reverse-direction fitness test (G-A1)** is required: no product code, configuration or build file references the records tooling. It is specified at design level in that document's §5a, as proposed criterion AC-19b, beside AC-19 in slice 455-1. Session A adds it to the PBDIGIT-455 plan (planning only); building it needs the slice's Build Authorisation (D-579). **(3)** The combined review RV-20261214-07 checks the reverse test's design (Amendment 1). | the Principal, 2026-12-14: first in the PD-Architect session, "adopt the responsibility map and add the reverse test" (relayed by PD-Architect); confirmed directly in the PDGE session: "yes, record it as D-607 and add the note" |
+
+**Next free: D-608.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

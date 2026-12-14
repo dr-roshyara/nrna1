@@ -148,3 +148,11 @@ The existing sync scripts, the tests under `tests/Unit/Tooling/` and `.github/wo
 **Delivery:** to the Principal directly, filed from the reviewer's byte-exact original.
 
 **Traceability:** D-579, D-585, D-586, D-598 … D-606; RV-20261214-07 (first draft, superseded).
+
+## Amendment 1 (2026-12-14, D-607; the Principal: "yes, record it as D-607 and add the note")
+- **New input:** PD-Architect's architecture review of the responsibility map, `docs/publicdigit/governance/2026-12-14-engineering-governance-automation-architecture-DRAFT.md` (sha256 `e2d85fa867c893b6954fa724df85552bb449c27b969ea67d162beae88c379a53`, commit `60a82eb66`), in particular §5a, the reverse isolation test.
+- **New question 19:** is the design of the **reverse-direction fitness test (AC-19b)** sound and sufficient?
+  - It must ensure that no product code, configuration or build file references the records tooling.
+  - Check its scan set, its refused patterns and empty allowlist, the planted-reference RED, and the control and negative cases.
+  - Together with AC-19, does it make the isolation in protocol Rev 4 §3.1 (7) testable in both directions?
+- **The PBDIGIT-455 plan (S2) does not yet contain AC-19b.** Session A adds it after this commission was issued. The reviewer assesses the design in §5a. If the plan revision exists when the review runs, the reviewer names its commit and hash.

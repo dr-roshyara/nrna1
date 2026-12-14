@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `a5afcc49d` (2026-12-14): docs(review): RV-20261214-08 Amendment 1 - approval block; Q-452-3/4 assessed not exempted; release-before-server-upgrade question (PBDIGIT-452) |
-| Commits | 2153 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
+| HEAD | `81a790196` (2026-12-14): docs(architecture): pointer to the engineering-governance automation responsibility map, which sits outside the product (PBDIGIT-455) |
+| Commits | 2157 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
 | Next free decision number | D-607 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-607.** The responsibility map is adopted (not a DDD context map); the reverse isolation test (AC-19b) is required. RV-20261214-07 is amended to check its design. Session A adds AC-19b to the 455 plan.
 
 - **2026-12-14 (PDGE): PD-Architect reviewed the principal reviewer's "engineering governance automation context map"** (`92730a871`, on the Principal's instruction; DRAFT, decides nothing).
   - Seven disagreements, DA-1 … DA-7: a map of roles is a responsibility map, not a DDD context map, and is not added to the product context map; there is no umbrella capability.
