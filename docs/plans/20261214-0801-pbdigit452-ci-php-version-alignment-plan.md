@@ -1,6 +1,6 @@
 # PBDIGIT-452 — CI PHP version vs the PHP-pinned Architecture guard tests: EP-01 implementation slice plan
 
-- **Status:** PROPOSED, **Rev 1.5**, 2026-12-14: answers RV-20261214-09 (REVISE AND RESUBMIT, narrow; `docs/publicdigit/reviews/2026-12-14-RV-20261214-09-pbdigit452-delta-re-review-report.md`, sha256 `d1596ee6…38c8`, verified) and folds in **D-616 (1)–(2)**. NF-1 … NF-4 and the text changed for them are for the next re-review (D-616 (2)); NF-5 … NF-11 are corrected for PDGE's check. Finding → line table in **§14**. Rev 1.4: Rev 1.3 plus **D-610 (1)–(3)** and PD-Architect's D-608 (3) confirmation (`cfa0e7b0a`: conditions A-1, B-1, C-1, C-2). Rev 1.3: Rev 1.2 plus the **D-609** rulings on AC-7's two open points (§5, §10); nothing else changes. Rev 1.2: **Planning only** (D-588 (2)): **no code, workflow, composer or lock change, no CI run, no merge.**
+- **Status:** PROPOSED, **Rev 1.6**, 2026-12-14: Rev 1.5 plus **D-620 (1)–(3)** (Q-452-5 … 7 ruled; §5 AC-7, §6 step 0, §10); NF-5 … NF-11 checked closed by PDGE (register §11.390). Rev 1.5: answers RV-20261214-09 (REVISE AND RESUBMIT, narrow; `docs/publicdigit/reviews/2026-12-14-RV-20261214-09-pbdigit452-delta-re-review-report.md`, sha256 `d1596ee6…38c8`, verified) and folds in **D-616 (1)–(2)**. NF-1 … NF-4 and the text changed for them are for the next re-review (D-616 (2)); NF-5 … NF-11 are corrected for PDGE's check. Finding → line table in **§14**. Rev 1.4: Rev 1.3 plus **D-610 (1)–(3)** and PD-Architect's D-608 (3) confirmation (`cfa0e7b0a`: conditions A-1, B-1, C-1, C-2). Rev 1.3: Rev 1.2 plus the **D-609** rulings on AC-7's two open points (§5, §10); nothing else changes. Rev 1.2: **Planning only** (D-588 (2)): **no code, workflow, composer or lock change, no CI run, no merge.**
   - Rev 1.2 answers RV-20261214-08 (REVISE AND RESUBMIT; report `docs/publicdigit/reviews/2026-12-14-RV-20261214-08-pbdigit452-ci-repair-plan-review-report.md`, sha256 `03b426a6…f491`, verified) and folds in the Principal's rulings **D-606** (PHP 8.5) and **D-608 (1)–(4)**. Dispositions in **§13**.
   - **PBDIGIT-453 is folded into this slice** (D-608 (2)).
   - Still needed: ~~PD-Architect's confirmation~~ **done** (`cfa0e7b0a`, all three points CONFIRMED with conditions, folded in Rev 1.4); the **delta re-review** of RV-20261214-08 (D-609 (3)); the Principal's approval of the reviewed plan with R3 risk acceptance (D-585); then a **Build Authorisation** (D-579).
@@ -113,7 +113,7 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 - **AC-7 (F-1; NF-1, NF-2; D-616 (1)): the first CI run.** Each workflow run is recorded in the evidence with **run ID, event, ref, the commit tested (for a pull request: the merge-ref SHA and its head and base), the PHP patch printed by setup-php, and the result**.
   - **The operations (the Build Authorisation names them; nothing else is started, pushed or merged):**
     - **one push** of the slice branch (D-609 (1));
-    - **one pull request to `main`**, for CI only, never merged (D-610 (1); the target is the implementer's proposal **Q-452-5**, below);
+    - **one pull request to `main`**, for CI only, never merged (D-610 (1); **target ruled by D-620 (1)**);
     - **`workflow_dispatch` runs on the slice branch, by name, once each: `greenfield-quality-tier`** (its only pre-merge route), plus at most **one re-run per workflow** for a failure unrelated to the slice, with the reason recorded (D-616 (1)). *Dispatch is possible:* the workflow file is on the default branch `main` (`origin/HEAD → origin/main`; present at `origin/main` `e698cfdbb`, PDGE and Session A, 2026-12-14). `greenfield-merge-gate` and `role-permission-verification` are also dispatchable; they need no dispatch, because the pull request starts them;
   - **How each workflow is evidenced:**
 
@@ -129,13 +129,13 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
     | regression-detector | — (push to main/postgressql or nightly schedule on the default branch only) | after merge only |
 
   - **The pull request tests the merge ref** (NF-2): GitHub runs `pull_request` workflows on the PR's merge commit, not the slice tip. **Against `main`, that tree equals the slice's tree:** `origin/main` (`e698cfdbb`) is an ancestor of the slice base (`git merge-base` = `origin/main`), and `git merge-tree` reports no conflict (verified 2026-12-14). Against `postgressql`, the same holds (ancestor, no conflict), but most workflow files are missing there; hence `main`. If a conflict ever appears, `pull_request` workflows do not run, and the build stops and reports.
-  - **After merge (D-609 (2); NF-2), depends on the merge target, which is the Principal's (Q-452-6):**
+  - **After merge (D-609 (2); NF-2). The merge target is `main` (D-620 (2)).** The after-merge leg (knowledge-lint, regression-detector) is evidenced on `main` **within 48 hours** of the merge. Under the records protocol, that merge into `main` counts only through the Principal's T-11p `Merge:` decision (D-617 (2)). Bringing `election-flow-updated` to `main` is not part of this slice. *The options as assessed in Rev 1.5:*
     - merged into **`main`**: regression-detector runs on that push and nightly; knowledge-lint runs on that push if it brings `docs/knowledge/**` changes. **Time bound:** both results recorded within 48 hours of the merge (the next nightly run);
     - merged into **`election-flow-updated`** (where the work lives): **neither workflow has a trigger there**, so the after-merge leg of D-609 (2) **cannot be decided** until that branch reaches `main`. The Principal would need to rule how it is decided (e.g. at the merge of `election-flow-updated` into `main`).
   - **Expected outcome:** with PBDIGIT-453 folded in (D-608 (2)), the merge gate is expected green **if** the pre-build Deptrac 4.7 run (§6 step 0) passes. **On the split path (NF-4), see §6 step 0:** PBDIGIT-452 is **not accepted** until the split item lands.
   - **If CI is red for a reason outside this slice:** the run is recorded with the failing job and its cause classified (in-slice / outside / environment); each outside cause becomes a backlog item; one re-run per workflow is allowed for it (D-616 (1)). **Acceptance requires the six pre-merge workflows green** (D-609 (2)); a red one blocks acceptance whatever its cause.
   - **Ruled:** D-609 (1) the push; D-610 (1) the pull request; **D-616 (1) the dispatch and re-runs**; D-609 (2) six before merge, two after merge, or PBDIGIT-452 reopens.
-  - **Proposed, for the Principal:** **Q-452-5** the PR target (`main`, recommended); **Q-452-6** the merge target and, if it is not `main`, how the after-merge leg is decided; **Q-452-7** the split path (§6 step 0).
+  - **Ruled, D-620:** (1) the PR targets `main`; (2) the merge target is `main`, after-merge leg within 48 hours; (3) the split path as in §6 step 0.
 
 ## 6 · Test-first plan (RED → GREEN)
 
@@ -161,7 +161,7 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 
 0. **Pre-build Deptrac check (D-608 (2)), before any change:** in a scratch worktree at the base, after V-1, run `php vendor/bin/deptrac analyse --no-progress`. Output recorded in the evidence.
    - **Passes, or fails only on the path:** proceed.
-   - **Fails for any other reason** (configuration under 4.7, or violations): **STOP** and report. **The split path (NF-4; proposed, Q-452-7):** PBDIGIT-453 is split out **with change (c), T6 and PF-8**; this slice proceeds without them. Consequences, stated: the merge gate stays **red at the Deptrac step**, and `composer merge-gate` stops there, so **PHPStan and GreenfieldCore produce no CI evidence**; since a red pre-merge workflow blocks acceptance (D-609 (2)), **PBDIGIT-452 cannot be accepted until the split item lands**, unless the Principal rules otherwise.
+   - **Fails for any other reason** (configuration under 4.7, or violations): **STOP** and report. **The split path (NF-4; ruled, D-620 (3)):** PBDIGIT-453 is split out **with change (c), T6 and PF-8**; this slice proceeds without them. Consequences, stated: the merge gate stays **red at the Deptrac step**, and `composer merge-gate` stops there, so **PHPStan and GreenfieldCore produce no CI evidence**; since a red pre-merge workflow blocks acceptance (D-609 (2)), **PBDIGIT-452 cannot be accepted until the split PBDIGIT-453 lands** (D-620 (3)).
 1. Write T1 … T6. Record the RED run: assertion failures, 0 errors, command and exit code.
 2. **GREEN-1:** `composer.json` (a), (b), (c); **`composer update --lock --no-scripts`** (NF-10: no `post-update-cmd` or `post-autoload-dump`, so no `artisan vendor:publish` or `package:discover` writes). Then `git status` in the worktree must list **only allowlisted files**; any other modified tracked file is restored with `git checkout -- <file>` in that worktree and recorded. T1, T4, T5, T6 and T3 (a) green; T2 and T3 (b) still red.
 3. **GREEN-2:** the workflows. All green.
@@ -250,9 +250,9 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 | A-2 | `^8.5` or `~8.5.0` | **ruled, D-610 (2):** the floor stays `^8.5`; T4 guards above it |
 | F-3 | the release precondition | **ruled, D-608 (4):** PBDIGIT-457 (PROPOSED); not in this slice |
 | Dispatch (NF-1) | may the Build Authorisation name `workflow_dispatch` runs? | **ruled, D-616 (1):** by name, once each, plus at most one re-run per workflow for an unrelated failure, reason recorded |
-| Q-452-5 | the pull request's target (NF-2) | **open; proposed `main`** (ancestor of the slice, no conflict, workflow files present) |
-| Q-452-6 | the merge target, and how the after-merge leg is decided if it is not `main` (NF-2) | **open** |
-| Q-452-7 | the split path: PBDIGIT-452 not accepted until the split PBDIGIT-453 lands (NF-4) | **open; proposed as stated in §6 step 0** |
+| Q-452-5 | the pull request's target (NF-2) | **ruled, D-620 (1): `main`** |
+| Q-452-6 | the merge target (NF-2) | **ruled, D-620 (2): `main`**; after-merge leg on `main` within 48 hours; counted by the Principal's T-11p decision (D-617 (2)) |
+| Q-452-7 | the split path (NF-4) | **ruled, D-620 (3):** as in §6 step 0 |
 | AC-7 (i), (ii) | who authorises the first CI push; whether a green run of all eight (or the reachable six) workflows is an acceptance condition | **ruled, D-609 (1), (2):** one CI push by PD-Implementation-Engineer; six before merge, two after merge or reopen. *Pull request wording: see the note in AC-7* |
 | PR | may the Build Authorisation name a pull request? | **ruled, D-610 (1):** opening one pull request to main or postgressql, for CI only; no merge |
 | Re-review | scope of the re-review of RV-20261214-08 | **ruled, D-609 (3):** a delta review (closure of F-1 … F-15 and anything new), after PD-Architect's confirmation |
@@ -266,12 +266,12 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 4. **The Principal** approves the reviewed plan with R3 risk acceptance covering §8 (patch drift, `pcre.jit` scope, rollback to 4 + 2 only, other lanes, Deptrac 4.7); issues a Build Authorisation naming:
    - slice PBDIGIT-452 (with PBDIGIT-453), this plan's revision, the base commit and the allowlist of §4;
    - tier R3, the test plan of §6, the acceptance criteria of §5;
-   - the permitted operations: **`composer update --lock --no-scripts`** (NF-10), **`composer install --no-scripts` with network in scratch worktrees (V-1, NF-3)**, container image pulls and the derived-image build with network (§6.1), container runs, scratch worktrees, **one push of the slice branch for CI only (D-609 (1))** and **opening (never merging) one pull request to `main` (Q-452-5), for CI only (D-610 (1))**, and **`workflow_dispatch` of `greenfield-quality-tier` on the slice branch once, plus at most one re-run per workflow for a failure unrelated to the slice, reason recorded (D-616 (1))**;
+   - the permitted operations: **`composer update --lock --no-scripts`** (NF-10), **`composer install --no-scripts` with network in scratch worktrees (V-1, NF-3)**, container image pulls and the derived-image build with network (§6.1), container runs, scratch worktrees, **one push of the slice branch for CI only (D-609 (1))** and **opening (never merging) one pull request to `main` (D-620 (1)), for CI only (D-610 (1))**, and **`workflow_dispatch` of `greenfield-quality-tier` on the slice branch once, plus at most one re-run per workflow for a failure unrelated to the slice, reason recorded (D-616 (1))**;
    - it also cites D-608 (3) and `cfa0e7b0a` (RV-08 F-8), and the base commit `eec93d919` (RV-09 §5 (6)).
 5. Session A builds test-first, starting with §6 step 0, and hands over for review.
 
 **Traceability:**
-- **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2), (3), (5), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan), D-594 (assessment), **D-603 (1)** (shared configuration needs the Principal), **D-606** (PHP 8.5), **D-608 (1)–(4)**, **D-609 (1)–(3)**, **D-610 (1)–(3)**. **Design confirmation:** PD-Architect, D-608 (3), `cfa0e7b0a`.
+- **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2), (3), (5), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan), D-594 (assessment), **D-603 (1)** (shared configuration needs the Principal), **D-606** (PHP 8.5), **D-608 (1)–(4)**, **D-609 (1)–(3)**, **D-610 (1)–(3)**, **D-616 (1)–(2)**, **D-620 (1)–(3)**. **Design confirmation:** PD-Architect, D-608 (3), `cfa0e7b0a`.
 - **Review:** RV-20261214-08 (REVISE AND RESUBMIT on Rev 1.1).
 - **Rules:** C1arR-6 (the L9 pins on 8.5.x).
 - **Stories:** PBDIGIT-452; PBDIGIT-453 (folded); PBDIGIT-457 (release precondition); PBDIGIT-458 (xdebug pin); PBDIGIT-459 (N17/L8 hermetic).
@@ -426,3 +426,5 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 | NF-11 | §2 line 45; N-1 wording line 175; §13.3 line 384 |
 
 **Revision:** Rev 1.4 (`c0d13ed21`) → **Rev 1.5**, 2026-12-14, Session A as PD-Implementation-Engineer; D-616.
+
+**Revision 1.6 (D-620):** Q-452-5 (PR to `main`), Q-452-6 (merge target `main`, after-merge leg within 48 hours, counted by T-11p) and Q-452-7 (split path) ruled; nothing else changes.
