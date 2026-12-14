@@ -169,6 +169,9 @@ check stops the move) · PF-17 no R6 → T13 (viii-b).
   - **R2's two reads:** the journal reads Rn's hash and its size separately. A late write between the two reads
     makes them disagree; R3's byte check then stops, and every restart truncates and redoes R3 against the same
     journal, so the script **stops permanently** and needs manual correction (fail-closed, no loss).
+  - **a crash inside R5, between `ln A O` and `rm A`, with `.merged` files present** (D-649 (2); N-2): A and the
+    old path are the same file and the old path is still tracked, so a restart resumes R, R1 takes the old path
+    for a new write, and R3 appends A's whole content to A: **every set-aside line is duplicated** (never lost).
 - The journal records Rn's size as well as its hash, so R3 appends exactly the journalled bytes even if a late
   write grows Rn after R2 (R6 then carries the rest).
 - The local stream is **per working tree**: each worktree writes its own `local/test-presence.jsonl`
