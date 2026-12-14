@@ -53,7 +53,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - Baseline captured for both at `f3a6f212f`.
 - **Not authorised:** protocol adoption, the baseline act, plan acceptance, risk acceptance, any Build Authorisation.
 - **Both reports are filed:** RV-11 (`b07465d76`, ACCEPT WITH FINDINGS, R11-1 MAJOR) and RV-12 (`8a4287947`, 3 × ACCEPT WITH FINDINGS).
-- **Next actor: the Principal.** Decisions on R11-1 (merge route), R11-2, R11-4, R12-02, R12-03, R12-13, Q7a, R12-15 and Q6.
+- **The RV-12 referrals are ruled** (D-623, D-624). Protocol Rev 10 (`fce976f9c`), 455 Rev 4.4 (`2197f40c9`) and 456 Rev 1.5 (`b06128cef`) are corrected.
+- **Next actor: the Principal.** The R11-1 batch: what `main` is for (PD-Architect Q-M1 … Q-M5, `b2ef3fe0e`); the merge route; R11-2; R11-4. Then a narrow re-review of the records corrections.
 - **Then:** PDGE writes protocol Rev 10 (R12-04 … 09, R12-12); Session A revises 452, 455 and 456.
 - **Queued behind D-615:** person record Rev 1.2, calendar Rev 1.1, MEM-07 Rev 2.4 (all PD-Architect's, ready for re-review).
 

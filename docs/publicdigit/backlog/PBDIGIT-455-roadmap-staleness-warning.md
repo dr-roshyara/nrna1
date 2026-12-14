@@ -16,6 +16,7 @@
 ## The process the Principal asked for (the target)
 1. **Decisions are machine-actionable.** When PDGE records a decision, it adds a fixed **effect line** to the register entry, e.g. `Effect: PBDIGIT-454 → AUTHORISED (design)`. **This is the only manual step**, and it is PDGE's.
    - *Annotated 2026-12-14 (RV-20261214-10 N-15): no longer the only manual step. Start records (by the working role) and blocker records (by PDGE) are manual too (D-605 (1)), and so is the deliberate apply step (D-611 (4)). Effect lines take the machine form `Effect (D-nnn (k)): …` (protocol Rev 6 §3.3a).*
+   - *Annotated 2026-12-14 (RV-20261214-12 R12-12; D-624 (4), at the Principal's instruction): the effect-line form above is superseded. Since protocol Rev 7, a machine effect is a line **beginning `Effect: `** (protocol Rev 10 §3.3a). The note above is kept as history.*
 2. **Stories carry fixed fields:** status, journey step, path position, blockers, next actor (the §4 format of the governance proposal).
 3. **At every commit and at session end, automatically:**
    - *Amended by D-611 (4), 2026-12-14: (a) is **checked** automatically at every commit and session end, and **applied** only by the deliberate EV-11 step of the records role. (b)–(d) and the warnings are unchanged. The original text is kept for history.*

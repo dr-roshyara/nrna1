@@ -4,6 +4,8 @@
 
 *Annotated 2026-12-14 (RV-20261214-10 N-15). The status line above is kept as written (D-598 (3)); the status baseline (D-617 (1)) carries the recorded decisions: planning authorised (D-601, corrected by D-604); option (b2), the commit-once and warning visibility (D-613 (2)–(3)); the sample run by the builder and confirmed by the Principal (D-618 (4)); indirectly run hook code needs the Principal's approval (D-617 (3)). Plan: Rev 1.2 `e4121bac5`.*
 
+*Annotated 2026-12-14 (RV-20261214-12 R12-12; D-624 (4), at the Principal's instruction): the note above uses the present tense, but the status baseline does not yet exist. Once the Principal approves it, it will carry this story as in flight under D-623 (1), because a cited decision authorised its planning (D-601, D-604). The plan is now Rev 1.5 (`b06128cef`). The note above is kept as history.*
+
 | Field | Value |
 |---|---|
 | Owner when authorised | PD-Implementation-Engineer (Session A): engineering harness, `.husky/` and `scripts/observations/` |
@@ -28,6 +30,8 @@
 - **(d)** Remove the post-commit observation.
 
 **Who decides what:** whether the observation data must be kept, and where, is for its steward (the engineering-verification lane) and the Principal.
+
+*Annotated 2026-12-14 (R12-12; D-624 (4)): under D-618 (4), the sample is run and recorded by PD-Implementation-Engineer and confirmed by the Principal, recorded in a register row (plan Rev 1.5). "Steward" above is kept as history.*
 
 ## Traceability
 D-303 (1), D-586, D-599 (3). The protocol draft `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT.md`, evidence E-5 and E-6. Files: `.husky/post-commit`, `scripts/observations/git-hooks/post-commit`, `engineering/verification/observations/test-presence.jsonl`.

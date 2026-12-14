@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `41953c10f` (2026-12-14): docs(status): RV-12 report filed; Principal's decision list (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2229 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
-| Next free decision number | D-623 |
+| HEAD | `068578823` (2026-12-14): docs(governance): D-624 - R12-13 settled (D-617 (1), (2) confirmed; D-620 (2) last sentence withdrawn); story notes only on request (PBDIGIT-455, PBDIGIT-456, PBDIGIT-452) |
+| Commits | 2236 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
+| Next free decision number | D-625 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-12 follow-up.**
+  - **D-623:** in flight is decided by recorded decisions; `unmapped` stories are always visible and never counted as done, and the baseline may state a stage with evidence; PD-Reviewer judges every slice's guide; the baseline records its commit and fingerprint.
+  - **D-624:** PDGE's additions to D-617 (1) and (2) are confirmed; D-620 (2)'s last sentence is withdrawn; story notes are added only on request.
+  - **Session A:** 455 Rev 4.4 (`2197f40c9`) and 456 Rev 1.5 (`b06128cef`), test-first.
+  - **PDGE:** protocol **Rev 10** (`fce976f9c`), test-first (RED: no file, then 26 failures against Rev 9; GREEN). R12-12 notes added, additions only.
+  - **PD-Architect:** R11-1 assessment (`b2ef3fe0e`). Merging as planned is outside PBDIGIT-452's scope, in its reading. It verified that Laravel 12 entered by a maintenance commit with no decision. It names five questions for the Principal (Q-M1 … Q-M5).
+  - **Next:** the Principal decides the R11-1 batch. The records corrections are then ready for a narrow re-review.
 
 - **2026-12-14 (PDGE): R11-1 verified read-only** (`6c87aa1c2`): merging the repair into `main` as planned would carry **6,512 commits and 39,702 files** (Laravel ^11 → ^12, PHP ^8.2 → ^8.3). In effect it fast-forwards `main` to the working line.
   - **Not verified:** whether GitHub's `main` has moved since the last fetch (2026-11-16).
