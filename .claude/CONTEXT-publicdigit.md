@@ -37,6 +37,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-14, PDGE, later): **D-587 recorded (Q-R2: no stance in R1); MEM-07 Rev 2.2 requested from PD-Architect**
+- **D-587:** the R1 recommendation records who, when and under what authority; no for or against. A stance may come with MEM-08. Governance alone decides.
+- **Sent to PD-Architect:** D-582, D-583, D-584 and D-587 in one bounded request for **Rev 2.2**. Q-R1 stays open (decision 5). Commit under D-586; if blocked, the Principal commits.
+- **Next:** PD-Architect delivers Rev 2.2 (committed) → PDGE drafts the fresh MEM-07 review commission → Principal approves → PD-Reviewer in a fresh session.
+- **Separately ready:** the role-review commission (draft fingerprinted at `6c1a4b452`), awaiting the Principal's approval.
+- **Next free decision: D-588.**
+
 ## 📍 UPDATE (2026-12-14, PDGE): **D-581 … D-586 recorded; Q-R2 conflict referred back; MEM-07 rulings held for PD-Architect until Q-R2 is settled**
 - **D-581:** the Architect designs, the implementer writes the slice plan, and the Architect confirms coverage; this applies to every slice.
 - **D-582:** seven states; two terminal states; three terminal outcomes.
