@@ -404,6 +404,13 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-12-14 (PDGE): D-611.**
+  - Run 2 of RV-20261214-07 counts; run 1's findings are corrections.
+  - Exact question and answer wording in every decision from now on; older decisions are flagged, not rewritten.
+  - Today's statuses become a one-time baseline, approved separately.
+  - Checks run at every commit; the update is a deliberate step.
+  - **Next:** PDGE writes protocol Rev 5 (S1). Session A revises the 455 and 456 plans; one consolidated request has been sent.
+
 - **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.4** (`c0d13ed21`, sha256 `326fef63…09485`) applies D-610 and PD-Architect's A-1, B-1, C-1 and C-2. **It is ready for the delta re-review RV-20261214-09, drafted and awaiting the Principal's approval.**
 - **2026-12-14 (PDGE): the automation diagrams are rendered** (PD-Architect, `86cd51bfa`). The Principal ran the install. All edges match; one line passes behind a box (cosmetic). The DRAFT is now sha256 `c482c12f…7973`; it is re-pinned at RV-20261214-07's re-commission.
 
