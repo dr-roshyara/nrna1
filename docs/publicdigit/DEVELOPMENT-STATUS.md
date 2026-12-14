@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `81a790196` (2026-12-14): docs(architecture): pointer to the engineering-governance automation responsibility map, which sits outside the product (PBDIGIT-455) |
-| Commits | 2157 ahead of `origin/election-flow-updated` |
+| HEAD | `a6a2ad8dd` (2026-12-14): docs(status): principal reviewer's findings on the automation architecture routed; pointer verified (PBDIGIT-455) |
+| Commits | 2160 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
-| Next free decision number | D-607 |
+| Next free decision number | D-608 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PBDIGIT-455 plan Rev 3.2** (`65df8ba53`) adds the reverse isolation test AC-19b per design §5a.
+  - It scans product code, configuration and `composer.json`/`package.json`, and refuses `.claude/scripts`, the tooling's file names and any include/require of `.claude/`.
+  - A planted reference makes it fail, while two real harmless comment mentions stay allowed.
+  - **PDGE's reading:** autoload entries, npm scripts and configuration values naming the tooling are caught by the scan set. **Not yet stated:** a path built from pieces at run time, and the plan's own statement of what the test does not prove (the principal reviewer's finding 1). Session A was asked for this after Rev 3.2 was written.
 
 - **2026-12-14 (PDGE): the principal reviewer's verdict on PD-Architect's automation architecture is ACCEPT WITH FINDINGS (advisory).**
   - **Already done:** D-607 recorded; RV-20261214-07 Amendment 1 covers the reverse test.
