@@ -1,6 +1,8 @@
 # PBDIGIT-454: a person admitted by application has no Organisation person record, so the newsletter cannot reach them (backlog; PROPOSED; NOT AUTHORISED)
 
-- **Status:** proposed backlog item, opened by PDGE on the Principal's instruction (2026-12-14: *"yes, open both work items"*). **Not authorised:** no plan, design or build.
+**Status:** PROPOSED · NOT AUTHORISED
+
+- **Opened** as a proposed backlog item by PDGE on the Principal's instruction (2026-12-14: *"yes, open both work items"*). **Not authorised:** no plan, design or build.
 - **The four questions (D-593):**
   1. **Minimum-capability step advanced:** step 1 → step 2 of D-423, Membership → Newsletter. A member gained by application must be able to receive the newsletter.
   2. **Authorising decision:** none yet. This item only records the gap. Planning needs the Principal's instruction.

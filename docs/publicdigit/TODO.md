@@ -5,7 +5,7 @@
 *To change an item, change its source. The register and the decision record win over this view.*
 
 **Register:** 108 rows: 95 open · 13 finished (not listed).
-**Backlog:** 180 open stories.
+**Backlog:** 182 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
 
@@ -289,6 +289,8 @@
 | PBDIGIT-442 | Membership references namespaces that do not exist (TenantAuth, Subscription) | OPEN (not scheduled) |
 | PBDIGIT-443 | the S-5 import report's reads share no snapshot | OPEN (not scheduled) |
 | PBDIGIT-444 | an S-3 person-record integrity failure carries the SQL bindings (name, e-mail) in its exception chain | OPEN (not scheduled) |
+| PBDIGIT-454 | a person admitted by application has no Organisation person record, so the newsletter cannot reach them (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
+| PBDIGIT-455 | no warning when the implementation roadmap falls behind the decision record and the backlog (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
 | PBDIGIT-47 | A voter is sent to the organisation page during a live election | ✅ FIXED AND BROWSER-VERIFIED 2026-08-06/07 — closed by PBDIGIT-58B as designed (commits 2343b783 , b6e16a04 ) |
 | PBDIGIT-49 | Voter eligibility has two homes, and `PBDIGIT-35` named the wrong one | OPEN — not authorised |
 | PBDIGIT-50 | Election times are not converted to the viewer's timezone | OPEN — not authorised |
