@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `cfa0e7b0a` (2026-12-14): docs(review): PD-Architect D-608 (3) confirmation of the PBDIGIT-452 plan Rev 1.2 - (a) one PHP minor confirmed (Composer runtime check has no upper bound, so T4 is the only guard above the floor), (b) environment coupling confirmed as containment, root cause recorded, (c) T4 confirmed as the Architecture suite's runtime precondition; conditions A-1, B-1, C-1, C-2 (PBDIGIT-452) |
-| Commits | 2172 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `4ae88a983` (2026-12-14): docs(status): PBDIGIT-452 plan Rev 1.3 recorded; pull-request gap in D-609 (1) put to the Principal (PBDIGIT-452) |
+| Commits | 2173 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-610 |
 | Backlog items | 304: open 228 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PD-Architect's D-608 (3) confirmation of PBDIGIT-452 Rev 1.2** (`cfa0e7b0a`, sha256 `09d3aa1a…208c`): all three points CONFIRMED, with conditions.
+  - **Conditions:** A-1 keep the N-1 evidence; B-1 AC-6 shows L8 passing, with N17 alone failing as the control, otherwise stop; C-1 T4 is worded as the suite's runtime precondition; C-2 T4 fails closed on an unparseable floor.
+  - **New fact (source-read):** Composer's runtime check uses only the lower bound, so T4 is the only guard above the floor.
+  - **For the Principal:** A-2, `^8.5` or `~8.5.0`; B-2, a Communication-lane item to make N17 and L8 hermetic; plus the pull-request gap.
 
 - **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.3** (`0f64265a0`, sha256 `57caf313…0dd0ee`) applies D-609.
   - **Gap, verified by PDGE from the `on:` blocks:** frontend-quality and membership-architecture run on a slice branch only through a pull request to main/postgressql. D-609 (1) names a push only, so "six before merge" (D-609 (2)) needs the Build Authorisation to also name **opening, not merging,** one pull request.
