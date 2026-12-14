@@ -11,7 +11,7 @@
   - D-599: the Principal found it a good foundation but not ready for approval.
   - D-600: the governing principle.
   - D-601: PBDIGIT-456 split off; the records role alone commits session-end updates.
-- **Revision 2 (this document):** incorporates B-1 … B-6 (D-602). The changes are listed in the disposition table, §1b. Sections not named there are carried from Revision 1 unchanged in substance.
+- **Revision 2 (this document):** incorporates B-1 … B-6 (D-602). *Correction after commit `d0e91eab9`:* E-6 and X-1 restated (the sweeping happened in August 2026, not today), on Session A's finding in the PBDIGIT-456 plan (`aa1a7d7e8`). The changes are listed in the disposition table, §1b. Sections not named there are carried from Revision 1 unchanged in substance.
 
 ---
 
@@ -53,7 +53,7 @@
 
 | # | The proposal said | PDGE's disagreement | Evidence | What §3 does instead |
 |---|---|---|---|---|
-| X-1 | record evidence automatically when a commit completes | writing after a commit leaves tracked files for the next session's commit to sweep in (a live breach) | E-5, E-6 | **the automation never writes a tracked file after a commit**; commit evidence is derived by reading git |
+| X-1 | record evidence automatically when a commit completes | writing after a commit leaves tracked files for the next session's commit to sweep in (a standing hazard; it happened in August, E-6) | E-5, E-6 | **the automation never writes a tracked file after a commit**; commit evidence is derived by reading git |
 | X-2 | automation determines when a business rule or scope change needs the Principal | a script cannot judge business meaning | E-8 | stop conditions split into M (machine-detectable) and J (judgement, routed by PDGE) |
 | X-3 | automation drafts stories from findings | content belongs to the discovering role | — | the role supplies an entry; automation fills the template and checks presence and form |
 | X-4 | a central coordinator component | properties agreed, a new component not designed by PDGE | E-1, E-2, E-3 | the properties become requirements on the PBDIGIT-455 plan |
@@ -82,7 +82,7 @@
 | E-3 | The status sync swallows failures | `.claude/scripts/development-status-sync.sh` | `2>/dev/null \|\| true; exit 0`; violates D-303 (1) |
 | E-4 | There is no commit checkpoint today | `.husky/pre-commit` | lint only, `\|\| true`, `exit 0`; never fails; `--no-verify` documented |
 | E-5 | A hook writes a tracked file after every commit | `.husky/post-commit` → `test-presence-observer.php` | appends to the tracked `engineering/verification/observations/test-presence.jsonl` (now PBDIGIT-456, D-601 (1)) |
-| E-6 | That file is swept into unrelated commits | `git log -- …/test-presence.jsonl` | e.g. `b66953842`, `08dd819f9`; a live D-586 breach |
+| E-6 | That file is swept into unrelated commits | `git log -- …/test-presence.jsonl`; `git diff --numstat` | **Corrected 2026-12-14 (Session A's finding, verified by PDGE):** the sweeping commits `b66953842` and `08dd819f9` date from **2026-08-04, and there are none since.** Revision 1's "active today" over-claimed. **What is live today:** the file stays permanently modified (2,702 uncommitted lines), so every broad commit would sweep it in, and no tree is ever clean. That is a standing D-586 **hazard**, not a recurring breach |
 | E-7 | Session-end hooks run in every session | `.claude/settings.json` `hooks.Stop` | four Stop hooks in every lane (confirmed by PD-Architect) |
 | E-8 | Decisions are prose | the register §11 | no machine-readable effect exists yet |
 | E-9 | PDGE's current surface | the Stage 3b act, Amendments 1–2 | one plan file (used); explicit-path commits; never push |

@@ -29,3 +29,7 @@
 
 ## Traceability
 D-303 (1), D-586, D-599 (3). The protocol draft `docs/publicdigit/governance/2026-12-14-project-change-and-state-synchronisation-protocol-DRAFT.md`, evidence E-5 and E-6. Files: `.husky/post-commit`, `scripts/observations/git-hooks/post-commit`, `engineering/verification/observations/test-presence.jsonl`.
+
+## Evidence correction (PDGE, 2026-12-14, after Session A's plan `aa1a7d7e8`)
+- **The sweeping commits cited above (`b66953842`, `08dd819f9`) date from 2026-08-04; there are none since.** The defect today is that the file is **permanently modified** (2,702 uncommitted lines, `git diff --numstat`), so any broad commit would sweep it in and no working tree is ever clean.
+- The text above is kept as first written; this note corrects it. PDGE's protocol evidence E-6 is corrected the same way.

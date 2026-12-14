@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `0a36f7e0e` (2026-12-14): docs(review): PD-Architect boundary review of the Project Change and State Synchronisation Protocol Rev 1 (D-599 (1), D-600) - B-1..B-6; filed on the Principal's standing instruction (PBDIGIT-455) |
-| Commits | 2132 ahead of `origin/election-flow-updated` |
+| HEAD | `c36cbf0fa` (2026-12-14): docs(plan): PBDIGIT-455 plan Rev 2.1 - aligned to protocol Rev 2 (D-602): T-1..T-15 as data, DONE unqualified (E-10 regression), effect provenance, EV-10 check-only and EV-11 apply step, path order from effects, G-1..G-13 negative suite, records-tooling isolation fitness test; planning only (PBDIGIT-455) |
+| Commits | 2136 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
-| Next free decision number | D-602 |
+| Next free decision number | D-603 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -390,6 +390,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): both builder plans are in.**
+  - **PBDIGIT-455, Rev 2.1** (`c36cbf0fa`) follows protocol Rev 2. It raises new questions Q-455-1a, 9, 11, 12 and 13.
+  - **PBDIGIT-456** (`aa1a7d7e8`, R3) recommends untracking the observation file.
+  - **Evidence corrected:** the accidental sweeps of that file happened in August, not today; the live problem is the permanently modified file.
+  - **Records fact:** D-601's effect line uses a qualifier not on the protocol's list; it needs a correction row.
+  - **Next:** PD-Architect confirms the corrections; then PDGE revises RV-20261214-07.
 
 - **2026-12-14 (PDGE): D-602; protocol Revision 2 drafted** (`…-protocol-DRAFT-rev2.md`; Revision 1 preserved unchanged). PD-Architect's six boundary findings were accepted as review findings and all six are incorporated:
   - the order is decided only in the register;
