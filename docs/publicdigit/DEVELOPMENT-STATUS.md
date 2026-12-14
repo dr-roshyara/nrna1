@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3ff5d744d` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.6 - D-627 (2): re-based on 7823b93ac as the commit-once; interim tracked-log appends stated; copy, byte check, then git rm -f; T10/T11/PF-7 revised; planning only (PBDIGIT-456) |
-| Commits | 2277 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
-| Next free decision number | D-628 |
-| Backlog items | 306: open 230 · done 74 · other 2 |
+| HEAD | `7a17aadf7` (2026-12-14): docs(review): RV-20261214-13 records re-review commission issued (protocol Rev 10, PBDIGIT-455 Rev 4.4, PBDIGIT-456 Rev 1.7), D-629 - review only (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2284 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
+| Next free decision number | D-630 |
+| Backlog items | 308: open 232 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
 ## 0b. Delivery flow (PDGE, measured; facts only, D-600)
@@ -403,6 +403,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): RV-20261214-13 issued (D-629, review only).**
+  - Traceability, verified:
+    - the issue-time HEAD `81fd56643` is the parent of the filing commit `7a17aadf7`;
+    - the approved draft `a279b8de…d851` differs from the filed copy `2f00b6f5…5be3` only in the status line and the approval block;
+    - the register pin I2 is `157533b05` (`c3cacfa7…`); D-629 was appended afterwards, in `7a17aadf7`.
+  - Next: the Principal starts PD-Reviewer. The automation is **not** finished: review → findings → adoption, acceptance, risk and BA decisions → TDD build → verification → acceptance.
 - **2026-12-14 (PDGE): D-628, C-2 readiness.**
   - Organisation and Governance first list their published types (two small items, before C-2).
   - Governance admission is per accepted slice (K-7 now, on D-553).
