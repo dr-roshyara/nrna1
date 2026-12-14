@@ -4133,4 +4133,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-654 | "The builder added the one index row (commit c43855783; only that file, +1 line; I checked). I amended the build review request RV-18 accordingly: the build now ends at c43855783 with 7 files, the index row is listed for the reviewer to check, D-653 is cited, and the register pin is updated to include D-653. Nothing else changed (new fingerprint b8fcace2…fd53). Do you confirm this amended version for filing?" | **"Confirm and file (Recommended)"**: "I file it; you then type /role-pd-reviewer RV-20261214-18 in the reviewer session." *Effect:* RV-20261214-18 is issued as a review only (`docs/publicdigit/reviews/2026-12-14-RV-20261214-18-pbdigit455-1-build-review-commission.md`). |
 
-**Next free: D-655.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.425 Decision D-655 (PDGE relays the start of RV-20261214-18)
+**Provenance:** the Principal's direct words in the PDGE session, 2026-12-14.
+
+| # | Statement (verbatim) | Effect |
+|---|---|---|
+| D-655 | "send message to pd-reviewer to start RV-18" | **Principal-stated (D-655):** PDGE sends the PD-Reviewer session a message asking it to start RV-20261214-18. The message names only the filed commission; **no brief is added or amended (D-632 (6))**. Whether a relayed start suffices is for the reviewer session's rules. If it declines, the Principal starts the review with /role-pd-reviewer. Applies to RV-18 only. |
+
+**Next free: D-656.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
