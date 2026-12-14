@@ -1,9 +1,9 @@
 # PBDIGIT-452 — CI PHP version vs the PHP-pinned Architecture guard tests: EP-01 implementation slice plan
 
-- **Status:** PROPOSED, **Rev 1.1**, 2026-12-14: Rev 1.0 plus §12, the PHP 8.4-versus-8.5 assessment (D-594). **Q-452-1 open; plan not approved.** **Planning only** (D-588 (2)).
-  - **No code, no CI change, no merge.**
-  - Needs an independent review by tier (D-585). The tier is **R3**, so it also needs the Principal's approval of the reviewed plan and explicit risk acceptance.
-  - Then a **Build Authorisation** (D-579) before any change.
+- **Status:** PROPOSED, **Rev 1.2**, 2026-12-14. **Planning only** (D-588 (2)): **no code, workflow, composer or lock change, no CI run, no merge.**
+  - Rev 1.2 answers RV-20261214-08 (REVISE AND RESUBMIT; report `docs/publicdigit/reviews/2026-12-14-RV-20261214-08-pbdigit452-ci-repair-plan-review-report.md`, sha256 `03b426a6…f491`, verified) and folds in the Principal's rulings **D-606** (PHP 8.5) and **D-608 (1)–(4)**. Dispositions in **§13**.
+  - **PBDIGIT-453 is folded into this slice** (D-608 (2)).
+  - Still needed: PD-Architect's narrow confirmation of three points (D-608 (3), §10); the Principal's two open F-1 points (§5 AC-7); the Principal's approval of the reviewed plan with R3 risk acceptance (D-585); then a **Build Authorisation** (D-579).
 - **Author:** Session A, acting as **PD-Implementation-Engineer** (activation checked 2026-12-14: AST-025 `adoption: verify`, entry approved 2026-12-13; act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-452 (`docs/publicdigit/backlog/PBDIGIT-452-architecture-suite-php-version-vs-ci.md`).
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
@@ -56,132 +56,193 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 
 **Why direction 4, at 8.5:**
 1. **The floor is already false.** The lock needs 8.4.1, so `^8.3` advertises a runtime nobody can install. Correcting it is a fix to the truth, not a new policy.
-2. **8.5 is the only minor on which everything holds.** It is the development runtime, and the C-1a pins (L9, S_k) were generated and verified there: 8.5.11 locally, 8.5.13 in a container.
+2. **8.5 is the only minor on which the C-1a scan's version-pinned tests hold** (L9, S_k). *Narrowed in Rev 1.2 (F-7):* the evidence is **the C-1a scan test only** (8.5.11 locally, 8.5.13 in a container; 8.4.28 fails L9). Nothing here shows the other suites green on 8.5.
 3. **One supported minor means one pinned set.** No per-version switch inside a guard, so the guard stays simple and fail-closed.
 4. **A new PHP minor becomes an explicit, reviewed event.** That is the ratchet's stated intent ("re-pin only in a reviewed change").
 
-**Condition, an essential question for the Principal (Q-452-1):** this choice is right **only if production runs, or will run, PHP 8.5.**
-- If production must stay on **8.4**, the plan switches to variant **4 + 2**: floor `^8.4`, CI on 8.4 and 8.5, and L9 pinned per minor.
-- Session A does not know the production runtime and does not choose it.
+**Q-452-1 is answered by D-606:** PublicDigit targets PHP 8.5 (CI, the declared minimum, the live server). Variant 4 + 2 remains only as the **rollback** route (§8).
 
 ## 4 · File scope (allowlist for the build)
 
-| File | Change | Tier |
-|---|---|---|
-| `composer.json` | `require.php` `^8.3` → `^8.5` | R2 |
-| `composer.lock` | `content-hash` and `platform.php` only, via `composer update --lock` (**no package changes**) | R1 |
-| `.github/workflows/greenfield-merge-gate.yml` | `php-version` `'8.5'`; `ini-values: pcre.jit=0`; one step to generate the `de_DE.UTF-8` locale; step name "Setup PHP 8.5" | R3 |
-| `.github/workflows/{architecture-ratchet, greenfield-quality-tier, frontend-quality, knowledge-lint, role-permission-verification, membership-architecture, regression-detector}.yml` | `php-version` `'8.5'` only | R3 |
-| `tests/Architecture/SupportedPhpVersionTest.php` | **new**: fitness tests T1 … T5 (§6) | R1 |
-| `developer_guide/platform/…` (path resolved with `php scripts/doc-placement.php` at build time) | short guide: the supported PHP version and how to raise it | R0 |
+| File | Change | Tier | Authority |
+|---|---|---|---|
+| `composer.json` | (a) `require.php` `^8.3` → `^8.5`; (b) `merge-gate` script: the **Architecture step only** becomes `@php -d pcre.jit=0 vendor/phpunit/phpunit/phpunit --testsuite=Architecture`; (c) `merge-gate` script: Deptrac path `vendor/qossmic/deptrac-shim/deptrac` → `vendor/bin/deptrac` (PBDIGIT-453) | R2 | D-606; D-608 (1); D-608 (2) |
+| `composer.lock` | `content-hash` and `platform.php` only, via `composer update --lock` (**no package changes**, AC-5) | R1 | D-606 |
+| `.github/workflows/greenfield-merge-gate.yml` | `php-version` `'8.5'`; **one step that generates the `de_DE.UTF-8` locale**; step name "Setup PHP 8.5". **No `ini-values`** | R3 | D-608 (1) |
+| `.github/workflows/{architecture-ratchet, greenfield-quality-tier, frontend-quality, knowledge-lint, role-permission-verification, membership-architecture, regression-detector}.yml` | `php-version` `'8.5'` only | R3 | D-606 |
+| `tests/Architecture/SupportedPhpVersionTest.php` | **new**: fitness tests T1 … T6 (§6) | R1 (R2 under `tests/Architecture/**`) | — |
+| `developer_guide/platform/…` (path from `php scripts/doc-placement.php` at build time) | short guide: the supported PHP version, the patch policy (F-4), the `pcre.jit` scope, how to raise the version | R0 | — |
+| `docs/publicdigit/platform/evidence/2026-12-14-pbdigit452/` (path confirmed with `doc-placement.php`) | evidence pack (§7) | R0 | F-12 |
+| `.claude/sessions/<date>.md` | Session A's own lines only; never other sessions' lines (D-586) | — | F-12 |
+
+**`composer.json` change (b) follows a precedent in the same file:** the `quality-gate` script already passes `-d` settings through `@php` (`composer.json:83`, verified). The `@php -d …` form is therefore known to work in this repository's scripts.
 
 **Not in scope:**
 - the C-1a guard and its tests (no change to L9, K-P, N17 or L8);
-- PBDIGIT-453 (the Deptrac path, §9);
-- any application code;
-- any merge.
+- **the xdebug pin in `quality-gate` (`composer.json:83`, `php_xdebug-3.5.3-8.3-ts-vs16-x86_64.dll`)** (F-11): it names a **Windows** DLL for a developer machine. On Linux CI it does not load (the header at `greenfield-quality-tier.yml:10-13` says "a harmless startup notice"; source-declared). It does not pin CI's PHP version. **Recorded as out of scope; a backlog item is proposed** (number to be assigned by PDGE): "quality-gate loads a PHP-8.3 Windows xdebug DLL; make the coverage driver platform-neutral";
+- the release precondition, the server upgrade and the deploy guide: **PBDIGIT-457** (D-608 (4));
+- any application code; any merge; any push (AC-7).
 
 **Risk tier:** **R3**, from `npm run engineering-path:classify -- composer.json composer.lock .github/workflows/…`: CI workflows are "enforcement points". Under D-585: a full independent review, **plus the Principal's approval of the reviewed plan and explicit risk acceptance**, plus a Build Authorisation.
 
-## 5 · Acceptance criteria (proposed by the implementer; to be confirmed, see §10)
+**Shared configuration (F-13; D-603 (1)):** the workflows are shared by other lanes, so the change needs the Principal's approval (which R3 already requires). **The lanes affected:**
 
-- **AC-1:** `composer.json` declares `php: ^8.5`, and every locked package's PHP constraint is satisfied by 8.5.0.
+| Workflow | Runs | Trigger (verified, `on:` blocks) | Lane |
+|---|---|---|---|
+| greenfield-merge-gate | `composer merge-gate` | pull_request; push to main/postgressql; dispatch | every merge |
+| architecture-ratchet | `ArchitectureRatchetTest.php` | pull_request; push (any branch); dispatch | every branch |
+| role-permission-verification | migrate, `PermissionSeeder`, `check_roles.php --strict` (on CI's own database) | pull_request; push to main; dispatch | roles |
+| greenfield-quality-tier | `composer quality-gate` (Infection) | weekly schedule; dispatch | quality measurement |
+| frontend-quality | `npm run quality:ratchet`, design-check, build | push/PR to main/postgressql | front end |
+| membership-architecture | Membership guardrails | push to main/postgressql/phase-*; PR to main/postgressql | Membership |
+| knowledge-lint | `scripts/knowledge-lint.php` | PR/push **only when `docs/knowledge/**` or its scripts change** | knowledge |
+| regression-detector | regression detection | push to main/postgressql; nightly schedule | all |
+
+## 5 · Acceptance criteria (proposed by the implementer; PD-Architect confirms three points (D-608 (3)); the Principal confirms all)
+
+- **AC-1:** `composer.json` declares `php: ^8.5`, and every locked package's PHP constraint is satisfied by 8.5.0. *Note:* `lcobucci/jwt` (`~8.5.0` among its alternatives, `composer.lock:2067`) caps at 8.5.x; T1 covers it.
 - **AC-2:** every workflow that sets up PHP uses 8.5.
-- **AC-3:** the merge-gate workflow starts PHP with `pcre.jit=0` and provides `de_DE.UTF-8`.
-- **AC-4:** a runtime on a different minor than the composer floor fails one named test with a clear message, before the pinned guard tests produce confusing diffs.
-- **AC-5:** no package version in the lock changes.
-- **AC-6:** on 8.5 with the CI environment, the C-1a scan test passes 795/795. This is verified in a container after the C-1a merge, or on the branch with the new workflow settings reproduced.
+- **AC-3 (D-608 (1)):** the `merge-gate` script passes `-d pcre.jit=0` **on its Architecture step only**; the merge-gate workflow generates `de_DE.UTF-8`; the workflow sets **no** `ini-values`.
+- **AC-4 (reworded, F-14):** a runtime whose PHP minor differs from the floor's minor is refused **with a clear message**:
+  - **below the floor**, by Composer's runtime platform check (exit 255 before any test runs; see §6 negative run N-1);
+  - **above the floor's minor** (8.6+), by T4, whose message names the required action ("re-pin L9/S_k and raise the floor in one reviewed change").
+  - *No claim about test order.* The pinned guard tests may still report their own diffs in the same run.
+- **AC-5 (F-10):** no package name or version in the lock changes. **Checked** by a before/after comparison of every `packages` and `packages-dev` entry's `name` and `version` (§6 step 4); only `content-hash` and `platform.php` may differ.
+- **AC-6 (F-6), one reproducible procedure** (§6.1): on PHP 8.5 in a container from a **recorded image digest**, with `de_DE.UTF-8` generated and `-d pcre.jit=0`, the C-1a scan test passes **795/795** on a scratch composition of the C-1a commit plus this slice's `composer.json`/`composer.lock`. *The "after the C-1a merge" route is dropped;* a run after that merge is follow-up evidence, not acceptance.
+- **AC-7 (F-1): the first CI run.** After an authorised push, each workflow's run is recorded in the evidence with **run ID, commit, trigger, PHP patch printed by setup-php, and result**.
+  - **What is reachable before merge** (from the triggers in §4): merge-gate, role-permission-verification and quality-tier by `workflow_dispatch`; architecture-ratchet by the push itself; frontend-quality and membership-architecture **only through a pull request to main or postgressql**. **knowledge-lint and regression-detector cannot run on the slice before merge** as their triggers stand (path filter; main/postgressql or schedule only), and changing triggers is outside D-608 (1). They are therefore evidenced **after merge**, or not at all, as the Principal decides.
+  - **Expected outcome:** with PBDIGIT-453 folded in (D-608 (2)), the merge gate is expected green **if** the pre-build Deptrac 4.7 run (§6 step 0) passes. If that run fails and the slice is split, the merge gate is expected **red at the Deptrac step**, and AC-7 records that named, expected failure.
+  - **If CI is red for a reason outside this slice:** the run is recorded with the failing job, its cause classified (in-slice / outside / environment), and each outside cause becomes a backlog item. Whether that still allows acceptance is part of open point (ii).
+  - **OPEN, with the Principal (D-608 leaves them open):** **(i)** who authorises the push (and the pull request) for the first CI run; **(ii)** whether a green run of all eight workflows (or of the reachable six) is an acceptance condition.
 
 ## 6 · Test-first plan (RED → GREEN)
 
-**New file `tests/Architecture/SupportedPhpVersionTest.php`.** It is pure file and runtime inspection: no database, no Laravel boot.
+**New file `tests/Architecture/SupportedPhpVersionTest.php`.** Pure file and runtime inspection: no database, no Laravel boot.
 
-| ID | Test | RED on base `eec93d919` (expected) | GREEN after |
+**Indirect libraries (F-12):** T1 uses `composer/semver` (3.6.0, locked in the production section, `composer.lock:220`); T2 and T3 use `symfony/yaml` (v8.1.11, dev section, `composer.lock:12950`). **Neither is a direct requirement in `composer.json`.** They are relied on as locked indirect dependencies, not added as direct requirements (adding them would change `composer.json` `require` beyond the allowlist). **Guard:** each test first asserts the class exists and **fails** (never skips) with a message naming the package, so a future removal is visible, not silent.
+
+**An existing workflow test (F-15):** `tests/js/Tooling/frontendQualityWorkflow.spec.js` already parses `frontend-quality.yml`; it asserts only that `setup-php` is used and `composer install --no-scripts` runs (lines 43-45). **No conflict:** it does not check the version. T2 is the PHP-side check of the version.
+
+| ID | Test | RED on base (expected) | GREEN after |
 |---|---|---|---|
-| T1 | every locked package's `require.php` is satisfied by the composer floor's lowest version (`composer/semver`) | **RED:** floor 8.3.0 fails `>=8.4.1` (7 packages named) | floor `^8.5` |
-| T2 | every `.github/workflows/*.yml` `setup-php` `php-version` equals the floor's minor (parsed with `symfony/yaml`) | **RED:** the 2 workflows on 8.2 vs floor minor 8.3. After GREEN-1 (floor 8.5) all 8 are red until GREEN-2 | all `'8.5'` |
-| T3 | the merge-gate workflow sets `pcre.jit=0` in `ini-values` and has a step that generates `de_DE.UTF-8` | **RED:** neither is present | present |
-| T4 | the running PHP minor equals the floor's minor (`PHP_MAJOR_VERSION.PHP_MINOR_VERSION`), with the message "re-pin L9/S_k in a reviewed change" | **RED:** runtime 8.5 vs floor 8.3 | floor 8.5 |
-| T5 | `composer.lock` `platform.php` equals `composer.json` `require.php` | passes on base (both `^8.3`) — **a control**; it must still pass after | passes |
+| T1 | every locked package's `require.php` is satisfied by the floor's lowest version (`composer/semver`) | **RED:** floor 8.3.0 fails `>=8.4.1` (7 packages named) | floor `^8.5` |
+| T2 | every `.github/workflows/*.yml` `setup-php` `php-version` equals the floor's minor (`symfony/yaml`) | **RED:** 2 workflows on 8.2 vs 8.3; after GREEN-1 all 8 red until GREEN-2 | all `'8.5'` |
+| T3 (revised, D-608 (1)) | (a) the `merge-gate` script's Architecture entry contains `-d pcre.jit=0`, and **no other** entry does; (b) the merge-gate workflow has a step generating `de_DE.UTF-8`; (c) the workflow has **no** `ini-values` | **RED:** (a), (b) absent | present |
+| T4 | the running PHP minor equals the floor's minor, message "re-pin L9/S_k and raise the floor in one reviewed change" | **RED:** runtime 8.5 vs floor 8.3 | floor 8.5 |
+| T5 | `composer.lock` `platform.php` equals `composer.json` `require.php` | passes on base — **a control** | passes |
+| **T6 (new, PBDIGIT-453)** | every `vendor/…` binary path named in the `merge-gate` script exists after `composer install` | **RED:** `vendor/qossmic/deptrac-shim/deptrac` absent (verified) | `vendor/bin/deptrac` (Deptrac 4.7.2, verified) |
 
 **Sequence:**
-1. Write T1 … T5. Record the RED run: assertion failures, 0 errors, command and exit code.
-2. **GREEN-1:** change `composer.json` and run `composer update --lock`. T1, T4 and T5 green; T2 and T3 still red.
-3. **GREEN-2:** change the workflows. All green.
-4. **Regression:**
+0. **Pre-build Deptrac check (D-608 (2)), before any change:** in a scratch worktree at the base, run `php vendor/bin/deptrac analyse --no-progress`. **If it fails for any reason other than the path** (configuration under 4.7, or violations), **STOP** and report; PBDIGIT-453 is split out, and the slice proceeds without change (c). Output recorded in the evidence.
+1. Write T1 … T6. Record the RED run: assertion failures, 0 errors, command and exit code.
+2. **GREEN-1:** `composer.json` (a), (b), (c); `composer update --lock`. T1, T4, T5, T6 and T3 (a) green; T2 and T3 (b) still red.
+3. **GREEN-2:** the workflows. All green.
+4. **AC-5 check (F-10):** a script compares the `name`/`version` pairs of `packages` and `packages-dev` in the lock before and after; expected identical; the diff of the whole lock must show only `content-hash` and `platform`. Output in the evidence.
+5. **Regression:**
    - the Architecture suite by test name against the baseline (in a worktree; 72 environmental `fe_sendauth` errors expected locally);
    - `composer validate`;
-   - `composer install --dry-run` in an official `php:8.5-cli` container;
-   - the C-1a scan test in that container with `-d pcre.jit=0` and the locale generated (AC-6).
-5. **Planted faults** (scratch copies):
+   - `composer install --dry-run` in the recorded `php:8.5-cli` image;
+   - AC-6 (§6.1).
+6. **Negative runs (F-9):**
+   - **N-1, a wrong-minor runtime:** the GREEN tree in `php:8.4-cli` (digest `sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01`, pulled 2026-12-14). **Expected: exit 255 from Composer's platform check**, before T4 runs. *Why:* Composer 2.10.3's `AutoloadGenerator` puts the root package first in the package map (`buildPackageMap`, `[[$rootPackage, '']]`) and passes that map to `getPlatformCheck`, so the root `^8.5` enters `vendor/composer/platform_check.php` (verified by reading `/usr/share/composer/src/Composer/Autoload/AutoloadGenerator.php`; **not yet run**; CI's Composer version is not pinned). So T4's message is unreachable below 8.5; **T4's own value is at 8.6+.**
+   - **N-2:** T4 itself is shown RED by PF-2 (below).
+7. **Planted faults** (scratch copies):
 
 | Fault | What it does | Must be caught by |
 |---|---|---|
 | PF-1 | one workflow back to 8.3 | T2 |
-| PF-2 | floor back to `^8.4` | T1 passes; **T4 must fail** on 8.5 |
-| PF-3 | `pcre.jit` line removed | T3 |
-| PF-4 | locale step removed | T3 |
+| PF-2 (corrected, F-9) | floor `^8.4.1` (lock updated to match) | **T1 passes** (8.4.1 satisfies `>=8.4.1`); **T4 fails** on 8.5. *With `^8.4` both T1 and T4 fail, which does not isolate T4* |
+| PF-3 | `-d pcre.jit=0` removed from the Architecture entry | T3 (a) |
+| PF-4 | locale step removed | T3 (b) |
 | PF-5 | lock `platform.php` not updated | T5 |
+| PF-6 | `-d pcre.jit=0` added to the GreenfieldCore entry too | T3 (a), "no other entry" |
+| PF-7 | `ini-values: pcre.jit=0` added to the workflow | T3 (c) |
+| PF-8 | Deptrac path back to `vendor/qossmic/…` | T6 |
 
-**Limits, stated:**
-- T2 and T3 check the workflow **files**. They cannot prove GitHub's runner behaviour; only a real CI run can, and that happens only after a push, which is not authorised here.
+**Limits, stated (reconciled with AC-7, F-1):**
+- T2, T3 and T6 check **files**. GitHub's runner behaviour is proved only by AC-7's CI run, which needs a push that this plan does not authorise (open point (i)).
+- Two workflows cannot run before merge as their triggers stand (AC-7).
 - These are configuration-fitness tests, not product behaviour.
+
+### 6.1 AC-6 procedure (F-6)
+
+1. **Image:** derive a local image from `docker.io/library/php@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618` (php:8.5-cli, pulled 2026-12-14; the exact patch is printed and recorded), installing the `locales` package and running `sed -i 's/^# de_DE.UTF-8/de_DE.UTF-8/' /etc/locale.gen && locale-gen` **inside the image build**. This build needs network; it is a permitted operation to be named in the Build Authorisation. **Record the derived image's digest.**
+   - *Known gap:* the locale in a container has **not yet** been shown. The earlier 8.5.13 container runs passed N17 with `-d pcre.jit=0` but still failed L8 for lack of the locale. Locally (Fedora 8.5.11, `de_DE.UTF-8` installed) the test passes 795/795.
+2. **Composition:** a scratch worktree at the C-1a commit `d75dbe391` (`communication/pbdigit446-c1a`), then `git checkout <slice GREEN commit> -- composer.json composer.lock` inside that scratch worktree. **No merge, no commit**; the scratch worktree is discarded afterwards (no `git worktree remove` by Session A without permission).
+3. **Run** (`--network=none`, worktree mounted as an overlay so writes are discarded):
+   `podman run --rm --network=none -v <scratch>:/app:O -w /app <derived-image@digest> php -d pcre.jit=0 vendor/phpunit/phpunit/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationDependencyScanTest.php`
+4. **Pass condition:** `OK (795 tests …)`, exit 0; output and both digests in the evidence.
+5. **Control:** the same run without `-d pcre.jit=0` must fail N17 only (it did on 8.5.13, and with `pcre.jit=0` set by the phpunit configuration alone N17 passed and only L8 failed, 2026-12-14).
+
+### 6.2 Patch policy (F-4)
+
+- **Policy (proposed):** CI follows the latest **8.5.x** patch (`php-version: '8.5'`); the patch is not pinned. The pins (L9, S_k) are claimed stable **across the 8.5 minor on two-point evidence only: 8.5.11 and 8.5.13.** That is labelled as such, here and in the guide.
+- **Why not pin the patch:** a pinned patch must be raised by hand for every security release; the guard already fails closed and names the drifting hit, so a patch-caused change surfaces as a guard failure, to be re-pinned in a reviewed change.
+- **Evidence records** the exact patch of every run (container and CI) and the image digests above.
+- **Risk:** a later 8.5.x changes a reflection hit set; the merge gate goes red without a code change. Named in §8 for the Principal's risk acceptance.
 
 ## 7 · Evidence and records
 
-- **Evidence** goes to `docs/publicdigit/platform/evidence/2026-12-14-pbdigit452/` (path confirmed with `doc-placement.php` at build time):
-  - RED and GREEN outputs, container runs, fault results, SHA256SUMS;
+- **Evidence** goes to `docs/publicdigit/platform/evidence/2026-12-14-pbdigit452/` (path confirmed with `doc-placement.php` at build time; in the allowlist, F-12):
+  - the pre-build Deptrac run; RED and GREEN outputs; the AC-5 comparison; container runs with image digests and patch versions; negative runs N-1, N-2; fault results; AC-7's CI run table (when authorised); SHA256SUMS;
   - no personal paths.
 - **Commits** (D-586): explicit paths only, and only Session A's own changes.
   - (a) test, config and guide;
   - (b) evidence.
-- PDGE updates the status records (Stage 3); Session A does not.
+- PDGE updates the status records; Session A does not.
 
-## 8 · Risks
+## 8 · Risks (revised, F-5, F-7, F-13)
 
-| Risk | Mitigation |
+| Risk | Mitigation / for the Principal's risk acceptance |
 |---|---|
-| Production runs below 8.5, and raising the floor breaks deployment | **Q-452-1** must be answered before the Build Authorisation. Variant 4 + 2 is ready if the answer is 8.4 |
-| setup-php or the runner image lacks 8.5 or the locale | AC-6 verified in an official container; the first real CI run is the final proof (after a push, separately authorised) |
-| The merge-gate workflow is a "stable interface" (ARB R3) | Its header freezes the **command contract** (`composer merge-gate`) and the gate composition. A PHP version and environment setup are neither. **The reviewer is asked to confirm this reading (Q-452-2)** |
+| **A release reaches a server below 8.5** (D-606's precondition has no control in this slice) | **PBDIGIT-457** (D-608 (4)), PROPOSED: the release precondition, the server upgrade and the deploy guide. No release of this code until it is done |
+| **Rollback:** going back to 8.3 is impossible (already broken by the lock) | the only fallback is **variant 4 + 2** (floor `^8.4.1`, CI on 8.4 and 8.5, L9 pinned per minor), which needs its own plan revision |
+| **Deptrac 4.7 runs in the gate for the first time** since `982d5742c` | §6 step 0 runs it on the base first; any failure other than the path → stop and split (D-608 (2)) |
+| **`pcre.jit=0` and production parity** (F-5) | narrowest scope (D-608 (1)): **the Architecture suite step only**; Deptrac, PHPStan and GreenfieldCore keep PHP's default (JIT on). Production's likely default is JIT on (inferred), so the Architecture suite runs without JIT, unlike production. That suite is file/reflection inspection, not product behaviour; JIT-specific product behaviour stays covered (or not) exactly as today |
+| **Patch drift** (F-4) | §6.2: two-point evidence, labelled; guard fails closed; re-pin in a reviewed change |
+| **Other lanes** (F-13): seven shared workflows change PHP version (table in §4) | those lanes are already broken at 8.2/8.3 by the lock (§2), so the change can only repair them; their first runs are recorded under AC-7; any lane-specific red becomes a backlog item |
+| setup-php or the runner image lacks 8.5 or the locale | AC-6 in a container; AC-7's CI run is the final proof |
+| **Vendor cache key** ignores the PHP version (`key: …composer-${{ hashFiles('**/composer.lock') }}`) — minor | the lock's `content-hash` changes with this slice, so the first run misses the old cache; later version changes without a lock change could reuse a vendor built on another minor. Recorded, not changed (outside D-608 (1)) |
 | A later PHP minor (8.6) | T4 fails by design and forces a reviewed re-pin and floor change together |
+| `composer/semver`, `symfony/yaml` disappear from the lock | T1–T3 fail loudly (§6) |
 
-## 9 · Discovered outside scope
+## 9 · PBDIGIT-453 (folded in, D-608 (2))
 
-**PBDIGIT-453** (proposed backlog): `composer merge-gate` calls `vendor/qossmic/deptrac-shim/deptrac`, removed in `982d5742c`.
-- So the merge gate fails at Deptrac on any PHP version (inferred).
-- The CI gate cannot go green without it.
-- **Recommended:** the Principal decides whether to fold it into this slice (`composer.json`, one line, R2) or run it as its own slice.
+`composer merge-gate` calls `vendor/qossmic/deptrac-shim/deptrac`, removed in `982d5742c`; `vendor/bin/deptrac` is Deptrac 4.7.2 (verified 2026-12-14). **Folded into this slice** by D-608 (2), with the pre-build Deptrac run and the stop-and-split rule (§6 step 0).
 
-## 10 · Decisions and confirmations needed
+## 10 · Decisions and confirmations
 
-| # | Question | Who | Recommendation |
-|---|---|---|---|
-| Q-452-1 | What PHP version does (or will) production run: 8.5, or 8.4? | **the Principal** (operations) | 8.5. If 8.4, use variant 4 + 2 |
-| Q-452-2 | Is a PHP version or environment change in `greenfield-merge-gate.yml` compatible with ARB R3's stable interface? | reviewer to assess; **the Principal** / ARB to rule if disputed | compatible (it changes environment, not the command or the composition) |
-| Q-452-3 | Fold PBDIGIT-453 into this slice? | **the Principal** | yes: one line, same goal (a green gate) |
-| Q-452-4 | **D-581 (3):** PD-Architect confirmation of design coverage. This slice has no domain design | **the Principal** / PDGE | treat as **not applicable**, and say so in the Build Authorisation. The acceptance criteria in §5 are the implementer's proposal and need confirmation by the Principal instead |
+| # | Question | State |
+|---|---|---|
+| Q-452-1 | production PHP version | **answered, D-606:** 8.5 |
+| Q-452-2 | may the merge-gate workflow change? | **ruled, D-608 (1):** `php-version` and the locale step in the workflow; `pcre.jit=0` in the `composer.json` script |
+| Q-452-3 | fold PBDIGIT-453? | **ruled, D-608 (2):** folded, with the Deptrac pre-check and stop-and-split |
+| Q-452-4 | D-581 (3) | **ruled, D-608 (3): D-581 (3) applies, no exception.** **PD-Architect confirms three points:** (1) the supported-runtime policy (one PHP minor, set by the floor; stricter than `^8.5` itself, which semver lets reach 8.6+); (2) the C-1a guard's environment coupling (N17 `pcre.jit`, L8 `de_DE.UTF-8`); (3) T4 as a new fitness rule in `tests/Architecture`. **Pending** |
+| F-3 | the release precondition | **ruled, D-608 (4):** PBDIGIT-457 (PROPOSED); not in this slice |
+| AC-7 (i), (ii) | who authorises the first CI push; whether a green run of all eight (or the reachable six) workflows is an acceptance condition | **OPEN, with the Principal** |
+| H-2, H-5 | the server's current PHP/OS; staging | **open** (D-606); they block releases (PBDIGIT-457), not this CI repair |
 
 ## 11 · Next actions
 
-1. PDGE records this plan and the open questions.
-2. **The Principal** answers Q-452-1 … Q-452-4 and commissions an R3 independent review (PD-Reviewer).
-3. **The Principal** approves the reviewed plan, states the risk acceptance, and issues a Build Authorisation naming:
-   - slice PBDIGIT-452, this plan's revision, the base commit and the allowlist of §4;
+1. PDGE records Rev 1.2.
+2. **PD-Architect** confirms the three points of D-608 (3).
+3. **The Principal** answers AC-7 (i) and (ii); decides on a re-review of Rev 1.2 (scope is the Principal's call, RV-08 §13); approves the reviewed plan with R3 risk acceptance covering §8 (patch drift, `pcre.jit` scope, rollback to 4 + 2 only, other lanes, Deptrac 4.7); issues a Build Authorisation naming:
+   - slice PBDIGIT-452 (with PBDIGIT-453), this plan's revision, the base commit and the allowlist of §4;
    - tier R3, the test plan of §6, the acceptance criteria of §5;
-   - the permitted operations, including `composer update --lock` and container runs.
-4. Session A builds test-first and hands over for review.
+   - the permitted operations: `composer update --lock`, container image pulls and the derived-image build with network (§6.1), container runs, scratch worktrees.
+4. Session A builds test-first, starting with §6 step 0, and hands over for review.
 
 **Traceability:**
-- **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2) (the slice plan is the implementer's), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan).
+- **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2), (3), (5), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan), D-594 (assessment), **D-603 (1)** (shared configuration needs the Principal), **D-606** (PHP 8.5), **D-608 (1)–(4)**.
+- **Review:** RV-20261214-08 (REVISE AND RESUBMIT on Rev 1.1).
 - **Rules:** C1arR-6 (the L9 pins on 8.5.x).
-- **Story:** PBDIGIT-452. Discovered: PBDIGIT-453.
+- **Stories:** PBDIGIT-452; PBDIGIT-453 (folded); PBDIGIT-457 (release precondition).
 
 ---
 
 ## 12 · Rev 1.1 — PHP 8.4 versus 8.5 compatibility assessment (D-594)
 
-- **Status:** assessment only, under D-594. **No version is selected; Q-452-1 stays open.**
+- **Status:** assessment only, under D-594. *Rev 1.2:* **superseded as a question by D-606** (the Principal chose PHP 8.5). The section stays as the record of the assessment; H-2 and H-5 remain open (D-606) and now belong to PBDIGIT-457.
 - **No code, CI, dependency or server change.**
 - **What it adds:** the repository and CI evidence of §2 stands. This section adds the **deployment and production-runtime** evidence.
 - **Evidence labels:** verified · source-declared · inferred · open.
@@ -215,7 +276,7 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 | Development parity | ❌ development runs 8.5.11 | ✅ | verified |
 | Upstream support window (PHP's 2 + 2-year policy) | active support ends **31 Dec 2026** (in about 2 weeks); security fixes to end of 2028 | active support to end of 2027; security fixes to end of 2029 | source-declared (php.net supported-versions policy; **not re-checked online in this session**) |
 | Availability on an Ubuntu server | packaged by the widely used ondrej/php PPA for supported LTS releases; not the default on 22.04 (8.1) or 24.04 (8.3) | same PPA; default only on newer releases | inferred (**open**: it depends on the server's OS release, H-2) |
-| Risk of a younger runtime | lower: one more year in the field | higher in principle; development has run on 8.5.11 with the full test suites | inferred |
+| Risk of a younger runtime | lower: one more year in the field | higher in principle. Development runs 8.5.11, and the C-1a scan test passed there 795/795; *narrowed in Rev 1.2 (F-7):* the full suites have **not** been shown green on 8.5 (locally 72 environmental errors are expected) | inferred |
 
 ### 12.3 Questions only the Principal can answer (hosting)
 
@@ -252,3 +313,39 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 | What evidence proves completion? | this section, with the verified sources above; the Principal's answers to H-1 … H-6 then settle Q-452-1 |
 
 **Revision:** Rev 1.0 (`7de483131`) → **Rev 1.1** (this section), 2026-12-14, Session A as PD-Implementation-Engineer, under D-594.
+
+---
+
+## 13 · Rev 1.2 — response to RV-20261214-08 and D-608
+
+### 13.1 Disagreement first
+
+**One, partial (F-1):** the correction asks for "the first CI run on the slice branch, all eight workflows". **As the triggers stand, that is not reachable** (verified from the `on:` blocks, §4): knowledge-lint runs only when `docs/knowledge/**` or its scripts change, and regression-detector only on main/postgressql or on schedule; neither has `workflow_dispatch`. Changing their triggers is outside D-608 (1). So AC-7 records **six workflows before merge and two after merge**, and leaves to the Principal whether all eight must be green for acceptance (open point (ii)). **Everything else in the report is agreed and implemented below.**
+
+### 13.2 Dispositions
+
+| Finding | Disposition | Where |
+|---|---|---|
+| F-1 MAJOR | AC-7 added: run IDs per workflow, triggers, expected outcome with and without PBDIGIT-453, red-for-outside-reasons rule; (i) push authority and (ii) acceptance condition **OPEN** with the Principal; §6 Limits reconciled | §5, §6 |
+| F-2 MAJOR | **ruled by D-608 (1)**; header text is at `greenfield-merge-gate.yml:3-6`; plan follows the ruling (no `ini-values`) | §4, §10 |
+| F-3 MAJOR | **ruled by D-608 (4)**: PBDIGIT-457; pointer only | §4, §8, §10 |
+| F-4 | patch policy: minor-level, two-point evidence labelled; image digests recorded | §6.2 |
+| F-5 | narrowest scope: the Architecture step only (D-608 (1)); parity risk stated | §4, §8 |
+| F-6 | one procedure: image digest, derived locale image, composition, command, pass condition, control | §6.1 |
+| F-7 | risks added (rollback, Deptrac 4.7, other lanes, cache key, parity); §3 reason 2 and §12.2 narrowed | §3, §8, §12.2 |
+| F-8 | **ruled by D-608 (3)**: no exception; PD-Architect confirms three points | §10 |
+| F-9 | PF-2 → `^8.4.1`; negative run N-1 on `php:8.4-cli`, with the finding that Composer's platform check fires first | §6 |
+| F-10 | before/after name/version comparison (§6 step 4) | §5, §6 |
+| F-11 | listed; out of scope; backlog item proposed | §4 |
+| F-12 | allowlist completed; indirect `composer/semver`, `symfony/yaml` stated, with a fail-not-skip guard | §4, §6 |
+| F-13 | D-606, D-603 (1), D-608 cited; H-2/H-5 open; lanes listed; status line, §12, first risk row updated | header, §4, §8, §12 |
+| F-14 | AC-4 reworded; no claim about test order | §5 |
+| F-15 | `frontendQualityWorkflow.spec.js` named; no conflict | §6 |
+
+### 13.3 New evidence obtained for Rev 1.2 (read-only, 2026-12-14)
+- **Composer's runtime platform check will include the root `^8.5`** (answers RV-08's unverified item and question 14 (b) in part): from Composer 2.10.3 source, not from a run. Consequence for PBDIGIT-457: after this slice, an FPM below 8.5 would fail at runtime (an outage), unless `platform-check` is disabled.
+- **`pcre.jit=0` set by the phpunit configuration alone** lets N17 pass on 8.5.13 (only L8 fails, for the locale): the setting need not be process-wide.
+- **Image digests:** `php:8.5-cli` `sha256:e33c9c49…5618`; `php:8.4-cli` `sha256:150f2510…0f01` (full values in §6).
+- **Deptrac** `vendor/bin/deptrac` is 4.7.2.
+
+**Revision:** Rev 1.1 (`d98bf6045`) → **Rev 1.2**, 2026-12-14, Session A as PD-Implementation-Engineer.
