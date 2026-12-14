@@ -52,12 +52,25 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `e8bf30856` (2026-12-14): docs(status): PD-Architect confirmation of protocol Rev 2 and plan Rev 2.1 - confirmed with residuals R-1..R-4 (PBDIGIT-455) |
-| Commits | 2139 ahead of `origin/election-flow-updated` |
+| HEAD | `573d35810` (2026-12-14): docs(governance): D-603 rulings (ownership, apply step, DONE, evidence-backed blockers); D-604 corrects D-601 wording; protocol Revision 3 drafted (F-01..F-07, R-1..R-3; checks in Appendix A); not in force (PBDIGIT-455) |
+| Commits | 2140 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-603 |
+| Next free decision number | D-605 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
+
+## 0b. Delivery flow (PDGE, measured; facts only, D-600)
+
+*Measured 2026-12-14 at HEAD `573d35810`. Method: `docs/publicdigit/governance/2026-12-14-operating-model-gap-analysis-DRAFT.md` §3. PDGE refreshes it at each status update.*
+
+| Indicator | Value | In plain words |
+|---|---|---|
+| Product-code commits today | **0 of 53** | the whole day went to governance |
+| Days since the last product-code commit | **4** (2026-12-10) | delivery has stalled |
+| Blocked rows on the ordered path | **7 of 20** | Membership waits on reviews and rulings; Newsletter waits on CI |
+| Formal reviews returned for rework since 2026-12-12 | **6 of 7** | designs reach review incomplete |
+| CI | **broken** (PBDIGIT-452) | nothing can be merged |
+| Questions waiting on the Principal | **about 25** | the decision queue is the bottleneck |
 
 ## C. Status by bounded context
 
@@ -390,6 +403,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): the operating-model proposal analysed** (`…/governance/2026-12-14-operating-model-gap-analysis-DRAFT.md`).
+  - Of its 12 contents, 7 already exist, 3 partly and 2 are gaps; the two gaps are both delivery-flow measurement.
+  - **PDGE recommends no new standard** (methodology freeze; rules live once). PDGE disagrees on four points (W-1 … W-4).
+  - The **delivery-flow block (§0b)** is added: 0 product-code commits today, CI broken, 6 of 7 reviews returned for rework, about 25 questions waiting on the Principal.
+  - The decision queue is ordered by what unblocks the most delivery.
 
 - **2026-12-14 (PDGE): D-603, D-604; protocol Revision 3 drafted** (`…-protocol-DRAFT-rev3.md`; Revisions 1 and 2 unchanged).
   - **The Principal settled:** ownership (the Principal approves shared-hook changes; the harness maintainer is to be confirmed); the deliberate apply step; DONE means the whole work item; the standing rule for evidence-backed blockers.
