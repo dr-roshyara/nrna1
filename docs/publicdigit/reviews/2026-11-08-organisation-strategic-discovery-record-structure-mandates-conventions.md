@@ -3806,4 +3806,22 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 - **(b)** In the records protocol, the Principal's acceptance of slice k (T-10) requires that slice's developer guide to be committed and named in the review evidence. A slice reviewed without its guide is not accepted.
 - **The judgement of the guide's adequacy stays with PD-Reviewer and the Principal; the machine checks only that it is named and present.** This adds no role and no authority.
 
-**Next free: D-622.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.392 Decision D-622 (RV-20261214-11 and RV-20261214-12 approved separately, review only)
+**Scope:** two review commissions. **Review only.**
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim) |
+|---|---|---|
+| D-622 (1) | "Approval 1 of 2. Do you approve the test-machine review request RV-20261214-11 (PBDIGIT-452, only the four main gaps NF-1 to NF-4; fingerprint 9c7a9f2f…301a) as a review only, so that I file it and the reviewer can start?" | **"Approve (Recommended)"**: "Review only. Not plan acceptance, risk acceptance or permission to build; no CI or code change." |
+| D-622 (2) | "Approval 2 of 2. Do you approve the records automation review request RV-20261214-12 (rules version 9, PBDIGIT-455 Rev 4.3, PBDIGIT-456 Rev 1.4, three separate verdicts; fingerprint 915d4b88…da3b) as a review only, so that I file it and the reviewer can start?" | **"Approve (Recommended)"**: "Review only. Not adoption of the rules, the starting snapshot, plan or risk acceptance, or permission to build." |
+
+**Provenance (verbatim, the Principal's own text pasted in the PDGE session, 2026-12-14):**
+- "I approve the following two review commissions separately: 1. RV-20261214-11 — PBDIGIT-452 narrow review, NF-1 to NF-4. 2. RV-20261214-12 — records automation review of Protocol Rev 9, PBDIGIT-455 Rev 4.3 and PBDIGIT-456 Rev 1.4. These approvals authorise commissioning and execution of the specified independent reviews only."
+- "**Explicitly not authorised:** Protocol adoption. Baseline act approval. Plan acceptance. Risk acceptance. Any Build Authorisation. Implementation or CI configuration changes."
+
+*Effect:*
+- **Filed:** RV-11 as `docs/publicdigit/reviews/2026-12-14-RV-20261214-11-pbdigit452-narrow-re-review-commission.md` and RV-12 as `…-RV-20261214-12-records-rereview-commission.md` (commit `672263fd2`).
+- **Draft fingerprints verified as approved:** `9c7a9f2f…301a` and `915d4b88…da3b`. Only the status line and the approval block were filled at filing.
+- **Baseline:** captured at `f3a6f212f`; the subjects and inputs were unchanged at filing.
+- **The two decisions are separate.** Neither is a prerequisite of the other.
+
+**Next free: D-623.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
