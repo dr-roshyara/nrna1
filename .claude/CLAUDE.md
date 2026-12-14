@@ -1,11 +1,3 @@
-# ⚠️ TEMPORARY — commit only named files (D-632 (5); remove when PBDIGIT-456 lands)
-
-Until PBDIGIT-456 lands, the post-commit hook appends a line to the **tracked** file `engineering/verification/observations/test-presence.jsonl` after every commit. So, in every session:
-- **stage and commit explicit paths only** (`git add -- <paths>`; `git commit -- <paths>`). Never use `git add -A`, `git add .` or `git commit -a`.
-- **never commit `engineering/verification/observations/test-presence.jsonl`.**
-
----
-
 # ⚙️ Engineering Process — EP-01 Plan First (POINTER, not a restatement)
 
 **Follow the PublicDigit Engineering Process.** For every **non-trivial engineering task**: perform the **Engineering Readiness Review (EP-03)** — derive the business/DDD/architecture/TDD/design/impact/verification answers from the repository, ask the human only what cannot be derived — then the **Planning Stage (EP-01)**: produce the plan → **wait for explicit human approval (APPROVAL APPLIES TO THE PLAN, not merely to the task request)** → implement only the approved plan → **Completion Review (EP-02): did we implement the approved plan?** **If implementation invalidates the approved plan: STOP, explain why, present the revised plan, wait for approval — never silently change direction.** *(Provider binding: in Claude Code the Planning Stage maps to Plan Mode.)*
