@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `26f033dea` (2026-12-14): docs(governance): D-616 - PBDIGIT-452 named manual CI runs, re-review scope NF-1..NF-4 (PBDIGIT-452) |
-| Commits | 2203 ahead of `origin/election-flow-updated` |
+| HEAD | `afd82e60a` (2026-12-14): docs(review): RV-20261214-10 report filed byte-exact - protocol Rev 5, 455 Rev 4.1, 456 Rev 1.2 all ACCEPT WITH FINDINGS (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2204 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-617 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
@@ -403,6 +403,18 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-617 … D-619**, the Principal's rulings on RV-20261214-10's referrals:
+  - the baseline records the in-flight state;
+  - the Principal may confirm an unrecognised merge (G-18 way out);
+  - indirectly run hook code needs approval;
+  - sampling in every records review, or a monthly fallback;
+  - re-authorisation only before acceptance;
+  - unaccepted work in a merge stops the slice;
+  - the builder runs the 456 sample and the Principal confirms it;
+  - **N-07: the Principal confirmed PDGE's three effect additions by new rows.**
+
+  **Next:** PDGE writes protocol Rev 6 (N-01 … N-03, N-05, N-06, N-08, N-09, N-15). Session A revises the 455 plan (Rev 4.2) and the 456 plan (Rev 1.3). Then a narrow re-review.
 
 - **2026-12-14 (PDGE): RV-20261214-10** (the combined R3 re-review) filed byte-exact: `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`.
   - **All three ACCEPT WITH FINDINGS:** protocol Rev 5 (S1), the 455 plan Rev 4.1 (S2, up from REVISE AND RESUBMIT), the 456 plan Rev 1.2 (S3).
