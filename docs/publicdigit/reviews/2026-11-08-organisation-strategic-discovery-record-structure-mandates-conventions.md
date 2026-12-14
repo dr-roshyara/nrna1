@@ -4019,4 +4019,12 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-642 | "send message to pd-reviewer to start RV-16" | **Principal-stated (D-642):** PDGE sends the PD-Reviewer session a message asking it to start RV-20261214-16. The message names only the filed commission; **no brief is added or amended (D-632 (6))**. Whether a relayed start suffices is for the reviewer session's rules. If it declines, the Principal starts the review with /role-pd-reviewer. Applies to RV-16 only. |
 
-**Next free: D-643.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.413 Decision D-643 (RV-20261214-16: R16-01 fixed fail-closed; PDGE verifies the corrections)
+**Provenance:** the RV-20261214-16 report (`f9ef2ba3d`, `1a53907e…d42b`), §7, and the questions below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-643 (1) R16-01 | "Tiny re-check RV-16 is back: no moderate or serious findings, three minor ones. The main one (R16-01): the save-hook fix's new recovery step is safe only if other sessions really pause their commits during that step; otherwise one log line could still be lost silently (needs two commits at the same moment during a stopped move — unlikely). Fix it, or accept it knowingly?" | **"Fix it, fail-closed (Recommended)"**: "The builder changes that last step so it can never overwrite a line unseen, whether or not others pause; also defines the check and how to resume after an interruption. Keeps your 'no data may be lost' rule absolute." *Effect:* 456 is revised to Rev 2.1. |
+| D-643 (2) | "After the builder's small corrections (R16-01 and two wording/description gaps), how should they be checked before your build decision for the save-hook fix?" | **"PDGE verifies (Recommended)"**: "The reviewer said these can be verified by reading the corrected step. I check the text and the builder's test evidence (failing first, then passing) and report to you; no seventh review round." *Effect:* PDGE verifies Rev 2.1 and 4.8 against R16-01 … R16-03 and reports. No further independent review before the Principal's build decision for 456; the build itself still gets its independent review. |
+
+**Next free: D-644.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
