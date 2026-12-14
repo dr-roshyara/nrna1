@@ -34,3 +34,12 @@ The role-correction plan and RV-20261214-02 (except P-1 and P-3, as noted); MEM-
 
 ## 5 · Required output
 Activation check · commission check · source register with fingerprints (computed, or "source-declared") · findings by severity with evidence · referrals to the Principal · a verdict from ACCEPT · ACCEPT WITH FINDINGS · REVISE AND RESUBMIT · NO VERDICT · completion declaration.
+
+---
+
+## Amendment 1 (2026-12-14): re-pointed to Revision 2, on the Principal's instruction
+**The Principal's words:** *"yes, send the jobs and switch the review to the fuller version"*.
+- **The subject is now** `docs/publicdigit/governance/2026-12-14-role-activation-act-PDGE-stage3c-DRAFT-rev2.md`, SHA-256 `bb9ead9db7b90e49e78a2abefb96196d78ac29b26fb3c32b4d6d48034043c13e` (committed `a327c3092`). It contains all of Revision 1 and adds: the disagreements D1–D7 with the Principal's reviewer's text; sources of truth and precedence; the responsibility matrix; the full story template with the test-first evidence E-1; the revised PBDIGIT-455 criteria; the migration plan; Q-G1 … Q-G7.
+- **Revision 1 stays in the record** as superseded. Findings already made on it are carried to Revision 2 where they still apply.
+- **Updated fingerprints at HEAD `541245c6a`:** DEVELOPMENT-STATUS `1c6cd00200d31fbd5cf5c4c5697a8afa5d5851ad34649c8902ef7f0f349e6f2a`; the roadmap `78309a22c84396ba1d213accf9547128217920cf0b93eee3c65f53a4a31bd0cb`. Both changed after D-594 … D-597; the ordered-path section remains a subject.
+- **Added questions:** (8) Are the disagreements D1–D7 sound against the record? (9) Is evidence E-1 adequate, and does §7 duplicate or contradict the existing tooling tests? (10) Are Q-G1 … Q-G7 complete and neutrally framed?
