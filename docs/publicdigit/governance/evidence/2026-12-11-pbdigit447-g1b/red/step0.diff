@@ -1,0 +1,12 @@
+diff --git a/app/Contexts/Governance/Application/Organisational/PublishedLanguage/ParticipationRuleAnswer.php b/app/Contexts/Governance/Application/Organisational/PublishedLanguage/ParticipationRuleAnswer.php
+index f980aa8bb..7e5d1b6e8 100644
+--- a/app/Contexts/Governance/Application/Organisational/PublishedLanguage/ParticipationRuleAnswer.php
++++ b/app/Contexts/Governance/Application/Organisational/PublishedLanguage/ParticipationRuleAnswer.php
+@@ -26,6 +26,7 @@ final readonly class ParticipationRuleAnswer
+         public ?string $toReceiveNewsletters = null,
+         public ?string $toPost = null,
+         public ?string $toRead = null,
++        public ?ParticipationVerdict $verdict = null,   // STEP 0 SCAFFOLD: declared, never set — replaced in GREEN
+     ) {
+     }
+ 

@@ -6,8 +6,10 @@ namespace Tests\Feature\Contexts\Governance\Organisational;
 
 use App\Contexts\Governance\Application\Organisational\FunctionalAct;
 use App\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheck;
+use App\Contexts\Governance\Application\Organisational\NewsletterParticipationRule;
 use App\Contexts\Governance\Application\Organisational\ParticipationRuleAsAt;
 use App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationRuleAnswer;
+use App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationVerdict;
 use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\PersonRef;
 use App\Contexts\Governance\Domain\Organisational\UnitRef;
@@ -19,8 +21,12 @@ use Illuminate\Support\Facades\DB;
 /**
  * S3-1d-4 on PostgreSQL, through the PRODUCTION wiring (the routed organisation's own database): K-7 answers the
  * labelled platform default (D-161, D-168) at a closed boundary; GQ-2: a busy boundary is REFUSED, never the default;
- * GQ-3 (as far as S3-1d-4 can prove it, T-1 being S3-1d-3, not authorised): AuthorityCheck and K-7 asked together at
- * one moment report the same boundary; another organisation is refused.
+ * AuthorityCheck and K-7 read one per-organisation head (both fail closed while it is held; boundaries seen in order
+ * never go backwards) — they do NOT report one shared boundary when asked one after the other (D-357, D-366; corrected
+ * by PBDIGIT-447 G-1b, D-368 F2); another organisation is refused.
+ * PBDIGIT-447 G-1b (D-368 F5): the answer's verdict is explicit and a refusal keeps the day asked — **declared inverted
+ * behaviour: a refusal's `day` was null before G-1b**; the Newsletter entry `NewsletterParticipationRule` answers the
+ * same through the production wiring.
  */
 final class PostgresParticipationRuleTest extends GovernancePostgresTestCase
 {
@@ -85,6 +91,9 @@ final class PostgresParticipationRuleTest extends GovernancePostgresTestCase
     }
 
     /**
+     * **What this test proves is an S3-1d-1 property (one head per organisation), not GQ-3** (PBDIGIT-447 G-1b, D-368 F3;
+     * the name is kept so the by-name suite comparison stays valid). The ordered-boundaries assertion below cannot tell a
+     * shared τ from two moments; it shows only that the boundaries never go backwards.
      * GQ-3 ("the same per-organisation governanceClosedThrough"), as far as it is provable under D-357: every query
      * answers "as known now", so two questions asked one after the other close to two different moments and report
      * different values (a first RED of this test asserted equal values and failed: 1795697279284533 vs …294887).
@@ -98,7 +107,7 @@ final class PostgresParticipationRuleTest extends GovernancePostgresTestCase
         $middle = $this->authority();
         $last = $this->rule();
         $this->assertTrue($first->closedThrough <= $middle->closedThrough && $middle->closedThrough <= $last->closedThrough,
-            'one head: boundaries seen in order never go backwards');
+            'S3-1d-1 property (one head per organisation): boundaries seen in order never go backwards — not proof of one shared boundary (D-368 F3)');
 
         $name = $this->contexts[self::A]->connection->getName();
         config(["database.connections.{$name}_holder" => config("database.connections.{$name}")]);
@@ -119,5 +128,54 @@ final class PostgresParticipationRuleTest extends GovernancePostgresTestCase
     {
         $this->expectException(NotTheRoutedOrganisation::class);
         $this->rule(self::B);
+    }
+
+    private function newsletterRule(string $organisation, int $day): ParticipationRuleAnswer
+    {
+        $this->app->forgetScopedInstances();
+
+        return $this->app->make(NewsletterParticipationRule::class)->forDay(TenantId::fromString($organisation), $day);
+    }
+
+    /** PBDIGIT-447 G-1b, G-T3 end to end: the Newsletter entry answers K-7's rule, verdict `answered`, for the day asked. */
+    public function test_g1b_the_newsletter_entry_answers_k7s_rule_with_an_explicit_verdict(): void
+    {
+        $a = $this->newsletterRule(self::A, 25);
+
+        $this->assertSame(ParticipationVerdict::Answered, $a->verdict);
+        $this->assertSame(25, $a->day);
+        $this->assertSame('in-force-and-not-suspended', $a->toReceiveNewsletters);
+        $this->assertNotNull($a->closedThrough);
+    }
+
+    /** PBDIGIT-447 G-1b, G-T3 (F5) end to end: a busy boundary is refused with the verdict and the day asked (declared inversion: the day was null). */
+    public function test_g1b_a_busy_boundary_is_refused_with_its_verdict_and_the_day_asked(): void
+    {
+        $this->rule();
+
+        $name = $this->contexts[self::A]->connection->getName();
+        config(["database.connections.{$name}_holder" => config("database.connections.{$name}")]);
+        $holder = DB::connection("{$name}_holder");
+        $holder->beginTransaction();
+        $holder->selectOne('SELECT 1 FROM gov_decision_log_heads FOR UPDATE');
+        try {
+            foreach ([$this->rule(), $this->newsletterRule(self::A, 25)] as $refused) {
+                $this->assertSame(ParticipationVerdict::Refused, $refused->verdict);
+                $this->assertSame('boundary-not-closed', $refused->reason);
+                $this->assertSame(25, $refused->day, 'F5: the day asked is kept in a refusal');
+                $this->assertNull($refused->toReceiveNewsletters);
+            }
+        } finally {
+            $holder->rollBack();
+            DB::disconnect("{$name}_holder");
+            config(["database.connections.{$name}_holder" => null]);
+        }
+    }
+
+    /** PBDIGIT-447 G-1b, G-T6 end to end: the Newsletter entry for another organisation is refused by routing (it propagates). */
+    public function test_g1b_the_newsletter_entry_for_another_organisation_is_refused(): void
+    {
+        $this->expectException(NotTheRoutedOrganisation::class);
+        $this->newsletterRule(self::B, 25);
     }
 }

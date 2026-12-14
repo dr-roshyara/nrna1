@@ -1,0 +1,30 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+....EE....                                                        10 / 10 (100%)
+
+Time: 00:00.024, Memory: 14.00 MB
+
+There were 2 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t2_a_malformed_day_throws_before_any_read_without_the_value with data set "beyond 9999-12-31" (3652059)
+TypeError: App\Contexts\Governance\Application\Organisational\Ports\GovernanceKnowledge@anonymous::closeThenRead(): Return value must be of type App\Contexts\Governance\Application\Organisational\BoundaryReading, null returned
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:55
+<g1b-worktree>/app/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQuery.php:28
+<g1b-worktree>/app/Contexts/Governance/Application/Organisational/ParticipationRuleAsAt.php:30
+<scratch>/faults/F3-no-input-check.NewsletterParticipationRule.php:36
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:131
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t2_a_malformed_day_throws_before_any_read_without_the_value with data set "far beyond" (987654321)
+TypeError: App\Contexts\Governance\Application\Organisational\Ports\GovernanceKnowledge@anonymous::closeThenRead(): Return value must be of type App\Contexts\Governance\Application\Organisational\BoundaryReading, null returned
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:55
+<g1b-worktree>/app/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQuery.php:28
+<g1b-worktree>/app/Contexts/Governance/Application/Organisational/ParticipationRuleAsAt.php:30
+<scratch>/faults/F3-no-input-check.NewsletterParticipationRule.php:36
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:131
+
+ERRORS!
+Tests: 10, Assertions: 36, Errors: 2, Warnings: 1.

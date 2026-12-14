@@ -1,0 +1,44 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+........F..                                                       11 / 11 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\NewsletterParticipationRuleTest::test_g_t4_labels_mapping_and_the_belonging_statement_are_documented
+G1bR-1 (CH-32): belonging is Organisation's fact (K-4/T-2), not a Membership fact
+Failed asserting that '/**\n
+ * S3-1d-4: Governance's published K-7 answer (M-TDD-01 rev 4 :64; D-216). Consumers (Communication for the newsletter\n
+ * audience, Deliberation for posting) store it as the rule they acted on.\n
+ *\n
+ * - `verdict` (S3-1d G-1, PBDIGIT-447; D-368 F5): `answered` or `refused` — explicit, never inferred from nulls.\n
+ * - Answered: `source` and `label` ("platform default (D-161)", D-168), and the standing each act requires, as strings\n
+ *   (`in-force-and-not-suspended` | `belonging`), for the `day` asked.\n
+ * - Refused: `reason` (`boundary-not-closed`: the knowledge boundary has not reached the moment of the question) and\n
+ *   the `day` asked (F5); no rule at all (GQ-2: never the default by absence).\n
+ * - `closedThrough`: the knowledge boundary read (epoch µs of the organisation database's clock), in both cases.\n
+ *\n
+ * **The standing labels and Membership's facts (D-368 F6; D-551 Q-G1-2 (a)).** The labels stay D-161's. They name a\n
+ * requirement; Governance computes no standing. Membership owns the facts (in force, suspension, coverage); Organisation's\n
+ * K-4 forwards them unchanged; the consumer computes:\n
+ * - `in-force-and-not-suspended` = the consumer-computed `InForceUnrestricted` (in force and not suspended on the day,\n
+ *   from Membership's C1/C2 in-force and suspension intervals, through K-4);\n
+ * - `belonging` = the person belongs on the day (any membership covering them, including lapsed and suspended — D-161:\n
+ *   they can still read), through K-4.\n
+ * **The rule carries standing only. For newsletters, belonging and scope (which unit's members) are applied by the\n
+ * consumer through K-4's scope**, never by this answer.\n
+ *\n
+ * The published factories take primitives only (X-2; parameter names match the properties, RC-8), so a consumer's test\n
+ * double can build either answer; each standing is validated against D-161's values (an unknown one is a programming\n
+ * error). Named additive change "S3-1d G-1 (PBDIGIT-447)": `verdict`, and the day in a refusal (the two factory\n
+ * signatures changed; their only caller is `ParticipationRuleAsAt`).\n
+ */' matches PCRE pattern "/`belonging` = [^
+]*Organisation's belonging/".
+
+<g1b-worktree>/tests/Unit/Contexts/Governance/Application/Organisational/NewsletterParticipationRuleTest.php:173
+
+FAILURES!
+Tests: 11, Assertions: 46, Failures: 1.

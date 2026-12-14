@@ -1,0 +1,25 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F.                                                                 3 / 3 (100%)
+
+Time: 00:00.022, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\GovernanceNewsletterPublishedTypesTest::test_g_t5_no_domain_type_crosses_the_public_surface with data set "ParticipationRuleAnswer" ('App\Contexts\Governance\Appli...Answer')
+App\Contexts\Governance\Application\Organisational\PublishedLanguage\ParticipationRuleAnswer exposes a Domain type (D-408)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'answered: App\Contexts\Governance\Domain\Organisational\ParticipationRule',
++]
+
+<g1b-worktree>/tests/Architecture/GovernanceNewsletterPublishedTypesTest.php:70
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 1.
