@@ -1,0 +1,4 @@
+................................PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in <d625-worktree>/tests/Unit/Contexts/Membership/Domain/Organisational/Support/G6C2CorrectionOracle.php on line 418
+#14 <d625-worktree>/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run()
+#15 <d625-worktree>/vendor/bin/phpunit(122): include('...')
+#16 {main}

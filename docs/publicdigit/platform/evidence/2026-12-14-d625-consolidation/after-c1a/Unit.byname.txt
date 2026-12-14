@@ -1,0 +1,3 @@
+base 6764 {'pass': 5530, 'failure': 14, 'error': 1208, 'skipped': 12}
+after 6764 {'pass': 5530, 'failure': 14, 'error': 1208, 'skipped': 12}
+missing 0; status changes 0; new 0; new non-pass 0

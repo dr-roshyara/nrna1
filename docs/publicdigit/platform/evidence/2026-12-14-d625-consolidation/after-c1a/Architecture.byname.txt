@@ -1,0 +1,3 @@
+base 688 {'pass': 615, 'failure': 0, 'error': 72, 'skipped': 1}
+after 1483 {'pass': 1410, 'failure': 0, 'error': 72, 'skipped': 1}
+missing 0; status changes 0; new 795; new non-pass 0

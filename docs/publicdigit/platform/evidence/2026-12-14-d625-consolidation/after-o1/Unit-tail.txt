@@ -1,0 +1,12 @@
+
+<d625-worktree>/tests/Unit/VoterSlugServiceTest.php:172
+
+1183) Tests\Unit\VoterSlugServiceTest::it_builds_voting_link
+* Test code or tested code removed error handlers other than its own
+
+* Test code or tested code removed exception handlers other than its own
+
+<d625-worktree>/tests/Unit/VoterSlugServiceTest.php:200
+
+ERRORS!
+Tests: 6786, Assertions: 701120, Errors: 1208, Failures: 14, Deprecations: 1, PHPUnit Deprecations: 703, Incomplete: 12, Risky: 1183.

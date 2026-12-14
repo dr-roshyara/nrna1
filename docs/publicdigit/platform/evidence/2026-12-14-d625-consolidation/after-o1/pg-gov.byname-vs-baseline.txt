@@ -1,0 +1,3 @@
+base 105 {'pass': 105, 'failure': 0, 'error': 0, 'skipped': 0}
+after 108 {'pass': 108, 'failure': 0, 'error': 0, 'skipped': 0}
+missing 0; status changes 0; new 3; new non-pass 0
