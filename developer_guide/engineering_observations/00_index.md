@@ -14,6 +14,7 @@ advisory, verdict-free observations — they never block a build and never judge
 | 06 | [Outcome Recording](06_outcome_recording.md) | raw baseline→current→delta records joining recommendation + decision; assessment-free by test |
 | 07 | [Assessment Service](07_assessment_service.md) | deterministic interpretation: SUPPORTED / PARTIALLY / NOT / INCONCLUSIVE, closed set, basis included |
 | 08 | [Recommendation Inbox](08_recommendation_inbox.md) | the developer's decision entry point: list open recommendations, interactive a/i/d capture |
+| 12 | [The local test-presence stream](12_test_presence_local_stream.md) | PBDIGIT-456: the post-commit stream is local and never tracked; visible failures; the move and the merge procedure |
 
 **The one boundary to understand before touching anything:**
 collectors produce observations · KnowledgeOS consumes observations ·
