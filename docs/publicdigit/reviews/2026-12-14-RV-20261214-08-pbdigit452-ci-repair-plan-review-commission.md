@@ -2,6 +2,15 @@
 
 **Status: APPROVED by the Principal, 2026-12-14.** The Principal's words: *"yes, approve and file the test-machine review"*. Issued by PDGE at HEAD `f1dbd5294`. Drafted on the Principal's instruction: *"draft the review instructions for the test-machine repair plan"*. **The Principal's approval is recorded above; the commission is valid.** The reviewer is started by the Principal directly.
 
+```
+Principal approval: APPROVED
+Approved by: Principal
+Date: 2026-12-14
+Decision reference: the Principal's words in this PDGE session, "yes, approve and file the test-machine review"
+Approval scope: RV-20261214-08 review commission only. No plan acceptance, risk acceptance or Build Authorisation; no change to CI, composer.json, package versions or the live server.
+Status: ISSUED (filed a4a3e0c1f)
+```
+
 **Drafted by PDGE (Rule A).** PDGE is not an author of the plan. It recorded D-594 and D-606, which the plan relies on, so its framing is treated as non-independent.
 
 ## 1 · Why this review, in business terms
@@ -102,3 +111,8 @@
 **Delivery:** to the Principal directly, filed from the reviewer's byte-exact original.
 
 **Traceability:** PBDIGIT-452, PBDIGIT-453; D-553, D-554, D-561, D-579, D-581, D-585, D-586, D-588, D-594, D-603 (1), D-606.
+
+## Amendment 1 (2026-12-14, before the reviewer started; on the principal reviewer's recommendation, pasted by the Principal)
+1. **The approval block** above was added. Nothing else in the authority changes.
+2. **Q-452-3 and Q-452-4 are assessed, not decided.** The builder's recommendations, to fold PBDIGIT-453 in and to treat PD-Architect's confirmation as not applicable, are proposals. **They are not approved exemptions.** The reviewer assesses whether combining the fix keeps the scope controlled, and whether design confirmation is genuinely inapplicable. The Principal decides afterwards.
+3. **New question 14:** does the plan make sure that **no first release of this code can happen before the existing live server runs PHP 8.5** (D-606)? This covers deployment notes, release checks and the effect of the `^8.5` floor on deployment. Name any path by which a release could reach a server below 8.5.
