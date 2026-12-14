@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `964a9d6fd` (2026-12-14): docs(review): RV-20261214-03 report (MEM-07 part 1 Rev 2.3) filed byte-exact - REVISE AND RESUBMIT |
-| Commits | 2181 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
-| Next free decision number | D-612 |
+| HEAD | `5ac5468f5` (2026-12-14): docs(governance): D-612 - review reports to the Principal and PDGE; P-1 resolved (fresh read-only subagent counts) (PBDIGIT-452) |
+| Commits | 2182 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 103 (count only) |
+| Next free decision number | D-613 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): three review reports filed byte-exact** (under D-612 (1); fingerprints checked):
+  - **RV-20261214-06, the person record (PBDIGIT-454): REVISE AND RESUBMIT.** `d518e934…5d99`. **F-01 CRITICAL:** the recommended duplicate safeguard cannot work. Once a person self-links, the binding is unique and immutable, and no act undoes it. Four MAJOR findings (F-02 … F-05).
+  - **RV-20261214-05, the organisation calendar (PL-13): REVISE AND RESUBMIT.** `5273f708…1571`. Four MAJOR findings; F-1: option A of Q-CAL-3 does not fit where CAL-2 places the decision date.
+  - **RV-20261214-02, the four-role model and correction plan: REVISE AND RESUBMIT.** `f87e5465…df41`. RV2-F01 (D-579 not implemented in the role texts), RV2-F02, RV2-F04 (MAJOR).
+  - **Owners:** PD-Architect revises PBDIGIT-454 and PL-13, then MEM-07 part 1 (RV-03) in one pass. RV-02 is for PDGE and the role-correction plan's author.
 
 - **2026-12-14 (PDGE): D-612.**
   - Review reports go to the Principal and PDGE at the same time; PDGE files them unchanged (this amends D-608 (5)).
