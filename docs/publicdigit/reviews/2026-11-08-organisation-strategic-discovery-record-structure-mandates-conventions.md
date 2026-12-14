@@ -3947,4 +3947,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-633 | "main merge after 456 and 455-1" | **Principal-stated (D-633), refining D-631 (1):** step 2 of D-631 (`election-flow-updated` into `main`) follows the **acceptance** of PBDIGIT-456 and of slice 455-1. Slices 455-2 … 455-7 do not gate it. Nothing is merged, uploaded or authorised by this decision; the R11 questions still come first. |
 
-**Next free: D-634.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.404 Decision D-634 (re-check of the RV-13 corrections: narrow, all three subjects)
+**Provenance:** protocol Rev 11 (`7eb506faf`), 455 Rev 4.5 (`1584ea5bb`), 456 Rev 1.8 (`de007d78a`), and the question below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-634 | "The builder's corrections for the records automation are in: save-hook plan Rev 1.8, records plan Rev 4.5, and my rules Rev 11. I checked fingerprints and re-ran the save-hook plan's checks myself (all as expected). The save-hook plan now uses a new protection mechanism for the file move (a private commit published only if nothing else moved meanwhile). How deep should the independent re-check be?" | **"Narrow, all three (Recommended)"**: "The reviewer checks only that each RV-13 finding is closed and that the corrections introduce no new problem, with explicit attention to the new file-move mechanism. Fastest route to your build decisions for 456 and 455-1." *Effect:* PDGE drafts a narrow re-review commission (RV-20261214-14) covering all three subjects, for the Principal's approval. |
+
+**Next free: D-635.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
