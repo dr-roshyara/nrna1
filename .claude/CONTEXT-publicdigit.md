@@ -37,7 +37,24 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-14, PDGE, end of day): **the MEM-07 rulings D-589 … D-592; the start rule D-593; D-594 … D-597; Rev 2.3 awaits re-review** (CURRENT for PublicDigit delivery)
+## 📍 UPDATE (2026-12-14, PDGE, late): **the automation process first (D-615); D-617 … D-621 recorded; protocol Rev 8; two re-review commissions drafted** (CURRENT for PublicDigit delivery)
+- **Priority (D-615):** the records automation first. That is the protocol, PBDIGIT-455 (records) and PBDIGIT-456 (save hook). PBDIGIT-452 (CI repair) runs in parallel as a separate workstream.
+- **Rulings recorded:**
+  - D-617 … D-619 (RV-10 referrals; N-07 settled by new rows);
+  - D-620 (452: PR to main, merge into main, split path);
+  - **D-621: a developer guide is required before any building step is accepted, for every story** (§11.391).
+- **Protocol:** Rev 8 (`4870e78db`), DRAFT, not in force; Revs 6 and 7 are preserved.
+- **Plans:**
+  - 452 Rev 1.6 (`20ae810bd`);
+  - 455 Rev 4.2 (`00a6a325b`) and 456 Rev 1.3 (`b753bcf2d`). **Session A is revising both for D-621 (455 Rev 4.3, 456 Rev 1.4).**
+- **Commissions** (drafts in the PDGE scratchpad, amended on the principal reviewer's advice 11-A … D and 12-A … D):
+  - **RV-20261214-11** (452, NF-1 … NF-4): ready for the Principal's approval;
+  - **RV-20261214-12** (records: Rev 8, 455, 456): **held until 455 Rev 4.3 and 456 Rev 1.4 are re-pinned**.
+- **Not authorised:** protocol adoption, the baseline act, plan acceptance, risk acceptance, any Build Authorisation.
+- **Next actor:** the Principal (approve RV-11); Session A (455/456 for D-621); then PD-Reviewer.
+- **Queued behind D-615:** person record Rev 1.2, calendar Rev 1.1, MEM-07 Rev 2.4 (all PD-Architect's, ready for re-review).
+
+## 📍 UPDATE (2026-12-14, PDGE, end of day): **the MEM-07 rulings D-589 … D-592; the start rule D-593; D-594 … D-597; Rev 2.3 awaits re-review** (superseded by the update above)
 - **The ordered path to the goal** is in DEVELOPMENT-STATUS ("Minimum capability: the ordered path to the goal"). It is the single delivery view, and **every row answers D-593's four questions.**
 - **Membership:**
   - MEM-07 part 1 **Rev 2.3** is committed (`fcf8caa2c`, PD-Architect).

@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `20ae810bd` (2026-12-14): docs(plan): PBDIGIT-452 plan Rev 1.6 - D-620 cited: PR to main, merge target main with the after-merge leg within 48 h, split path ruled; planning only (PBDIGIT-452) |
-| Commits | 2213 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `9f5a3f29c` (2026-12-14): docs(governance): records protocol Revision 7 (DRAFT) - aligned with PBDIGIT-455 plan Rev 4.2; qualified DONE maps to unmapped (PBDIGIT-455) |
+| Commits | 2214 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-621 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,9 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-621: no building step is accepted without its developer guide**, for the records work and every story. Protocol Rev 8 (`4870e78db`) adds a `Guide:` field to slice acceptance; the machine checks presence only, and the reviewer and the Principal judge adequacy. Session A is revising 455 (Rev 4.3) and 456 (Rev 1.4).
+- **2026-12-14 (PDGE):** the RV-20261214-11 and -12 commission drafts were amended on the principal reviewer's advice (exact D-616 (1) and D-620 wording, the 48-hour check, full hashes; D-618 (3), four-way sampling, no silent status change, the baseline act as a separate gate). Checks were written first: RED with 11 failures, then GREEN. RV-11 is ready for approval; RV-12 is held for the D-621 plan revisions.
 
 - **2026-12-14 (PDGE): records protocol Revision 7 (DRAFT)** aligns its names and forms with the PBDIGIT-455 plan Rev 4.2 (`00a6a325b`):
   - `Effect: ` lines;
