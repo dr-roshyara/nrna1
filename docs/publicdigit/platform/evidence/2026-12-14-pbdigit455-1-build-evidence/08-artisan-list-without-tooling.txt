@@ -1,0 +1,7 @@
+artisan list exit=0
+--- first lines:
+Laravel Framework 12.72.0
+
+Usage:
+  command [options] [arguments]
+

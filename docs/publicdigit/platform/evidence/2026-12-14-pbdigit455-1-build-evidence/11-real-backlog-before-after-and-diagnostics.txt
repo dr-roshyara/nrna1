@@ -1,0 +1,7 @@
+# the real backlog (main tree at fe6d645a3), base classifier (f2a1bb7c0) vs slice classifier (56d9c0e11): id, class, md5(status line)
+# diff: none: identical for all 309 stories
+## diagnostics of the slice classifier on the real backlog:
+PBDIGIT-455 WARNING [duplicate-id] PBDIGIT-355: 2 files (PBDIGIT-355-decision-creation-guard-misses-s2-facts.md, PBDIGIT-355-frontend-m1-reference-geography-explorer.md) — effects naming PBDIGIT-355 cannot be applied; give one of them a new id
+PBDIGIT-455 WARNING [duplicate-id] PBDIGIT-69: 2 files (PBDIGIT-69-operating-core-post-verification-items.md, PBDIGIT-69-voter-eligibility-cache-is-tenant-unaware.md) — effects naming PBDIGIT-69 cannot be applied; give one of them a new id
+PBDIGIT-455 WARNING [unreadable-status] PBDIGIT-31 (PBDIGIT-31-redirection-mechanism-review.md): no status line — add a "**Status:** <STATE>" line
+PBDIGIT-455 WARNING [unreadable-status] PBDIGIT-63 (PBDIGIT-63-verify-the-organisation-creation-journey-and-its-verification-estate.md): no status line — add a "**Status:** <STATE>" line

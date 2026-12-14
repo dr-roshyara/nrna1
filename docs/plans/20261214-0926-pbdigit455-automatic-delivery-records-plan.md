@@ -985,3 +985,25 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 | R16-03 (S2) | the header follows protocol **Rev 13** (`3c1d537d3`; it predates Rev 4.7's commit); the routing line names PDGE's verification under D-643 (2) instead of "Rev 4.5"; §14 and §16 name Rev 13 as the model; §18 names Rev 13 as current; the PBDIGIT-456 reference is plan Rev 2.1 (`f9fead4c6`). The new check's stale-line assertions are scoped to the whole file, as R16-03 suggested | header, §14, §16, §18 |
 
 *Re-checked against protocol Rev 13: it marks only Rev 5's G-18 sentence as narrowed; §6.5 is unaffected. Planning only: no script, hook, CI or workflow change.*
+
+## 29 · Build progress, slice 455-1 (D-650, D-651; progress lines only, as D-645 (2))
+
+- **Authorised** by D-650 (4): plan Rev 4.8 approved for 455-1 with the §15 risks accepted (D-650 (1)); the two shared scripts approved (D-650 (2)); Q-455-17 ruled **wide** (D-650 (3)). **D-651 (2)** corrects §13.0 item 5 and D-650 (4): the tests are AC-1 and the AC-9 wrapper tests, row 12 and row 12b with §13.4; **rows 1 and 9 stay with 455-2**.
+- **Built** on `platform/pbdigit455-1`, base **`f2a1bb7c0`** (the branch head at start; contains C2 `a7e806b40` and the merge `faf2b9443`). The commits, in order:
+  - `78252ab88`: the isolation fitness test. The base passes as a **control**, and 11 planted faults (PF-16, PF-23 … PF-28, PF-34 … PF-37, PF-24) are each caught, by the layer §13.4 (5) names;
+  - `73d1ff8d9`: **RED**, the parser and wrapper tests against a stub. 9 tests fail on behaviour; 5 pass as controls;
+  - `56d9c0e11`: **GREEN**, 21/21;
+  - `ad1cafd42`: guides 04 (new) and 01.
+
+  The slice changes **exactly the six allowlisted files**.
+- **Verified:**
+  - `tests/Unit/Tooling/`: 70/70.
+  - The Architecture suite compared by test name, base against head: **no difference except the 7 new passing tests** (the 72 errors are pre-existing, identical by name).
+  - Runtime run with `.claude/scripts/` moved aside and no `.env`: `php artisan list` exits 0. GreenfieldCore is unchanged for all 417 tests. In the Architecture suite only the AC-19/AC-19b tests fail, by design (§13.4 (6), F-13 (1)).
+  - Real backlog: the classification and status line are **identical for all 309 stories**. The diagnostics name exactly PBDIGIT-355 and PBDIGIT-69 (`[duplicate-id]`) and PBDIGIT-31 and PBDIGIT-63 (`[unreadable-status]`).
+- **Evidence:** `docs/publicdigit/platform/evidence/2026-12-14-pbdigit455-1-build-evidence/`.
+- **Not done here, disclosed:**
+  - `developer_guide/project_status/00_index.md` (§13 "gains one row per slice guide") is **not in the six-file allowlist**, so guide 04 has no index row yet;
+  - `php scripts/doc-placement.php --scope=product-specific --domain=publicdigit` returns `docs/publicdigit` (scope only; no rule for developer guides). The guide paths stay as D-650 (4) fixes them.
+- **Dated lines refreshed here, as PDGE asked:** the header's and §16's "PBDIGIT-456 (plan Rev 2.1, `f9fead4c6`)" now reads: PBDIGIT-456 is **accepted** (D-649 (3)), C2 `a7e806b40`, merged locally with its build branch (`faf2b9443`, D-651 (1)); the branch is kept (D-652).
+- **Next:** the independent build review (R2 → full), then the Principal's acceptance (`Guide:` `developer_guide/project_status/04_records_parser_and_isolation.md`). Then, by D-633, the main-merge questions; by D-652, the local merge into `election-flow-updated` after acceptance and the Principal's go, keeping the branch.

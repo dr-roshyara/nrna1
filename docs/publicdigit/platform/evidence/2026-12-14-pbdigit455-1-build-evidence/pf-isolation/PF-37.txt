@@ -1,0 +1,31 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+
+AC-19: 5 tooling files scanned
+.F.                                                                 3 / 3 (100%)
+
+Time: 00:00.143, Memory: 12.00 MB
+
+Records Tooling Isolation (Tests\Architecture\RecordsToolingIsolation)
+ ✔ Ac19 the records tooling reads no product code and no database
+ ✘ Ac19b no product file references the records tooling
+   │
+   │ non-vacuity (C-1 (a)): a listed product root file is missing, never skipped: server.php
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => 'server.php',
+   │ +]
+   │
+   │ <build-worktree>/tests/Architecture/RecordsToolingIsolationTest.php:109
+   │
+ ✔ Ac19 rules on fixed inputs
+
+FAILURES!
+Tests: 3, Assertions: 18, Failures: 1.

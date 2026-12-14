@@ -1,0 +1,35 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+
+AC-19: 5 tooling files scanned
+F
+AC-19b: Layer A 4165 files · Layer B 3314 PHP files · Layer C 1 file · Layer D 1 file · derived identifiers: publicdigit_backlog_items, publicdigit_backlog_class, publicdigit_backlog_status_text, PUBLICDIGIT_BACKLOG, PUBLICDIGIT_ROOTS
+AC-19b observation (not refused; for PD-Architect, §13.4 (3) Layer C): autoload.psr-4 maps EngineeringKnowledge\ → scripts/lib/EngineeringKnowledge/ (engineering tooling, not the records tooling)
+..                                                                 3 / 3 (100%)
+
+Time: 00:00.659, Memory: 22.00 MB
+
+Records Tooling Isolation (Tests\Architecture\RecordsToolingIsolation)
+ ✘ Ac19 the records tooling reads no product code and no database
+   │
+   │ AC-19: the records tooling reaches into the product or a database:
+   │ .claude/scripts/publicdigit-todo-sync.php:170: reads product content (file_get_contents '/app/Models/User.php')
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '.claude/scripts/publicdigit-todo-sync.php:170: reads product content (file_get_contents '/app/Models/User.php')',
+   │ +]
+   │
+   │ <build-worktree>/tests/Architecture/RecordsToolingIsolationTest.php:101
+   │
+ ✔ Ac19b no product file references the records tooling
+ ✔ Ac19 rules on fixed inputs
+
+FAILURES!
+Tests: 3, Assertions: 23, Failures: 1.

@@ -1,0 +1,10 @@
+base 1486 tests, head 1493 tests
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_the_records_tooling_reads_no_product_code_and_no_database
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19b_no_product_file_references_the_records_tooling
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_layer_b_refuses_any_claude_path_in_a_php_string_but_ignores_comments
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_layer_a_refuses_only_tooling_names_never_the_bare_word_or_generic_constants
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_derivation_collects_prefixed_names_and_flags_a_generic_function
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_layers_c_and_d_read_the_manifests_as_json
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_rules_on_fixed_inputs
+base {"pass":1413,"error":72,"skipped":1}
+head {"pass":1420,"error":72,"skipped":1}

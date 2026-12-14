@@ -1,0 +1,88 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+.FFF..FFFF.FF.                                                    14 / 14 (100%)
+
+Time: 00:00.274, Memory: 12.00 MB
+
+Public Digit Backlog Parser (Tests\Unit\Tooling\PublicDigitBacklogParser)
+ ✔ The canonical status line is classified
+ ✘ A bulleted status line is classified
+   │
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'done'
+   │ +'other'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:64
+   │
+ ✘ Lower case words are classified
+   │
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'open'
+   │ +'other'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:74
+   │
+ ✘ A status in a table cell is classified with or without bold
+   │
+   │ Failed asserting that two strings are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'done'
+   │ +'other'
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:83
+   │
+ ✔ The first status line wins and a column named status is not a status line
+ ✔ Every story file is an item even when unreadable
+ ✘ A story without a status line has a named diagnostic
+   │
+   │ Failed asserting that actual size 0 matches expected size 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:113
+   │
+ ✘ A status line with no known state has a named diagnostic
+   │
+   │ Failed asserting that actual size 0 matches expected size 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:125
+   │
+ ✘ Two files with one id are reported
+   │
+   │ Failed asserting that actual size 0 matches expected size 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:137
+   │
+ ✘ A readable backlog has no diagnostics and every diagnostic has the one format
+   │
+   │ Failed asserting that actual size 0 matches expected size 3.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:153
+   │
+ ✔ E10 the eight sample lines keep their classes
+ ✘ The wrapper reports a failure visibly and exits 1
+   │
+   │ a non-blocking hook error, never exit 2 (§12)
+   │ Failed asserting that 0 is identical to 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:189
+   │
+ ✘ The wrapper shows a crash instead of swallowing it
+   │
+   │ Failed asserting that 0 is identical to 1.
+   │
+   │ <build-worktree>/tests/Unit/Tooling/PublicDigitBacklogParserTest.php:202
+   │
+ ✔ The wrapper succeeds quietly and passes the reminder through
+
+FAILURES!
+Tests: 14, Assertions: 20, Failures: 9.

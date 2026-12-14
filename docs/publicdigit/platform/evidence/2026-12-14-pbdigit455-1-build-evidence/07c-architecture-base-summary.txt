@@ -1,0 +1,5 @@
+<build-worktree>/tests/TestCase.php:73
+<build-worktree>/tests/Architecture/Phase_C25_SovereigntyLeakagePreventionTest.php:24
+
+ERRORS!
+Tests: 1486, Assertions: 5100, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.

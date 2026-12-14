@@ -1,0 +1,12 @@
+PF-16 exit=1 failing=1 :: .claude/scripts/publicdigit-todo-sync.php:170: reads product content (file_get_contents '/app/Models/User.php')
+PF-23 exit=1 failing=1 :: app/Providers/AppServiceProvider.php:441: Layer A, names the tooling (.claude/scripts)
+PF-25 exit=1 failing=1 :: app/Providers/AppServiceProvider.php:441: Layer A, names the tooling (publicdigit_backlog_items)
+PF-26 exit=1 failing=1 :: composer.json:54: Layer A, names the tooling (.claude/scripts)
+PF-27 exit=1 failing=1 :: package.json:35: Layer A, names the tooling (.claude/scripts)
+PF-28 exit=1 failing=1 :: config/app.php:4: Layer A, names the tooling (.claude/scripts)
+PF-34 exit=1 failing=1 :: app/Providers/AppServiceProvider.php:442: Layer A, names the tooling (.claude/scripts)
+PF-35 exit=1 failing=1 :: resources/views/app.blade.php:31: Layer A, names the tooling (.claude/scripts)
+PF-36 exit=1 failing=1 :: resources/js/Components/ActionButton.vue:6: Layer A, names the tooling (.claude/scripts)
+PF-37 exit=1 failing=1 :: non-vacuity (C-1 (a)): a listed product root file is missing, never skipped: server.php
+PF-24 exit=1 failing=1 :: app/Contexts/Adjudication/Application/ChallengeRoutedReactionHandler.php:46: Layer A, names the tooling (.claude)
+done

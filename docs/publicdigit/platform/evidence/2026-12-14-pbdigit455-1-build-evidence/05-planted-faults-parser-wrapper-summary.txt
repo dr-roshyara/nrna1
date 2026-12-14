@@ -1,0 +1,7 @@
+PF-P1-wrapper-swallows exit=1 failing: The wrapper reports a failure visibly and exits 1;The wrapper shows a crash instead of swallowing it;
+PF-P2-wrapper-exit-2 exit=1 failing: The wrapper reports a failure visibly and exits 1;The wrapper shows a crash instead of swallowing it;
+PF-P3-no-bullet-form exit=1 failing: A bulleted status line is classified;Lower case words are classified;
+PF-P4-no-plain-cell exit=1 failing: A status in a table cell is classified with or without bold;
+PF-P5-no-duplicates exit=1 failing: Two files with one id are reported;A readable backlog has no diagnostics and every diagnostic has the one format;
+PF-P6-unknown-state-silent exit=1 failing: A status line with no known state has a named diagnostic;A readable backlog has no diagnostics and every diagnostic has the one format;
+PF-P7-any-status-column exit=1 failing: The first status line wins and a column named status is not a status line;

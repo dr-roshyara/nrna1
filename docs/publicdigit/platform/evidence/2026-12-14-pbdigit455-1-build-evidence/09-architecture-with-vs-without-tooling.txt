@@ -1,0 +1,5 @@
+base 1493 tests, head 1493 tests
+DIFF pass -> failure  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_the_records_tooling_reads_no_product_code_and_no_database
+DIFF pass -> failure  Tests\Architecture\RecordsToolingIsolationTest::test_ac19b_no_product_file_references_the_records_tooling
+base {"pass":1420,"error":72,"skipped":1}
+head {"pass":1418,"error":72,"failure":2,"skipped":1}
