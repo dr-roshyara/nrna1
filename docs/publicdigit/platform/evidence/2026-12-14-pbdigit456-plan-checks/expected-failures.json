@@ -20,5 +20,8 @@
   "rev20_check.py": [
     "status not Rev 2.0"
   ],
-  "rev21_check.py": []
+  "rev21_check.py": [
+    "status not Rev 2.1"
+  ],
+  "rev22_check.py": []
 }

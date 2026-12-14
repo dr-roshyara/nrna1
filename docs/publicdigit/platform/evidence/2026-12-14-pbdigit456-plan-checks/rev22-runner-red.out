@@ -1,0 +1,19 @@
+# runner output BEFORE the Rev 2.2 edits (RED), 2026-12-14, exit 1
+OK rv12_check.py: failing 2, expected 2
+OK d627_check.py: failing 3, expected 3
+OK rev17_check.py: failing 1, expected 1
+OK rev18_check.py: failing 1, expected 1
+OK rev19_check.py: failing 1, expected 1
+OK rev20_check.py: failing 1, expected 1
+OK rev21_check.py: failing 0, expected 0
+FAIL rev22_check.py: failing 10, expected 0
+   NEW failure: D-645 (1): move script row missing or incomplete
+   NEW failure: D-645 (4): T16 (the fact at the new path) missing
+   NEW failure: D-645 (4): recommendation-observer row missing or incomplete
+   NEW failure: D-645 (5): eks_briefing/02 row missing
+   NEW failure: D-645 not in traceability
+   NEW failure: F-6 not corrected
+   NEW failure: PF-5 row still names T9 as catching it
+   NEW failure: T9 row still claims PF-5
+   NEW failure: status not Rev 2.2
+   NEW failure: §21 dispositions missing
