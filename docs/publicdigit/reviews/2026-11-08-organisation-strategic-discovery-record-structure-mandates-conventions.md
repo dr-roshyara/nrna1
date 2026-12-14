@@ -3789,4 +3789,21 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 - NF-10: closed; `--no-scripts`, with the git status restore (lines 70, 166, 269).
 - NF-11: closed; the start-up and phpunit-configuration wording agree (line 45).
 
-**Next free: D-621.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.391 Decision D-621 (the developer guide is required before a building step is accepted)
+**Scope:** the records process (protocol, PBDIGIT-455, PBDIGIT-456) and, through the protocol, every story.
+
+**Provenance.**
+- **The Principal's own words** in the PDGE session, 2026-12-14: "i forgot one thing . in the automation process the implementation engineer must write a developer guide after it has implemented".
+- PDGE then asked two clarifying questions. **Their wording is PDGE's.**
+
+| # | Question put (verbatim) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-621 (1) | "You said the implementation engineer must write a developer guide after implementing, in the automation process. Which do you mean?" | **"Both (Recommended)"**: "(a) The records-automation work itself (455, 456) ends with a developer guide, and (b) the records rules make a guide a required part of every story: a building step cannot be accepted without its guide." |
+| D-621 (2) | "When must the guide exist: for each building step before you accept that step, or once at the end of the whole story?" | **"Each step, before acceptance (Recommended)"**: "Each building step ships with its guide; no guide, no acceptance of that step. Matches the project's standing 'definition of done'." |
+
+*Effect:*
+- **(a)** Each PBDIGIT-455 and PBDIGIT-456 building slice delivers a developer guide under `developer_guide/<area>/`, written by PD-Implementation-Engineer.
+- **(b)** In the records protocol, the Principal's acceptance of slice k (T-10) requires that slice's developer guide to be committed and named in the review evidence. A slice reviewed without its guide is not accepted.
+- **The judgement of the guide's adequacy stays with PD-Reviewer and the Principal; the machine checks only that it is named and present.** This adds no role and no authority.
+
+**Next free: D-622.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
