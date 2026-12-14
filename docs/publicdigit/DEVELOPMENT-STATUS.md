@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ed0bb315d` (2026-12-14): docs(membership): MEM-07 part 1 Rev 2.4 - answers RV-20261214-03: N-01 T0 requires Bound(R) via a Membership port over Identity I-4 (B-5), person record a T0 prerequisite under D-614 B', R-X1/R-X2 per R; N-02 AC-S-3 follows Q-R6; N-03 remaining lock-out disclosed; N-04..N-07 fixed; P-1..P-5 for the Principal (PBDIGIT-402) |
-| Commits | 2197 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 101 (count only) |
+| HEAD | `dbeea5092` (2026-12-14): docs(session): RV-20261214-10 drafted (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2199 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-616 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-20261214-10 (the combined R3 re-review of protocol Rev 5, the 455 plan Rev 4.1 and the 456 plan Rev 1.2) approved and filed.** The Principal starts PD-Reviewer, which reports to the Principal and PDGE (D-612).
 
 - **2026-12-14 (PDGE): records protocol Revision 5 (DRAFT, not in force)**: `docs/publicdigit/governance/…-DRAFT-rev5.md`.
   - **Corrects** run 2's F-01 … F-05, F-07 and F-12, and run 1's S1-M1, S1-M2 and S1-D1 … D3:
