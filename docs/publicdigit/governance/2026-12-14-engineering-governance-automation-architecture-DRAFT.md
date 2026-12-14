@@ -1,6 +1,7 @@
 # Engineering governance automation around PublicDigit: architecture (DRAFT)
 
 **Status: DRAFT, for review. It authorises nothing and decides nothing.** The Principal decides; PD-Reviewer verifies.
+**Status annotation (2026-12-14):** the Principal ruled in the PD-Architect session, verbatim: *"adopt the responsibility map and add the reverse test"*. This answers §6 questions 1 and 3. **It is not yet recorded in the register:** PDGE records it, with its effect. The reverse test is specified in §5a. Building it belongs to the PBDIGIT-455 plan and needs a Build Authorisation (D-579). The text below is otherwise unchanged.
 **Author:** PD-Architect (AST-024). **Date:** 2026-12-14.
 **Input reviewed:** the principal reviewer's "PublicDigit – Engineering Governance Automation Context Map", recorded as received in `2026-12-14-principal-reviewer-engineering-governance-automation-context-map-INPUT.md` (this folder).
 **Instruction (the Principal):**
@@ -184,10 +185,29 @@ flowchart TD
 - **G-A1:** add a reverse-direction fitness test (no product file references the records tooling) to the PBDIGIT-455 plan, or record why AC-19 suffices. *Owner: Session A (plan); PDGE (records).*
 - **G-A2:** when the umbrella view is wanted, take it to the existing harness plan (`20261208-0959`) rather than a new PublicDigit document. *Owner: the Principal, with that plan's lane.*
 
+## 5a · Specification of the reverse-direction fitness test (G-A1; the Principal: "add the reverse test")
+A design-level specification for Session A to plan. PD-Architect writes no test code.
+
+- **Rule:** no product code, configuration or build file references the records tooling. The product must run unchanged if `.claude/scripts/` is absent.
+- **Proposed home:** in the existing `tests/Architecture/RecordsToolingIsolationTest.php` (slice 455-1, AC-19), as a second test method, so both directions sit in one test. Alternatively a sibling test, at the planner's choice.
+- **Scanned (product side):** `app/`, `routes/`, `config/`, `database/`, `bootstrap/`, `resources/`, `composer.json`, `package.json`.
+- **Refused:** any occurrence of:
+  - `.claude/scripts`;
+  - the tooling's file names (`publicdigit-backlog`, `publicdigit-records`, `publicdigit-todo-sync`, `publicdigit-story-new`, `development-status-sync`);
+  - its function prefix `publicdigit_backlog_`;
+  - and an include or require of any file under `.claude/`.
+- **Allowed:** nothing. No current product file matches (verified by search, 2026-12-14), so the allowlist starts empty.
+- **TDD:**
+  - RED is shown with a planted reference (PF: a scratch product file containing `require '.claude/scripts/lib/publicdigit-backlog.php'`) in a worktree;
+  - the base itself is expected to pass as a control, recorded honestly, not presented as RED;
+  - one negative test: a product file mentioning `.claude` in a comment that is **not** a script path, for example `.claude/sessions`, stays allowed. This proves the scan targets the tooling, not the word.
+- **Acceptance criterion (proposed wording for the plan):** *AC-19b: no product code, configuration or build file references the records tooling (the reverse direction of AC-19).*
+- **Tier:** R2, with AC-19's fitness test (slice 455-1, full review).
+
 ## 6 · Open questions (with the Principal)
-1. Adopt this responsibility map (§3) in place of the input's "context map" framing? *Recommendation: yes (DA-1).*
+1. Adopt this responsibility map (§3) in place of the input's "context map" framing? *Recommendation: yes (DA-1).* **Ruled 2026-12-14: adopted** (see the status annotation; to be recorded by PDGE).
 2. The permanent technical maintainer of the shared harness: **to be confirmed** (Z-3; D-603 (1)). *No recommendation; no role is invented.*
-3. G-A1: is a reverse-direction test required? *Recommendation: yes. It is small, and it turns a stated rule into a checked one.*
+3. G-A1: is a reverse-direction test required? *Recommendation: yes. It is small, and it turns a stated rule into a checked one.* **Ruled 2026-12-14: yes, add it** (specified in §5a; to be recorded by PDGE and planned by Session A).
 
 ## 7 · Review requirement
 - **Artefacts:** this document and its INPUT file (with hashes); Protocol Rev 4; the plans for 452 (Rev 1.1), 455 (Rev 3.1) and 456 (Rev 1.0); D-598 … D-606; `docs/publicdigit/roles/pd-architect.md`; `docs/publicdigit/architecture/context-map.md`.
