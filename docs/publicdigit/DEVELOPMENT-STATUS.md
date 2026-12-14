@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f61417d09` (2026-12-14): docs(governance): role-correction plan status - RV-20261214-02 REVISE AND RESUBMIT, referrals P-1 ... P-7, Q-3 with the Principal (no story applies: role governance) |
-| Commits | 2097 ahead of `origin/election-flow-updated` |
+| HEAD | `205e12888` (2026-12-14): docs(governance): D-589 ... D-592 carry the Principal's full ruling text (same decisions; supplied after the first recording) (PBDIGIT-402) |
+| Commits | 2099 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-589 |
+| Next free decision number | D-594 |
 | Backlog items | 299: open 180 · done 71 · other 48 |
 <!-- AUTO-STATUS:END -->
 
@@ -147,7 +147,7 @@
   - [x] Step 9: independent implementation review **done (D-530)** → Principal acceptance **done (D-531, dev/test, named limits)** → merge **done (D-532, `b27fb50c8`)** → main-tree verification **done (evidence 58)**
 - [x] Membership recording by attestation and import verified (the end of S-5; D-531). **Not covered: acquisition by application** (below)
 - [x] **PBDIGIT-445 in-force members CLOSED (D-546):** MEM-12 M-1 (D-537, D-538) and Organisation's K-4 `MembersOfScopeAsAt` (K-4a.1 … K-4a.3; D-540 … D-545); merged
-- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **in design** (strategic discovery done; E1–E8 decided, D-562 … D-569; part 1 Rev 1 reviewed REVISE AND RESUBMIT, referrals ruled D-570 … D-575; Rev 2.1 rulings D-582 … D-584, D-587. **2026-12-14 (PDGE):** part 1 **Rev 2.2 committed** (`2820a79c2`). **Review RV-20261214-01: REVISE AND RESUBMIT.** Its findings: the admission recording path (S-4 is "not an admission"); future effective dates conflict with D-205 (3); applications can stay open forever. **Rulings made (D-589 … D-592):** recording through the existing admission rules (not the import path); the membership starts on the approval date; Release 1 needs a closing step for stuck applications (PD-Architect proposes it); "never discard" deferred to decision 8. **Next: the PD-Architect revision** (R-5 optional; Q-R1 open for decision 5). Q-R1 is open for decision 5); **no route reaches the new ledger.** Needs part 2, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
+- [ ] **MEM-07: the person-facing application journey** (a person applies; the organisation processes the application; the authoritative membership is recorded): **in design** (strategic discovery done; E1–E8 decided, D-562 … D-569; part 1 Rev 1 reviewed REVISE AND RESUBMIT, referrals ruled D-570 … D-575; Rev 2.1 rulings D-582 … D-584, D-587. **2026-12-14 (PDGE):** part 1 **Rev 2.2 committed** (`2820a79c2`). **Review RV-20261214-01: REVISE AND RESUBMIT.** Its findings: the admission recording path (S-4 is "not an admission"); future effective dates conflict with D-205 (3); applications can stay open forever. **Rulings made (D-589 … D-592):** recording through the existing admission rules (not the import path); the membership starts on the approval date; Release 1 needs a closing step for stuck applications (PD-Architect proposes it); "never discard" deferred to decision 8. **PD-Architect revision started** on the Principal's instruction (2026-12-14, "yes, tell the designer to start the revision"); C-1b paused (D-588 (1)). R-5 optional; Q-R1 open for decision 5. Q-R1 is open for decision 5); **no route reaches the new ledger.** Needs part 2, a plan and a GO. Must not duplicate S-4, S-5 or PBDIGIT-445
 - [x] *(superseded by PBDIGIT-445, D-546: M-1 implemented and merged)* **MEM-12 standing read (A-9, Membership half):** tactical planning authorised (D-489 (5)); `docs/plans/20261203-1320-mem12-membership-standing-read-tactical-plan.md` Rev 1 reviewed REVISE (`0a314a15f`); the Principal's decisions (2026-12-03); Rev 2 reviewed (ACCEPT WITH CONDITIONS); D-490 (INV-K owned by Organisation; routed read-only check); Rev 2.1 reviewed (ACCEPT WITH CONDITIONS); Rev 2.2 short-checked; Rev 2.3 short-checked; **Rev 2.4 APPROVED (D-491; M1-T6 option A)**; M-1 waits for S-5; implementation NOT authorised
 
 **Phase 3: the Newsletter (S-7, epic PBDIGIT-406; Communication context, new)**
