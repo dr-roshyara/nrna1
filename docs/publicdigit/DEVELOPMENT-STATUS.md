@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f60a35f9c` (2026-12-14): docs(session): interim governance instruction acknowledged; conflicts reported (no story applies: role governance) |
-| Commits | 2118 ahead of `origin/election-flow-updated` |
+| HEAD | `0539be3ce` (2026-12-14): docs(status): PBDIGIT-454 person-record design committed (6a1526d54); applying needs a bound organisation reference first (PBDIGIT-454) |
+| Commits | 2119 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-598 |
 | Backlog items | 301: open 182 · done 71 · other 48 |
@@ -208,7 +208,7 @@
 
 | # | Work (plain words) | Step | Authorising decision | Dependency it satisfies / waits for | Evidence of completion | State now | Next actor |
 |---|---|---|---|---|---|---|---|
-| 1.1 | ⛔ Independent re-review of the membership application design (part 1, Rev 2.3, `fcf8caa2c`) | 1 Membership | D-589 … D-593; D-585 (full review) | the first report is **filed** (`76e54b474`); waits for the Principal's approval of the commission, then the Principal starts the reviewer | review report; verdict | commission drafted by PDGE, ready | **the Principal** |
+| 1.1 | ⛔ Independent re-review of the membership application design (part 1, Rev 2.3, `fcf8caa2c`) | 1 Membership | D-589 … D-593; D-585 (full review) | the first report is **filed** (`76e54b474`); waits for the Principal's approval of the commission, then the Principal starts the reviewer | review report; verdict | **commission approved and filed** (`50fca2568`, with the person-record prerequisite); review not yet started | **the Principal** (start the reviewer) |
 | 1.2 | Rulings on the open application questions: how stuck applications close (D-591), an applicant who became a member another way (Q-R1), how an applicant names a branch (Q-R6), verified approvers (R-5, optional) | 1 | D-591 requires a separate ruling | after 1.1 | register entries | open | the Principal (after 1.1) |
 | 1.3 | Application design part 2 (decisions 4–8) | 1 | D-576 (PD-Architect designs); to be confirmed when part 1 is accepted | part 1 accepted | design accepted after review | not started | PD-Architect |
 | 1.4 | ⛔ Organisation calendar ("the date has arrived", time zone), the minimum form (PL-13) | 1 | D-356; **planning authorised (D-595)**: authority, time zone and date boundary first | needed by 1.5 (D-356) | design accepted, then slice plan, then accepted slice | **design committed** (`2d8b3e13a`, `docs/publicdigit/organisation/2026-12-14-pl13-minimum-organisation-calendar-design.md`, R2). It finds most of the calendar already built; what remains is the Membership side (CAL-1 … CAL-3). **Open: Q-CAL-1** (who may change a time zone), **Q-CAL-3** (the shape of Membership's answer), Q-CAL-2, Q-CAL-4 (optional). Blocked for a slice plan until reviewed and ruled | **the Principal** (approve the review; then rule) |
