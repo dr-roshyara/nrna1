@@ -9,5 +9,9 @@
     "R13-07: line 13 456 plan ref stale",
     "456 plan revision in Stories stale"
   ],
-  "rev46_check.py": []
+  "rev46_check.py": [
+    "status not Rev 4.6",
+    "456 plan reference not Rev 1.9"
+  ],
+  "rev47_check.py": []
 }
