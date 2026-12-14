@@ -1,6 +1,6 @@
 # PBDIGIT-456: the post-commit hook must not leave tracked changes behind — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 1.3**, 2026-12-14: answers RV-20261214-10 (ACCEPT WITH FINDINGS; `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified): N-04 (D-617 (3)), N-13, N-14 (D-618 (4)), N-11; dispositions in §11. Rev 1.2: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
+- **Status:** PROPOSED, **Rev 1.4**, 2026-12-14: Rev 1.3 plus **D-621** (the slice's developer guide is a deliverable, before acceptance; named by `Guide:` in the acceptance effect, protocol Rev 8 `4870e78db`); §1 Q4, §4, §12. Rev 1.3: answers RV-20261214-10 (ACCEPT WITH FINDINGS; `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified): N-04 (D-617 (3)), N-13, N-14 (D-618 (4)), N-11; dispositions in §11. Rev 1.2: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
   - Rev 1.1 answers RV-20261214-07, which D-611 (1) says counts by its run 2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-07-combined-R3-review-report-run2.md`, sha256 `5ce68684…37aa6`, verified). Run 2's verdict on this plan: **ACCEPT WITH FINDINGS**, with F-08 (MAJOR) and F-09. Run 1's S3-D1 … S3-D3 (`…-report-run1.md`, `9070285f…683a`) are corrections. **Dispositions are in §10.**
   - **No hook, script, CI or `.gitignore` change. No index change** (no `git rm --cached`).
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
@@ -25,7 +25,7 @@
 | Q1 · Minimum-capability step | none: supporting work |
 | Q2 · Authorising decision | D-601 (1) (planning); D-604 (`AUTHORISED (plan)`) |
 | Q3 · Dependency it satisfies | safe commits in a shared tree; a precondition of PBDIGIT-455's "no post-commit write" (AC-12) |
-| Q4 · Evidence of completion | the tests of §5, an independent review, the Principal's acceptance |
+| Q4 · Evidence of completion | the tests of §5, **the slice's developer guide (D-621)**, an independent review, the Principal's acceptance |
 
 ## 2 · Evidence (verified 2026-12-14 at `85fca1de5` unless stated)
 
@@ -87,7 +87,8 @@
 | `scripts/observations/git-hooks/post-commit` | replace `2>/dev/null \|\| true` with visible, non-blocking reporting. On a non-zero exit, print `post-commit observation FAILED (exit n): <the observer's stderr line>` to stderr, then still `exit 0` (a post-commit hook cannot block a commit anyway) | R1 + **the Principal's explicit approval (D-603 (1), D-613 (1))** |
 | `scripts/observations/dashboard-renderer.php` | line 53: read the new path | R1 |
 | new `tests/Unit/Tooling/PostCommitHookTest.php` | §5 | R0 |
-| `developer_guide/engineering_observations/02_test_presence_collector.md` (and the path mentions in `04_…`, `frontend/01_…`, `knowledgeos/01_…`) | the stream is local and not tracked, and why; the history up to the commit-once; the move-then-merge procedure for other worktrees | R0 |
+| **the slice's developer guide (D-621), a deliverable written by PD-Implementation-Engineer and committed with the slice, before acceptance:** **new** `developer_guide/engineering_observations/12_test_presence_local_stream.md`, plus a row in that area's `00_index.md` | purpose · where it fits · key files (the hook body, the observer, the reader, the wrapper) · decisions (D-613 (1)–(3), D-617 (3), D-618 (4)) · how it works: the stream is local and never tracked, the step order of §3, the history up to the commit-once · how to use: the move-then-merge procedure for other worktrees · testing (T1 … T12) · pitfalls (the hidden `observe.php` residual) · traceability. **Its path is the `Guide:` field of the acceptance effect**; the machine checks it exists at the accepted commit, PD-Reviewer and the Principal judge it | R0 |
+| updates to existing guides: `developer_guide/engineering_observations/02_test_presence_collector.md` (and the path mentions in `04_…`, `frontend/01_…`, `knowledgeos/01_…`) | the new path; a pointer to guide 12 | R0 |
 
 **Not in scope:**
 - **`.husky/post-commit`: unchanged** (F-1);
@@ -206,3 +207,8 @@
 | N-14 / D-618 (4) | the sample is run and recorded by PD-Implementation-Engineer, in a named evidence file, and confirmed by the Principal before the commit-once. This replaces "the steward" | §3 step 0; §4; §6; §7; §8 |
 | N-13 | step order fixed in a table (copy → change path → commit-once → verify → `git rm` → verify); T11 with PF-7; the refused-merge residual tested (T12); `observe.php`'s `2>/dev/null` stated as a known residual, out of scope | §3; §5 |
 | N-11 | traceability: protocol Rev 5 reviewed, Rev 6 in progress | §8 |
+- **Rev 1.4:** D-621.
+
+## 12 · Rev 1.4 dispositions (D-621)
+
+**Disagreement: none.** The guide is a slice deliverable, written before acceptance and named in the acceptance effect's `Guide:` field (§4). Area: `developer_guide/engineering_observations/`, which already holds the collector's guide 02; it is extended with a new step guide 12 and an index row, never duplicated. Placement confirmed with `php scripts/doc-placement.php` at build time.
