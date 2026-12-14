@@ -1,0 +1,28 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+
+AC-19: 5 tooling files scanned
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.032, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\RecordsToolingIsolationTest::test_ac19_the_records_tooling_reads_no_product_code_and_no_database
+AC-19: the records tooling reaches into the product or a database:
+.claude/scripts/publicdigit-todo-sync.php:32: a process reads product content (tail database/seeders/DatabaseSeeder.php)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => '.claude/scripts/publicdigit-todo-sync.php:32: a process reads product content (tail database/seeders/DatabaseSeeder.php)',
++]
+
+<scratch-worktree>/tests/Architecture/RecordsToolingIsolationTest.php:108
+
+FAILURES!
+Tests: 1, Assertions: 6, Failures: 1.

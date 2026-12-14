@@ -1,0 +1,24 @@
+base 1493 tests, head 1514 tests
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "shell_exec cat"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "exec head"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "system grep"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "passthru tail"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "proc_open cat"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "popen cat"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "backticks cat"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "literals joined"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "git show"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "git show through a wrapper"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "git grep"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "git log -p"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_process_that_reads_a_literal_product_path with data set "git diff with content"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "git status"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "git log names"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "git ls-files"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "git diff names"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "git -C root status"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "roots as data"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_allows_git_path_name_queries with data set "a message"
+NEW  pass  Tests\Architecture\RecordsToolingIsolationTest::test_ac19_refuses_a_shell_line_that_reads_a_literal_product_path
+base {"pass":1420,"error":72,"skipped":1}
+head {"pass":1441,"error":72,"skipped":1}

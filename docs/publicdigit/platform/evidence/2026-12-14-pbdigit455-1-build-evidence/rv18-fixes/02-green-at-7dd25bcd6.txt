@@ -1,0 +1,61 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <build-worktree>/phpunit.xml
+
+
+AC-19: 5 tooling files scanned
+.
+AC-19b: Layer A 4165 files · Layer B 3314 PHP files · Layer C 1 file · Layer D 1 file · derived identifiers: publicdigit_backlog_items, publicdigit_backlog_class, publicdigit_backlog_status_text, publicdigit_backlog_diagnostics, PUBLICDIGIT_BACKLOG, PUBLICDIGIT_BACKLOG_STATUS_LINE, PUBLICDIGIT_ROOTS
+AC-19b observation (not refused; for PD-Architect, §13.4 (3) Layer C): autoload.psr-4 maps EngineeringKnowledge\ → scripts/lib/EngineeringKnowledge/ (engineering tooling, not the records tooling)
+.........................................                        42 / 42 (100%)
+
+Time: 00:00.889, Memory: 22.00 MB
+
+Public Digit Backlog Parser (Tests\Unit\Tooling\PublicDigitBacklogParser)
+ ✔ The canonical status line is classified
+ ✔ A bulleted status line is classified
+ ✔ Lower case words are classified
+ ✔ A status in a table cell is classified with or without bold
+ ✔ The first status line wins and a column named status is not a status line
+ ✔ Every story file is an item even when unreadable
+ ✔ A story without a status line has a named diagnostic
+ ✔ A status line with no known state has a named diagnostic
+ ✔ Two files with one id are reported
+ ✔ A readable backlog has no diagnostics and every diagnostic has the one format
+ ✔ E10 the eight sample lines keep their classes
+ ✔ The wrapper reports a failure visibly and exits 1
+ ✔ The wrapper shows a crash instead of swallowing it
+ ✔ The wrapper succeeds quietly and passes the reminder through
+
+Records Tooling Isolation (Tests\Architecture\RecordsToolingIsolation)
+ ✔ Ac19 the records tooling reads no product code and no database
+ ✔ Ac19b no product file references the records tooling
+ ✔ Layer b refuses any claude path in a php string but ignores comments
+ ✔ Layer a refuses only tooling names never the bare word or generic constants
+ ✔ Derivation collects prefixed names and flags a generic function
+ ✔ Layers c and d read the manifests as json
+ ✔ Ac19 rules on fixed inputs
+ ✔ Ac19 refuses a process that reads a literal product path with data set "shell_exec cat"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "exec head"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "system grep"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "passthru tail"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "proc_open cat"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "popen cat"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "backticks cat"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "literals joined"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "git show"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "git show through a wrapper"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "git grep"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "git log -p"
+ ✔ Ac19 refuses a process that reads a literal product path with data set "git diff with content"
+ ✔ Ac19 allows git path name queries with data set "git status"
+ ✔ Ac19 allows git path name queries with data set "git log names"
+ ✔ Ac19 allows git path name queries with data set "git ls-files"
+ ✔ Ac19 allows git path name queries with data set "git diff names"
+ ✔ Ac19 allows git path name queries with data set "git -C root status"
+ ✔ Ac19 allows git path name queries with data set "roots as data"
+ ✔ Ac19 allows git path name queries with data set "a message"
+ ✔ Ac19 refuses a shell line that reads a literal product path
+
+OK (42 tests, 106 assertions)

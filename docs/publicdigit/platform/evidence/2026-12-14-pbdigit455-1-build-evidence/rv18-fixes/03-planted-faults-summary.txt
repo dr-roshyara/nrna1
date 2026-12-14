@@ -1,0 +1,9 @@
+CONTROL-unplanted exit=0 
+PF-F01a-shell_exec-cat exit=1 32: a process reads product content (cat app/Models/User.php)
+PF-F01b-exec-head exit=1 32: a process reads product content (head -5 config/app.php)
+PF-F01c-system-grep exit=1 32: a process reads product content (grep -rn Vote routes/)
+PF-F01d-passthru-tail exit=1 32: a process reads product content (tail database/seeders/DatabaseSeeder.php)
+PF-F01e-proc_open-cat exit=1 32: a process reads product content (cat app/Models/User.php)
+PF-F01f-backticks-cat exit=1 32: a process reads product content (cat app/Models/User.php)
+PF-F01g-git-wrapper-show exit=1 32: a process reads product content (git show HEAD:app/Models/User.php)
+PF-F01h-shell-git-show exit=1 10: a command reads product content (git show HEAD:app/Models/User.php >/dev/null)

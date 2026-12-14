@@ -394,6 +394,7 @@ The replay is a pure function, `(events, transition table) → (state, warnings)
 | `[duplicate-id]` | two files with one id (PBDIGIT-355 and PBDIGIT-69 today); effects on them are **not applied** |
 | `[unreadable-status]` | no readable status line (PBDIGIT-31, PBDIGIT-63) |
 | `[blocker-malformed]` / `[start-duplicate-seq]` | §5 |
+| `[status-sync-failed]` | the `development-status-sync` Stop-hook wrapper's script exited non-zero (exit 2: status file or markers missing; 255: an uncaught exception). A §12 visible failure, printed by the wrapper with exit 1. Slice 455-1 (AC-9); registered by D-656 (2), RV-20261214-18 F-06 |
 
 **The records set** (Q-455-11; held as **one data list**): the register, `docs/publicdigit/backlog/`, **`docs/publicdigit/records/`** (N-2), `DEVELOPMENT-STATUS.md`, `TODO.md`, the roadmap, `docs/publicdigit/governance/`, `docs/publicdigit/reviews/`, `.claude/sessions/` and the `CONTEXT` files. A commit touching only these paths is never `[work-without-start]`.
 
@@ -999,7 +1000,7 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
 - **Verified:**
   - `tests/Unit/Tooling/`: 70/70.
   - The Architecture suite compared by test name, base against head: **no difference except the 7 new passing tests** (the 72 errors are pre-existing, identical by name).
-  - Runtime run with `.claude/scripts/` moved aside and no `.env`: `php artisan list` exits 0. GreenfieldCore is unchanged for all 417 tests. In the Architecture suite only the AC-19/AC-19b tests fail, by design (§13.4 (6), F-13 (1)).
+  - Runtime run with `.claude/scripts/` moved aside and no `.env`: `php artisan list` exits 0. GreenfieldCore gives the same outcome for each of its 417 tests in both runs: 284 passing, 132 errors and 1 failure, all pre-existing. So only the 284 passing tests exercise the product (corrected by D-656 (2), RV-20261214-18 F-02). In the Architecture suite only the AC-19/AC-19b tests fail, by design (§13.4 (6), F-13 (1)).
   - Real backlog: the classification and status line are **identical for all 309 stories**. The diagnostics name exactly PBDIGIT-355 and PBDIGIT-69 (`[duplicate-id]`) and PBDIGIT-31 and PBDIGIT-63 (`[unreadable-status]`).
 - **Evidence:** `docs/publicdigit/platform/evidence/2026-12-14-pbdigit455-1-build-evidence/`.
 - **Not done here, disclosed:**
@@ -1007,3 +1008,22 @@ Today these are 4,152 tracked files under the §5a directories, plus the root fi
   - `php scripts/doc-placement.php --scope=product-specific --domain=publicdigit` returns `docs/publicdigit` (scope only; no rule for developer guides). The guide paths stay as D-650 (4) fixes them.
 - **Dated lines refreshed here, as PDGE asked:** the header's and §16's "PBDIGIT-456 (plan Rev 2.1, `f9fead4c6`)" now reads: PBDIGIT-456 is **accepted** (D-649 (3)), C2 `a7e806b40`, merged locally with its build branch (`faf2b9443`, D-651 (1)); the branch is kept (D-652).
 - **Next:** the independent build review (R2 → full), then the Principal's acceptance (`Guide:` `developer_guide/project_status/04_records_parser_and_isolation.md`). Then, by D-633, the main-merge questions; by D-652, the local merge into `election-flow-updated` after acceptance and the Principal's go, keeping the branch.
+
+## 30 · Build progress, slice 455-1: RV-20261214-18 findings (D-656; progress lines only)
+
+- **Review:** RV-20261214-18 (`ec35c0727`), ACCEPT WITH FINDINGS. The Principal ruled D-656.
+- **Index row:** D-653 (2), commit `c43855783`.
+- **F-01 (D-656 (1)), fixed test-first** on `platform/pbdigit455-1`, within D-650 (4)'s allowlist:
+  - `4d3411eb7` **RED**: 13 process cases and one shell case fail on behaviour (`shell_exec`, `exec`, `system`, `passthru`, `proc_open`, `popen`, backticks, joined literals, `git show`, a `$git(...)` wrapper, `git grep`, `git log -p`, a plain `git diff`); the 7 git path-name queries pass as controls.
+  - `7dd25bcd6` **GREEN**: 42/42 with the parser test.
+  - **Planted faults** in the real tooling files, run **in a scratch worktree** (not the build worktree; F-04 not repeated): an unplanted control passes, and each of 8 plants is caught.
+  - **Regression:** `tests/Unit/Tooling/` 70/70. The Architecture suite by name against `56d9c0e11` differs only in the 21 new passing tests.
+- **F-02, F-03, F-05** are corrected in guide 04 and guide 01 (`dcbf00e27`), and F-02 also in §29 above.
+- **F-06:** `[status-sync-failed]` is registered in §9's code table.
+- **F-04** is accepted as a recorded deviation (D-656 (2)).
+- **D-656 (3):**
+  - R-1 is accepted as a residual;
+  - F-07 → PBDIGIT-464, not fixed here;
+  - R-2 stays PENDING for governance.
+- **Evidence:** `docs/publicdigit/platform/evidence/2026-12-14-pbdigit455-1-build-evidence/rv18-fixes/`.
+- **Next:** PDGE verifies; then the Principal's acceptance and, by D-652, the local merge into `election-flow-updated` (the branch is kept).
