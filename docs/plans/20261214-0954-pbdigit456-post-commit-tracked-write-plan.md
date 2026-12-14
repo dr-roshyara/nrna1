@@ -1,6 +1,6 @@
 # PBDIGIT-456: the post-commit hook must not leave tracked changes behind — EP-01 implementation slice plan (test first)
 
-- **Status:** PROPOSED, **Rev 1.5**, 2026-12-14: answers **RV-20261214-12** (ACCEPT WITH FINDINGS; `…-RV-20261214-12-records-rereview-report.md`, sha256 `45d23e0f…565c`, verified): R12-10, R12-11, R12-14; dispositions in §13. Rev 1.4: Rev 1.3 plus **D-621** (the slice's developer guide is a deliverable, before acceptance; named by `Guide:` in the acceptance effect, protocol Rev 8 `4870e78db`); §1 Q4, §4, §12. Rev 1.3: answers RV-20261214-10 (ACCEPT WITH FINDINGS; `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified): N-04 (D-617 (3)), N-13, N-14 (D-618 (4)), N-11; dispositions in §11. Rev 1.2: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
+- **Status:** PROPOSED, **Rev 1.6**, 2026-12-14: re-based on **D-627 (2)**: `7823b93ac` (EKS-GE, on the Principal's "commit it") **counts as this slice's commit-once**; the Principal's instruction is the confirmation for that one commit. The remaining steps (the move, the ignore, the hook) stay and come back for review; **no hook or `.gitignore` change until this revision is reviewed and authorised**. §2, §3, §4, §5, §6, §7, §8, §14. Rev 1.5: answers **RV-20261214-12** (ACCEPT WITH FINDINGS; `…-RV-20261214-12-records-rereview-report.md`, sha256 `45d23e0f…565c`, verified): R12-10, R12-11, R12-14; dispositions in §13. Rev 1.4: Rev 1.3 plus **D-621** (the slice's developer guide is a deliverable, before acceptance; named by `Guide:` in the acceptance effect, protocol Rev 8 `4870e78db`); §1 Q4, §4, §12. Rev 1.3: answers RV-20261214-10 (ACCEPT WITH FINDINGS; `…-RV-20261214-10-combined-R3-records-rereview-report.md`, sha256 `db95f463…d37b`, verified): N-04 (D-617 (3)), N-13, N-14 (D-618 (4)), N-11; dispositions in §11. Rev 1.2: Rev 1.1 plus the **D-613** rulings (§7); nothing else changes. **Planning only** (D-601 (1)).
   - Rev 1.1 answers RV-20261214-07, which D-611 (1) says counts by its run 2 (`docs/publicdigit/reviews/2026-12-14-RV-20261214-07-combined-R3-review-report-run2.md`, sha256 `5ce68684…37aa6`, verified). Run 2's verdict on this plan: **ACCEPT WITH FINDINGS**, with F-08 (MAJOR) and F-09. Run 1's S3-D1 … S3-D3 (`…-report-run1.md`, `9070285f…683a`) are corrections. **Dispositions are in §10.**
   - **No hook, script, CI or `.gitignore` change. No index change** (no `git rm`).
 - **Author:** Session A as **PD-Implementation-Engineer** (AST-025 `verify`, activation act ISSUED 2026-12-13).
@@ -34,8 +34,8 @@
 | F-1 | `.husky/post-commit` runs `bash scripts/observations/git-hooks/post-commit \|\| true`. **`\|\| true` changes only the exit code; it does not silence stderr** (run 2 F-09) | file |
 | F-2 | That script runs `php scripts/observations/test-presence-observer.php HEAD~1..HEAD 2>/dev/null \|\| true`, then `observe.php --source=commit` (display only), then `exit 0`. **Both failures are hidden by the `2>/dev/null`** | file |
 | F-3 | **The observer ignores the result of its write.** `test-presence-observer.php:51` calls `file_put_contents(…, FILE_APPEND)` and does not check it. Lines 53–54 then print "observation appended …" and `exit(0)` **unconditionally** (run 2 F-09 and run 1 S3-D2, verified). So a write failure gives a PHP warning and exit 0, never a non-zero exit | file |
-| F-4 | The file is **tracked** and was **last committed on 2026-08-04**. **2,747 lines** have since accumulated uncommitted in the main tree (`git diff --numstat`). It holds 2,806 lines in all | git |
-| F-5 | **Of the 20 worktrees, only the main tree holds local lines** (2,747). The other 19 hold none (`git -C <worktree> diff --numstat`, 2026-12-14) | git |
+| F-4 | The file is **tracked**. It was last committed on 2026-08-04 (58 lines), then **committed again in `7823b93ac`** (2026-12-14, EKS-GE, on the Principal's "commit it"): **2,870 lines** at that commit. **Since then every commit by any session appends to the tracked file in its worktree:** in the main tree, **7 lines** after 29 commits on 2026-12-14 (`git diff --numstat`), e.g. after `c6b2fc899` | git |
+| F-5 | **Only the main tree holds local lines** (the 7 appended since `7823b93ac`). The other 15 existing worktrees hold none, and **none of them contains `7823b93ac`** yet (`git -C <worktree> diff --numstat`; `merge-base --is-ancestor`, 2026-12-14). Four registered worktrees under another session's scratch folder no longer exist on disk | git |
 | F-6 | **Readers, corrected:** only `scripts/observations/dashboard-renderer.php:53-54` reads the stream (`$obsDir . '/test-presence.jsonl'`), and it tolerates a missing file (`is_file`). *Rev 1.0 also named `recommendation-observer.php`; it does not read this stream.* Four developer guides name the path (`developer_guide/engineering_observations/02_…`, `04_…`, `developer_guide/frontend/01_…`, `developer_guide/knowledgeos/01_…`) | `git grep` |
 | F-7 | **Precedent:** the sister stream `briefing.jsonl` in the same directory is git-ignored as local operational evidence (`.gitignore:44-45`, `a589db3f8`) | `.gitignore` |
 | F-8 | Five other `.jsonl` files and `DASHBOARD.md` in that directory are tracked. Their writers are on-demand scripts, not hooks. **They are outside this story** | `git ls-files` |
@@ -55,20 +55,23 @@
 
 **Recommendation: (b2)**, with visible failures. **The Principal decides** (Q-456-1), after hearing the steward.
 
-**How (b2) protects the data, in a fixed order (N-13).** Every commit fires the post-commit hook, which runs the **working-tree** observer, so the order decides where each commit's own observation line lands:
+**The commit-once is done (D-627 (2)).** `7823b93ac` put the accumulated lines into history: **2,870 lines** at the old path. **Machine check of that committed content, 2026-12-14** (the F-9 check, re-run because the sample of D-618 (4) did not precede the commit): all 2,870 lines parse as JSON; the only keys are `commit`, `production_changed`, `production_files`, `production_without_tests`, `range`, `test_files`, `tests_changed`, `ts`; **0** e-mail addresses, **0** `/home/`, `/Users/` or `C:\` paths. *The Principal's "commit it" is the confirmation for that commit; the sample step is therefore gone.*
+
+**Interim state, until this slice lands (D-627 (2)):** the old path stays tracked, so **every commit by any session appends a line to it** and leaves the file modified (7 lines on 2026-12-14). Consequences: a `git commit -a` or `git add -A` would commit observation lines; two branches that both append can conflict on the file when merged. **Interim rule, by instruction only (no hook change):** stage explicit paths; never commit the log. Lines appended after `7823b93ac` **never enter history**: they move to the local new path in step 1, which is what (b2) intends for the stream.
+
+**The remaining steps, in a fixed order (N-13).** Every commit fires the post-commit hook, which runs the **working-tree** observer, so the order decides where each commit's own observation line lands:
 
 | Step | Action | Where this step's commit's observation line lands |
 |---|---|---|
-| 0 | **The sample** (D-618 (4)): PD-Implementation-Engineer samples the old-path lines and records the result in the slice's evidence (`docs/publicdigit/platform/evidence/<date>-pbdigit456/sample.md`: the machine check of F-9 plus 50 lines picked at fixed positions and read), and commits that file. **The Principal confirms it before step 3. Where the confirmation is recorded (R12-14):** a **register row** (a new D-number, written by PDGE from the Principal's answer) that cites `sample.md` by **path, commit and SHA-256**. Step 3 checks that the row exists and that the SHA-256 matches the file; if not, it stops. Stop here until confirmed | — (no commit of the stream) |
-| 1 | **Copy** the old-path file to the new path `engineering/verification/observations/local/test-presence.jsonl` (`cp`, never `mv` yet). The new path now holds every old line | — |
+| 0 | **Done: the commit-once is `7823b93ac`** (D-627 (2)); the machine check above is recorded in the slice's evidence. This slice commits **no** stream content | — |
+| 1 | **Copy** the old path's **working file** (the 2,870 committed lines **plus the lines appended since**) to the new path `engineering/verification/observations/local/test-presence.jsonl` (`cp`, never `mv`) | — |
 | 2 | Change, **in the working tree only**: the observer writes to the new path, and the reader reads it; `.gitignore` ignores `/engineering/verification/observations/local/` | — |
-| 3 | **Commit-once (C1)**, staging **only the old path** by explicit path: its 2,747 accumulated lines enter history (Q-456-2) | the **new** path (the working-tree observer already points there); the old path gets **no** stray line |
-| 4 | Verify: the old path's content at C1 equals the first lines of the new path, byte for byte | — |
-| 5 | **C2:** `git rm` the old path (index and working copy; its content is in C1 and in the new path), plus the observer, reader, wrapper, `.gitignore`, test and guides | the new path |
-| 6 | Verify: no old-path file and no old-path line exist; the new path's line count = the old count + one per commit made in steps 3–5 | — |
+| 3 | **Verify, or stop:** the new path is **byte-identical** to the old path's working file, and its first 2,870 lines are byte-identical to `git show 7823b93ac:<old path>` | — |
+| 4 | **C2:** **`git rm -f`** the old path (index and working tree), plus the observer, reader, wrapper, `.gitignore`, test and guides. **Why `-f`:** the old path carries the lines appended since `7823b93ac` as **local modifications**, and plain `git rm` refuses such a file ("the following file has local modifications"; checked in a scratch repository, git 2.56.0, 2026-12-14). Step 3 has proven every one of those lines is in the new path, so `-f` discards nothing that is not kept | the **new** path (the observer already points there); no stray old-path line |
+| 5 | Verify: no old-path file exists and the old path is untracked; the new path's line count = step 1's count + 1 (C2's own line) | — |
 
 **Afterwards:**
-- checking out an old commit recreates the old path from history, and switching back removes it again; **both copies are already in history**;
+- checking out an old commit recreates the old path from history, and switching back removes it again; **its committed content is in history (`7823b93ac`)**;
 - the new path is never touched (F-10 (C));
 - the other worktrees have no local lines (F-5), so the merge deletes only unmodified copies whose content is in history.
 
@@ -80,7 +83,7 @@
 
 | File | Change | Tier |
 |---|---|---|
-| `engineering/verification/observations/test-presence.jsonl` | **commit-once** of the 2,747 accumulated lines (Q-456-2), in its own commit carrying PBDIGIT-456, **after the sample recorded by PD-Implementation-Engineer and confirmed by the Principal** (D-618 (4)); order in §3 | R1 |
+| `engineering/verification/observations/test-presence.jsonl` | **no stream content committed by this slice:** the commit-once is `7823b93ac` (D-627 (2)). C2 removes the old path with **`git rm -f`**, only after §3 step 3's byte check; order in §3 | R1 |
 | the working file | **moved** (never deleted) to `engineering/verification/observations/local/test-presence.jsonl` | — |
 | `.gitignore` | add `/engineering/verification/observations/local/`, beside the `briefing.jsonl` line, with a one-line reason | R1 |
 | `scripts/observations/test-presence-observer.php` (**run by the hook: the Principal's explicit approval, D-617 (3)**) | **(F-09, now in scope)** write to the new path. **Check the results of `mkdir` and `file_put_contents`.** On failure, print `test-presence observation FAILED: cannot write <repo-relative path>` to stderr and **exit 1**. Print "observation appended" only on success | R1 |
@@ -118,10 +121,10 @@
 | T6 | the reader tolerates a missing stream (a fresh clone): `dashboard-renderer.php` exits 0 with no stream file | expected to pass (F-6): a control | passes |
 | T7 | **negative:** the hook stages nothing (`git diff --cached` empty after the commit) and creates no commit | passes: a control | passes |
 | **T8 (new, F-08)** | **checkout of an old commit and back:** with local lines in the stream, check out a commit from **before** the untracking, then switch back. The stream content is **byte-for-byte unchanged** | — (the scenario needs the untracking). **Shown RED by PF-5** | unchanged |
-| **T9 (new, F-08)** | **a second worktree:** a worktree created before the untracking, with no local lines, merges the untracking commit. The merge succeeds, its new-path stream is unaffected, and the old path's content is in history (`git show <commit-once>:<old path>`) | — **Shown RED by PF-5** (with (b), the commit-once is skipped) | passes |
-| **T11 (new, N-13)** | **the step order:** run steps 1–6 in a fixture, committing through the real hook. Afterwards: no old-path file; the old path untracked; no line lost or duplicated; the new path = the old lines, then one line per commit made in steps 3–5 | — **Shown RED by PF-7** | passes |
+| **T9 (new, F-08)** | **a second worktree:** a worktree created before the untracking, with no local lines, merges the untracking commit. The merge succeeds, its new-path stream is unaffected, and the old path's content is in history (`git show 7823b93ac:<old path>`) | — **Shown RED by PF-5** | passes |
+| **T11 (new, N-13; D-627 (2))** | **the step order, from today's state:** a fixture repository whose log is committed (as at `7823b93ac`) **with lines appended since, uncommitted**; run §3 steps 1–5, committing through the real hook. Afterwards: no old-path file; the old path untracked; no line lost or duplicated; the new path = the committed lines, then the appended lines, then one line for C2 | — **Shown RED by PF-7** | passes |
 | **T12 (new, N-13)** | **a refused merge, then the procedure:** a second worktree with local old-path lines merges the untracking commit → refused; after the documented procedure, the merge succeeds and every local line is in its new path | — (a control for the procedure) | passes |
-| **T10 (new)** | **commit-once preserved history:** the line count at the old path in the commit-once commit equals the pre-move line count, and the new path's first lines equal it | **RED** (no commit-once on base) | passes |
+| **T10 (D-627 (2))** | **the commit-once's history is intact:** `git show 7823b93ac:<old path>` has 2,870 lines, and the new path's first 2,870 lines are byte-identical to it | **RED** (no new path on base) | passes |
 
 **Planted faults:**
 
@@ -133,7 +136,7 @@
 | PF-4 | make the hook exit non-zero | T5 still green (git ignores the post-commit exit) |
 | **PF-5 (F-08)** | implement **(b)**: untrack and ignore at the **old** path, with no move and no commit-once | **T8 RED** (local lines lost on checkout and back); T9 / T10 RED |
 | **PF-6 (F-09)** | the observer ignores the result of `file_put_contents` again | T4 |
-| **PF-7 (N-13)** | do the commit-once **before** changing the observer's path (steps 2 and 3 swapped) | T11 (a stray observation line is left at the old path) |
+| **PF-7 (N-13; D-627 (2))** | run `git rm -f` on the old path **before** the copy (§3 steps 1 and 4 swapped) | T11 (the appended lines are lost) |
 
 **Regression:**
 - `tests/Unit/Tooling/` in full;
@@ -145,33 +148,36 @@
 | Risk | Mitigation |
 |---|---|
 | **Data loss on checkout of older commits** (F-10 (A)). It would affect option (b) | **(b2)**: the stream lives at a never-tracked path (F-10 (C)); T8 and PF-5 prove it |
-| **Other worktrees and clones** (F-10 (B)): the merge deletes an unmodified old-path copy, and refuses a modified one | today no other worktree holds local lines (F-5); the deleted content is in history (commit-once); a refused merge is resolved by the documented move-then-merge step. **Not a loss**; T9 |
-| **The only copy of four months of observations** (2,747 lines) | **Q-456-2's commit-once is what makes the data recoverable**; the working file is moved, never deleted; T10 |
-| **Personal data in the committed lines** (N-4) | machine check clean (F-9); **PD-Implementation-Engineer records a sample in the evidence and the Principal confirms it before the commit-once** (D-618 (4)) |
-| `git rm` of the old path looks like a deletion in the diff | the commit message and the guide say "untracked and moved, not deleted" (the content is in C1 and in the new path); T10. *The index-only form is not used (R12-11): it would leave the old path as an untracked, unignored file, failing T1 and T11* |
+| **Other worktrees and clones** (F-10 (B)): the merge deletes an unmodified old-path copy, and refuses a modified one | today no other worktree holds local lines or contains `7823b93ac` (F-5); the deleted content is in history; a refused merge is resolved by the documented move-then-merge step (T12). **Not a loss**; T9 |
+| **Interim: every commit modifies the tracked log** (F-4; D-627 (2)) | until C2 lands, a broad `git add` commits observation lines, and parallel appends can conflict in merges; **interim rule: stage explicit paths, never commit the log**; no hook or `.gitignore` change before authorisation |
+| **The observations** (2,870 committed lines plus the lines appended since) | the committed lines are in history (`7823b93ac`); the appended lines are copied and byte-checked before `git rm -f` (§3 step 3); T10, T11 |
+| **Personal data in the committed lines** (N-4) | the commit happened without the D-618 (4) sample; the Principal's "commit it" confirms it (D-627 (2)). **Machine check of the committed content re-run, 2026-12-14: clean** (§3) |
+| `git rm` of the old path looks like a deletion in the diff | the commit message and the guide say "untracked and moved, not deleted" (the committed content is in `7823b93ac`, every line is in the new path); T10. *The index-only form is not used (R12-11): it would leave the old path as an untracked, unignored file, failing T1 and T11* |
 | Changing another lane's scripts (the observer, the reader, the wrapper) | Q-456-1 ruled (D-613 (2)); the observer and wrapper changes need the Principal's explicit approval (D-617 (3)); the changes are limited to the path and failure visibility; the hook-body change is routed under D-603 (1) |
 
 ## 7 · Questions still with the Principal
 
 **All three are ruled by D-613:**
 1. **Q-456-1 = (b2)** (D-613 (2)).
-2. **Q-456-2: commit the lines once, as its own commit, after the sample** (D-613 (2)). **The sample is run and recorded by PD-Implementation-Engineer, and confirmed by the Principal, before the commit-once (D-618 (4), replacing "the steward's sample"). It is a precondition** of the commit-once; the build stops before that commit until the sample is recorded.
+2. **Q-456-2: commit the lines once** (D-613 (2)). **Done: `7823b93ac` counts as the commit-once, and the Principal's "commit it" is its confirmation (D-627 (2)).** The sample precondition of D-618 (4) therefore no longer applies to this slice; the machine check of the committed content was re-run instead (§3).
 3. **Q-456-3: a stderr warning with a non-zero exit is visible enough** (D-613 (3)). §4's observer (exit 1) and wrapper (stderr line) meet it.
 
 *Hook-body scripts are shared configuration* (D-613 (1)): the wrapper change needs the Principal's explicit approval under D-603 (1).
 
 ## 8 · Next actions
 
-1. PDGE records Rev 1.5. Any further review is the Principal's call.
-2. ~~The Principal answers Q-456-1 … Q-456-3~~ **ruled, D-613**; the sample (step 0) is recorded by Session A and **confirmed by the Principal** before the commit-once (D-618 (4)), in a register row citing `sample.md`'s SHA-256 (R12-14).
+1. PDGE records Rev 1.6 and routes its review (D-627 (2)).
+2. ~~The Principal answers Q-456-1 … Q-456-3~~ **ruled, D-613**; ~~the sample before the commit-once~~ **superseded: the commit-once is `7823b93ac` (D-627 (2))**.
 3. **The Principal** approves, routing the hook body **and the observer** under D-603 (1) and D-617 (3), and issues a **Build Authorisation** naming:
    - the plan revision, base commit and allowlist (§4);
-   - the operations **in §3's step order**: the copy, the commit-once of the old path, and **`git rm` of the old path (index and working tree; R12-11)**;
+   - the operations **in §3's step order**: the copy, the byte check, and **`git rm -f` of the old path (index and working tree; R12-11; `-f` only after the byte check, §3 step 4)**;
    - the test plan (§5).
+   **No hook or `.gitignore` change before then** (D-627 (2)).
 4. Session A builds test-first and hands it to review.
 
 **Traceability:**
-- **Decisions:** D-303 (1), D-585, D-586, D-593, D-599 (3), D-601 (1), D-603 (1), D-604, D-611 (1), **D-613 (1)–(3)**, **D-617 (3)**, **D-618 (4)**.
+- **Decisions:** D-303 (1), D-585, D-586, D-593, D-599 (3), D-601 (1), D-603 (1), D-604, D-611 (1), **D-613 (1)–(3)**, **D-617 (3)**, **D-618 (4)**, **D-627 (2)**.
+- **Commit-once:** `7823b93ac` (D-627 (2)).
 - **Reviews:** RV-20261214-07 run 2 (counts) and run 1 (corrections).
 - **PD-Architect:** `2026-12-14-D603-pd-architect-confirmation-rev3-and-plans.md`, notes N-3 and N-4.
 - **Stories:** PBDIGIT-456; PBDIGIT-455 (which depends on it, AC-12).
@@ -224,3 +230,15 @@
 | R12-11 | `git rm` (index and working tree) throughout: the header, the §6 risk row and the §8 Build Authorisation wording all match §3 step 5; the index-only form is named only to say why it is not used | header, §6, §8 |
 | R12-14 | the Principal's confirmation is a register row citing `sample.md` by path, commit and SHA-256; step 3 checks it | §3 step 0, §8 |
 | R12-10 | the review-depth line, §8 item 1 and the traceability updated; protocol Rev 9 cited | header, §8, traceability |
+- **Rev 1.6:** D-627 (2): re-based on `7823b93ac` as the commit-once.
+
+## 14 · Rev 1.6 dispositions (D-627 (2))
+
+**Disagreement: none.** Checked test-first: a plan check (RED: 13 failures on Rev 1.5, each for the intended reason; then GREEN). No hook or `.gitignore` change until this revision is reviewed and authorised.
+
+| Item | Disposition | Where |
+|---|---|---|
+| `7823b93ac` is the commit-once | step 0 recorded as done; Q-456-2 marked done; the D-618 (4) sample no longer applies; the machine check re-run on the committed content (2,870 lines, clean) | §3, §6, §7 |
+| every commit now modifies the tracked log | F-4 (7 lines after 29 commits), F-5 (only the main tree; no other worktree contains `7823b93ac`); the interim risks and the interim rule (explicit paths, never commit the log) | §2, §3, §6 |
+| the remaining steps | copy → change the path → **byte check** → C2 with **`git rm -f`** (plain `git rm` refuses the locally modified file; checked) → verify. Lines appended since `7823b93ac` move to the local path and never enter history | §3, §4, §8 |
+| tests | T10 against `7823b93ac`; T11 starts from "committed plus appended"; PF-7 redefined (`git rm -f` before the copy loses the appended lines) | §5 |
