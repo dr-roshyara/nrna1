@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `98d3cd9ce` (2026-12-14): docs(review): RV-20261214-08 report filed byte-exact - REVISE AND RESUBMIT on the PBDIGIT-452 CI repair plan; Rev 1.2 routed (PBDIGIT-452) |
-| Commits | 2164 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 103 (count only) |
-| Next free decision number | D-608 |
-| Backlog items | 302: open 226 · done 74 · other 2 |
+| HEAD | `6fef50d6a` (2026-12-14): docs(governance): D-608 - CI repair rulings (Q-452-2/3/4), PBDIGIT-457 prepared, review reports to PDGE; RV-20261214-07 run 1 filed byte-exact (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456, PBDIGIT-457) |
+| Commits | 2166 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
+| Next free decision number | D-609 |
+| Backlog items | 303: open 227 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
 ## 0b. Delivery flow (PDGE, measured; facts only, D-600)
@@ -403,6 +403,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PD-Architect closed the principal reviewer's findings on the automation architecture** (`3de91424e`; DRAFT Rev 1.1).
+  - Replay wording: done. The pure replay never touches the repository port.
+  - Edges: checked one by one, and four corrected. Rendering was **blocked** by the session's permission check and is left open. PDGE will not attempt it on PD-Architect's behalf.
+  - Pointer: updated.
+  - **AC-19b: confirmed with conditions C-1 … C-4.** C-4 is a new replay-purity check (AC-19c) for the Hexagonal boundary. Routed to Session A with the RV-20261214-07 findings.
+  - **EKS autoload coupling:** PD-Architect recommends moving it to autoload-dev as an EKS-lane item. The Principal decides with the EKS steward.
+  - **RV-20261214-07 Amendment 1's pinned hash for the DRAFT is now stale** (Rev 1.1).
 
 - **2026-12-14 (PDGE): D-608, the Principal's rulings on the CI repair review.**
   - The merge-gate workflow may change minimally; pcre.jit goes into the composer script.
