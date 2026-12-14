@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `afd82e60a` (2026-12-14): docs(review): RV-20261214-10 report filed byte-exact - protocol Rev 5, 455 Rev 4.1, 456 Rev 1.2 all ACCEPT WITH FINDINGS (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2204 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
-| Next free decision number | D-617 |
+| HEAD | `20ae810bd` (2026-12-14): docs(plan): PBDIGIT-452 plan Rev 1.6 - D-620 cited: PR to main, merge target main with the after-merge leg within 48 h, split path ruled; planning only (PBDIGIT-452) |
+| Commits | 2213 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
+| Next free decision number | D-621 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,15 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): records protocol Revision 7 (DRAFT)** aligns its names and forms with the PBDIGIT-455 plan Rev 4.2 (`00a6a325b`):
+  - `Effect: ` lines;
+  - provenance forms (Q) and (P);
+  - T-2u, T-8r, T-11p, `Supersedes:`, `Merge:`, `[merge-needs-decision]`;
+  - the sampling text word for word.
+
+  **One substantive change:** a qualified DONE (e.g. `DONE (design)`) maps to `unmapped`, not DONE, to avoid false completion. **Consequence:** D-608 … D-620 move no status by machine; the baseline act carries the state. TDD: RED against no file and against Revision 6 (9 failures), then GREEN.
+- **2026-12-14:** PBDIGIT-452 plan Rev 1.6 (`20ae810bd`) cites D-620.
 
 - **2026-12-14 (PDGE): records protocol Revision 6 (DRAFT, not in force).**
   - Corrects RV-20261214-10's N-01, N-02, N-03, N-05, N-06, N-08, N-09 and N-10 under D-617 … D-619:
