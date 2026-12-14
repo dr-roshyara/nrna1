@@ -3974,4 +3974,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 
 | D-636 (4a) | **Correction of D-632 (7a) (the row itself stays unedited):** "on the Principal's direct instruction to Session A, quoted by Session A as 'update the stale status lines in PBDIGIT-447 and 448'" is **Session A's account, not a recorded ruling.** The ratification of `aa3ac7031` rests on the Principal's D-632 (7) answer. |
 
-**Next free: D-637.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.407 Decision D-637 (short re-check before the save-hook build decision)
+**Provenance:** 456 Rev 1.9 (`004b212c2`), 455 Rev 4.6 (`542d45123`), protocol Rev 12 (`e1c385d91`), and the question below.
+
+| # | Question put (verbatim; PDGE's wording) | Answer chosen (verbatim label and description) |
+|---|---|---|
+| D-637 | "The builder's fixes for the re-check findings are in (save-hook plan Rev 1.9, records plan Rev 4.6; my rules Rev 12). I verified fingerprints and re-ran both plans' checks myself: all pass with only the expected, named failures. The save-hook move changed again (it now uses git's own refusing update and stops if any shared file has unsaved edits). Before your build decision for the save-hook fix, do you want another independent re-check?" | **"Short re-check, save-hook only (Recommended)"**: "The reviewer checks only that R14-01 and R14-02 are closed and the changed move brings no new risk (it changed twice in a row); rules Rev 12 and records Rev 4.6 are included only for their one-line fixes. Then your build decision for the save-hook fix." *Effect:* PDGE drafts RV-20261214-15 for the Principal's approval. |
+
+**Next free: D-638.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
