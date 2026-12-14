@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `e4121bac5` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.2 - D-613 rulings cited; planning only (PBDIGIT-456) |
-| Commits | 2191 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
-| Next free decision number | D-614 |
+| HEAD | `3b293e98f` (2026-12-14): docs(organisation): PBDIGIT-454 person-record design Rev 1.2 - cites D-614 (B' ruled; officer review is the duplicate safeguard; applicant records allowed; contact verified by redeemed code); RF-1 parts 1-2 assessed as not needing a ruling under B'; Q-P2 and DEP-P6 restated as business questions BQ-1, BQ-2 with recommendations (PBDIGIT-454) |
+| Commits | 2194 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
+| Next free decision number | D-615 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-615.** The automatic records process has the highest priority. PDGE is writing protocol Rev 5 now.
+- **2026-12-14 (PDGE): PD-Architect's design revisions received.**
+  - **Calendar PL-13 Rev 1.1** (`2ef2c5c2f`, `1db909ac…46cd`): F-1 … F-16 accepted. Q-CAL-3 reframed by use (2-B+ recommended); new Q-CAL-5 … 7. BLOCKED until Q-CAL-1, 3, 5 and 6 are ruled, plus a re-review.
+  - **Person record Rev 1.2** (`3b293e98f`, `9387f49f…c1bf`): cites D-614. RF-1 parts 1–2 need no further ruling, in PD-Architect's view. **BQ-1** (Q-P2, self-entered details) and **BQ-2** (DEP-P6, code delivery) are for the Principal.
+  - **Queued behind D-615.**
 
 - **2026-12-14 (PDGE): D-614 (person record).**
   - **B′:** an officer reviews the request and issues the existing claim before the person applies. This is the duplicate safeguard.
