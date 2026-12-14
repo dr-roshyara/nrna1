@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `7eb506faf` (2026-12-14): docs(governance): protocol Rev 11 - RV-20261214-13 R13-01, R13-02 (S1 wording), R13-06, R13-07; D-632 (1)-(3); checks RED 21 -> GREEN (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2291 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
-| Next free decision number | D-633 |
+| HEAD | `7e9c829fc` (2026-12-14): docs(governance): D-636 - RV-20261214-14 referrals ruled; D-632 (7a) relabelled as Session A's account (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2299 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 101 (count only) |
+| Next free decision number | D-637 |
 | Backlog items | 308: open 232 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): RV-20261214-14 filed; D-636; protocol Rev 12.**
+  - The report was filed byte-exact (`1cfb14642`, `f8c06243…ab8f`): S1, S2 and S3 are each ACCEPT WITH FINDINGS. There are 2 MODERATE findings, both on 456's new move (R14-01, R14-02), and 7 MINOR.
+  - **D-636:** a dirty-file check before the move; C2's observation line written explicitly; **456 is built and accepted before 455-1**; D-632 (7a) is relabelled; the temporary rule was sent to 9 running sessions (one older session was unreachable).
+  - **Protocol Rev 12** (R14-07): RED 6 → GREEN. Revision 11's revision-specific title assertion is pinned by name, not edited.
+  - **Next:** Session A writes 456 Rev 1.9 and 455 Rev 4.6.
 - **2026-12-14 (PDGE): D-633.** The main merge follows the acceptance of PBDIGIT-456 and slice 455-1. Slices 455-2 … 455-7 do not gate it.
 - **2026-12-14 (PDGE): RV-20261214-13 filed; D-632; protocol Rev 11.**
   - The report was filed byte-exact (`42c0f450b`, `e0607787…1372`): S1, S2 and S3 are each **ACCEPT WITH FINDINGS**, with 5 MODERATE and 7 MINOR findings.
