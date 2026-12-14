@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `c0d13ed21` (2026-12-14): docs(plan): PBDIGIT-452 plan Rev 1.4 - D-610 (one CI pull request, no merge; ^8.5 with T4 as the only guard above; PBDIGIT-459 pointer) and PD-Architect's D-608 (3) conditions A-1, B-1, C-1, C-2 folded in (N-1 run kept, L8 shown in container or stop, T4 as suite precondition, fail-closed floor parse with PF-9); planning only (PBDIGIT-452) |
-| Commits | 2176 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 101 (count only) |
+| HEAD | `9f2b5206d` (2026-12-14): docs(review): RV-20261214-07 run 2 filed byte-exact - S1 and S3 ACCEPT WITH FINDINGS, S2 REVISE AND RESUBMIT (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2178 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-611 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,9 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.4** (`c0d13ed21`, sha256 `326fef63…09485`) applies D-610 and PD-Architect's A-1, B-1, C-1 and C-2. **It is ready for the delta re-review RV-20261214-09, drafted and awaiting the Principal's approval.**
+- **2026-12-14 (PDGE): the automation diagrams are rendered** (PD-Architect, `86cd51bfa`). The Principal ran the install. All edges match; one line passes behind a box (cosmetic). The DRAFT is now sha256 `c482c12f…7973`; it is re-pinned at RV-20261214-07's re-commission.
 
 - **2026-12-14 (PDGE): RV-20261214-07 run 2** (with Amendment 1) filed byte-exact: `…-RV-20261214-07-combined-R3-review-report-run2.md`, sha256 `5ce68684…37aa6`.
   - **Verdicts:**
