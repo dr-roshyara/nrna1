@@ -46,7 +46,7 @@ if ($lcomRuns !== []) {
     $facts['lcom4'] = array_values($latestPerClass);
 }
 
-$tp = $readJsonl($obsDir . '/test-presence.jsonl');
+$tp = $readJsonl($obsDir . '/local/test-presence.jsonl');   // PBDIGIT-456 (D-645 (4)): the stream is local
 if ($tp !== []) {
     $last = end($tp);
     $facts['test_presence'] = [[

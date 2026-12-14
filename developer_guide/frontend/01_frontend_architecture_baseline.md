@@ -305,7 +305,7 @@ npm run quality:ratchet   # THE gate: both tools, compared per file with scripts
    - *Correction 2026-11-16:* this guide earlier said they were inactive; that was true only until PBDIGIT-377's local `npm ci`.
    - **When active, every commit:**
      - runs `lint-staged` (the raw-`<button>` check on `.vue`; `eslint --fix` on staged JS/TS);
-     - appends an observation line to `engineering/verification/observations/test-presence.jsonl` (post-commit).
+     - appends an observation line to `engineering/verification/observations/local/test-presence.jsonl` (post-commit; a local, never-tracked file since PBDIGIT-456, so the commit leaves the tree clean; a failed write prints `post-commit observation FAILED …` and never blocks the commit; see `developer_guide/engineering_observations/12_test_presence_local_stream.md`).
    - **Every push** runs `scripts/verify.sh` (the design gate).
    - **To switch them off in a clone:** `git config --unset core.hooksPath`. Whether they should be on is the Principal's decision.
 

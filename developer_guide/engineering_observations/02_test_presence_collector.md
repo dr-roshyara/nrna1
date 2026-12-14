@@ -12,7 +12,7 @@ governance rule (e.g. a configured `TDD_FIRST` policy) would consume —
 ## Key files
 - `scripts/observations/TestPresenceCollector.php` — pure `classify(array $changedFiles): array`
 - `scripts/observations/test-presence-observer.php` — runner (git range → observation)
-- `engineering/verification/observations/test-presence.jsonl` — append-only evidence
+- `engineering/verification/observations/local/test-presence.jsonl` — append-only evidence, **local and never tracked** (ignored; PBDIGIT-456). Its history up to 2026-12-14 is the old tracked path at `7823b93ac`. See [12 — the local test-presence stream](12_test_presence_local_stream.md)
 - `tests/Unit/TestPresenceCollectorTest.php` — 5 tests / 15 assertions (TDD-first: RED was shown before implementation)
 
 ## Design decisions
@@ -26,7 +26,10 @@ php scripts/observations/test-presence-observer.php HEAD~1..HEAD
 ```
 `git diff --name-only <range>` → `classify()` → console observation
 (⚠ production-without-tests, ✓ accompanied, · no production change) →
-JSONL snapshot with commit hash.
+JSONL snapshot with commit hash. **The `commit` field is the range's right end**
+(`H1..C2` names C2 even if HEAD has moved on; the default `HEAD~1..HEAD` names HEAD).
+**A failed write is visible:** `test-presence observation FAILED: cannot write <path>`
+on stderr and exit 1 (PBDIGIT-456; guide 12).
 
 ## How to use / extend
 Run per commit or per PR range. Extend classification rules only in the pure
