@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `573d35810` (2026-12-14): docs(governance): D-603 rulings (ownership, apply step, DONE, evidence-backed blockers); D-604 corrects D-601 wording; protocol Revision 3 drafted (F-01..F-07, R-1..R-3; checks in Appendix A); not in force (PBDIGIT-455) |
-| Commits | 2140 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
+| HEAD | `844da291a` (2026-12-14): docs(plan): PBDIGIT-455 plan Rev 3.0 - follows protocol Rev 3 (D-603 (6)): start record proposed, stages/slices/blockers, path rows by effect only with drift check, reliability guarantees R1-R8 with journal and recovery, reviewer's twelve tests and G-1..G-17 negative suite, R-3 corrected; planning only (PBDIGIT-455) |
+| Commits | 2142 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
 | Next free decision number | D-605 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): the PBDIGIT-455 plan Rev 3.0 is in** (`844da291a`, Session A, planning only). It follows protocol Rev 3:
+  - the start record is a small file per start (folder placement PENDING, Q-455-14);
+  - eight reliability guarantees, each with a test that must fail first and a deliberately planted fault;
+  - negative tests for G-1 … G-17;
+  - seven slices, the last (the shared-hook change) R3.
+
+  New question Q-455-14. **Next:** PD-Architect confirms protocol Rev 3 and both plans; then the combined R3 commission.
 
 - **2026-12-14 (PDGE): the operating-model proposal analysed** (`…/governance/2026-12-14-operating-model-gap-analysis-DRAFT.md`).
   - Of its 12 contents, 7 already exist, 3 partly and 2 are gaps; the two gaps are both delivery-flow measurement.
