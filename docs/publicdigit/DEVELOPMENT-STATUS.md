@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `5ac5468f5` (2026-12-14): docs(governance): D-612 - review reports to the Principal and PDGE; P-1 resolved (fresh read-only subagent counts) (PBDIGIT-452) |
-| Commits | 2182 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 103 (count only) |
+| HEAD | `651a2cbdc` (2026-12-14): docs(plan): PBDIGIT-456 plan Rev 1.1 - F-08 data loss shown by experiment, option (b) withdrawn, (b2) never-tracked ignored path with commit-once; F-09 observer fails visibly, T4 on the real failure; T8-T10, PF-5/PF-6; N-3 routing, N-4 check, base and tier updated; planning only (PBDIGIT-456) |
+| Commits | 2186 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
 | Next free decision number | D-613 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): consolidated D-611 revisions by Session A.**
+  - **PBDIGIT-455 plan Rev 4.0** (`627d4eb7f`): the merge contract carries `Accepted: <sha>` and counts merges by ancestry only; the baseline uses `--baseline-draft` and the Principal's act; apply happens only at EV-11; slice states are defined; the C-1 … C-4 conditions and AC-19c are in.
+  - **PBDIGIT-456 plan Rev 1.1** (`651a2cbdc`): F-08 was **proven by experiment**. Option (b) would lose local data, so it is withdrawn; (b2) moves the file, never deletes it. Tier R1.
+  - **Story AC-8 / §3 annotated per D-611 (4)** (history kept).
+  - **New questions for the Principal:** Q-455-15 … 18 and Q-456-1 … 3.
+  - **PDGE owes protocol Rev 5** (mirroring `Accepted:`, the baseline, R2/R6), then the re-commission of RV-20261214-07.
 
 - **2026-12-14 (PDGE): RV-20261214-09 (the delta re-review of the PBDIGIT-452 plan Rev 1.4) approved and filed.** The Principal starts PD-Reviewer, which reports to the Principal and PDGE (D-612).
 

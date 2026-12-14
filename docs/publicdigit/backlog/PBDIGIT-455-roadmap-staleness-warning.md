@@ -17,6 +17,7 @@
 1. **Decisions are machine-actionable.** When PDGE records a decision, it adds a fixed **effect line** to the register entry, e.g. `Effect: PBDIGIT-454 → AUTHORISED (design)`. **This is the only manual step**, and it is PDGE's.
 2. **Stories carry fixed fields:** status, journey step, path position, blockers, next actor (the §4 format of the governance proposal).
 3. **At every commit and at session end, automatically:**
+   - *Amended by D-611 (4), 2026-12-14: (a) is **checked** automatically at every commit and session end, and **applied** only by the deliberate EV-11 step of the records role. (b)–(d) and the warnings are unchanged. The original text is kept for history.*
    - (a) new decision effects are **applied** to the stories' status lines;
    - (b) the **ordered path** on DEVELOPMENT-STATUS is **regenerated** from the stories;
    - (c) `TODO.md` and the **next to-dos** are regenerated;
@@ -32,6 +33,7 @@
 6. **Freshness:** a roadmap older than the newest decision, or than the newest journey-tagged story, produces a warning.
 7. **Journey coverage:** a story whose journey step is Membership, Newsletter or Forum, but which no roadmap row cites, produces a warning. Other stories produce none (noise control).
 8. **Triggers:** these run at session end (the Stop hook) and at commit; CI runs the consistency checks.
+   - *Amended by D-611 (4), 2026-12-14: the checks run at session end, at commit and in CI. Effects are applied only by the deliberate EV-11 step (PBDIGIT-455 plan Rev 4.0, `627d4eb7f`).*
 9. **Never blocking, never silent:** every warning is visible and actionable; no failure is swallowed (D-303 (1)). The CI check reports; whether it blocks a merge is the Principal's choice.
 10. **No judgement by script:** scripts apply only recorded effects. They never infer authorisation, never create decisions, and never change a story's meaning.
 
