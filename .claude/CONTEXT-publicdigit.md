@@ -52,7 +52,9 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - **RV-20261214-12** (records: protocol Rev 9 `490e3c0e4`, 455 Rev 4.3 `419a4ee68`, 456 Rev 1.4 `33a813511`): re-pinned. The principal reviewer's three corrections are applied. **It awaits the Principal's approval.**
   - Baseline captured for both at `f3a6f212f`.
 - **Not authorised:** protocol adoption, the baseline act, plan acceptance, risk acceptance, any Build Authorisation.
-- **Next actor:** PD-Reviewer, running RV-11 and RV-12. They were approved separately under D-622 and issued in `672263fd2`. Then PDGE files both reports byte-exact and gives the Principal a decision summary.
+- **Both reports are filed:** RV-11 (`b07465d76`, ACCEPT WITH FINDINGS, R11-1 MAJOR) and RV-12 (`8a4287947`, 3 × ACCEPT WITH FINDINGS).
+- **Next actor: the Principal.** Decisions on R11-1 (merge route), R11-2, R11-4, R12-02, R12-03, R12-13, Q7a, R12-15 and Q6.
+- **Then:** PDGE writes protocol Rev 10 (R12-04 … 09, R12-12); Session A revises 452, 455 and 456.
 - **Queued behind D-615:** person record Rev 1.2, calendar Rev 1.1, MEM-07 Rev 2.4 (all PD-Architect's, ready for re-review).
 
 ## 📍 UPDATE (2026-12-14, PDGE, end of day): **the MEM-07 rulings D-589 … D-592; the start rule D-593; D-594 … D-597; Rev 2.3 awaits re-review** (superseded by the update above)
