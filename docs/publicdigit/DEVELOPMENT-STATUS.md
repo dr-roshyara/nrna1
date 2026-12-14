@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `7aafef07e` (2026-12-14): docs(todo): regenerate after PBDIGIT-460 (PBDIGIT-460) |
-| Commits | 2240 ahead of `origin/election-flow-updated` |
+| HEAD | `e17fb29bd` (2026-12-14): merge(organisation): PBDIGIT-448 O-1 into election-flow-updated, local only (D-625, D-626) |
+| Commits | 2270 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-625 |
+| Next free decision number | D-627 |
 | Backlog items | 306: open 230 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,10 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): consolidation merges done and VERIFIED.**
+  - `election-flow-updated` now carries C-1a, G-1b and O-1 (`b9d0d4b94`, `84f3b3800`, `e17fb29bd`): local only, no push, `main` untouched.
+  - Each second parent is the accepted head (D-561, D-553, D-554), and no file came in outside the slices. The tests show no new failures against the baseline.
+  - Register §3a. Next: PD-Architect assesses the consolidated line; the Principal decides on the `main` phase.
 
 - **2026-12-14 (PDGE): consolidation of the working line first (Principal's direction).**
   - **Inventory, read-only** (`eaeab436d`):

@@ -69,6 +69,23 @@ Remote: `origin/election`, `origin/election-audit`, `origin/election-flow-update
 
 **Then:** PDGE marks each row VERIFIED, and PD-Architect assesses the consolidated line.
 
+## 3a · Verification (PDGE, 2026-12-14, after the merges)
+`election-flow-updated` was fast-forwarded by Session A from `7823b93ac` to **`e17fb29bd`**. The first run, on `1371d1c4d`, was refused at the fast-forward because two other commits landed (`045f629ac`, `7823b93ac`). It was redone on `7823b93ac` with identical resolutions. PDGE checked (a), (b), (d) and (e) independently with read-only git; (c) rests on Session A's evidence.
+
+| Row | Merge | First parent | Second parent = accepted head | Files merged / outside the slice's diff | Conflict | Status |
+|---|---|---|---|---|---|---|
+| C-1a | `b9d0d4b94` | `7823b93ac` | `d75dbe391` = D-561 ✔ | 338 / 0 | none | **VERIFIED** |
+| G-1b | `84f3b3800` | `b9d0d4b94` | `49d6ca4d1` = D-553 ✔ | 83 / 0 | PBDIGIT-447 story file only: the target's status line kept, the branch's bullet kept | **VERIFIED** |
+| O-1 | `e17fb29bd` | `84f3b3800` | `c0ed33a18` = D-554 ✔ | 78 / 0 | PBDIGIT-448 story file only: same shape and resolution | **VERIFIED** |
+
+- **(a)** each second parent is exactly the accepted head, and the branch heads are unchanged; **no branch was deleted**.
+- **(b)** every merged file lies in its slice's own diff (`e7eff1cae..head`). Each merge result differs from its branch tip only in that story file.
+- **(c) Session A's evidence:** a JUnit comparison by test name against the `1371d1c4d` baseline, for Unit, Architecture, GovernancePostgres and Organisation PostgreSQL (`postgres:15@sha256:7da5d534…a822`). After every merge: 0 missing, 0 status changes, 0 new non-pass. Final counts are Unit 6786, Architecture 1486, GovPG 108, OrgPG 258. The growth matches each slice's own evidence. The pre-existing baseline failures are unchanged: Unit 1208 E / 14 F; Architecture 72 E (fe_sendauth). **Communication has no PostgreSQL tests.** The evidence is in Session A's scratch folder, not yet committed.
+- **(d)** Session A compared the main tree's porcelain status before and after: identical, with no overlap with the merged files, and the index was empty.
+- **(e)** `main` = `origin/main` = `e698cfdbb`, unchanged. **No push.**
+- **Noted, not changed (D-624 (4)):** the kept status lines in PBDIGIT-447 and PBDIGIT-448 still say "not merged (waits for PBDIGIT-452)", which is now stale.
+- **Scope:** these merges integrate building blocks that were already accepted. They **do not accept** any further newsletter work (C-2).
+
 ## 4 · Outside this phase
 - **`main`:** updated later, as a separate phase that needs the Principal's authorisation.
 - **Publishing the 2,243 unpushed commits:** a separate decision.
