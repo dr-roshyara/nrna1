@@ -1,9 +1,9 @@
 # PBDIGIT-452 — CI PHP version vs the PHP-pinned Architecture guard tests: EP-01 implementation slice plan
 
-- **Status:** PROPOSED, **Rev 1.2**, 2026-12-14. **Planning only** (D-588 (2)): **no code, workflow, composer or lock change, no CI run, no merge.**
+- **Status:** PROPOSED, **Rev 1.3**, 2026-12-14: Rev 1.2 plus the **D-609** rulings on AC-7's two open points (§5, §10); nothing else changes. Rev 1.2: **Planning only** (D-588 (2)): **no code, workflow, composer or lock change, no CI run, no merge.**
   - Rev 1.2 answers RV-20261214-08 (REVISE AND RESUBMIT; report `docs/publicdigit/reviews/2026-12-14-RV-20261214-08-pbdigit452-ci-repair-plan-review-report.md`, sha256 `03b426a6…f491`, verified) and folds in the Principal's rulings **D-606** (PHP 8.5) and **D-608 (1)–(4)**. Dispositions in **§13**.
   - **PBDIGIT-453 is folded into this slice** (D-608 (2)).
-  - Still needed: PD-Architect's narrow confirmation of three points (D-608 (3), §10); the Principal's two open F-1 points (§5 AC-7); the Principal's approval of the reviewed plan with R3 risk acceptance (D-585); then a **Build Authorisation** (D-579).
+  - Still needed: PD-Architect's narrow confirmation of three points (D-608 (3), §10); the **delta re-review** of RV-20261214-08 (D-609 (3)); the Principal's approval of the reviewed plan with R3 risk acceptance (D-585); then a **Build Authorisation** (D-579).
 - **Author:** Session A, acting as **PD-Implementation-Engineer** (activation checked 2026-12-14: AST-025 `adoption: verify`, entry approved 2026-12-13; act ISSUED 2026-12-13).
 - **Story:** PBDIGIT-452 (`docs/publicdigit/backlog/PBDIGIT-452-architecture-suite-php-version-vs-ci.md`).
 - **Engineering briefing:** skipped — EKS-85 suspended for Session A (EKS-127 / G-3 decision record §12).
@@ -79,9 +79,9 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 
 **Not in scope:**
 - the C-1a guard and its tests (no change to L9, K-P, N17 or L8);
-- **the xdebug pin in `quality-gate` (`composer.json:83`, `php_xdebug-3.5.3-8.3-ts-vs16-x86_64.dll`)** (F-11): it names a **Windows** DLL for a developer machine. On Linux CI it does not load (the header at `greenfield-quality-tier.yml:10-13` says "a harmless startup notice"; source-declared). It does not pin CI's PHP version. **Recorded as out of scope; a backlog item is proposed** (number to be assigned by PDGE): "quality-gate loads a PHP-8.3 Windows xdebug DLL; make the coverage driver platform-neutral";
+- **the xdebug pin in `quality-gate` (`composer.json:83`, `php_xdebug-3.5.3-8.3-ts-vs16-x86_64.dll`)** (F-11): it names a **Windows** DLL for a developer machine. On Linux CI it does not load (the header at `greenfield-quality-tier.yml:10-13` says "a harmless startup notice"; source-declared). It does not pin CI's PHP version. **Recorded as out of scope: PBDIGIT-458** (prepared by PDGE);
 - the release precondition, the server upgrade and the deploy guide: **PBDIGIT-457** (D-608 (4));
-- any application code; any merge; any push (AC-7).
+- any application code; any merge; any push **other than the one CI push of D-609 (1)** (AC-7).
 
 **Risk tier:** **R3**, from `npm run engineering-path:classify -- composer.json composer.lock .github/workflows/…`: CI workflows are "enforcement points". Under D-585: a full independent review, **plus the Principal's approval of the reviewed plan and explicit risk acceptance**, plus a Build Authorisation.
 
@@ -110,10 +110,13 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 - **AC-5 (F-10):** no package name or version in the lock changes. **Checked** by a before/after comparison of every `packages` and `packages-dev` entry's `name` and `version` (§6 step 4); only `content-hash` and `platform.php` may differ.
 - **AC-6 (F-6), one reproducible procedure** (§6.1): on PHP 8.5 in a container from a **recorded image digest**, with `de_DE.UTF-8` generated and `-d pcre.jit=0`, the C-1a scan test passes **795/795** on a scratch composition of the C-1a commit plus this slice's `composer.json`/`composer.lock`. *The "after the C-1a merge" route is dropped;* a run after that merge is follow-up evidence, not acceptance.
 - **AC-7 (F-1): the first CI run.** After an authorised push, each workflow's run is recorded in the evidence with **run ID, commit, trigger, PHP patch printed by setup-php, and result**.
-  - **What is reachable before merge** (from the triggers in §4): merge-gate, role-permission-verification and quality-tier by `workflow_dispatch`; architecture-ratchet by the push itself; frontend-quality and membership-architecture **only through a pull request to main or postgressql**. **knowledge-lint and regression-detector cannot run on the slice before merge** as their triggers stand (path filter; main/postgressql or schedule only), and changing triggers is outside D-608 (1). They are therefore evidenced **after merge**, or not at all, as the Principal decides.
+  - **What is reachable before merge** (from the triggers in §4): merge-gate, role-permission-verification and quality-tier by `workflow_dispatch`; architecture-ratchet by the push itself; frontend-quality and membership-architecture **only through a pull request to main or postgressql**. **knowledge-lint and regression-detector cannot run on the slice before merge** as their triggers stand (path filter; main/postgressql or schedule only), and changing triggers is outside D-608 (1). They are therefore evidenced **after merge** (D-609 (2)).
   - **Expected outcome:** with PBDIGIT-453 folded in (D-608 (2)), the merge gate is expected green **if** the pre-build Deptrac 4.7 run (§6 step 0) passes. If that run fails and the slice is split, the merge gate is expected **red at the Deptrac step**, and AC-7 records that named, expected failure.
-  - **If CI is red for a reason outside this slice:** the run is recorded with the failing job, its cause classified (in-slice / outside / environment), and each outside cause becomes a backlog item. Whether that still allows acceptance is part of open point (ii).
-  - **OPEN, with the Principal (D-608 leaves them open):** **(i)** who authorises the push (and the pull request) for the first CI run; **(ii)** whether a green run of all eight workflows (or of the reachable six) is an acceptance condition.
+  - **If CI is red for a reason outside this slice:** the run is recorded with the failing job, its cause classified (in-slice / outside / environment), and each outside cause becomes a backlog item. Acceptance requires the six pre-merge workflows green (D-609 (2)); a red one blocks acceptance whatever its cause, and the cause is still classified and recorded.
+  - **Ruled, D-609:**
+    - **(i) The push (D-609 (1)):** the Build Authorisation may name **one push of the slice branch by PD-Implementation-Engineer, for CI only.** No other push, no merge, no force-push.
+    - *Implementer's note, not a ruling:* frontend-quality and membership-architecture run only on a pull request to main or postgressql. D-609 (1) names a push, not a pull request. If the Build Authorisation does not also name opening a pull request (without merging it), those two cannot run before merge, and the six-before-merge condition cannot be met. **For the Principal to settle in the Build Authorisation's wording.**
+    - **(ii) The acceptance condition (D-609 (2)):** the **six** reachable workflows green **before merge**; **knowledge-lint and regression-detector green after merge**, or PBDIGIT-452 reopens.
 
 ## 6 · Test-first plan (RED → GREEN)
 
@@ -160,7 +163,7 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 | PF-8 | Deptrac path back to `vendor/qossmic/…` | T6 |
 
 **Limits, stated (reconciled with AC-7, F-1):**
-- T2, T3 and T6 check **files**. GitHub's runner behaviour is proved only by AC-7's CI run, which needs a push that this plan does not authorise (open point (i)).
+- T2, T3 and T6 check **files**. GitHub's runner behaviour is proved only by AC-7's CI run, which needs the one CI push that the Build Authorisation may name (D-609 (1)).
 - Two workflows cannot run before merge as their triggers stand (AC-7).
 - These are configuration-fitness tests, not product behaviour.
 
@@ -219,24 +222,26 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 | Q-452-3 | fold PBDIGIT-453? | **ruled, D-608 (2):** folded, with the Deptrac pre-check and stop-and-split |
 | Q-452-4 | D-581 (3) | **ruled, D-608 (3): D-581 (3) applies, no exception.** **PD-Architect confirms three points:** (1) the supported-runtime policy (one PHP minor, set by the floor; stricter than `^8.5` itself, which semver lets reach 8.6+); (2) the C-1a guard's environment coupling (N17 `pcre.jit`, L8 `de_DE.UTF-8`); (3) T4 as a new fitness rule in `tests/Architecture`. **Pending** |
 | F-3 | the release precondition | **ruled, D-608 (4):** PBDIGIT-457 (PROPOSED); not in this slice |
-| AC-7 (i), (ii) | who authorises the first CI push; whether a green run of all eight (or the reachable six) workflows is an acceptance condition | **OPEN, with the Principal** |
+| AC-7 (i), (ii) | who authorises the first CI push; whether a green run of all eight (or the reachable six) workflows is an acceptance condition | **ruled, D-609 (1), (2):** one CI push by PD-Implementation-Engineer; six before merge, two after merge or reopen. *Pull request wording: see the note in AC-7* |
+| Re-review | scope of the re-review of RV-20261214-08 | **ruled, D-609 (3):** a delta review (closure of F-1 … F-15 and anything new), after PD-Architect's confirmation |
 | H-2, H-5 | the server's current PHP/OS; staging | **open** (D-606); they block releases (PBDIGIT-457), not this CI repair |
 
 ## 11 · Next actions
 
 1. PDGE records Rev 1.2.
 2. **PD-Architect** confirms the three points of D-608 (3).
-3. **The Principal** answers AC-7 (i) and (ii); decides on a re-review of Rev 1.2 (scope is the Principal's call, RV-08 §13); approves the reviewed plan with R3 risk acceptance covering §8 (patch drift, `pcre.jit` scope, rollback to 4 + 2 only, other lanes, Deptrac 4.7); issues a Build Authorisation naming:
+3. The **delta re-review** of RV-20261214-08 (D-609 (3)).
+4. **The Principal** approves the reviewed plan with R3 risk acceptance covering §8 (patch drift, `pcre.jit` scope, rollback to 4 + 2 only, other lanes, Deptrac 4.7); issues a Build Authorisation naming:
    - slice PBDIGIT-452 (with PBDIGIT-453), this plan's revision, the base commit and the allowlist of §4;
    - tier R3, the test plan of §6, the acceptance criteria of §5;
-   - the permitted operations: `composer update --lock`, container image pulls and the derived-image build with network (§6.1), container runs, scratch worktrees.
-4. Session A builds test-first, starting with §6 step 0, and hands over for review.
+   - the permitted operations: `composer update --lock`, container image pulls and the derived-image build with network (§6.1), container runs, scratch worktrees, **one push of the slice branch for CI only (D-609 (1))** and, if the Principal so names it, opening (not merging) one pull request (AC-7 note).
+5. Session A builds test-first, starting with §6 step 0, and hands over for review.
 
 **Traceability:**
-- **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2), (3), (5), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan), D-594 (assessment), **D-603 (1)** (shared configuration needs the Principal), **D-606** (PHP 8.5), **D-608 (1)–(4)**.
+- **Decisions:** D-561 (C-1a accepted, not merged), D-579 (Build Authorisation), D-581 (2), (3), (5), D-585 (review by tier), D-586 (commit ownership), D-588 (2) (this plan), D-594 (assessment), **D-603 (1)** (shared configuration needs the Principal), **D-606** (PHP 8.5), **D-608 (1)–(4)**, **D-609 (1)–(3)**.
 - **Review:** RV-20261214-08 (REVISE AND RESUBMIT on Rev 1.1).
 - **Rules:** C1arR-6 (the L9 pins on 8.5.x).
-- **Stories:** PBDIGIT-452; PBDIGIT-453 (folded); PBDIGIT-457 (release precondition).
+- **Stories:** PBDIGIT-452; PBDIGIT-453 (folded); PBDIGIT-457 (release precondition); PBDIGIT-458 (xdebug pin).
 
 ---
 
@@ -349,3 +354,5 @@ The CI merge gate must be able to run the Architecture suite, including the C-1a
 - **Deptrac** `vendor/bin/deptrac` is 4.7.2.
 
 **Revision:** Rev 1.1 (`d98bf6045`) → **Rev 1.2**, 2026-12-14, Session A as PD-Implementation-Engineer.
+
+**Revision 1.3 (2026-12-14, D-609):** AC-7 (i) and (ii) ruled (one CI push; six before merge, two after or reopen); the re-review is a delta review; F-11 points to PBDIGIT-458. **One implementer's note added:** two of the six pre-merge workflows need a pull request, which D-609 (1) does not name. **PD-Architect's D-608 (3) confirmation is not yet filed**, so nothing from it is folded in here.
