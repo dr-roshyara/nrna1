@@ -3899,4 +3899,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 |---|---|---|
 | D-629 | "Do you approve the records automation review request RV-20261214-13 (rules version 10, PBDIGIT-455 Rev 4.4, PBDIGIT-456 Rev 1.7, three separate verdicts; fingerprint a279b8de…d851) as a review only, so that I file it and the reviewer can start?" | **"Approve (Recommended)"**: "I file it in the repository with your approval recorded, and you start the reviewer in its own session (/role-pd-reviewer). It approves a review only: no protocol adoption, plan acceptance, risk acceptance or build authorisation." *Effect:* RV-20261214-13 is issued as a review only (`docs/publicdigit/reviews/2026-12-14-RV-20261214-13-records-rereview-commission.md`). |
 
-**Next free: D-630.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.400 Decision D-630 (PDGE relays the start of RV-20261214-13 to the PD-Reviewer session)
+**Provenance:** the Principal's direct words in the PDGE session, 2026-12-14. PDGE had asked whether the Principal wanted PDGE to start the review, and offered a subagent route. The Principal answered: *"not directly but send message to pd-reviewer to start the review"*.
+
+| # | Statement (verbatim) | Effect |
+|---|---|---|
+| D-630 | "not directly but send message to pd-reviewer to start the review" | **Principal-stated (D-630):** PDGE sends the PD-Reviewer session ("RV-20261214-01 MEM07 part1 rev2.2 commission") a message asking it to start RV-20261214-13. The message carries the principal reviewer's prompt verbatim, with one disclosed scope amendment. **PDGE does not launch a reviewer itself.** Whether the message suffices as activation under the reviewer's own rules is for the reviewer session to judge. If it declines, the Principal starts the review with /role-pd-reviewer. Reporting stays to the Principal and PDGE at the same time (D-612 (1)). The general rule that the Principal starts reviews is unchanged; this applies to RV-13 only. |
+
+**Next free: D-631.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
