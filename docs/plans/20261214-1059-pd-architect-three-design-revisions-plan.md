@@ -28,7 +28,7 @@
 
 ## Task checklist
 - [x] 1a person-record checks RED · 1b Rev 1.1 written (recommendation changed to B′) · 1c GREEN · 1d commit and send to PDGE
-- [ ] 2a calendar: verify the findings · checks RED · revision · GREEN · commit and send to PDGE
+- [x] 2a calendar: verified · checks RED · Rev 1.1 (Q-CAL-3 by use; Q-CAL-5, 6, 7 new) · GREEN · commit and send to PDGE
 - [ ] 3a MEM-07: verify the findings · checks RED · Rev 2.4 · GREEN · commit and send to PDGE
 - [ ] Session log; final report to the Principal
 
