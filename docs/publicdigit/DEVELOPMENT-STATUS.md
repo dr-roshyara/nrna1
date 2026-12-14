@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `6fef50d6a` (2026-12-14): docs(governance): D-608 - CI repair rulings (Q-452-2/3/4), PBDIGIT-457 prepared, review reports to PDGE; RV-20261214-07 run 1 filed byte-exact (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456, PBDIGIT-457) |
-| Commits | 2166 ahead of `origin/election-flow-updated` |
+| HEAD | `ca19f398b` (2026-12-14): docs(plan): PBDIGIT-452 plan Rev 1.2 - RV-20261214-08 corrections F-1..F-15 and the D-608 rulings folded in: AC-7 first CI run (push authority and acceptance condition open), pcre.jit=0 in the merge-gate Architecture step only, PBDIGIT-453 folded with a Deptrac 4.7 pre-check, AC-6 one procedure, patch policy, risks, PBDIGIT-457 pointer; planning only (PBDIGIT-452) |
+| Commits | 2168 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
 | Next free decision number | D-609 |
 | Backlog items | 303: open 227 · done 74 · other 2 |
@@ -403,6 +403,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PBDIGIT-452 plan Rev 1.2** (`ca19f398b`, sha256 `f2b47b0c…dfcef`) answers RV-20261214-08 F-1 … F-15 and D-608 (1)–(4).
+  - **Partial disagreement, F-1, verified by PDGE:** knowledge-lint runs only on docs/knowledge path changes, and regression-detector only on main/postgressql or its schedule. So six workflows are evidenced before merge and two after.
+  - **pcre.jit:** set on the merge-gate Architecture step only (narrowest scope).
+  - **Deptrac:** a step-0 pre-check with stop-and-split.
+  - **Locale:** never yet shown in a container; the image build needs network, which the Build Authorisation must name.
+  - **Created:** PBDIGIT-458 (the xdebug Windows 8.3 pin, PROPOSED). PBDIGIT-457 gains the runtime-failure evidence.
+  - **Next:** PD-Architect's three-point confirmation (D-608 (3)), then a re-review. **Open with the Principal:** who authorises the first CI push; six or eight green.
 
 - **2026-12-14 (PDGE): PD-Architect closed the principal reviewer's findings on the automation architecture** (`3de91424e`; DRAFT Rev 1.1).
   - Replay wording: done. The pure replay never touches the repository port.

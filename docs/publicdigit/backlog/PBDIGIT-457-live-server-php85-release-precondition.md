@@ -23,4 +23,7 @@
 - H-2: the live server's current PHP (command line and FPM) and operating system.
 - H-5: is there a staging server?
 
+## Evidence added 2026-12-14 (PBDIGIT-452 plan Rev 1.2, `ca19f398b`; source-read, not a run)
+Session A reports that Composer 2.10.3's source includes the root package's `php` constraint in the runtime platform check (`vendor/composer/platform_check.php`). If so, after the `^8.5` floor a web server (FPM) below 8.5 **fails at runtime**. That is an outage, not a refused release, which makes the pre-release version check more important, not less.
+
 **Traceability:** D-606, D-608 (4); RV-20261214-08 F-3; PBDIGIT-452 (the CI repair, kept separate).
