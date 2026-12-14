@@ -1,7 +1,13 @@
 # Engineering governance automation around PublicDigit: architecture (DRAFT)
 
 **Status: DRAFT, for review. It authorises nothing and decides nothing.** The Principal decides; PD-Reviewer verifies.
-**Status annotation (2026-12-14):** the Principal ruled in the PD-Architect session, verbatim: *"adopt the responsibility map and add the reverse test"*. This answers §6 questions 1 and 3. **It is not yet recorded in the register:** PDGE records it, with its effect. The reverse test is specified in §5a. Building it belongs to the PBDIGIT-455 plan and needs a Build Authorisation (D-579). The text below is otherwise unchanged.
+**Status annotation (2026-12-14):** the Principal ruled in the PD-Architect session, verbatim: *"adopt the responsibility map and add the reverse test"*. This answers §6 questions 1 and 3. **Recorded by PDGE as D-607** (register §11.377, `e3d2c3dfc`). The reverse test is specified in §5a. Building it belongs to the PBDIGIT-455 plan and needs a Build Authorisation (D-579).
+**Rev 1.1 (2026-12-14, PD-Architect):** this revision closes the principal reviewer's findings 2 and 3, which are advisory (ACCEPT WITH FINDINGS). The closure report is `docs/publicdigit/reviews/2026-12-14-pd-architect-closure-of-principal-reviewer-findings-automation-architecture.md`.
+- §3.2 now states the replay/port boundary precisely and adds a dependency diagram.
+- Four diagram edges are corrected after an edge-by-edge review (§3.2a).
+- §5a is annotated with the plan's fuller specification.
+- **Not changed:** the disagreements (§1), the responsibilities (§3.3), the record writers (§3.4) and the workstreams (§3.5).
+- **Rev 1.0** was sha256 `e2d85fa8…3a53` (`60a82eb66`), the hash pinned by RV-20261214-07 Amendment 1.
 **Author:** PD-Architect (AST-024). **Date:** 2026-12-14.
 **Input reviewed:** the principal reviewer's "PublicDigit – Engineering Governance Automation Context Map", recorded as received in `2026-12-14-principal-reviewer-engineering-governance-automation-context-map-INPUT.md` (this folder).
 **Instruction (the Principal):**
@@ -54,7 +60,23 @@ I agree with the proposal's central principle and with most of its structure (§
 - **Dependency rule, in both directions:**
   - the tooling reads no product code (`app/`) and no product database;
   - **no product code depends on the tooling.**
-- **Ports and adapters inside the tooling:** the pure replay `(events, transition table) → (state, warnings)` behind the existing `RecordsRepository` port (plan Rev 3.1 §7), with git, files and hooks as adapters.
+- **Ports and adapters inside the tooling** (corrected in Rev 1.1, the principal reviewer's finding 2):
+  - The **pure replay** `(events, transition table) → (state, warnings)` **does not import or call `RecordsRepository`**, and touches no filesystem, git, process or clock. It receives plain values and returns plain values.
+  - An **application service** (the check and apply entry points) obtains the records **through** the `RecordsRepository` port and **passes** them to the replay. It then hands the result to the warning output or, in apply only, to the write step.
+  - **Adapters** (git and files for real; in-memory for tests) **implement** the port (plan §7).
+  - **Dependency direction:** adapters → port ← application service → pure replay. Nothing points from the replay outward.
+
+```mermaid
+flowchart LR
+  AD["Git and filesystem adapters (real); in-memory adapter (tests)"] -->|implements| PORT["RecordsRepository port"]
+  SVC["Application service: check, apply"] -->|reads records through| PORT
+  SVC -->|passes the records to| CORE["Pure replay: (events, transition table) → (state, warnings)"]
+  CORE -->|returns| OUT["State and warnings (plain values)"]
+  CORE -. "no import, no call" .-x PORT
+  CORE -. "no filesystem, git, process or clock" .-x AD
+```
+
+*Arrows are code dependencies (who knows whom), except "returns", which is the result. The crossed lines are forbidden dependencies.*
 
 ```mermaid
 flowchart LR
@@ -74,31 +96,43 @@ flowchart LR
     ST["Start records — written by the working role"]
     BK["Blocker records — written by PDGE"]
     VW["Views — path, Development Status blocks, TODO (generated)"]
+    DS["Designs and reviews — written by PD-Architect"]
   end
   subgraph HARNESS["Engineering harness — outside the product"]
     CHK["Check (every session, CI): warn only"]
     APP["Apply (deliberate, records role): write views and status lines"]
   end
   GIT["Git and CI — commit, merge (--no-ff) and test evidence"]
-  PR -->|decides| GE
+  PR -->|"decision, to be recorded"| GE
   GE -->|records verbatim, with effect| REG
   GE --> BK
   IE --> ST
-  AR -. designs .-> BL
+  AR --> DS
+  BL -. cites .-> DS
   REG --> CHK
   BL --> CHK
   ST --> CHK
   BK --> CHK
   GIT --> CHK
-  CHK --> APP
+  CHK -. "same rules, never triggers apply" .-> APP
   GE -->|runs deliberately| APP
   APP --> VW
   RV -. verifies .-> RECORDS
-  HARNESS -. "never reads" .-x PRODUCT
+  HARNESS -. "never reads product code or database" .-x PRODUCT
   PRODUCT -. "never depends on" .-x HARNESS
 ```
 
 *PD-Architect's diagram; the input's diagrams are not reconstructed (see the INPUT file's fidelity note).*
+
+### 3.2a Diagram verification (Rev 1.1; the principal reviewer's finding 3)
+- **Not rendered.** Installing a Mermaid renderer (`@mermaid-js/mermaid-cli`) into a scratch folder was refused by this session's permission check. No renderer is installed in the repository or on the machine, and none was obtained another way. **Syntax and layout are therefore unverified by a renderer.** Rendering remains open (for example, in the Principal's viewer or an authorised renderer).
+- **What was checked instead:** every edge of every diagram, listed by a small script (`edges.py`, which parses the Mermaid source; it is not a renderer) and read one by one. The edge list and the verdict on each edge are in the closure report.
+- **Corrections from that check:**
+  - *Map:* the PD-Architect → Backlog edge contradicted DA-7. Designs are now their own record, and the backlog **cites** them.
+  - *Map:* "Principal → PDGE: decides" now reads "decision, to be recorded".
+  - *Map:* the unlabelled check → apply edge could suggest that the check triggers apply. It now reads "same rules, never triggers apply".
+  - *Flow:* the STOP branch claimed the harness detects "judgement", which it cannot. Removed. A **findings** branch from the reviewer was added, and STOP returns to the Principal's decision.
+- **Product context map:** unchanged (`context-map.md` has no commit in this work).
 
 ### 3.3 Responsibilities
 
@@ -156,7 +190,9 @@ flowchart TD
   I --> J["10 · PDGE runs the apply step deliberately; commits by explicit path"]
   J --> K["11 · PD-Reviewer verifies, where required"]
   K --> L["12 · The Principal accepts; authorises the merge"]
-  I -->|"missing evidence, unsafe state, conflict, judgement"| X["STOP: report; PDGE explains in business language and asks the Principal"]
+  I -->|"missing evidence, unsafe state, conflict"| X["STOP: report; PDGE explains in business language and asks the Principal"]
+  K -->|"findings"| X
+  X -->|"the Principal decides"| C
 ```
 
 ### 3.7 Rules
@@ -177,7 +213,7 @@ flowchart TD
 | Dependencies | **One gap.** AC-19 (`RecordsToolingIsolationTest`) tests one direction only: the scripts read no product code. The reverse, that **no product code references the tooling** (`app/` never includes `.claude/scripts`), is stated by Rev 4 §3.1 (7) but **not tested**. Observation G-A1, for Session A's plan and PDGE (§5). |
 | Record writers | **Consistent** with D-605 in Rev 4 and the plan. The **input** misplaces start records inside the automation (DA-3). |
 | Ownership | **Consistent** with D-603 (1). The maintainer of the shared harness stays **to be confirmed** (Z-3). 456's script belongs to the engineering-observations lane, whose steward Q-456-1 consults. |
-| Hexagonal | **Consistent:** plan §7 has the pure replay behind `RecordsRepository`, with real and in-memory adapters. |
+| Hexagonal | **Consistent in intent** (plan §7: "git and files sit behind one `RecordsRepository` port"). Rev 1.0 of *this* document said the replay was "behind" the port, which was imprecise; corrected in §3.2 (Rev 1.1). No test yet pins the replay's purity; see the closure report, C-4. |
 | Workstreams | **Consistent:** 455 and 456 are separate work items in one combined review (RV-20261214-07); 452 has its own (RV-20261214-08). |
 | Communication | The Principal's requirement that a governance engineer explains, in business language, what is to be done and who should act is **PDGE's role** (Stage 3b/3c; protocol §3.4: next actor as a recommendation). Nothing in this architecture moves that to automation. The generated next actor stays advisory (B-6). |
 
@@ -186,6 +222,10 @@ flowchart TD
 - **G-A2:** when the umbrella view is wanted, take it to the existing harness plan (`20261208-0959`) rather than a new PublicDigit document. *Owner: the Principal, with that plan's lane.*
 
 ## 5a · Specification of the reverse-direction fitness test (G-A1; the Principal: "add the reverse test")
+*Rev 1.1 annotation:*
+- This design-level specification is now **superseded in detail** by the PBDIGIT-455 plan **Rev 3.3 §13.4** (`f790660f0`), which Session A wrote. It adds a tracked-files-only scan, stated exclusions, four detection layers, one RED per layer, non-vacuity counts, a runtime run and limits L-1 … L-5.
+- PD-Architect's confirmation of that scope, with four conditions, is in the closure report.
+- The list below was incomplete: no exclusions were stated, and the root entry points and build configs were missing. It is kept as written.
 A design-level specification for Session A to plan. PD-Architect writes no test code.
 
 - **Rule:** no product code, configuration or build file references the records tooling. The product must run unchanged if `.claude/scripts/` is absent.
@@ -217,7 +257,7 @@ A design-level specification for Session A to plan. PD-Architect writes no test 
   3. Is §3.4 exactly D-605?
   4. Is the AC-19 gap (G-A1) real?
   5. Does anything here overstate what exists (the harness is planned, not built)?
-- **Route:** PD-Reviewer can take this as an addendum to RV-20261214-07, if the Principal so decides.
+- **Route:** RV-20261214-07 Amendment 1 (D-607) added question 19 and pinned Rev 1.0's hash. **Rev 1.1 changes that hash**, so whether the commission is re-pinned is for PDGE and the Principal.
 
 This document accepts, approves and authorises nothing.
 
