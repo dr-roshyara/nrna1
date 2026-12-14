@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `28ad67f82` (2026-12-14): docs(status): RV-11/RV-12 drafts amended per principal reviewer's second review; issue-time baseline captured (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2222 ahead of `origin/election-flow-updated` |
+| HEAD | `392e82cf2` (2026-12-14): docs(status): RV-11 and RV-12 issued to PD-Reviewer (D-622) (PBDIGIT-452, PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2225 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
-| Next free decision number | D-622 |
+| Next free decision number | D-623 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
 
@@ -403,6 +403,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): RV-20261214-11 report filed byte-exact** (`b07465d76`, `a646363d…d73d`): **ACCEPT WITH FINDINGS.**
+  - NF-1 … NF-4 are closed.
+  - **R11-1 (MAJOR):** the merge into `main` ruled by D-620 (2) would carry the whole working line into `main`. PDGE verified this read-only: `election-flow-updated` is 6,644 commits ahead of `origin/main`.
+  - **PDGE's own error:** its D-620 (2) question said that bringing the working line to main "is a separate matter". On the repository's actual history, that was wrong.
+  - R11-2 … R11-5 are MINOR.
+  - The Principal's decisions are gathered with RV-12's result.
 
 - **2026-12-14 (PDGE): D-622: RV-20261214-11 and RV-20261214-12 are approved separately (review only), filed (`672263fd2`), and sent to the PD-Reviewer session.**
   - The fingerprints were verified as approved, and the subjects were unchanged since baseline `f3a6f212f`.
