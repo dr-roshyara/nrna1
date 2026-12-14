@@ -1,0 +1,30 @@
+run: 2026-12-14T14:37Z · git version 2.56.0
+== A: clean C2 paths; another session has other.txt staged
+  read-tree exit 0
+  staged: [other.txt ] tree=C2 for C2 paths: yes · old path tracked: []
+  aside: 2 lines
+== B: an uncommitted edit on a C2 path (guide.md)
+    git: error: Entry 'guide.md' not uptodate. Cannot merge.
+  read-tree exit 128
+  ref back to H1 by compare-and-swap; HEAD=base
+  old log moved back
+  guide.md last line: unsaved work
+  staged: [] tree=C2 for C2 paths: no · old path tracked: [obs/log.jsonl]
+== C: a staged edit on a C2 path (.gitignore)
+    git: error: Entry '.gitignore' would be overwritten by merge. Cannot merge.
+  read-tree exit 128
+  ref back to H1 by compare-and-swap; HEAD=base
+  old log moved back
+  .gitignore last line: x/
+  staged: [.gitignore ] tree=C2 for C2 paths: no · old path tracked: [obs/log.jsonl]
+== D: an untracked file where C2 adds a path (newtest.php)
+    git: error: Untracked working tree file 'newtest.php' would be overwritten by merge.
+  read-tree exit 128
+  ref back to H1 by compare-and-swap; HEAD=base
+  old log moved back
+  newtest.php: mine
+  staged: [] tree=C2 for C2 paths: no · old path tracked: [obs/log.jsonl]
+== E: a hook re-creates the old path after the move aside
+    git: error: Entry 'obs/log.jsonl' not uptodate. Cannot merge.
+  read-tree exit 128
+  ref back to H1; STOP, both files kept: aside 2 lines, old path 1

@@ -1,0 +1,7 @@
+git version 2.56.0
+run: 2026-12-14T14:37Z
+git commit --only -- observer.php newtest.php (newtest.php is new):
+  error: pathspec 'newtest.php' did not match any file(s) known to git
+  exit 1; HEAD: base
+it works only after the new path is added to the SHARED index (exposing it to other sessions' commits):
+  exit 0; HEAD: C2

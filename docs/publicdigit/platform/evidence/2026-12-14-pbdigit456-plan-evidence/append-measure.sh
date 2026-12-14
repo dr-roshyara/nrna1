@@ -2,7 +2,7 @@
 # PBDIGIT-456 §16: six concurrent writers x 400 appends at 200, 10,000 and 70,000 bytes, in <dir>.
 # usage: bash append-measure.sh <empty dir on the filesystem to measure>
 set -u; here=$(cd "$(dirname "$0")" && pwd); d=$1
-echo "fs: $(findmnt -no FSTYPE -T "$d") · $(php -r 'echo PHP_VERSION;') · kernel $(uname -r)"
+echo "run: $(date -u +%Y-%m-%dT%H:%MZ)"; echo "fs: $(findmnt -no FSTYPE -T "$d") · $(php -r 'echo PHP_VERSION;') · kernel $(uname -r)"
 for size in 200 10000 70000; do f=$d/log-$size.jsonl; : > "$f"
   for w in 1 2 3 4 5 6; do php "$here/append-writer.php" "$f" $w 400 $size & done; wait
   python3 -I - "$f" "$size" <<'PY'

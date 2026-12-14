@@ -1,5 +1,10 @@
-lines appended in this worktree since 7823b93ac: 23 (1 of them for 7823b93ac itself)
-commits on HEAD after 7823b93ac: 45 = 22 made here (one line each) + 3 merge commits (git merge runs post-merge, not post-commit) + 20 made in other worktrees (they wrote their own copies)
+lines appended in this worktree since 7823b93ac: 31 (1 of them for 7823b93ac itself)
+run: 2026-12-14T14:37Z at e1c385d91
+commits on HEAD after 7823b93ac: 53 = 30 made here (one line each) + 3 merge commits (git merge runs post-merge, not post-commit) + 20 made in other worktrees (they wrote their own copies)
+non-merge commits not made here, attributed by the HEAD reflog of the worktree that made them (a 'commit' entry):
+       13 nrna1-pbdigit446-c1a
+        3 nrna1-pbdigit447-g1b
+        4 nrna1-pbdigit448-o1
 other worktrees: local lines / contains 7823b93ac
      15   0 / no
       4   (missing on disk)
