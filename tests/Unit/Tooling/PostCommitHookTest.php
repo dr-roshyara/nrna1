@@ -303,8 +303,10 @@ final class PostCommitHookTest extends TestCase
     private function untrack(): void
     {
         if ($this->fault === 'PF-5') {
-            // PF-5: option (b): untrack at the OLD path, keep the file there (ignored by the fault's .gitignore)
+            // PF-5: option (b): untrack at the OLD path and ignore it there, in the same commit; the file stays
+            file_put_contents($this->dir . '/.gitignore', '/' . self::OLD . "\n", FILE_APPEND);
             $this->git('rm -q --cached -- ' . self::OLD);
+            $this->git('add -- .gitignore');
             $this->git('commit -q --no-verify -m untrack');
             return;
         }
@@ -341,7 +343,7 @@ final class PostCommitHookTest extends TestCase
             // PF-5: option (b): the stream stays at the old path, which is ignored after the untracking
             'PF-5' => $this->pf5(),
             // PF-6: the observer ignores the result of its write again
-            'PF-6' => $this->mutate(self::OBSERVER, '/if \(@file_put_contents\(/', 'if (true || @file_put_contents('),
+            'PF-6' => $this->mutate(self::OBSERVER, '/ !== false\) \{/', ' !== null) {'),
             // PF-13: the observer takes `commit` from HEAD, not from the range's end
             'PF-13' => $this->mutate(self::OBSERVER, "/rev-parse --short %s', escapeshellarg\(\\\$end\)/", "rev-parse --short %s', escapeshellarg('HEAD')"),
             default => $this->fail('unknown or not-yet-built planted fault ' . $f),
@@ -350,9 +352,8 @@ final class PostCommitHookTest extends TestCase
 
     private function pf5(): void
     {
-        $this->mutate(self::OBSERVER, '#/local/test-presence\.jsonl#', '/test-presence.jsonl');
-        $this->mutate(self::OBSERVER, '#\'local\'#', "''");
-        file_put_contents($this->dir . '/.gitignore', '/' . self::OLD . "\n", FILE_APPEND);
+        $this->mutate(self::OBSERVER, '#/observations/local#', '/observations');
+        // the fault's ignore of the old path is added by the untracking commit (see untrack())
     }
 
     private function mutate(string $file, string $pattern, string $replacement): void

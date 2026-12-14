@@ -12,8 +12,14 @@
 # Deactivate: delete .husky/post-commit (this canonical script stays).
 cd "$(git rev-parse --show-toplevel)" || exit 0
 
-# 1. Persist the test-presence observation (stream writer — as always).
-php scripts/observations/test-presence-observer.php HEAD~1..HEAD 2>/dev/null || true
+# 1. Persist the test-presence observation (stream writer). PBDIGIT-456 (D-644 (3)):
+#    a failure is VISIBLE, never hidden, and still never blocks the commit
+#    (a post-commit hook cannot block one anyway). The observer's stdout passes
+#    through; its stderr is captured and reported in one line.
+err=$( { php scripts/observations/test-presence-observer.php HEAD~1..HEAD 2>&1 1>&3 3>&-; } 3>&1 ); rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "post-commit observation FAILED (exit $rc): $(printf '%s\n' "$err" | grep -v '^[[:space:]]*$' | tail -n 1)" >&2
+fi
 
 # 2. UNIFIED pipeline on the commit's changed files (migration completed
 #    2026-08-04: this hook predated ObservationRuntime and only ran

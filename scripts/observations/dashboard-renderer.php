@@ -50,7 +50,7 @@ if (($snap = $lastLine($metricsTrend)) !== null) {
     ];
 }
 
-$tpFile = $obsDir . '/test-presence.jsonl';
+$tpFile = $obsDir . '/local/test-presence.jsonl';   // PBDIGIT-456: the stream is local and never tracked
 if (is_file($tpFile)) {
     $without = 0;
     foreach (array_filter(explode("\n", trim((string) file_get_contents($tpFile)))) as $line) {
