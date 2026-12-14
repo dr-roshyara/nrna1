@@ -1,0 +1,5 @@
+{
+  "rv12_check.py": ["R12-14 confirmation record not stated"],
+  "d627_check.py": ["status not Rev 1.6 / D-627 (2)"],
+  "rev17_check.py": []
+}
