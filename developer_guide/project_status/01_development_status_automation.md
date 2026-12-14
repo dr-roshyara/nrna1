@@ -38,7 +38,7 @@
 2. It builds the block. The block contains no clock time, only facts, so a second run changes nothing.
 3. It writes only if the block changed. Text outside the markers is never touched.
 4. **Reminder:** if there are commits today but the change log has no line starting `- **<today>`, it prints a reminder to update the manual sections.
-5. **The Stop-hook wrapper** runs the script with its output visible. If the script exits non-zero (exit 2 for a missing file or markers, or a PHP crash), the wrapper prints one line and exits 1, which the hook shows without blocking:
+5. **The Stop-hook wrapper** runs the script with its output visible. If the script exits non-zero (exit 2 for a missing file or markers; exit 255 for an uncaught PHP exception or fatal error), the wrapper prints one line naming the exit code and exits 1, which the hook shows without blocking:
 
 ```
 PBDIGIT-455 WARNING [status-sync-failed] development-status-sync: exit 2; docs/publicdigit/DEVELOPMENT-STATUS.md may be stale — run: php .claude/scripts/development-status-sync.php

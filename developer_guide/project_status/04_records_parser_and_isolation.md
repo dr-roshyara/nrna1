@@ -53,7 +53,7 @@ const PUBLICDIGIT_BACKLOG_STATUS_LINE = [
 
 The class itself (`publicdigit_backlog_class()`) is unchanged: open words win over done words, read before the first `·`.
 - **E-10 stays pinned:** `DONE (design)` is classified as done. That is why the protocol never puts a qualifier on DONE.
-- A table column headed `Status` (`| Claim | Status |`) is **not** a status field. The plain-cell form matches only when `Status` is the **first** cell.
+- A table column headed `Status` in a later column (`| Claim | Status |`) is **not** a status field: the plain-cell form matches only when `Status` is the **first** cell. **Its limit** (RV-20261214-18 F-03): it does not tell a status row from a header row. A legend table whose first header cell is `Status` (`| Status | Meaning |`, as in `backlog/README.md`, which the glob does not read) would be taken as the status field. If such a table stands above a story's real status line, the first line wins: the story becomes `other`, drops out of the TODO list, and is named `[unreadable-status]`. No story has one today.
 
 Every story file becomes an item, readable or not. Each item now carries its file name:
 
@@ -99,9 +99,19 @@ The script's own stdout (the change-log reminder) and stderr (a PHP crash) are *
 **AC-19 (tooling → product)** scans the tooling files: `git ls-files` of `.claude/scripts/lib/publicdigit-*`, `.claude/scripts/publicdigit-*` and `.claude/scripts/development-status-sync.*`. The five known files must all be found. It refuses:
 - in PHP code tokens (comments are ignored): database access (`PDO`, `pg_*`, `mysqli*`, `DB::`), framework or product classes (`Illuminate\`, `App\`), and strings that run `artisan`/`psql`, load `vendor/autoload.php`/`bootstrap/app.php`, or name `.env`;
 - a file-reading call or include whose operand string lies under `app/`, `database/`, `routes/` or `config/`;
-- in the shell wrappers, the same by line.
+- **a process that reads a literal product path** (RV-20261214-18 F-01, D-656 (1)): `shell_exec`, `exec`, `system`, `passthru`, `proc_open`, `popen`, `pcntl_exec`, backticks, and calls to a git wrapper (a function or variable whose name contains `git`, as `$git('show HEAD:app/…')`). Their literal parts are joined into one command line;
+- in the shell wrappers, the same by line, each command of a line (split at pipes, `;`, `&&`, `||` and `$(`) on its own.
 
-**Path names in git queries are allowed** (`publicdigit-todo-sync.php:33` lists `'app/'`, `'config/'` … for `git status`).
+**Git queries that return path names only stay allowed:** `status`, `ls-files`, `rev-list`, `rev-parse`, `log` without a patch (`-p`, `-u`, `--patch`, `-L`), and `diff --name-only`/`--name-status`/`--stat`/`--numstat`/`--shortstat`. Every other command that names a product path is a read: `cat`, `grep`, `sed`, `git show`, `git grep`, `git blame`, `git log -p`, a plain `git diff`, … The tooling's real calls are of the allowed kind (`publicdigit-todo-sync.php:65`, `:70`), and its product roots are data (`publicdigit-todo-sync.php:33`).
+
+```php
+        return match ($m[1]) {
+            'status', 'ls-files', 'rev-list', 'rev-parse' => false,
+            'log' => preg_match('/\s(-p|-u|--patch|-L\S*)(\s|$)/', $command) === 1,
+            'diff' => preg_match('/\s--(name-only|name-status|stat|numstat|shortstat)\b/', $command) !== 1,
+            default => true,
+        };
+```
 
 **AC-19b (product → tooling)** scans the **tracked** product files (§13.4 (1)):
 - `app/`, `routes/`, `database/`, `resources/`, `config/`;
@@ -117,7 +127,7 @@ A listed root file that is missing **fails** the test; it is never skipped. It a
 | C | `composer.json` as JSON | autoload, scripts, Laravel providers and aliases naming `.claude/` or a Layer-A identifier |
 | D | `package.json` as JSON | `scripts`, `main`, `bin`, `exports`, `workspaces` likewise |
 
-The test prints its non-vacuity counts and asserts them: Layer A 4,165 files, Layer B 3,314 PHP files (at least 1,000), Layers C and D one file each, and a non-empty derived-identifier list.
+The test prints its non-vacuity counts: Layer A 4,165 files, Layer B 3,314 PHP files, Layers C and D one file each. It **asserts** at least 1,000 Layer-B files and a non-empty derived-identifier list. The "one file" of Layers C and D is a printed literal, not a count assertion (RV-20261214-18 F-05 (b)). It is enforced instead by the root-file check (a missing `composer.json` or `package.json` fails) and by `json_decode` throwing on a file that is not JSON.
 
 It also prints one **observation**, which is not a refusal: `composer.json` autoloads `EngineeringKnowledge\` from `scripts/lib/EngineeringKnowledge/`. That is the EKS tooling, not the records tooling, and it is a boundary question for PD-Architect (L-5).
 
@@ -153,13 +163,24 @@ vendor/bin/phpunit --no-coverage tests/Unit/Tooling/PublicDigitBacklogParserTest
   | PF-24 | the bare word `.claude` added to the scan | the real comment mention fails |
 
 - **Planted faults on the parser and the wrapper**, each caught: the wrapper swallowing again, or exiting 2; the bulleted or plain-cell form removed; duplicate ids or unknown states silenced; any `Status` column taken as the field.
+- **Process reads (RV-20261214-18 F-01, D-656 (1)):**
+  - **RED (`4d3411eb7`):** 13 process cases and one shell case fail on behaviour; the 7 path-name queries pass as controls.
+  - **GREEN (`7dd25bcd6`):** 42 of 42 across both files.
+  - **Planted faults:** planted into the real `publicdigit-todo-sync.php` and `.sh` **in a scratch worktree**, each caught:
+    - `shell_exec('cat app/…')`, `exec('head … config/…')`, `system('grep … routes/')`, `passthru('tail database/…')`, `proc_open('cat app/…')`, backticks;
+    - `$git('show HEAD:app/…')`;
+    - a shell `git show HEAD:app/…`.
 
 ## Pitfalls
 
 - **Static scans have limits** (plan §13.1 row 12 F-11; §13.4 (7) L-1 … L-6):
   - a path built at run time (`'.cla'.'ude/'`) is not seen;
+  - a process command is judged by its **literal** parts only. A product path held in a variable or a constant (`shell_exec('cat ' . $path)`, or a root from `PUBLICDIGIT_ROOTS` passed to `git show`) is not seen, nor a reader whose name has no `git` in it and is not a process function;
   - nor are untracked or generated files, values from `.env`, or front-end imports of non-tooling `.claude/` files (Layer A only);
-  - nor the product's runtime behaviour. A one-off run with `.claude/scripts/` moved aside showed `php artisan list` exiting 0, and the GreenfieldCore and Architecture suites unchanged by test name, except the two isolation tests, which fail by design because the tooling is gone.
+  - nor the product's runtime behaviour. A one-off run with `.claude/scripts/` moved aside showed:
+    - `php artisan list` exiting 0;
+    - GreenfieldCore giving the same outcome for each of its 417 tests in both runs: 284 passing, 132 errors and 1 failure, all pre-existing. So only the 284 passing tests exercise the product (RV-20261214-18 F-02);
+    - the Architecture suite unchanged by test name, except the two isolation tests, which fail by design because the tooling is gone.
 - **Without `.claude/scripts/` the isolation tests fail by design:** they cannot derive identifiers from tooling that is not there.
 - **The two known comment mentions are allowed** (`ChallengeRoutedReactionHandler.php:46`, `platformPositioning.spec.js:1`), because both layers that see them refuse only tooling names, and Layer B ignores comments. Never widen Layer A to the bare word `.claude` (PF-24).
 - **First line wins.** A story with an old bulleted status line **above** its current one would be read from the old line. The real backlog has none today (the before/after comparison is identical).
@@ -167,4 +188,4 @@ vendor/bin/phpunit --no-coverage tests/Unit/Tooling/PublicDigitBacklogParserTest
 
 **Administrator instructions:** none. Developer tooling only; nothing runs in production.
 
-**Traceability:** PBDIGIT-455 (story AC-1, AC-9) · plan `docs/plans/20261214-0926-pbdigit455-automatic-delivery-records-plan.md` Rev 4.8 (`3af876e84`) §9, §12, §13, §13.1 rows 12 and 12b, §13.4 · D-303 (1), D-599, D-600, D-603 (1), D-607 (2), D-613 (1), D-617 (3), **D-650** (approval, risks, shared scripts, Q-455-17 wide, Build Authorisation), **D-651** (the tests are AC-1 and AC-9, not rows 1 and 9) · build branch `platform/pbdigit455-1`, base `f2a1bb7c0`.
+**Traceability:** PBDIGIT-455 (story AC-1, AC-9) · plan `docs/plans/20261214-0926-pbdigit455-automatic-delivery-records-plan.md` Rev 4.8 (`3af876e84`) §9, §12, §13, §13.1 rows 12 and 12b, §13.4 · D-303 (1), D-599, D-600, D-603 (1), D-607 (2), D-613 (1), D-617 (3), **D-650** (approval, risks, shared scripts, Q-455-17 wide, Build Authorisation), **D-651** (the tests are AC-1 and AC-9, not rows 1 and 9) · build review RV-20261214-18, **D-656** (F-01 fixed test-first; F-02, F-03, F-05 corrected here) · build branch `platform/pbdigit455-1`, base `f2a1bb7c0`.
