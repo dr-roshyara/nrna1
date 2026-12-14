@@ -1,5 +1,7 @@
 # PBDIGIT-419: S-6 — the founding registrar's first sign-in (I-6 bootstrap and Platform founding step 6) and the calendar-recording authority (D-416), for the synthetic pilot organisation
 
+**Status:** IN PROGRESS · S-6 founding prerequisites: S-6c-2a accepted (D-437) and merged; S-6c-2b (the founding command) deferred (D-436) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-27 by Session A) · `NEEDS_TACTICAL_DESIGN` · **The EP-01 plan is authorised (D-427, D-428 (9)); code is NOT authorised** until the Principal approves that plan. · **Contexts:** Identity (bootstrap claim; owner), Platform (founding step 6), Organisation (calendar facts; D-416 recording authority), Governance (the founding decision as the source of authority) · **Kind:** story (first working journey; master plan rev 4, D-411, slice S-6; register row FWJ-S6)
 
 ## Business need

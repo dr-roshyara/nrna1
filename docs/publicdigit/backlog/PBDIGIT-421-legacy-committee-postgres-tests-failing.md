@@ -1,5 +1,7 @@
 # PBDIGIT-421: 17 legacy Membership committee tests fail on PostgreSQL (pre-existing)
 
+**Status:** PROPOSED · not analysed; not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-27 by Session A; found during the GB-1 regression, PBDIGIT-420) · `NOT_ANALYSED` · **Not authorised; not part of the minimum target (D-423) unless the audit FWJ-DA says so.** · **Context:** Membership (legacy committee model) · **Kind:** defect
 
 ## What was observed

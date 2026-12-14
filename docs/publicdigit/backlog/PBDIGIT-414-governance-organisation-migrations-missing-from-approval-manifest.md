@@ -1,5 +1,7 @@
 # PBDIGIT-414: Governance's organisation migrations are missing from the migration-approval manifest
 
+**Status:** PROPOSED · recorded only; not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-27 by Session A) · `PLANNED_NOT_AUTHORISED` · **Recorded only; not authorised.** Doing it needs its own go. · **Context:** Platform (migration approval, PBDIGIT-359) and Governance (organisation migrations) · **Kind:** gap (pre-existing)
 **Found by:** the independent review of the PL-13 P2/P3 candidate plan (finding F-5), verified by Session A. **Parent:** PL-13 P2/P3 plan Rev 2 §8, which keeps this outside its scope.
 

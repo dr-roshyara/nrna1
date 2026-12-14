@@ -1,6 +1,6 @@
 # PBDIGIT-454: a person admitted by application has no Organisation person record, so the newsletter cannot reach them (backlog; PROPOSED; NOT AUTHORISED)
 
-**Status:** PROPOSED · NOT AUTHORISED
+**Status:** AUTHORISED · design only (D-597); design committed (`6a1526d54`), review RV-20261214-06 running; no implementation authorised. **Wider finding of the design:** a newcomer needs an Organisation person record and a linked reference BEFORE applying (MEM-07 T0), not only to receive the newsletter *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
 
 - **Opened** as a proposed backlog item by PDGE on the Principal's instruction (2026-12-14: *"yes, open both work items"*). **Not authorised:** no plan, design or build.
 - **The four questions (D-593):**

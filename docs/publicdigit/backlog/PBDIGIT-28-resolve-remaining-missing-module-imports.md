@@ -1,5 +1,7 @@
 # PBDIGIT-28 — Resolve the remaining missing-module imports
 
+**Status:** DONE · fixed 2026-08-06 (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Bug (dead code) · **Epic:** cross-cutting
 **Created:** 2026-08-06 · **Closed:** 2026-08-06 · **Status:** `FIXED — 0 unresolved live imports; build green`
 **Origin:** the `PBDIGIT-27` sweep. **Revision 2** — the first issue of this story overstated the defect; see §0.

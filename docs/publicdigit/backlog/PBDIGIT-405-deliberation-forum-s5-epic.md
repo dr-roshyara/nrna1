@@ -1,5 +1,7 @@
 # PBDIGIT-405 (epic): Membership Forum S5 (Deliberation)
 
+**Status:** PROPOSED · the root-level Forum is in the master plan, after Newsletter R1 (D-423, D-596); design not yet instructed; not authorised *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C) · `BLOCKED_BY_DEPENDENCY` · **Context:** Deliberation · **D-266 phase:** S5 · **Not authorised.** Discovery for widening stays PBDIGIT-347.
 
 ## Business problem

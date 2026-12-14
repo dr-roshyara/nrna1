@@ -1,5 +1,7 @@
 # PBDIGIT-423: Claim redemption — production readiness: response timing and the throttle's client key behind a proxy
 
+**Status:** PROPOSED · not analysed; not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-27 by Session A, from the S-6d review's observations S6d-14 and S6d-15) · `NOT_ANALYSED` · **Not authorised.** · **Contexts:** Identity (I-3 redemption), Platform/HTTP (global middleware, deployment) · **Kind:** story (production-readiness input for D-327 C-1 and C-3)
 
 ## What was observed

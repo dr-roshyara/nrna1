@@ -1,5 +1,7 @@
 # PBDIGIT-413: Governance command fingerprint throws on invalid UTF-8 instead of a refusal
 
+**Status:** PROPOSED · recorded only; not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-26 by Session A) · `PLANNED_NOT_AUTHORISED` · **Recorded only; not authorised.** Implementing it needs its own Principal go. · **Context:** Governance (Application layer, Organisational) · **Kind:** defect (pre-existing, cross-cutting)
 **Found by:** the S-2a-1 F-1/F-2 corrective follow-up, while writing the RED test the Principal required ("malformed values are refused through the domain validation path, not a later JSON or PostgreSQL error"). **Parent:** first-working-journey S-2a-1 (D-400); review finding F-2.
 

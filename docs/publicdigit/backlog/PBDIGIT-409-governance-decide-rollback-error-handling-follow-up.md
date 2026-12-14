@@ -1,5 +1,7 @@
 # PBDIGIT-409: Governance `decide()`: rollback-error diagnostics and the catch-branch rollback (follow-up to PBDIGIT-399)
 
+**Status:** PROPOSED · planned, not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-23 by Session A) · `PLANNED_NOT_AUTHORISED` · **Not authorised.** Nothing here is decided. · **Context:** Governance (Infrastructure, persistence) · **Kind:** technical follow-up (diagnostics, error fidelity)
 **Found by:** independent review of PBDIGIT-399 (2026-11-22/23, verdict `PBDIGIT399_READY_WITH_NON_BLOCKING_NOTES`), findings 2 and 5. Recorded at the Principal's instruction ("record the first two observations as a narrowly scoped follow-up item"); **not part of D-350**.
 

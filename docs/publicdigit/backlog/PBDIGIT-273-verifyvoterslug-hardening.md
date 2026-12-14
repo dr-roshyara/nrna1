@@ -1,5 +1,7 @@
 # PBDIGIT-273: `VerifyVoterSlug`, the server-side voter-slug guard (V-1 … V-6 and the fixed lifetime)
 
+**Status:** IN PROGRESS · in review; request-path tests written, not run (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Security story (voting request path) · **Epic:** none (voting) · **Created:** 2026-10-11 · **Raised by:** `claude-code-session:42e0287e…` (self-declared, not attestable), on the Human PO decisions of 2026-10-11 and the Principal Reviewer's conditional approval. **ID note:** the next free ID (`git grep "PBDIGIT-273"`: no occurrence). **Index row:** added 2026-10-11.
 
 | | |

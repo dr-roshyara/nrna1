@@ -1,5 +1,7 @@
 # PBDIGIT-393: Two vote-casting specs are stale against their pages (18 tests)
 
+**Status:** IN PROGRESS · implementation complete 2026-11-19; Principal acceptance pending (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** **IMPLEMENTATION COMPLETE (2026-11-19); Principal acceptance pending** · authorised by the Principal (option A) · **Context:** frontend tests, vote casting (legacy election flow) · **Kind:** stale tests · **Production code changed: none**
 
 ## Resolution (2026-11-19): assertions preserved

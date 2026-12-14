@@ -1,5 +1,7 @@
 # PBDIGIT-398: boundary guards for the Forum journey (S4, S5 and S6 entry criteria)
 
+**Status:** PROPOSED · not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-20) · **Context:** architecture (Membership ↔ Organisation; Deliberation, Communication) · **Kind:** architecture guard (test) · **Not authorised.**
 **Found by:** the Geographic Membership Forum delivery and architecture fitness review, finding **AF-05** (`docs/publicdigit/architecture/reviews/2026-11-20-geographic-membership-forum-delivery-and-architecture-fitness-review.md` §8).
 

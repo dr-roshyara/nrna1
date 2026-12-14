@@ -1,5 +1,7 @@
 # PBDIGIT-391: an Audit consumer for domain events
 
+**Status:** PROPOSED · not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-19) · **Context:** Audit (does not exist yet) · **Kind:** missing capability · **Not authorised.**
 **Found by:** the Governance S3-1c plan (Q-C2); split out by **D-333**.
 

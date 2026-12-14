@@ -5,7 +5,7 @@
 *To change an item, change its source. The register and the decision record win over this view.*
 
 **Register:** 108 rows: 95 open · 13 finished (not listed).
-**Backlog:** 182 open stories.
+**Backlog:** 225 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
 
@@ -19,7 +19,6 @@
 | PL-11 | Working-organisation selection and switching; zero, one or several organisations at login | Platform / Identity | `NEEDS_BUSINESS_DECISION` | PL-01, PL-10 | — |
 | PL-14 | Service-provider roles: the Owner record (D-313), PublicDigit Governance Engineer charter and appointments (D-315), the Administrator model; Geography authority only by a D-84 steward appointment (D-314) | Platform | `NEEDS_BUSINESS_DECISION` | PL-06 (migration), Identity person reference | PBDIGIT-360 |
 | MEM-04 | Admission guard covers the S2 facts | Membership | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-355 (guard gap) |
-| MEM-07 | Application journey: draft, submit, completeness, recommendation, decision, effective date | Membership (steps) + Governance (authority) | `NEEDS_BUSINESS_DECISION` | GOV-*, ORG-*, ID-04 | PBDIGIT-402 |
 | MEM-08 | Procedure configuration and versions | Membership | `NEEDS_BUSINESS_DECISION` | MEM-07 | — |
 | MEM-11 | Former-member read-only history and the ended person's route | Membership | `NEEDS_BUSINESS_DECISION` | MEM-01 | — |
 | MEM-16 | Attested import (history without a term). Option A (Principal ruling 2026-11-21, IR-P-03): registration does not wait for Organisation S4; a supplied unit is kept as unconfirmed placement information, never a placement. Decisions 1–3 (2026-11-21, IR-P-04): no-term history allowed, never invented (it starts lapsed, D-177 §3); hand-over to Organisation by an explicit contract approved in principle; root default kept until a placement act | Membership | `NEEDS_BUSINESS_DECISION` | — (not S4) | P-O-1 row 5c; PBDIGIT-401 |
@@ -73,6 +72,7 @@
 | PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | `NEEDS_TACTICAL_DESIGN` | — (brought forward by D-356: before S3-1e and Newsletter R1) | — |
 | MEM-05 | Real authority answer behind `AuthorityCheckPort` | Governance → Membership | `BLOCKED_BY_DEPENDENCY` | GOV-01 … GOV-04 | — |
 | MEM-06 | Executors wired: scheduled resignation, held exclusion | Membership + Organisation | `BLOCKED_BY_DEPENDENCY` | PL-13 | PBDIGIT-385 P-O-3 |
+| MEM-07 | Application journey: draft, submit, completeness, recommendation, decision, effective date | Membership (steps) + Governance (authority) | `NEEDS_TACTICAL_DESIGN` | GOV-*, ORG-*, ID-04 | PBDIGIT-402 |
 | MEM-09 | Admission → initial placement (D-210 §6 mechanism; requested-unit retention G-3). Option A: admission itself does not wait for this; it is the later S4 integration step | Membership + Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04 | PBDIGIT-402, PBDIGIT-403 (S4-e) |
 | MEM-10 | Digital membership card | Membership | `NEEDS_TACTICAL_DESIGN` | MEM-07 | — |
 | MEM-12 | Member and administrator read contracts (S2 facts) | Membership | `NEEDS_TACTICAL_DESIGN` | ID-05 (R-1, accepted D-365) | PBDIGIT-365 (request) |
@@ -81,7 +81,7 @@
 | ORG-01 | Organisation bounded context (S4) | Organisation | `NEEDS_TACTICAL_DESIGN` | S3 | PBDIGIT-403 (epic) |
 | ORG-02 | Units, root unit (identity derived from the organisation id), hierarchy, unit lifecycle | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-01 | — |
 | ORG-04 | Belonging and placement; initial placement after admission; official placement from unconfirmed supplied information (Option A); read models show two independent dimensions: belonging basis (default / by act) and supplied information (none / unresolved / resolved) (IR-P-04) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-02, GOV authority | PBDIGIT-403 (S4-e) |
-| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | PBDIGIT-445; PBDIGIT-454 (person record for applicant-admitted members: design authorised, D-597) |
+| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | PBDIGIT-445; PBDIGIT-454 (person record and link for applicants: design authorised (D-597), committed `6a1526d54`; needed before applying, not only for the newsletter; Q-P0 … Q-P5; review RV-20261214-06 running) |
 | ORG-08 | Legacy committee screens: retire when S3/S4 replace them | Organisation / Governance | `BLOCKED_BY_DEPENDENCY` | GOV-*, ORG-* | PBDIGIT-383, 384 |
 | ORG-10 | Unit lifecycle events `UnitEstablished` / `UnitEnded` (full state, per-unit sequence) for Deliberation and Communication | Organisation | `NEEDS_ARCHITECTURE_DESIGN` | ORG-02 | PBDIGIT-403 (S4-g) |
 | GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `NEEDS_TACTICAL_DESIGN` | GOV-04; PL-13 (D-356) | PBDIGIT-389 |
@@ -158,7 +158,9 @@
 | PBDIGIT-245 | Step-4 security refusal renders missing error view and degrades to generic system error | 🟠 OPEN — not authorised |
 | PBDIGIT-247 | P-BINDING: bind a voter to a registered network (Security Policy) | 🟢 RESOLVED 2026-10-06 : plan approved, then RED, then GREEN (PO) |
 | PBDIGIT-249 | Email verification as election-scoped admission evidence | 🟡 OPEN — design decided (PO 2026-10-05); RED contract to be finalised; GREEN not authorised |
+| PBDIGIT-25 | Copy button must not scroll or submit the voting form | IN PROGRESS |
 | PBDIGIT-257 | Changing the membership mode crashes (HTTP 500) for any organisation that has an election | 🔴 OPEN — production-code defect, confirmed by code reading and class reflection (no runtime request was made for this story; the original IERVP-1 run on 2026-08-08 observed the HTTP 500) |
+| PBDIGIT-26 | Add "Copy Code" action to the Voter Verification page | IN PROGRESS |
 | PBDIGIT-261 | database-engine defaults contradict DB-1 (PostgreSQL only) | OPEN — technical debt |
 | PBDIGIT-262 | legacy migrations carry MySQL branches that are dead under DB-1 | OPEN — technical debt |
 | PBDIGIT-263 | the test base class claims per-test transaction isolation that it skips on PostgreSQL | OPEN — technical debt |
@@ -168,6 +170,7 @@
 | PBDIGIT-267 | Membership kernel test gaps TG-1 … TG-5 (test-only) | OPEN |
 | PBDIGIT-269 | Membership sensitivity-runner hardening (test tooling) | OPEN |
 | PBDIGIT-270 | Credential exposure — committed database password and tracked environment backups | OPEN |
+| PBDIGIT-273 | `VerifyVoterSlug`, the server-side voter-slug guard (V-1 … V-6 and the fixed lifetime) | IN PROGRESS |
 | PBDIGIT-274 | Voter-slug lifecycle — fixed lifetime, same slug through every step, replacement by a new row | IN PROGRESS |
 | PBDIGIT-275 | Voting request path — authorisation gaps around the slug guard | OPEN |
 | PBDIGIT-276 | The exception renderer logs the raw voter slug | OPEN |
@@ -183,6 +186,7 @@
 | PBDIGIT-287 | Every proxy is trusted, so the client IP can be spoofed (deployment-dependent) | OPEN |
 | PBDIGIT-288 | IP limit enforcement gaps, visibility and IP data minimisation (medium findings) | OPEN |
 | PBDIGIT-289 | An opened election without a voting end time falls back to SetupNomination, and its security settings become editable again | OPEN |
+| PBDIGIT-29 | Organisation Context Discovery | PROPOSED |
 | PBDIGIT-290 | Resolving the committee-creation handler queries the database, so constructing its controller does too | OPEN |
 | PBDIGIT-291 | An outbox adapter test passes on any database failure, so it proves little | OPEN |
 | PBDIGIT-292 | A hard-coded `testing` database connection carries a plaintext password in a tracked file | OPEN |
@@ -265,15 +269,40 @@
 | PBDIGIT-387 | a legacy migration creates a table named `false` (F-2) | Status (2026-11-18, D-289): OPEN |
 | PBDIGIT-389 | Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder | IN PROGRESS (created 2026-11-18) |
 | PBDIGIT-39 | The IP vote limit is applied to demo elections, and has no safe default for real ones | ✅ Defect A (demo exemption) FIXED AND VERIFIED 2026-08-06 — authorised by the Product Owner (*"if this ip restriction is used in Demo, then we need to remove it"*) |
+| PBDIGIT-391 | an Audit consumer for domain events | PROPOSED |
+| PBDIGIT-393 | Two vote-casting specs are stale against their pages (18 tests) | IN PROGRESS |
 | PBDIGIT-394 | The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`) | DEFERRED: OUT OF SCOPE (Principal, 2026-11-29: "election is out of scope") , consistent with D-146 (Election and Voting are outside the minimum package) |
+| PBDIGIT-395 | Governance discovery: controlled configurability and constitutional rules | PROPOSED |
+| PBDIGIT-396 | Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip" | PROPOSED |
+| PBDIGIT-397 | bring the new Governance model under the PHPStan gate | PROPOSED |
+| PBDIGIT-398 | boundary guards for the Forum journey (S4, S5 and S6 entry criteria) | PROPOSED |
 | PBDIGIT-399 | a failed database COMMIT leaves Governance's transaction level open for the rest of that request or job attempt | DONE: ACCEPTED by the Principal 2026-11-23 for development and test (with the limitations below), committed together with this text |
 | PBDIGIT-40 | The voting completion page has never worked | OPEN — not authorised |
 | PBDIGIT-400 | synchronise the project records with the committed code (decision record, status file, backlog labels) | IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) |
+| PBDIGIT-402 | membership admission journey for new members (MEM-07) | IN PROGRESS |
+| PBDIGIT-403 |  | PROPOSED |
+| PBDIGIT-404 | closing a unit across Organisation and Governance (discovery) | PROPOSED |
+| PBDIGIT-405 |  | PROPOSED |
+| PBDIGIT-406 |  | IN PROGRESS |
+| PBDIGIT-407 |  | PROPOSED |
+| PBDIGIT-408 |  | PROPOSED |
+| PBDIGIT-409 | Governance `decide()`: rollback-error diagnostics and the catch-branch rollback (follow-up to PBDIGIT-399) | PROPOSED |
 | PBDIGIT-41 | Demo provisioning has two paths and the documented one is broken | OPEN — not authorised |
+| PBDIGIT-410 | Governance StartTenure: apply the appointment-evidence checks when a term is recorded (follow-up to D-360) | PROPOSED |
+| PBDIGIT-411 | Governance: check an editor designation's values when a resolution is recorded (follow-up to D-361) | PROPOSED |
+| PBDIGIT-412 | Identity I-4 test hardening (follow-up to the I-4 review) | PROPOSED |
+| PBDIGIT-413 | Governance command fingerprint throws on invalid UTF-8 instead of a refusal | PROPOSED |
+| PBDIGIT-414 | Governance's organisation migrations are missing from the migration-approval manifest | PROPOSED |
 | PBDIGIT-415 | Legacy members cannot be loaded as domain Members (no `personal_info`, no membership type) | INVESTIGATED 2026-11-27: awaiting a Principal decision (report: docs/publicdigit/reviews/2026-11-27-pbdigit-415-legacy-member-reconstitution-investigation.md ) |
 | PBDIGIT-417 | The renewal-reminder job references a mailable that does not exist | OPEN — recorded only; not authorised |
+| PBDIGIT-418 | PL-13 P3b — Governance's `OrganisationDays` and the two-phase `UnitsAsAt` existence boundary (deferred) | PROPOSED |
+| PBDIGIT-419 | S-6 — the founding registrar's first sign-in (I-6 bootstrap and Platform founding step 6) and the calendar-recording authority (D-416), for the synthetic pilot organisation | IN PROGRESS |
 | PBDIGIT-42 | Define the semantics of `overlay_influence_chain` (audit schema) | OPEN — decision required |
+| PBDIGIT-421 | 17 legacy Membership committee tests fail on PostgreSQL (pre-existing) | PROPOSED |
+| PBDIGIT-422 | Reissuing the founding registrar's code after it expires unredeemed | PROPOSED |
+| PBDIGIT-423 | Claim redemption — production readiness: response timing and the throttle's client key behind a proxy | PROPOSED |
 | PBDIGIT-424 | Records correction after the Membership dependency audit (documentation only) | NEW (created 2026-11-27 by Session A; authorised by D-438 (Q-M5) ) |
+| PBDIGIT-426 | Governance Domain — attest-register-package content accepts strings only | PROPOSED |
 | PBDIGIT-428 | Forum DDD Discovery — Slice 1 (what root Forum Release 1 needs), Slice 2 recorded | ✅ DONE (2026-11-28): the gate is decided as D-445 (M-1 = b posting in the minimum target; M-2 = a the moderation minimum only; M-3 = b one slice); records corrections routed to PBDIGIT-424 items 13–17; no implementation authorised |
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |
 | PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | ACCEPTED for development and test (D-502, 2026-12-04, with conditions) and MERGED locally into election-flow-updated (2026-12-05, by the EKS session on the Principal's authorisation; not pushed, not deployed) (previously: IMPLEMENTED test-first on branch organisation/pbdigit430-iana-zone-known (Session O-430, 2026-12-04; RED 020291b21, GREEN c15539b53); awaiting acceptance; not merged ; before that: implementation authorised (dev/test only, D-499); E-5 briefing authorised ; before that: DESIGNATED — EKS-118 P3-3 pilot task, D-471) |
@@ -289,20 +318,34 @@
 | PBDIGIT-442 | Membership references namespaces that do not exist (TenantAuth, Subscription) | OPEN (not scheduled) |
 | PBDIGIT-443 | the S-5 import report's reads share no snapshot | OPEN (not scheduled) |
 | PBDIGIT-444 | an S-3 person-record integrity failure carries the SQL bindings (name, e-mail) in its exception chain | OPEN (not scheduled) |
-| PBDIGIT-454 | a person admitted by application has no Organisation person record, so the newsletter cannot reach them (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
+| PBDIGIT-446 | S-7 Newsletter R1 — the Communication context's first capability | IN PROGRESS |
+| PBDIGIT-447 | G-1 — Governance's published newsletter authority and participation answers | IN PROGRESS |
+| PBDIGIT-448 | O-1 — Organisation's published "now" | IN PROGRESS |
+| PBDIGIT-449 | Governance S3-1d-4 review — remaining F2/F7 wording (D-368 follow-up) | PROPOSED |
+| PBDIGIT-45 | What should a real election do when a safeguard is not configured? | PROPOSED |
+| PBDIGIT-450 | Governance: the committee decision establishing a newsletter series (backlog; NOT PLANNED, NOT AUTHORISED) | PROPOSED |
+| PBDIGIT-451 | Governance: a strict upper bound on the evidence read after the knowledge-boundary close (backlog; NOT PLANNED, NOT AUTHORISED) | PROPOSED |
+| PBDIGIT-452 | The Architecture suite's PHP-pinned guard tests versus the CI PHP version (backlog; NOT PLANNED, NOT AUTHORISED) | IN PROGRESS |
+| PBDIGIT-453 | `composer merge-gate` calls a Deptrac binary that no longer exists (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
+| PBDIGIT-454 | a person admitted by application has no Organisation person record, so the newsletter cannot reach them (backlog; PROPOSED; NOT AUTHORISED) | AUTHORISED |
 | PBDIGIT-455 | no warning when the implementation roadmap falls behind the decision record and the backlog (backlog; PROPOSED; NOT AUTHORISED) | PROPOSED |
 | PBDIGIT-47 | A voter is sent to the organisation page during a live election | ✅ FIXED AND BROWSER-VERIFIED 2026-08-06/07 — closed by PBDIGIT-58B as designed (commits 2343b783 , b6e16a04 ) |
 | PBDIGIT-49 | Voter eligibility has two homes, and `PBDIGIT-35` named the wrong one | OPEN — not authorised |
 | PBDIGIT-50 | Election times are not converted to the viewer's timezone | OPEN — not authorised |
 | PBDIGIT-51 | Error pages cannot render, so every 500 is opaque | OPEN — not authorised |
+| PBDIGIT-58 | Complete the legacy election-state migration | IN PROGRESS |
 | PBDIGIT-59 | Which timestamps are constitutional? The lifecycle and the persisted schedule disagree | 🟡 ARCHITECTURE DECISION REQUIRED |
+| PBDIGIT-60 | Result Visibility never became a first-class capability during the constitutional migration | PROPOSED |
 | PBDIGIT-62 | The "already voted" exclusion never fires at login: a tenant scope defeats it | ✅ REPAIRED 2026-08-07 — authorised by the Product Owner as a bounded fix |
 | PBDIGIT-64 | An election can enter voting with no candidates | OPEN — not authorised |
 | PBDIGIT-65 | A voter's eligibility depends on which page they last visited | OPEN — not authorised |
 | PBDIGIT-66 | Establish Election-Only mode in the Election Constitution and in the lifecycle projection | OPEN — awaiting Product Owner / Architecture Board |
 | PBDIGIT-67 | The election schedule input interprets browser-local time as UTC | OPEN — NOT AUTHORISED FOR IMPLEMENTATION |
+| PBDIGIT-69 | Operating-core post-verification items (C-5 findings N-3…N-6) | PROPOSED |
 | PBDIGIT-69 | The voter-eligibility cache key is tenant-unaware | OPEN — NOT AUTHORISED FOR IMPLEMENTATION |
 | PBDIGIT-70 | Two files under `app/` cannot be parsed by PHP | ⚠️ PARTIALLY RESOLVED — ElectionUser.php repaired by the Product Owner 2026-08-12; VoterSlugStep.php still unparseable |
+| PBDIGIT-71 | W-2 structural guard scans comments as if they were code | PROPOSED |
+| PBDIGIT-72 |  | PROPOSED |
 | PBDIGIT-73 | `GREEN-5` labels two different slices, and the EM-IMPL-002 status picture is stale | 🔴 OPEN |
 | PBDIGIT-74 | Election notification selects zero recipients where eligible recipients exist | 🔴 OPEN — DECISION REQUIRED — NOT AUTHORIZED FOR IMPLEMENTATION |
 | PBDIGIT-75 | Newsletter authorization never verifies the named election belongs to the organisation | 🔴 OPEN — investigation complete for the verified part; NOT AUTHORISED FOR IMPLEMENTATION |

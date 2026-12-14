@@ -1,5 +1,7 @@
 # PBDIGIT-403 (epic): Organisation S4: units, existing-tree registration, placement, K-4, unit events
 
+**Status:** PROPOSED · needs tactical design; not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C) · `NEEDS_TACTICAL_DESIGN` (some stories `NEEDS_BUSINESS_DECISION`) · **Context:** Organisation · **D-266 phase:** S4, after Governance S3-1d / S3-1e are accepted · **Not authorised.**
 
 ## Business problem

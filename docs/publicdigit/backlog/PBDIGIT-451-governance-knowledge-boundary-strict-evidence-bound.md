@@ -1,5 +1,7 @@
 # PBDIGIT-451 — Governance: a strict upper bound on the evidence read after the knowledge-boundary close (backlog; NOT PLANNED, NOT AUTHORISED)
 
+**Status:** PROPOSED · needs a Principal decision before any planning (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 - **Status:** backlog. Created 2026-12-11 by Session A from the PBDIGIT-450 plan Rev 1.2, §4.2a and Q-450-7 (b). Needs a Principal decision before any planning.
 - **Finding (verified in code at `48f18afc8`):**
   - `KnowledgeBoundaryQuery::asKnownNow` closes, then reads `governanceClosedThrough`. The guarantee is **completeness**: nothing at or before the question's moment can still be recorded.

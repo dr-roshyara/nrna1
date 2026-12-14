@@ -1,5 +1,7 @@
 # PBDIGIT-418: PL-13 P3b — Governance's `OrganisationDays` and the two-phase `UnitsAsAt` existence boundary (deferred)
 
+**Status:** PROPOSED · deferred by D-425 and D-426; not in the minimum target (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-27 by Session A) · `PLANNED_NOT_AUTHORISED` · **Deferred by D-425 and D-426**: not part of the minimum target (D-423). It needs its own go. · **Contexts:** Governance (consumer of Organisation's published calendar) · **Kind:** story (split out of PBDIGIT-416)
 
 ## Business need

@@ -1,5 +1,7 @@
 # PBDIGIT-26 — Add "Copy Code" action to the Voter Verification page
 
+**Status:** IN PROGRESS · implemented 2026-08-06; awaiting browser verification (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Improvement (UX consistency) · **Epic:** `PBDIGIT-EPIC-05` Voting (public demo, step 4 — verification)
 **Created:** 2026-08-05 · **Implemented:** 2026-08-06 · **Status:** `IMPLEMENTED — AWAITING BROWSER VERIFICATION`
 

@@ -1,5 +1,7 @@
 # PBDIGIT-445: in-force members — MEM-12 M-1 and Organisation's K-4a interim root audience
 
+**Status:** DONE · closed for development and test (D-546): M-1 (D-537, D-538), K-4a.1 … K-4a.3 (D-540 … D-545), merged locally *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 - **Status:** PLAN APPROVED (D-536). **All slices done and merged locally: M-1 (D-537, D-538), K-4a.1 (D-540, D-541), K-4a.2 (D-543, D-544); K-4a.3 close-out (D-545).** Development and test only; not pushed. **CLOSED for development and test (D-546, 2026-12-10)**, after the close-out review (ACCEPT WITH CONDITIONS, wording fixed). A-9 is evidenced in part: open are the PBDIGIT-398 guard and S-7's consumer clause.
 - **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2.
 - **Owner:** Session A (the minimum capability: founded organisation → import (S-5, done) → **in-force members** → Newsletter R1 → root Forum).

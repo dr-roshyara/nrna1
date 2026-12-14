@@ -1,5 +1,7 @@
 # PBDIGIT-71 — W-2 structural guard scans comments as if they were code
 
+**Status:** PROPOSED · open, low priority (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Verification hardening (test infrastructure) · **Raised:** 2026-08-17, during `EM-IMPL-002` GREEN-2 · **Status:** OPEN · **Priority:** low (correctness of the guard's *reach*, not of the architecture it protects)
 
 ## The observation

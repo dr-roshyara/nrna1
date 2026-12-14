@@ -1,5 +1,7 @@
 # PBDIGIT-45 — What should a real election do when a safeguard is not configured?
 
+**Status:** PROPOSED · reframed 2026-08-06; engineering must not implement (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Discovery (business) · **Epic:** `PBDIGIT-EPIC-05` Voting · **Created:** 2026-08-06
 **Origin:** `PBDIGIT-39` Defect B — **extracted rather than implemented**, on the Product Owner's instruction
 

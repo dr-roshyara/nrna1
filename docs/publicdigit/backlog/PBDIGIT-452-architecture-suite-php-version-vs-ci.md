@@ -1,5 +1,7 @@
 # PBDIGIT-452 — The Architecture suite's PHP-pinned guard tests versus the CI PHP version (backlog; NOT PLANNED, NOT AUTHORISED)
 
+**Status:** IN PROGRESS · planning only (D-588 (2)): plan Rev 1.0 written (`7de483131`); the PHP version is deferred and an assessment requested (D-594); no implementation authorised *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 - **Status:** backlog. Created 2026-12-13 by Session A while verifying the PHP version boundary required by D-558 (1). It sits outside C-1a-g's scope, so it is recorded here rather than fixed in the slice. A Principal decision is needed before any planning.
 - **Finding** (verified in the repository on 2026-12-13):
   - `composer.json` requires `php: ^8.3` and sets no `config.platform`.

@@ -1,5 +1,7 @@
 # PBDIGIT-404: closing a unit across Organisation and Governance (discovery)
 
+**Status:** PROPOSED · deferred: not in the first Forum release (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C) · **DEFERRED: not in the first Forum release** (P-7 = Option 1, [PA] Principal 2026-11-21; awaiting formal D-number). Discovery resumes for a later release · **Context:** Organisation (owns the unit) + Governance (owns the committee) · **D-266 phase:** S4 (if in scope) · **Not authorised.**
 
 ## Business problem

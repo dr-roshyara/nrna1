@@ -1,5 +1,7 @@
 # PBDIGIT-426: Governance Domain — attest-register-package content accepts strings only
 
+**Status:** PROPOSED · not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-28 by Session A, from the GB-4 independent review GB4-1 / GB4-6) · **not authorised** · **Context:** Governance (owner) · **Discovered in:** PBDIGIT-425 (GB-4), outside its approved boundary (no Domain change).
 
 ## Why

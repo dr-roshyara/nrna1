@@ -1,5 +1,7 @@
 # PBDIGIT-396: Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip"
 
+**Status:** PROPOSED · F-1 deferred, out of scope; F-2 done (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** **F-1 DEFERRED: OUT OF SCOPE (Principal, 2026-11-29: "election is out of scope"; consistent with D-146)**. The finding is kept as evidence; no decision or work until Election and Voting return to scope · **F-2 DONE** (2026-11-27; see F-2 below) · found 2026-11-19 by Session B while rewriting the vote specs (PBDIGIT-393) · **Context:** legacy vote casting (`resources/js/Pages/Vote/CreateVotingPage.vue`, the live ballot rendered by `VoteController.php:458`) · **Kind:** product findings in a vote-casting area · **NOT authorised:** no voting behaviour was changed; a Principal decision is needed
 
 ## F-1: the displayed and the enforced selection rule differ (business impact: high)

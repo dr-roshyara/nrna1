@@ -1,5 +1,7 @@
 # PBDIGIT-411: Governance: check an editor designation's values when a resolution is recorded (follow-up to D-361)
 
+**Status:** PROPOSED · planned, not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-23 by Session A) · `PLANNED_NOT_AUTHORISED` · **Not authorised.** · **Context:** Governance (Domain) · **Kind:** follow-up (recording-time validation)
 **Found by:** the supplementary review of D-361 (`docs/publicdigit/architecture/reviews/2026-11-23-s3-1d-2-d361-supplementary-independent-review.md`, findings 1, 2, 3 and 6).
 

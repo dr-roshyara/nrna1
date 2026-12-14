@@ -1,5 +1,7 @@
 # PBDIGIT-408 (epic): operational and production readiness
 
+**Status:** PROPOSED · per story; not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C) · `NOT_ANALYSED` / per story · **Context:** Platform, Identity, all contexts · **D-266 phase:** independent; **gate to Milestone 2** (`DEVELOPMENT-STATUS.md` §E) · **Not authorised.**
 
 ## Business problem

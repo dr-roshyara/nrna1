@@ -1,5 +1,7 @@
 # PBDIGIT-410: Governance StartTenure: apply the appointment-evidence checks when a term is recorded (follow-up to D-360)
 
+**Status:** PROPOSED · planned, not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-23 by Session A) · `PLANNED_NOT_AUTHORISED` · **Not authorised.** · **Context:** Governance (Application) · **Kind:** follow-up (write-path validation)
 **Found by:** independent review of S3-1d-2 (`docs/publicdigit/architecture/reviews/2026-11-23-s3-1d-2-independent-review.md`, F2 context); D-360 (3).
 

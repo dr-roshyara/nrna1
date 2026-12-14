@@ -1,5 +1,7 @@
 # PBDIGIT-406 (epic): Newsletter S6 (Communication), the new context
 
+**Status:** IN PROGRESS · Newsletter R1 (D-351 (3)): C-0 merged (D-550); C-1a (D-561), G-1b (D-553), O-1 (D-554) accepted, not merged; C-1b design committed (`7de483131`); see PBDIGIT-446 *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C) · `BLOCKED_BY_DEPENDENCY` · **Context:** Communication · **D-266 phase:** S6 · **Not authorised.** The legacy newsletter stays frozen (D-310, D-312, PBDIGIT-390) and is **not extended**.
 
 ## Business problem

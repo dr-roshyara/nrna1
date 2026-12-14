@@ -1,5 +1,7 @@
 # PBDIGIT-402: membership admission journey for new members (MEM-07)
 
+**Status:** IN PROGRESS · MEM-07 design: part 1 Rev 2.3 committed (`fcf8caa2c`), re-review RV-20261214-03 running; rulings D-562 … D-575, D-582 … D-584, D-587, D-589 … D-592; no implementation authorised *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C; revised 2026-11-21 under **Option A**, review IR-P-03) · `NEEDS_BUSINESS_DECISION` · **Context:** Membership (steps) + Governance (authority) · **D-266 phase:** **S2**. Admission needs Governance's authority answer (S3-1e) and Identity I-4. **It does not need Organisation S4.** Official placement is a separate, later Organisation fact (PBDIGIT-403 S4-e) · **Not authorised.**
 
 > **Option A applied:**

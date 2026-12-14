@@ -1,5 +1,7 @@
 # PBDIGIT-395: Governance discovery: controlled configurability and constitutional rules
 
+**Status:** PROPOSED · not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-19) · **Context:** Governance (strategic) · **Kind:** strategic discovery · **Not authorised.** Nothing here is decided.
 **Source:** the Principal's brainstorming in `docs/publicdigit/architecture/brainstorming/governence/` (five AI-assisted conversations, 2026-11-18; untracked; **not authoritative**, EKP rule: AI-generated knowledge is never authoritative without human review).
 

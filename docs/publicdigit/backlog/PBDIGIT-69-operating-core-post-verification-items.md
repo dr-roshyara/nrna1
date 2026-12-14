@@ -1,5 +1,7 @@
 # PBDIGIT-69 — Operating-core post-verification items (C-5 findings N-3…N-6)
 
+**Status:** PROPOSED · four named items; each needs its own authorisation (its own rule) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Origin:** C-5 verification report (`docs/publicdigit/implementation/2026-08-17-EM-IMPL-001-c5-verification-report.md`), acceptance condition (2). **None blocks acceptance; each is a named backlog item, not a sentence in a reply.**
 
 | # | Item | Class |

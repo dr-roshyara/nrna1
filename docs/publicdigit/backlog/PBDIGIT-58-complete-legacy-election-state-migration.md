@@ -1,5 +1,7 @@
 # PBDIGIT-58 — Complete the legacy election-state migration
 
+**Status:** IN PROGRESS · strategy approved; 58A and 58B complete (its own status table) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Implementation epic · **Epic:** `PBDIGIT-EPIC-03` Election Management · **Created:** 2026-08-06 · **Rewritten capability-first 2026-08-06**
 **Discovery:** [`PBDIGIT-48`](PBDIGIT-48-election-state-has-four-representations.md) — **complete**. This epic implements its conclusion and adds no new discovery.
 **Pattern:** [`docs/pks/2026-08-06-legacy-consumer-migration-pattern-candidate.md`](../../pks/2026-08-06-legacy-consumer-migration-pattern-candidate.md) — filed as a KnowledgeOS **candidate**, not adopted.

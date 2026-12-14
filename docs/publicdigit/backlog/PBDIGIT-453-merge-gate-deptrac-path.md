@@ -1,5 +1,7 @@
 # PBDIGIT-453 — `composer merge-gate` calls a Deptrac binary that no longer exists (backlog; PROPOSED; NOT AUTHORISED)
 
+**Status:** PROPOSED · not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 - **Status:** proposed backlog item. Discovered 2026-12-14 by Session A (PD-Implementation-Engineer) while planning PBDIGIT-452 under D-588 (2). It is outside PBDIGIT-452's scope (the PHP version), so it is recorded here and not fixed there.
 - **Finding** (verified in the repository, 2026-12-14):
   - `composer.json` `scripts.merge-gate` runs `@php vendor/qossmic/deptrac-shim/deptrac analyse --no-progress`.

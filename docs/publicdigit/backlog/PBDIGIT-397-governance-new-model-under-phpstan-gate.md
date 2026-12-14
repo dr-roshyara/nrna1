@@ -1,5 +1,7 @@
 # PBDIGIT-397: bring the new Governance model under the PHPStan gate
 
+**Status:** PROPOSED · not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-19; first filed as PBDIGIT-396 by mistake, a number Session B already used, renumbered to 397) · **Context:** Governance (engineering quality) · **Kind:** tooling / test quality · **Not authorised.**
 **Found by:** S3-1c verification (PBDIGIT-389, D-335), evidence `docs/publicdigit/governance/evidence/2026-11-19-pbdigit389-s3-1c/07d-…`.
 

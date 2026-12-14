@@ -1,5 +1,7 @@
 # PBDIGIT-29 — Organisation Context Discovery
 
+**Status:** PROPOSED · discovery complete; awaiting decisions (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Discovery / Analysis (DDD) · **Epic:** `PBDIGIT-EPIC-01` Organisation Management
 **Created:** 2026-08-06 · **Status:** `DISCOVERY COMPLETE — awaiting decisions; no code changed`
 **Revision 3** — reordered **business-first** (lifecycle → events → implementation), and closes with a **Business Rule Matrix**. Rev 2 separated facts from interpretation and added the event trace; rev 1 was implementation-first. ID note: commissioned as "PBDIGIT-28"; that ID was already closed and IDs are never reused.

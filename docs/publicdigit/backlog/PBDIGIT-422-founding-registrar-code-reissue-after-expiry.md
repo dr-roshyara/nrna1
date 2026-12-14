@@ -1,5 +1,7 @@
 # PBDIGIT-422: Reissuing the founding registrar's code after it expires unredeemed
 
+**Status:** PROPOSED · not analysed; not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-27 by Session A, from the S-6c-1 review's observation S6c1-13) · `NOT_ANALYSED` · **Not authorised; outside D-433.** · **Contexts:** Platform (founding step 6), Identity (bootstrap reissue) · **Kind:** story (follow-up)
 
 ## What was observed

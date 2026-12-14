@@ -1,5 +1,7 @@
 # PBDIGIT-446: S-7 Newsletter R1 — the Communication context's first capability
 
+**Status:** IN PROGRESS · plan approved (D-548); C-0 closed and merged (D-549, D-550); C-1a accepted (D-561), not merged; C-1b design committed (`7de483131`), review not commissioned *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 - **Status:** PLAN APPROVED (D-548). **C-0 CLOSED (D-549)** on branch `communication/pbdigit446-c0` (`0d0cf39f6`, `626f64b77`, `21876577d`), **merged locally into `election-flow-updated` as `d3c5c0671` (D-550; no push)**. Every later slice needs its own GO.
 - **Epic:** PBDIGIT-406 ("Newsletter S6", the tracker's S-7).
 - **Plan:** `docs/plans/20261210-0815-s7-newsletter-r1-plan.md` Rev 2.4.1. **ADR:** `docs/publicdigit/adr/ADR_20261210_1200_Communication_Context_And_Newsletter_R1_Boundaries.md`.

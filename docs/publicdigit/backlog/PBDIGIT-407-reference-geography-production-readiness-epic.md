@@ -1,5 +1,7 @@
 # PBDIGIT-407 (epic): Reference Geography production readiness (P-1 … P-5)
 
+**Status:** PROPOSED · per story; not authorised (its own status: NEW) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-21 by Session C) · `NEEDS_BUSINESS_DECISION` / `BLOCKED_BY_DEPENDENCY` per story · **Context:** Reference Geography (+ Platform for the Owner) · **D-266 phase:** **independent, in parallel** (D-266, D-267) · **Not authorised.** The design is closed (D-267) and is **not** reopened.
 
 ## Business problem

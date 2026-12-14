@@ -1,5 +1,7 @@
 # PBDIGIT-48 — Login routing still reads a deprecated field instead of the constitutional lifecycle
 
+**Status:** DONE · implementation complete and PO-approved 2026-08-07 (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Discovery (architecture · **legacy consumer migration**) · **Epic:** `PBDIGIT-EPIC-03` Election Management · **Created:** 2026-08-06 · **Rewritten 2026-08-06** after verification
 **Found by:** diagnosing `PBDIGIT-47` on the live election `namaste 2026`
 

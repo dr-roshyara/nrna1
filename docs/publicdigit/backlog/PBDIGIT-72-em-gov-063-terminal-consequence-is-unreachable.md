@@ -1,5 +1,7 @@
 # `PBDIGIT-72` — `EM-GOV-063`'s terminal consequence is unreachable *(the same producer gap as P-7)*
 
+**Status:** PROPOSED · backlog, not authorised (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Raised:** 2026-08-18 · **Source:** `EM-DOM-001` Phase-2A design map, finding **V-8** · **Status:** 🔵 **BACKLOG — not authorized, not scheduled, not started.**
 
 ## The finding

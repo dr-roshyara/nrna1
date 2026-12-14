@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `da8730a5d` (2026-12-14): docs(status): the three design reviews are commissioned (PBDIGIT-402) |
-| Commits | 2121 ahead of `origin/election-flow-updated` |
+| HEAD | `9ed057309` (2026-12-14): docs(status): three design reviews running; 48 stories invisible in TODO recorded (PBDIGIT-455) |
+| Commits | 2122 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 99 (count only) |
 | Next free decision number | D-598 |
 | Backlog items | 301: open 182 · done 71 · other 48 |
@@ -390,6 +390,17 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): story status lines and the roadmap brought up to date** (the Principal: *"update the roadmap and fix the status lines now"*).
+  - **46 stories** gained a machine-readable status line, taken from their own status text or, for journey stories, from the recorded decisions. **No other text changed** (diff: added lines only). PBDIGIT-454's own line was updated to D-597.
+  - Invisible stories: **48 → 2.** PBDIGIT-31 is a pasted prompt, not a story; PBDIGIT-63 has no status; both are left for the Principal.
+  - The roadmap rows MEM-07, PL-13, ORG-06 and GOV-05 now carry today's designs and reviews. `TODO.md` lists 225 open stories.
+- **Parked as to-dos** (the Principal: *"keep all other things as todos and lets first fix this homework"*):
+  - the PHP version assessment (D-594; the start line is with the Principal);
+  - the permission-proposal review (RV-20261214-04);
+  - the three design reviews (running);
+  - PBDIGIT-455 (tooling; PROPOSED);
+  - the status of PBDIGIT-31 and PBDIGIT-63.
 
 - **2026-12-14 (PDGE): three design reviews running** (MEM-07 Rev 2.3, the PL-13 calendar, the PBDIGIT-454 person record); the permission-proposal review (RV-20261214-04) running. **Record gap found:** 48 backlog stories are invisible in `TODO.md` because of their status-line format, including the journey stories PBDIGIT-402, 405, 406, 445 … 453; the repair waits for the Principal's decision on the governance proposal and PBDIGIT-455.
 

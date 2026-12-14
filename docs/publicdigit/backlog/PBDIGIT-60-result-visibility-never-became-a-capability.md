@@ -1,5 +1,7 @@
 # PBDIGIT-60 — Result Visibility never became a first-class capability during the constitutional migration
 
+**Status:** PROPOSED · open: D-2 defect fixable; D-1 design open (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Domain model correction + defect · **Epic:** `PBDIGIT-EPIC-03` Election Management · **Created:** 2026-08-06 · **Revised:** 2026-08-06 (rev 2)
 **Found by:** the Product Owner, pointing at a "legacy voting button" on `/elections/namaste-2026-74d3721c/management`
 **Domain model supplied by:** the Product Owner — **it could not be derived from the repository**, and rev 1 of this ticket was wrong without it

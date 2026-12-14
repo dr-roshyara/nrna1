@@ -1,5 +1,7 @@
 # PBDIGIT-412: Identity I-4 test hardening (follow-up to the I-4 review)
 
+**Status:** PROPOSED · recorded only; not authorised (D-365 (3)) (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Status:** NEW (created 2026-11-26 by Session A) · `PLANNED_NOT_AUTHORISED` · **Recorded only; not authorised (D-365 (3)).** Implementing it needs its own Principal go. · **Context:** Identity (and the Platform adapter's tests) · **Kind:** follow-up (tests, guard, evidence, clean-up)
 **Found by:** the independent review of I-4, `docs/publicdigit/architecture/reviews/2026-11-26-pbdigit-349-i4-independent-review.md` (READY WITH NON-BLOCKING NOTES). **Parent:** PBDIGIT-349 (I-4 accepted, D-365).
 

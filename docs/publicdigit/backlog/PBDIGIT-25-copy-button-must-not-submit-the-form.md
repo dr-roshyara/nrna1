@@ -1,5 +1,7 @@
 # PBDIGIT-25 — Copy button must not scroll or submit the voting form
 
+**Status:** IN PROGRESS · fix applied 2026-08-05; awaiting runtime verification (its own status) *(status line normalised by PDGE, 2026-12-14, on the Principal's instruction "fix the status lines now"; the story's own text below is unchanged)*
+
 **Type:** Bug (UX) · **Epic:** `PBDIGIT-EPIC-05` Voting (public-demo variant of step 1, code entry)
 **Priority:** low effort · medium customer impact — it is on the **first screen a prospective customer sees in the public demo**
 **Created:** 2026-08-05 · **Fix applied:** 2026-08-05 · **Status:** `FIXED — AWAITING RUNTIME VERIFICATION`
