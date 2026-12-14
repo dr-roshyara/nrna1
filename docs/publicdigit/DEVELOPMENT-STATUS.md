@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `a6a2ad8dd` (2026-12-14): docs(status): principal reviewer's findings on the automation architecture routed; pointer verified (PBDIGIT-455) |
-| Commits | 2160 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 100 (count only) |
+| HEAD | `bbe54b5cb` (2026-12-14): docs(status): PBDIGIT-455 plan Rev 3.2 (reverse isolation test AC-19b) recorded (PBDIGIT-455) |
+| Commits | 2161 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 99 (count only) |
 | Next free decision number | D-608 |
 | Backlog items | 302: open 226 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): PBDIGIT-455 plan Rev 3.3** (`f790660f0`, sha256 `af626a82…`) specifies the reverse test AC-19b in full (§13.4).
+  - It covers the scan set and exclusions, and four detection layers: derived identifiers, PHP tokens, composer and npm manifests.
+  - It controls false positives, has one RED per layer, and proves non-vacuity at GREEN with a runtime run.
+  - It states its limits L-1 … L-5. **This answers the principal reviewer's finding 1.**
+  - **Next:** PD-Architect confirms the scope (§13.4 (8)).
+  - **Observation, verified by PDGE:** `composer.json:47` autoloads `EngineeringKnowledge\\` from `scripts/lib/`, so the product's autoloader loads the EKS tooling. This is outside D-607 (records tooling only). It goes to PD-Architect's boundary check, and is **not** a new finding of a defect.
 
 - **2026-12-14 (PDGE): PBDIGIT-455 plan Rev 3.2** (`65df8ba53`) adds the reverse isolation test AC-19b per design §5a.
   - It scans product code, configuration and `composer.json`/`package.json`, and refuses `.claude/scripts`, the tooling's file names and any include/require of `.claude/`.
