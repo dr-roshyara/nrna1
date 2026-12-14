@@ -37,6 +37,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
+## 📍 UPDATE (2026-12-14, PDGE): **D-581 … D-586 recorded; Q-R2 conflict referred back; MEM-07 rulings held for PD-Architect until Q-R2 is settled**
+- **D-581:** the Architect designs, the implementer writes the slice plan, and the Architect confirms coverage; this applies to every slice.
+- **D-582:** seven states; two terminal states; three terminal outcomes.
+- **D-583:** Q-R3 option B, `NoUnitNamed` allowed, never a root placement.
+- **D-584:** Q-R4, an Organisation unit.
+- **D-585:** review depth by tier; a Build Authorisation is always required.
+- **D-586:** commit ownership for commit-capable roles.
+- **Not recorded:** **Q-R2.** The supplied reviewer text says "for or against"; the Principal's direct selection says "no stance in R1". **Q-R1** stays open for decision 5.
+- **Role-correction plan Rev 1.3:** the essential questions are closed. Next: the Principal approves the consolidated role-review commission (draft fingerprinted at `11ce13fa5`; the plan fingerprint must be refreshed after Rev 1.3).
+- **MEM-07 next:** Principal settles Q-R2 → PDGE sends D-582 … D-584 and Q-R2 to PD-Architect → bounded Rev 2.2 → committed by PD-Architect, or by the Principal if blocked (D-586) → PDGE drafts the fresh review commission → Principal approves → PD-Reviewer.
+- **Next free decision: D-587.**
+
 ## 📍 UPDATE (2026-12-13, PDGE, evening): **MEM-07 Rev 2.1 correction routed to PD-Architect; fresh review commission to follow once Rev 2.1 is committed**
 - **Routed** to the live PD-Architect session: eight bounded points, design only.
   - PDGE verified a terminal-count defect in Rev 2 §3.1: it says "three terminal", but the table marks two.

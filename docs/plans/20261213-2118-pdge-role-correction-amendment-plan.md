@@ -1,5 +1,6 @@
-# PublicDigit role correction: one bounded amendment (role-review F-1, F-6, F-7, F-8; consistency with D-577 … D-579), EP-01 plan, Rev 1.2
+# PublicDigit role correction: one bounded amendment (role-review F-1, F-6, F-7, F-8; consistency with D-577 … D-579), EP-01 plan, Rev 1.3
 
+- **Rev 1.3 (2026-12-14, PDGE):** **Q-1 decided as D-585 and Q-2 as D-586** (register §11.363); D-581 recorded (design vs slice plan, which C-4 implements). C-5 follows D-585; a new **C-10** (commit-ownership rule in the index working cycle, with a contract test) follows D-586. The essential questions are now closed. The plan is ready for the Principal's review commission.
 - **Rev 1.2 (2026-12-13, PDGE, editorial; before any review):** Q-1 states what R3 adds beyond a Build Authorisation; Q-2 names the commit-capable roles and excludes the read-only PD-Reviewer. Prompted by the Principal's reviewer's "Principal review: PublicDigit status and next actions". That review's note on a stale `test_t19` name was already resolved in Rev 1.1.
 - **Rev 1.1 (2026-12-13, PDGE, editorial; before any review):** C-7 and its test now reuse the existing "Eight different states, never merged" model in `docs/publicdigit/DEVELOPMENT-STATUS.md` (canonical discovery: no second progress vocabulary), adding only the journey level. Q-1's recommendation is aligned with the Principal's reviewer's tier table ("R0 routine controls and automated checks"). Both changes were prompted by the reviewer's "Principal Architecture and Implementation Review" (conversation-borne).
 - **Status: PROPOSED.** Prepared by PDGE under the Stage 3 act `docs/publicdigit/governance/2026-12-13-role-activation-act-PDGE-stage3b.md` (amendment 1). **Planning only.** Nothing in this plan is approved, and no file named in §4 has been changed.
@@ -63,6 +64,7 @@ Every item below was found in the repository by PDGE on 2026-12-13. It is labell
 | C-7 | `pdge.md` (reporting) | Journey progress model: PDGE reports each capability (Membership, Newsletter, Forum) in the **existing eight states of `docs/publicdigit/DEVELOPMENT-STATUS.md`** ("Eight different states, never merged"; pointer, not a copy), plus one level they lack: **journey verified end to end** (an organisation completes the journey). "A class or API is not a capability" | V-7 |
 | C-8 | `pd-implementation-engineer.md` | "Session A operates as PD-Implementation-Engineer (D-577)" | V-8 |
 | C-9 | `.claude/agents/pdge.md`, `.claude/skills/role-pdge/SKILL.md` | **Only if** C-6 leaves them inconsistent: the skill's "in Stage 1: write no file" stays; add one line saying that Stage 3 writes follow the recorded act. No tool change to the agent (it stays read-only) | consistency |
+| C-10 | `docs/publicdigit/roles/00_index.md` (working cycle) | **Commit ownership (D-586):** every commit-capable role inspects its staged diff, commits explicit paths only, never another session's lines; a blocked commit is not routed around. PD-Reviewer is excluded (read-only). New test `RoleFamilyConsistencyTest::test_f8_commit_ownership_rule_is_stated` (RED today: no such rule in the index) | D-586 |
 
 **Disagreement recorded: KnowledgeOS/EKS material is not removed wholesale.** The instruction asks for "removal of irrelevant KnowledgeOS/EKS-specific material". What exists is of two kinds:
 - **scope exclusions**, for example *"Not KnowledgeOS, EKS, PKS"* in `00_index.md:16`;
@@ -136,7 +138,7 @@ The other three test suites were not separately classified; they lie under the s
 
 - [x] Verify defects against the repository (V-1 … V-8)
 - [x] Classify risk (R2)
-- [ ] Principal: Q-1, Q-2 (essential), Q-3, Q-4
+- [x] Principal: Q-1 (D-585), Q-2 (D-586). Q-3 and Q-4 (optional) remain open; the reviewer may comment on them
 - [ ] Principal commissions PD-Reviewer
 - [ ] Revision after review, if needed
 - [ ] Principal: Build Authorisation (the eight D-579 elements)
