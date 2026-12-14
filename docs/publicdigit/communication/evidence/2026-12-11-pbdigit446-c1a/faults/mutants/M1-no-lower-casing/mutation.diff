@@ -1,0 +1,20 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-11 19:08:21.987855999 +0100
++++ M1-no-lower-casing/CommunicationDependencyScan.php	2026-12-11 19:13:00.892044948 +0100
+@@ -200,7 +200,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -907,7 +907,7 @@
+ 
+     private static function lower(string $name): string
+     {
+-        return strtolower(ltrim($name, '\\'));
++        return ltrim($name, '\\');
+     }
+ 
+     /** A namespace prefix matches only up to a separator (C1P-9 (c)). */

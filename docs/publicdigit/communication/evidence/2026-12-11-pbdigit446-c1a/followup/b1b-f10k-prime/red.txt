@@ -1,0 +1,34 @@
+label: B1b F10 (k′) RED (tests only; scan as after B1)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /K-[78]|K′C-/ tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:26:44Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FF....                                                              6 / 6 (100%)
+
+Time: 00:00.048, Memory: 18.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-7 \IteratorIterator::__construct($i, $c) in a trait" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k′): a static call `iter...ct(…)`')
+not detected: expected `F10 (k′): a static call `iteratoriterator::__construct(…)``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:504
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-8 \IteratorIterator::__construct($i, $c) in a closure" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...\n};\n', 'F10 (k′): a static call `iter...ct(…)`')
+not detected: expected `F10 (k′): a static call `iteratoriterator::__construct(…)``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:504
+
+FAILURES!
+Tests: 6, Assertions: 6, Failures: 2.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-7 \IteratorIterator::__construct($i, $c) in a trait" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k′): a static call `iter...ct(…)`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-8 \IteratorIterator::__construct($i, $c) in a closure" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...\n};\n', 'F10 (k′): a static call `iter...ct(…)`')

@@ -1,0 +1,72 @@
+label: B4c RED: F3 (K-22, K-23, K-24, K-35) on the scan after B4b GREEN
+base: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /test_F10_k_double_prime_refuses.*"K-(2[234]|35) / tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-13T10:52:59Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFF                                                                4 / 4 (100%)
+
+Time: 00:00.053, Memory: 18.00 MB
+
+There were 4 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-22 trait method: return new parent($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): new parent(…) insid...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): new parent(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-23 arrow function: fn () => new self($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): new self(…) inside ...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): new self(…) inside an arrow function — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-24 static closure: return new static($i, $c) (the proven route)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): new static(…) insid...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): new static(…) inside a closure — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-35 trait method parameter default: new parent(new Agg(), 'X')" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): new parent(…) insid...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): new parent(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+FAILURES!
+Tests: 4, Assertions: 4, Failures: 4.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-22 trait method: return new parent($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): new parent(…) insid...oaded)')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-23 arrow function: fn () => new self($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): new self(…) inside ...oaded)')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-24 static closure: return new static($i, $c) (the proven route)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): new static(…) insid...oaded)')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-35 trait method parameter default: new parent(new Agg(), 'X')" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): new parent(…) insid...oaded)')

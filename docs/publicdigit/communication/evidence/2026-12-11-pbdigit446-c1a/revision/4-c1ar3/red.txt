@@ -1,0 +1,149 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:46:44Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 683 (  9%)
+............................................................... 126 / 683 ( 18%)
+............................................................... 189 / 683 ( 27%)
+.....................................................FFFFFFFFFF 252 / 683 ( 36%)
+FFFFFFF........................................................ 315 / 683 ( 46%)
+............................................................... 378 / 683 ( 55%)
+............................................................... 441 / 683 ( 64%)
+............................................................... 504 / 683 ( 73%)
+............................................................... 567 / 683 ( 83%)
+............................................................... 630 / 683 ( 92%)
+.....................................................           683 / 683 (100%)
+
+Time: 00:00.265, Memory: 16.00 MB
+
+There were 17 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$c, 'find'] with $c concatenated" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: §5.1: layer: a Domain file may name only Communication Domain, Shared Domain and PHP internal names, not `app\\contexts\\x`"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 'Date::now' (alias-like)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 ['DB', 'select'] (alias-like)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 usort 'Str::upper' (alias-like)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...r');\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$obj, 'm']" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$obj, 'm'] as a named callable argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this->repo, 'find'] (property fetch)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [new Issue(), 'find'] (new expression)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this->repo(), 'find'] (method-call result)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [Issue::make(), 'find'] (static-call result)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 unresolvable class string in a callable array" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+not detected: expected `C1aR-3: the class part`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F11 (3): the class part of the callable `['Nope\\MissingC1aR', 'm']` — §5.1: Domain purity: `nope\\missingc1ar` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 $o->run([$this->c, '__invoke'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): callable reference t...nvoke`')
+not detected: expected `F10 (j): callable reference to the method `__invoke``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 $o->run([new Issue(), 'createFromFormat'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F10 (f): callable reference t...ormat`')
+not detected: expected `F10 (f): callable reference to the method `createFromFormat``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+14) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 $o->run([$this->f(), 'bind'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): callable reference t...`bind`')
+not detected: expected `F10 (j): callable reference to the method `bind``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+15) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this, 'parent::m'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `parent::m`')
+not detected: expected `C1aR-3: the method part `parent::m``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+16) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this, 'parent::m'] as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `parent::m`')
+not detected: expected `C1aR-3: the method part `parent::m``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+17) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [self::class, 'a b'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `a b`')
+not detected: expected `C1aR-3: the method part `a b``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:452
+
+FAILURES!
+Tests: 683, Assertions: 1427, Failures: 17.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$c, 'find'] with $c concatenated" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 'Date::now' (alias-like)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 ['DB', 'select'] (alias-like)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 usort 'Str::upper' (alias-like)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...r');\n', 'C1aR-3: the class part')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$obj, 'm']" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$obj, 'm'] as a named callable argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the class part')
+  7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this->repo, 'find'] (property fetch)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the class part')
+  8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [new Issue(), 'find'] (new expression)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this->repo(), 'find'] (method-call result)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the class part')
+  10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [Issue::make(), 'find'] (static-call result)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 unresolvable class string in a callable array" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'C1aR-3: the class part')
+  12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 $o->run([$this->c, '__invoke'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): callable reference t...nvoke`')
+  13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 $o->run([new Issue(), 'createFromFormat'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F10 (f): callable reference t...ormat`')
+  14) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 $o->run([$this->f(), 'bind'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): callable reference t...`bind`')
+  15) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this, 'parent::m'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `parent::m`')
+  16) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [$this, 'parent::m'] as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `parent::m`')
+  17) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-14 [self::class, 'a b'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'C1aR-3: the method part `a b`')

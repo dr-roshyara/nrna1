@@ -1,0 +1,163 @@
+label: B4a RED: positions + F1 (K-10 … K-19, K-28) on the unchanged scan
+base: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /test_F10_k_double_prime_refuses.*"K-(1[0-9]|28) / tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-13T10:51:52Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFFFFFFF                                                       11 / 11 (100%)
+
+Time: 00:00.059, Memory: 18.00 MB
+
+There were 11 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-10 trait method: parent::__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-11 trait method: self::__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): self::__construct(…...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): self::__construct(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-12 trait method: static::__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): static::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): static::__construct(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-13 closure in a parentless class: parent::__construct($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a closure — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-14 arrow function in a class extending its own Domain Base: parent::__construct($i, $c)" ('final class P extends Base\n{...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside an arrow function — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-15 closure: self::__construct($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): self::__construct(…...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): self::__construct(…) inside a closure — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-16 closure: $f = parent::__construct(...) (first-class callable)" ('final class P extends Base\n{...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a closure — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-17 static closure: parent::__construct($i, $c) (fail closed)" ('final class P extends Base\n{...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a closure — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-18 trait method: PARENT::__CONSTRUCT($i, $c) (case)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-19 trait property hook: parent::__construct($this->i, $v)" ('trait T\n{\n    public string...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a trait property hook — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-28 trait promoted-parameter set hook: parent::__construct(new \EmptyIterator(), $v)" ('trait T { public function __c...) {} }', 'F10 (k″): parent::__construct...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): parent::__construct(…) inside a trait property hook — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+FAILURES!
+Tests: 11, Assertions: 11, Failures: 11.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-10 trait method: parent::__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-11 trait method: self::__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): self::__construct(…...oaded)')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-12 trait method: static::__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): static::__construct...oaded)')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-13 closure in a parentless class: parent::__construct($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-14 arrow function in a class extending its own Domain Base: parent::__construct($i, $c)" ('final class P extends Base\n{...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-15 closure: self::__construct($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): self::__construct(…...oaded)')
+  7) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-16 closure: $f = parent::__construct(...) (first-class callable)" ('final class P extends Base\n{...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  8) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-17 static closure: parent::__construct($i, $c) (fail closed)" ('final class P extends Base\n{...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  9) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-18 trait method: PARENT::__CONSTRUCT($i, $c) (case)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  10) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-19 trait property hook: parent::__construct($this->i, $v)" ('trait T\n{\n    public string...  }\n}', 'F10 (k″): parent::__construct...oaded)')
+  11) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-28 trait promoted-parameter set hook: parent::__construct(new \EmptyIterator(), $v)" ('trait T { public function __c...) {} }', 'F10 (k″): parent::__construct...oaded)')

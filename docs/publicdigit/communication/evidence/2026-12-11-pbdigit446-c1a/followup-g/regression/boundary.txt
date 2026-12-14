@@ -1,0 +1,18 @@
+label: regression: boundary test (C-1a-g)
+base: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --log-junit docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/followup-g/regression/boundary.xml tests/Architecture/CommunicationBoundaryTest.php
+date: 2026-12-13T10:54:48Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................................................................. 65 / 73 ( 89%)
+........                                                          73 / 73 (100%)
+
+Time: 00:00.060, Memory: 16.00 MB
+
+OK (73 tests, 154 assertions)
+
+exit status: 0
+== failing/erroring tests:

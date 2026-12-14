@@ -1,0 +1,53 @@
+label: B2 I1 narrowed RED (tests only; scan as after B1b)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /I1-[0-9]/ tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:27:11Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.....FFF                                                            8 / 8 (100%)
+
+Time: 00:00.049, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-8 $o->run(['DB', 'Other::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other::m`')
+not detected: expected `C1aR-3: the method part `Other::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:512
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-1 implode(' ', [$this->first, 'von Neumann'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR-3: the method part `von Neumann` of a callable array must be a plain identifier (R2412-4 (e))',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:587
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-2 in_array($x, [$a, 'n/a'], true)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ue);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR-3: the method part `n/a` of a callable array must be a plain identifier (R2412-4 (e))',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:587
+
+FAILURES!
+Tests: 8, Assertions: 8, Failures: 3.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-8 $o->run(['DB', 'Other::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other::m`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-1 implode(' ', [$this->first, 'von Neumann'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-2 in_array($x, [$a, 'n/a'], true)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ue);\n')

@@ -1,0 +1,135 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:45:35Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 664 (  9%)
+............................................................... 126 / 664 ( 18%)
+............................................................... 189 / 664 ( 28%)
+......................................FFFFFFFFFFFFFFF.......... 252 / 664 ( 37%)
+............................................................... 315 / 664 ( 47%)
+............................................................... 378 / 664 ( 56%)
+............................................................... 441 / 664 ( 66%)
+............................................................... 504 / 664 ( 75%)
+............................................................... 567 / 664 ( 85%)
+............................................................... 630 / 664 ( 94%)
+..................................                              664 / 664 (100%)
+
+Time: 00:00.249, Memory: 14.00 MB
+
+There were 15 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator uasort (by name)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (j): a call named `uasort`')
+not detected: expected `F10 (j): a call named `uasort``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (d): class `recursivearrayiterator` is refused in the Domain (its ancestor or interface `arrayiterator`; C1aR-2)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $it->uksort($f), untyped" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (j): a call named `uksort`')
+not detected: expected `F10 (j): a call named `uksort``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $x?->uasort($f), nullsafe" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (j): a call named `uasort`')
+not detected: expected `F10 (j): a call named `uasort``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->__invoke(1)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...(1);\n', 'F10 (j): a call named `__invoke`')
+not detected: expected `F10 (j): a call named `__invoke``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->call($this)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): a call named `call`')
+not detected: expected `F10 (j): a call named `call``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 \Closure::bind($f, null)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ll);\n', 'F10 (j): a call named `bind`')
+not detected: expected `F10 (j): a call named `bind``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->bindTo($o)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$o);\n', 'F10 (j): a call named `bindTo`')
+not detected: expected `F10 (j): a call named `bindTo``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->BINDTO($o), any case" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$o);\n', 'F10 (j): a call named `BINDTO`')
+not detected: expected `F10 (j): a call named `BINDTO``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->call(...), first-class callable" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types.....);\n', 'F10 (j): a call named `call`')
+not detected: expected `F10 (j): a call named `call``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 own method named call" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): a call named `call`')
+not detected: expected `F10 (j): a call named `call``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 [$f, '__invoke'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (j): callable reference t...nvoke`')
+not detected: expected `F10 (j): callable reference to the method `__invoke``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 'Closure::bind' in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (j): callable reference t...`bind`')
+not detected: expected `F10 (j): callable reference to the method `bind``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 [self::class, 'uasort'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): callable reference t...asort`')
+not detected: expected `F10 (j): callable reference to the method `uasort``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+14) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 [$f, 'call'] as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F10 (j): callable reference t...`call`')
+not detected: expected `F10 (j): callable reference to the method `call``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+15) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 'Closure::bind' as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...d');\n', 'F10 (j): callable reference t...`bind`')
+not detected: expected `F10 (j): callable reference to the method `bind``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:430
+
+FAILURES!
+Tests: 664, Assertions: 1408, Failures: 15.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 RecursiveArrayIterator uasort (by name)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (j): a call named `uasort`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $it->uksort($f), untyped" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (j): a call named `uksort`')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $x?->uasort($f), nullsafe" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$f);\n', 'F10 (j): a call named `uasort`')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->__invoke(1)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...(1);\n', 'F10 (j): a call named `__invoke`')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->call($this)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): a call named `call`')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 \Closure::bind($f, null)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ll);\n', 'F10 (j): a call named `bind`')
+  7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->bindTo($o)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$o);\n', 'F10 (j): a call named `bindTo`')
+  8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->BINDTO($o), any case" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$o);\n', 'F10 (j): a call named `BINDTO`')
+  9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 $f->call(...), first-class callable" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types.....);\n', 'F10 (j): a call named `call`')
+  10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 own method named call" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): a call named `call`')
+  11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 [$f, '__invoke'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (j): callable reference t...nvoke`')
+  12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 'Closure::bind' in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (j): callable reference t...`bind`')
+  13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 [self::class, 'uasort'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): callable reference t...asort`')
+  14) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 [$f, 'call'] as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'F10 (j): callable reference t...`call`')
+  15) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-13 'Closure::bind' as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...d');\n', 'F10 (j): callable reference t...`bind`')

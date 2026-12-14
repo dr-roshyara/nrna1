@@ -1,0 +1,6 @@
+code commit 36d56f126 (base 825ad2dba): git diff --stat 825ad2dba 36d56f126
+ developer_guide/communication/00_index.md          |   2 +-
+ .../communication/02_c1a_name_resolving_guard.md   |  94 +++-
+ .../CommunicationDependencyScanTest.php            | 486 +++++++++++++++++++++
+ .../Support/CommunicationDependencyScan.php        |  93 +++-
+ 4 files changed, 664 insertions(+), 11 deletions(-)

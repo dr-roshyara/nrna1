@@ -1,0 +1,798 @@
+diff --git a/developer_guide/communication/00_index.md b/developer_guide/communication/00_index.md
+index 645752f32..0497067db 100644
+--- a/developer_guide/communication/00_index.md
++++ b/developer_guide/communication/00_index.md
+@@ -5,6 +5,6 @@ The Communication bounded context (newsletter series, issues, send snapshots, de
+ | # | Guide | Slice | Status |
+ |---|---|---|---|
+ | 01 | [The boundary guard and the context skeleton](01_c0_boundary_guard.md) | C-0, C-0b | written with the slice; updated by the fix-up; corrected in C-1a (mechanism superseded; Q-C1-4, C0b2R-3, C0b2R-4) |
+-| 02 | [The name-resolving Communication guard](02_c1a_name_resolving_guard.md) | C-1a | written with the slice (plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11; D-551; GO-1, D-552) |
++| 02 | [The name-resolving Communication guard](02_c1a_name_resolving_guard.md) | C-1a, C-1a-r | written with the slice (plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11; D-551; GO-1, D-552); updated with the revision C-1a-r (Rev 2.4.14 §34; D-554) |
+ 
+ Later slices (C-1b domain, C-2 series/draft/send, C-3 delivery, C-4 opt-out, C-5 end to end) add one guide each when they receive their GO.
+diff --git a/developer_guide/communication/02_c1a_name_resolving_guard.md b/developer_guide/communication/02_c1a_name_resolving_guard.md
+index 7de9ba488..76a2d6c85 100644
+--- a/developer_guide/communication/02_c1a_name_resolving_guard.md
++++ b/developer_guide/communication/02_c1a_name_resolving_guard.md
+@@ -5,7 +5,7 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
+ 
+ ## Where it fits
+ - `tests/Architecture/Support/CommunicationDependencyScan.php` — the scan (a new class; `MembershipSourceScan`, which other contexts' guards use, is unchanged — Q-C1-3). It holds the prohibited inventory, the tables, the approved extensions, the Domain function allowlist (Appendix A) and the admitted `sprintf` conversions.
+-- `tests/Architecture/CommunicationDependencyScanTest.php` — the matrix of plan §7 (N1 … N33, N31a–c, F-N1 … F-N30, CE-1 … CE-12, P1 … P9, F-P1 … F-P10, L1 … L8) and the named closure tests of §6.
++- `tests/Architecture/CommunicationDependencyScanTest.php` — the matrix of plan §7 (N1 … N33, N31a–c, F-N1 … F-N30, CE-1 … CE-12, P1 … P9, F-P1 … F-P10, L1 … L8), the named closure tests of §6, and the C-1a-r revision (plan §34; D-554): CE-13 … CE-18, their controls, the key-normalisation test and L9.
+ - `tests/Architecture/CommunicationBoundaryTest.php` — the tree test (now on the scan), **`CONSUMER_ALLOWLIST`** (empty in C-1) and **`GOVERNANCE_ADMISSION`** (`null`), and C-0's 67 planted cases kept as regression.
+ - `tests/Architecture/baselines/published-language.json` — the A-3 publication authority the allowlist is checked against (Q-C1-2). C-1a lists nothing in it.
+ 
+@@ -20,7 +20,7 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
+ | `rule 3: prohibited` | the name or a namespace prefix of it is in the inventory (the Membership namespace, 12 models, 15 legacy-newsletter classes) — **even if published** |
+ | `§5.1: layer` | a Domain file names anything under `App\` other than Communication Domain or Shared Domain; a non-Infrastructure file names Communication Infrastructure |
+ | `§5.1: Domain purity` | a Domain file names a non-`App` class that is not a loaded PHP internal class (vendor, or unresolvable — nothing is autoloaded) |
+-| `F8` / `F10 (b)` / `F10 (d)` | a Domain file names an internal class of a non-approved extension; a date class; a refused class (`SplFileObject`, `ArrayObject`, `CallbackFilterIterator`, …) |
++| `F8` / `F10 (b)` / `F10 (d)` | a Domain file names an internal class of a non-approved extension; a date class; a refused class (`SplFileObject`, `ArrayObject`, `CallbackFilterIterator`, `Fiber`, `SplDoublyLinkedList`, `SplObjectStorage`, …) **or a class whose ancestor or interface is refused** (`RecursiveArrayIterator`, `SplQueue`, `SplStack`; C1aR-2, `class_parents`/`class_implements` on an already-loaded class, never autoloading) |
+ | allowed (rules 1, 2) | Communication's own names (Application may not name Infrastructure); Shared (any layer outside the Domain) |
+ | `rule 4: another context` | any other `App\Contexts\<X>\…`, unless the file is in `Infrastructure/` **and** the exact name is in `CONSUMER_ALLOWLIST` **and** in `published-language.json` |
+ | `rule 5: default deny` | any other `App\…` name (`App\Models`, `App\Services`, `App\Traits`, `App\Observers`, `App\Console`, …) |
+@@ -33,6 +33,15 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
+ - **F6**: in the Domain only constants of an approved extension; outside the Domain internal and `user` constants are allowed; an undefined constant is refused.
+ - **Domain only:** **F7** no dynamic invocation (`$f()`, `new $c`, `$o->$m()`, `$c::X`, `call_user_func*`, `forward_static_call*`); **F8** approved extensions `Core, standard, date, pcre, json, SPL, ctype, mbstring`; **F9** a string argument naming an existing function is that function; **F10** (a) the 129-function allowlist, (b) no date class or date construction, (c) `gmdate($f, $t)` with two positional arguments and `gmmktime` with six, (e) no backtick, `exit`, `echo`, `print`, inline HTML, `global`, superglobals, (f)/(f′) no callable reference to a non-allowlisted, argument-dependent or higher-order function, (g) only closures, arrow functions, first-class callables, literals or `null` in callable positions, no spread before them, (h) `is_a` without `allow_string`, `get_class` with an argument, (i) `mb_*` with the literal `'UTF-8'`, `sprintf`/`vsprintf` with one literal format whose conversions are exactly `b c d o s u x X F h H` (`e`, `E`, `f`, `g`, `G` and everything else refused — Q-C1-13 (b), D-551), sort flags only from `SORT_REGULAR|NUMERIC|STRING|NATURAL|FLAG_CASE`; **F11** callable arrays/strings whose class part looks like a class are classified like any class name.
+ 
++**The C-1a-r revision (plan §34, §34.8, §34.9; D-554: Q-C1-14 … Q-C1-18 all (a)) — Domain only:**
++- **F10 (d) by ancestry, `Fiber`, SPL** — see the table above.
++- **F10 (j) — refused method names:** a call (instance, nullsafe, static, first-class callable) **whatever the receiver**, and any callable reference (array, `'X::m'` string, in plain arguments too), named `__invoke`, `call`, `bind`, `bindTo`, `uasort`, `uksort`, `unserialize`, `__unserialize`, `__wakeup` (any case) → `F10 (j): a call named …` / `F10 (j): callable reference to the method …`. The receiver's type is unknown statically, so the name decides. **This is an intentional restriction of the guard, not a PHP requirement, and it applies even to the Domain's own methods** (accepted by the Principal, D-554): a Domain class may **declare** a method with one of these names, but no Domain code may **call** it — rename the method.
++- **C1aR-3 — class parts in callable positions** (every callable parameter of an allowlisted function, F10 (g)): the class part must be `$this`, `self::class`, `static::class`, `parent::class`, an `X::class` (X classified like any name) or a string that the **namespace classification** allows (`classVerdict`, not class existence — an own-Domain `'…\Newsletter\Issue::compare'` is allowed before the class exists). Any other first element — another variable (`[$obj, 'm']`, reversing F11's earlier allowance), a property fetch, `new`, a call result, an alias-like (`'Date::now'`, `['DB', 'select']`) or unresolvable string — is `C1aR-3: the class part …`. Write a callback on another object as a closure: `fn ($x) => $obj->m($x)`. The method part of a callable array must be a plain identifier (`[$this, 'parent::m']` → `C1aR-3: the method part …`), in callable positions and, for object/class first elements or class-like strings, in plain arguments. Outside callable positions F11 (6) is unchanged: plain data stays data.
++- **C1aR2-1 — callable-shaped data in call arguments:** an array literal written as a call argument that has a class-like string item (contains `\`, names a loaded class, starts with `App\`, or is a capitalised identifier such as `'DB'`) **and** a duplicate key after PHP's normalisation, a spread item, or an interpolated/concatenated string item → `C1aR2-1: …`. Defence in depth: PHP can still call such an array.
++- **Key normalisation (C1aR-1 with R2412-5):** array keys are read as PHP reads them — decimal-integer strings → int, `true`/`false` → 1/0, floats → truncated int, `null` → `""`. So `[false => 'X', true => 'm']` is a callable array classified by F11 (3). **Declared relaxation (R2413-2):** before C-1a-r such bool/float keys failed closed as F7; constant-expression keys (`self::K =>`, `\PHP_INT_SIZE - 8 =>`) still do. `test_C1aR2_1_key_normalisation_follows_php_array_semantics` evaluates each literal in PHP and compares.
++- **F10 (h′) — class-name arguments:** for `new` of an internal class whose constructor has a parameter named `class` or ending in `Class` that admits a string (by Reflection; today `IteratorIterator`'s `?string $class` outside refused classes), that argument must be absent or an `X::class`; a string, variable, literal `null`, named or spread argument → `F10 (h′): …` (a runtime class name would be autoloaded). `new \IteratorIterator($it)` is allowed.
++- **L9 — the inventory cannot drift:** by Reflection over every class and interface of the approved extensions (inherited methods included), the methods with (i) a `callable`/`Closure` parameter, (ii) a class-name parameter admitting a string, (iii) the name `unserialize`/`__unserialize`/`__wakeup` are compared with the **pinned set** `L9_PINNED_HITS` (113 on PHP 8.5.11; every `Exception`/`Error` class declares `__wakeup`). Each hit must be covered, which L9 decides by **running the scan** on a probe: `\X::class` → F10 (d); `$x->m()` → a refused call name; `new \X($a, 'X\Y')` → F10 (h′). A new PHP version that adds a hit, or a removed coverage entry, fails L9 naming the method.
++
+ ## Design decisions
+ - **php-parser's `NameResolver`, not a hand-written tokenizer** (Q-C1-1, ruled): the repository's established mechanism (ES-005.4: consume, never a second); it is built on PHP's own tokenizer.
+ - **A new scan class** rather than a change to `MembershipSourceScan` (Q-C1-3).
+@@ -42,6 +51,7 @@ C-0's guard matched **import text** with regular expressions, and its re-check (
+ - **No date class in the Domain** (Q-C1-11 (a), D-551): time enters as `int` epoch µs, the local date as a `Y-m-d` string.
+ - **Locale and encoding** (Q-C1-12 (a), Q-C1-13 (b), D-551): no `iterator_to_array`, no `ctype_*`, literal `'UTF-8'`, a checked `sprintf` grammar; L8 re-proves at run time that `F`, `h`, `H` are locale-free.
+ - **Every violation names its rule first** (`<path>: <rule>: <detail>`), so every negative test asserts the rule that fired (PR6-6).
++- **C-1a-r (D-554):** close the routes by which Domain code could run a callable or name a class chosen at run time through internal APIs (F10 (d) ancestry, `Fiber`, SPL `unserialize`, F10 (j), F10 (h′)), through callable positions (C1aR-3) or through callable-shaped data (C1aR2-1); keep the inventory honest with L9. The name-based refusals are restrictions chosen by the guard because types are unknown statically — they are not PHP requirements.
+ 
+ ## How it works
+ The file predicate and the text rules (`scanSource`):
+@@ -103,10 +113,10 @@ PCRE errors are violations, never "no match" (C0b2R-5):
+ 
+ ## Testing
+ ```bash
+-php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationDependencyScanTest.php   # 632 tests
++php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationDependencyScanTest.php   # 716 tests (since C-1a-r)
+ php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationBoundaryTest.php       # 73 tests
+ ```
+-Fixture functions and constants have unique fixture-only names guarded by `function_exists`/`defined`; fixture files live in the system temporary directory, never in the repository. L5 fails if an approved extension is missing; L8 fails (never skips) if the locale `de_DE.UTF-8` or `de_DE.ISO-8859-1` is missing — record `php -v`, `php -m` and `locale -a` with every evidence run. Evidence (RED-0, RED, GREEN, planted faults against the real tree, mutants of the scan, regression by test name): `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/`.
++Fixture functions and constants have unique fixture-only names guarded by `function_exists`/`defined`; fixture files live in the system temporary directory, never in the repository. L5 fails if an approved extension is missing; L8 fails (never skips) if the locale `de_DE.UTF-8` or `de_DE.ISO-8859-1` is missing — record `php -v`, `php -m` and `locale -a` with every evidence run. Evidence (RED-0, RED, GREEN, planted faults against the real tree, mutants of the scan, regression by test name): `docs/publicdigit/communication/evidence/2026-12-11-pbdigit446-c1a/`; the C-1a-r revision (one RED/GREEN per behaviour, planted faults, regression): its `revision/` folder. **L9 is pinned to a PHP version:** after a PHP upgrade, a failing L9 names the new hit — cover it (F10 (d), (j) or (h′)) with a negative case, then add it to `L9_PINNED_HITS`; never pin an uncovered hit.
+ 
+ ## Pitfalls
+ - **A string argument that equals an existing function name is that function in the Domain (F9).** The test process loads Laravel's helpers, so strings such as `'now'`, `'value'`, `'info'`, `'event'`, `'e'` passed to any call in a Domain file are classified as vendor functions and refused (F4 (2)) — rename the value or take it from a constant. A data value exactly `define` is refused everywhere (F1 (iv)).
+@@ -114,15 +124,18 @@ Fixture functions and constants have unique fixture-only names guarded by `funct
+ - **Class names in comments are no longer flagged** (C1P-9 (a)), but **tables in comments still are** (text rule): "select from users" in a comment fails the guard, as in C-0.
+ - **The namespace must match the path exactly** (rule 0) — a lower-case folder such as `domain/` is still treated as the Domain layer (fail closed), and its namespace must spell `domain` too.
+ - **A namespace alias of a published namespace fails closed** (`use …\Application\Published as P;`, N28): import classes, not namespaces.
+-- **Files directly under `app/Contexts/Communication/` or in a folder other than the three layers** get the non-Domain, non-Infrastructure rules (like Application).
++- **A Domain method named `call`, `bind`, `__invoke`, `uasort`, `unserialize`, … cannot be called from Domain code** (F10 (j)), not even on `$this` — choose another name.
++- **`[$obj, 'm']`, `[$this->repo, 'find']` in `array_map`/`usort`/… are refused** (C1aR-3) — use `fn ($x) => $obj->m($x)`.
+ - Run tests in a worktree; restore `bootstrap/cache/services.php` after a suite that boots Laravel.
+ 
+ ## Stated limits (plan §5.1a, §7 "untested by design")
+-- Names and callables **built at runtime outside the Domain** (concatenation, `class_alias` with computed strings, reflection on runtime strings) are invisible. In the Domain, F7 refuses computed calls **written as syntax** (`$f()`, `new $c`, `$o->$m()`, `call_user_func`, …) — **not every computed call** (corrected after the independent review, C1aR-2). Known routes still open, pending the Principal's decision on a plan amendment:
+-  - **internal APIs that invoke a received callable (C1aR-2):** `new \Fiber($f)` then `->start()`; `(new \RecursiveArrayIterator($a))->uasort($f)` / `->uksort($f)` (F10 (d) matches exact class names, and `RecursiveArrayIterator` extends the refused `ArrayIterator`); `$closure->__invoke()`, `$closure->call($o)`, `\Closure::bind`;
+-  - **class names supplied at run time to a callable (C1aR-3):** `[$c, 'find']` with `$c` built by concatenation (F11 admits `[$var, 'm']`, assuming `$var` is an object), and alias-like class parts without a backslash — `'Date::now'`, `['DB', 'select']` — which F11 (6) treats as data although Laravel's default facade aliases resolve them at run time.
+-  - **callable-shaped arrays the scan treats as data (C1aR2-1, focused re-check):** three items with an overwritten key (`[0 => 'x', 0 => 'X', 1 => 'm']`), a spread item (`[...['X'], 'm']`), an interpolated method name (`['X', "create{$y}"]`). In an allowlisted function's callable position F10 (g) still refuses them; as an argument of a method call they pass.
+-- **Keyed callable arrays** (`[1 => 'm', 0 => 'X']`) are read in PHP's index order (C1aR-1); a computed key next to a string item is refused (F7). A refused method name (`createFromFormat`, `fromCallable`) is refused whatever the class part looks like (C1aR-5).
++- Names and callables **built at runtime outside the Domain** (concatenation, `class_alias` with computed strings, reflection on runtime strings) are invisible. In the Domain, F7 refuses computed calls **written as syntax** (`$f()`, `new $c`, `$o->$m()`, `call_user_func`, …) — **not every computed call**. The routes found by the independent review (C1aR-2, C1aR-3, C1aR2-1) and by the plan review (SPL `unserialize`, `IteratorIterator`'s class name) are **closed by C-1a-r** (see Key rules). **Limits remain limits:**
++  - **untyped received objects (FC1-7):** a refused-class object received *untyped* (e.g. an untyped `$fb` that is a `Fiber`, then `->start()`) is not seen; only the typed form is refused;
++  - **array literals only (C1aR2-1):** an array held in a variable or constant and passed later is not seen; running it still needs a callable position (C1aR-3) or a refused internal route;
++  - **untyped callbacks (L9):** Reflection does not see callbacks or class names in untyped parameters;
++  - **dispatch outside the Domain:** `[static::class, …]` and `$this` may dispatch to subclasses defined elsewhere; C-1b's Domain classes are `final`. Shared Domain classes are not walked for ancestry (A-6 governs Shared);
++  - **F10 (h′) checks `new` only:** a Domain subclass of `IteratorIterator` passing a class name via `parent::__construct(…)` is not checked (C-1a-r evidence, deviations L-a).
++- **Keyed callable arrays** (`[1 => 'm', 0 => 'X']`, `[false => 'X', true => 'm']`) are read in PHP's index order after PHP's key normalisation (C1aR-1, R2412-5); a constant-expression or other computed key next to a string item is refused (F7). A refused method name (`createFromFormat`, `fromCallable`, the F10 (j) names) is refused whatever the class part looks like (C1aR-5, R2412-4 (d)).
+ - **A PHP file outside `Domain/`, `Application/` and `Infrastructure/`** (including directly under `app/Contexts/Communication/`) is a rule-0 violation (fail closed; C1aR-4). Non-PHP files there (the README) get the text rules only.
+ - A namespaced function defined **outside Communication** and loaded after the bootstrap could shadow a global one at run time (F1 forbids such declarations inside Communication).
+ - Outside the Domain, `user` constants are allowed whatever their origin — constants carry no file (C1P22-6).
+@@ -131,4 +144,4 @@ Fixture functions and constants have unique fixture-only names guarded by `funct
+ - Indirect execution through objects the Domain received (`jsonSerialize`, `__toString`, `Countable::count`, user iterators) belongs to those objects (FC1-7).
+ - It is a source-architecture guard, not a runtime security boundary.
+ 
+-**Traceability:** PBDIGIT-446 C-1a · plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11 §5, §6, §7, §10, §11 A1–A7, Appendices A/B · D-551 (Q-C1-10 (i), Q-C1-11 (a), Q-C1-12 (a), Q-C1-13 (b)) · D-552 (GO-1) · Q-C1-1 … Q-C1-6 · C0b2R-1 … C0b2R-6 · D-548 · ADR_20261210_1200 · D-210, D-354, D-331, D-408.
++**Traceability:** PBDIGIT-446 C-1a · plan `docs/plans/20261210-1553-pbdigit446-c1-communication-guard-and-domain-plan.md` Rev 2.4.11 §5, §6, §7, §10, §11 A1–A7, Appendices A/B · D-551 (Q-C1-10 (i), Q-C1-11 (a), Q-C1-12 (a), Q-C1-13 (b)) · D-552 (GO-1) · Q-C1-1 … Q-C1-6 · C0b2R-1 … C0b2R-6 · D-548 · ADR_20261210_1200 · D-210, D-354, D-331, D-408 · **C-1a-r:** plan Rev 2.4.14 §34, §34.8 (R2412-1 … 8), §34.9 (R2413-1 … 4) · D-553 (3) · D-554 (Q-C1-14 … Q-C1-18 (a)).
+diff --git a/tests/Architecture/CommunicationDependencyScanTest.php b/tests/Architecture/CommunicationDependencyScanTest.php
+index e9fe556b0..1e8340c0f 100644
+--- a/tests/Architecture/CommunicationDependencyScanTest.php
++++ b/tests/Architecture/CommunicationDependencyScanTest.php
+@@ -363,6 +363,90 @@ final class CommunicationDependencyScanTest extends TestCase
+         yield 'CE-10 ArrayObject' => [$d, self::php($d, '$o = new \\ArrayObject($a);'), 'F10 (d)'];
+         yield 'CE-10 is_a with allow_string' => [$d, self::php($d, '$b = is_a($x, $cls, true);'), 'F10 (h)'];
+         yield 'CE-10 get_class()' => [$d, self::php($d, '$c = get_class();'), 'F10 (h)'];
++
++        // C-1a-r (D-554; plan §34.2, §34.8, §34.9) — one behaviour at a time, in the order of §34.8 R2412-8
++        // (1) F10 (d) by ancestry: a class whose ancestor or interface is refused is refused (CE-13)
++        yield 'CE-13 RecursiveArrayIterator (ancestor ArrayIterator), uasort' => [$d, self::php($d, '(new \\RecursiveArrayIterator($a))->uasort($f);'), 'F10 (d): class `recursivearrayiterator`'];
++        yield 'CE-13 RecursiveArrayIterator as a type' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\RecursiveArrayIterator \$it): void\n    {\n    }\n}"), 'F10 (d): class `recursivearrayiterator`'];
++        yield 'CE-13 RecursiveArrayIterator::class' => [$d, self::php($d, '$c = \\RecursiveArrayIterator::class;'), 'F10 (d): class `recursivearrayiterator`'];
++        // (2) Fiber in F10 (d)
++        yield 'CE-13 new \\Fiber($f)' => [$d, self::php($d, '$fb = new \\Fiber($f);'), 'F10 (d): class `fiber`'];
++        yield 'CE-13 a received \\Fiber, started' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\Fiber \$fb): void\n    {\n        \$fb->start();\n    }\n}"), 'F10 (d): class `fiber`'];
++        // (3) F10 (j): calls named __invoke, call, bind, bindTo, uasort, uksort — whatever the receiver — and callable references
++        yield 'CE-13 RecursiveArrayIterator uasort (by name)' => [$d, self::php($d, '(new \\RecursiveArrayIterator($a))->uasort($f);'), 'F10 (j): a call named `uasort`'];
++        yield 'CE-13 $it->uksort($f), untyped' => [$d, self::php($d, '$it->uksort($f);'), 'F10 (j): a call named `uksort`'];
++        yield 'CE-13 $x?->uasort($f), nullsafe' => [$d, self::php($d, '$x?->uasort($f);'), 'F10 (j): a call named `uasort`'];
++        yield 'CE-13 $f->__invoke(1)' => [$d, self::php($d, '$r = $f->__invoke(1);'), 'F10 (j): a call named `__invoke`'];
++        yield 'CE-13 $f->call($this)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(\\Closure \$f): mixed\n    {\n        return \$f->call(\$this);\n    }\n}"), 'F10 (j): a call named `call`'];
++        yield 'CE-13 \\Closure::bind($f, null)' => [$d, self::php($d, '$g = \\Closure::bind($f, null);'), 'F10 (j): a call named `bind`'];
++        yield 'CE-13 $f->bindTo($o)' => [$d, self::php($d, '$g = $f->bindTo($o);'), 'F10 (j): a call named `bindTo`'];
++        yield 'CE-13 $f->BINDTO($o), any case' => [$d, self::php($d, '$g = $f->BINDTO($o);'), 'F10 (j): a call named `BINDTO`'];
++        yield 'CE-13 $f->call(...), first-class callable' => [$d, self::php($d, '$g = $f->call(...);'), 'F10 (j): a call named `call`'];
++        yield 'CE-13 own method named call' => [$d, self::php($d, "final class Fixture\n{\n    public function call(): int\n    {\n        return 1;\n    }\n\n    public function m(): int\n    {\n        return \$this->call();\n    }\n}"), 'F10 (j): a call named `call`'];
++        yield 'CE-13 [$f, \'__invoke\'] in a callable position' => [$d, self::php($d, "array_map([\$f, '__invoke'], \$xs);"), 'F10 (j): callable reference to the method `__invoke`'];
++        yield 'CE-13 \'Closure::bind\' in a callable position' => [$d, self::php($d, "array_map('Closure::bind', \$xs);"), 'F10 (j): callable reference to the method `bind`'];
++        yield 'CE-13 [self::class, \'uasort\'] in a callable position' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        usort(\$xs, [self::class, 'uasort']);\n    }\n}"), 'F10 (j): callable reference to the method `uasort`'];
++        yield 'CE-13 [$f, \'call\'] as a plain argument' => [$d, self::php($d, "\$o->run([\$f, 'call']);"), 'F10 (j): callable reference to the method `call`'];
++        yield 'CE-13 \'Closure::bind\' as a plain argument' => [$d, self::php($d, "\$o->run('Closure::bind');"), 'F10 (j): callable reference to the method `bind`'];
++        // (4) C1aR-3 (§34.3, R2412-4): in a callable position the class part is $this, self/static/parent::class, an allowed
++        // X::class or a string the namespace classification allows; every other shape is refused (CE-14)
++        $c1ar3 = 'C1aR-3: the class part';
++        yield 'CE-14 [$c, \'find\'] with $c concatenated' => [$d, self::php($d, "\$c = 'App\\\\Contexts\\\\X' . \$y;\narray_map([\$c, 'find'], \$xs);"), $c1ar3];
++        yield 'CE-14 \'Date::now\' (alias-like)' => [$d, self::php($d, "array_map('Date::now', \$xs);"), $c1ar3];
++        yield 'CE-14 [\'DB\', \'select\'] (alias-like)' => [$d, self::php($d, "array_map(['DB', 'select'], \$xs);"), $c1ar3];
++        yield 'CE-14 usort \'Str::upper\' (alias-like)' => [$d, self::php($d, "usort(\$xs, 'Str::upper');"), $c1ar3];
++        yield 'CE-14 [$obj, \'m\']' => [$d, self::php($d, "array_map([\$obj, 'm'], \$xs);"), $c1ar3];
++        yield 'CE-14 [$obj, \'m\'] as a named callable argument' => [$d, self::php($d, "usort(\$xs, callback: [\$obj, 'm']);"), $c1ar3];
++        yield 'CE-14 [$this->repo, \'find\'] (property fetch)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        array_map([\$this->repo, 'find'], \$xs);\n    }\n}"), $c1ar3];
++        yield 'CE-14 [new Issue(), \'find\'] (new expression)' => [$d, self::php($d, "array_map([new Issue(), 'find'], \$xs);"), $c1ar3];
++        yield 'CE-14 [$this->repo(), \'find\'] (method-call result)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        array_map([\$this->repo(), 'find'], \$xs);\n    }\n}"), $c1ar3];
++        yield 'CE-14 [Issue::make(), \'find\'] (static-call result)' => [$d, self::php($d, "array_map([Issue::make(), 'find'], \$xs);"), $c1ar3];
++        yield 'CE-14 unresolvable class string in a callable array' => [$d, self::php($d, "array_map(['Nope\\\\MissingC1aR', 'm'], \$xs);"), $c1ar3];
++        // R2412-4 (d): the refused names apply to the method part of every first-element shape, in plain arguments too
++        yield 'CE-14 $o->run([$this->c, \'__invoke\'])' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->run([\$this->c, '__invoke']);\n    }\n}"), 'F10 (j): callable reference to the method `__invoke`'];
++        yield 'CE-14 $o->run([new Issue(), \'createFromFormat\'])' => [$d, self::php($d, "\$o->run([new Issue(), 'createFromFormat']);"), 'F10 (f): callable reference to the method `createFromFormat`'];
++        yield 'CE-14 $o->run([$this->f(), \'bind\'])' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->run([\$this->f(), 'bind']);\n    }\n}"), 'F10 (j): callable reference to the method `bind`'];
++        // R2412-4 (e): the method part is a plain identifier
++        yield 'CE-14 [$this, \'parent::m\'] in a callable position' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        array_map([\$this, 'parent::m'], \$xs);\n    }\n}"), 'C1aR-3: the method part `parent::m`'];
++        yield 'CE-14 [$this, \'parent::m\'] as a plain argument' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->run([\$this, 'parent::m']);\n    }\n}"), 'C1aR-3: the method part `parent::m`'];
++        yield 'CE-14 [self::class, \'a b\'] in a callable position' => [$d, self::php($d, "final class Fixture\n{\n    public function m(array \$xs): void\n    {\n        usort(\$xs, [self::class, 'a b']);\n    }\n}"), 'C1aR-3: the method part `a b`'];
++        // (5) C1aR2-1 (§34.4, R2412-5, R2413-2): a call-argument array with a class-like string item and a duplicate key
++        // (after PHP's key normalisation), a spread item, or an interpolated or concatenated string item (CE-15)
++        $dup = 'C1aR2-1: a call-argument array with a class-like string item and a duplicate key';
++        yield 'CE-15 overwritten key 0' => [$d, self::php($d, "\$o->run([0 => 'x', 0 => 'DateTimeImmutable', 1 => 'createFromFormat']);"), $dup];
++        yield 'CE-15 overwritten key 0, alias-like DB' => [$d, self::php($d, "\$o->run([0 => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
++        yield 'CE-15 false and 0 are the same key' => [$d, self::php($d, "\$o->run([false => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
++        yield 'CE-15 \'1\' and 1 are the same key' => [$d, self::php($d, "\$o->run([1 => 'x', '1' => 'Carbon\\\\Carbon', 0 => 'now']);"), $dup];
++        yield 'CE-15 0.9 and 0 are the same key' => [$d, self::php($d, "\$o->run([0.9 => 'x', 0 => 'DB', 1 => 'select']);"), $dup];
++        yield 'CE-15 null and \'\' are the same key' => [$d, self::php($d, "\$o->run([null => 'x', '' => 'DB', 1 => 'select']);"), $dup];
++        yield 'CE-15 implicit key 0 overwritten' => [$d, self::php($d, "\$o->run(['x', 0 => 'DateTimeImmutable', 1 => 'createFromFormat']);"), $dup];
++        yield 'CE-15 spread item' => [$d, self::php($d, "\$o->run([...['DateTimeImmutable'], 'createFromFormat']);"), 'C1aR2-1: a call-argument array with a class-like string item and a spread item'];
++        yield 'CE-15 interpolated item' => [$d, self::php($d, "\$o->run(['DateTimeImmutable', \"create{\$y}\"]);"), 'C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item'];
++        yield 'CE-15 concatenated item' => [$d, self::php($d, "\$o->run(['DateTimeImmutable', 'create' . \$y]);"), 'C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item'];
++        // CE-18 (R2413-2): bool and float keys are normalised and classified by F11 (3); constant-expression keys stay F7
++        yield 'CE-18 [false => …, true => …]' => [$d, self::php($d, "array_map([false => 'DateTimeImmutable', true => 'createFromFormat'], \$xs);"), 'F10 (f)'];
++        yield 'CE-18 [0.0 => …, 1.0 => …]' => [$d, self::php($d, "array_map([0.0 => 'DateTimeImmutable', 1.0 => 'createFromFormat'], \$xs);"), 'F10 (f)'];
++        yield 'CE-18 [FALSE => vendor class, TRUE => …]' => [$d, self::php($d, "usort(\$xs, [FALSE => 'Carbon\\\\Carbon', TRUE => 'now']);"), 'F11 (3)'];
++        yield 'CE-18 [self::K => …, 1 => …] stays F7' => [$d, self::php($d, "array_map([self::K => 'DateTimeImmutable', 1 => 'createFromFormat'], \$xs);"), 'F7'];
++        yield 'CE-18 [\\PHP_INT_SIZE - 8 => …, 1 => …] stays F7' => [$d, self::php($d, "array_map([\\PHP_INT_SIZE - 8 => 'DateTimeImmutable', 1 => 'createFromFormat'], \$xs);"), 'F7'];
++        // (6) R2412-1 (Q-C1-18 (a)): SPL unserialize — SplDoublyLinkedList, SplObjectStorage (and by ancestry SplQueue,
++        // SplStack) in F10 (d); unserialize, __unserialize, __wakeup in F10 (j) (CE-16)
++        yield 'CE-16 new \\SplDoublyLinkedList()' => [$d, self::php($d, '$l = new \\SplDoublyLinkedList();'), 'F10 (d): class `spldoublylinkedlist`'];
++        yield 'CE-16 new \\SplObjectStorage()' => [$d, self::php($d, '$s = new \\SplObjectStorage();'), 'F10 (d): class `splobjectstorage`'];
++        yield 'CE-16 new \\SplQueue() (ancestor SplDoublyLinkedList)' => [$d, self::php($d, '$q = new \\SplQueue();'), 'F10 (d): class `splqueue`'];
++        yield 'CE-16 \\SplStack::class (ancestor SplDoublyLinkedList)' => [$d, self::php($d, '$c = \\SplStack::class;'), 'F10 (d): class `splstack`'];
++        yield 'CE-16 $x->unserialize($d), untyped' => [$d, self::php($d, '$x->unserialize($d);'), 'F10 (j): a call named `unserialize`'];
++        yield 'CE-16 $x->__wakeup()' => [$d, self::php($d, '$x->__wakeup();'), 'F10 (j): a call named `__wakeup`'];
++        yield 'CE-16 $x->__unserialize($a)' => [$d, self::php($d, '$x->__unserialize($a);'), 'F10 (j): a call named `__unserialize`'];
++        yield 'CE-16 the reviewer\'s probe p7 (unserialize on a SplDoublyLinkedList)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(string \$data): int\n    {\n        \$l = new \\SplDoublyLinkedList();\n        \$l->unserialize(\$data);\n\n        return \\count(\$l);\n    }\n}"), 'F10 (j): a call named `unserialize`'];
++        yield 'CE-16 [$x, \'unserialize\'] in a callable position' => [$d, self::php($d, "array_map([\$x, 'unserialize'], \$xs);"), 'F10 (j): callable reference to the method `unserialize`'];
++        yield 'CE-16 \'SplObjectStorage::unserialize\' as a plain argument' => [$d, self::php($d, "\$o->run('SplObjectStorage::unserialize');"), 'F10 (j): callable reference to the method `unserialize`'];
++        // (7) R2412-2 F10 (h′): the class-name argument of an internal constructor (IteratorIterator) is absent or X::class (CE-17)
++        $hPrime = 'F10 (h′): the class-name argument `$class` of `IteratorIterator::__construct`';
++        yield 'CE-17 new \\IteratorIterator($this, \'X\\Y\')' => [$d, self::php($d, "final class Fixture implements \\IteratorAggregate\n{\n    public function getIterator(): \\Iterator\n    {\n        return new \\IteratorIterator(\$this, 'X\\\\Y');\n    }\n}"), $hPrime];
++        yield 'CE-17 new \\IteratorIterator($this, $c)' => [$d, self::php($d, "final class Fixture implements \\IteratorAggregate\n{\n    public function __construct(private string \$c)\n    {\n    }\n\n    public function getIterator(): \\Iterator\n    {\n        return new \\IteratorIterator(\$this, \$this->c);\n    }\n}"), $hPrime];
++        yield 'CE-17 new \\IteratorIterator(...$a)' => [$d, self::php($d, '$i = new \\IteratorIterator(...$a);'), $hPrime];
++        yield 'CE-17 new \\IteratorIterator($it, class: Issue::class) (named)' => [$d, self::php($d, '$i = new \\IteratorIterator($it, class: Issue::class);'), $hPrime];
+     }
+ 
+     /** @return iterable<string, array{string, string, string}> N11: every inventory class in every position */
+@@ -449,6 +533,15 @@ final class CommunicationDependencyScanTest extends TestCase
+         yield 'F10 (i) sort with named flags' => [$d, self::php($d, "sort(\$xs);\nsort(\$xs, SORT_STRING | SORT_FLAG_CASE);\n\$u = array_unique(\$xs, \\SORT_REGULAR);")];
+         yield 'F10 (h) is_a and get_class allowed forms' => [$d, self::php($d, "\$a = is_a(\$x, Issue::class);\n\$b = is_a(\$x, Issue::class, false);\n\$c = get_class(\$x);")];
+         yield 'N31c README.md without PHP' => ['app/Contexts/Communication/README.md', "# Communication\n\nOwns newsletter series and issues.\n"];
++
++        // C-1a-r controls
++        yield 'C1aR-2 (1) control: internal classes without a refused ancestor' => [$d, self::php($d, "\$e = new \\LogicException('x');\n\$r = \\RecursiveIteratorIterator::class;")];
++        yield 'C1aR-2 (3) control: declaring (not calling) methods named __invoke and call' => [$d, self::php($d, "final class Fixture\n{\n    public function __invoke(): int\n    {\n        return 1;\n    }\n\n    public function call(): int\n    {\n        return 2;\n    }\n}")];
++        yield 'C1aR-2 (3) control: array_map with an arrow function' => [$d, self::php($d, '$r = array_map(fn ($x) => $x, $xs);')];
++        yield 'C1aR-3 (c) control: [parent::class, \'cmp\'] and [static::class, \'cmp\']' => [$d, self::php($d, "final class Fixture extends Base\n{\n    public function m(array \$xs): void\n    {\n        usort(\$xs, [parent::class, 'cmp']);\n        usort(\$xs, [static::class, 'cmp']);\n    }\n}")];
++        yield 'C1aR-3 control: plain-argument data keeps F11 (6)' => [$d, self::php($d, "final class Fixture\n{\n    public function m(): void\n    {\n        \$this->o->label(['Date', 'now']);\n        \$this->o->run([\$this->repo, 'find']);\n        \$this->o->send('Str::upper');\n    }\n}")];
++        yield 'C1aR2-1 control: spreads and data without a class-like item' => [$d, self::php($d, "\$o->run([...\$a, ...\$b]);\n\$r = in_array(\$x, ['a', 'b']);\n\$o->run([0 => 'a', 0 => 'b']);\n\$o->run(['draft', ...\$more]);\n\$o->run(['state', \"draft{\$n}\"]);")];
++        yield 'F10 (h′) control: new \\IteratorIterator($it) and with an allowed X::class' => [$d, self::php($d, "\$i = new \\IteratorIterator(\$it);\n\$j = new \\IteratorIterator(\$it, Issue::class);")];
+     }
+ 
+     /** @param list<string> $allowlist */
+@@ -625,6 +718,30 @@ final class CommunicationDependencyScanTest extends TestCase
+         self::assertFlagged(self::scan(self::D, self::php(self::D, "array_map(['Illuminate\\\\Support\\\\Str', 'lower'], \$xs);")), 'F11 (3)', 'F-N25 loaded');
+     }
+ 
++    /**
++     * C1aR-1 with R2412-5 / R2413-2: the scan reads a 2-element array literal as a callable exactly when PHP's own array is
++     * the list [class, method] — PHP's key normalisation (bool → 0/1, float → truncated int, decimal-integer string → int,
++     * null → ""), overwritten keys and implicit keys included. Each literal is evaluated by PHP and compared with the scan.
++     */
++    public function test_C1aR2_1_key_normalisation_follows_php_array_semantics(): void
++    {
++        $c = "'DateTimeImmutable'";
++        $m = "'createFromFormat'";
++        $literals = [
++            "[false => $c, true => $m]", "[true => $m, false => $c]", "[0.0 => $c, 1.0 => $m]", "[1.0 => $m, 0 => $c]",
++            "['0' => $c, '1' => $m]", "[1 => $m, 0 => $c]", "[$c, $m]", "[0 => $c, $m]", "[FALSE => $c, \\true => $m]",
++            "['00' => $c, 1 => $m]", "['1.0' => $m, 0 => $c]", "[false => $c, 0 => $m]",
++            "[true => $c, 1 => $m]", "[1 => $c, 2 => $m]", "['' => $c, 1 => $m]",
++        ];
++        foreach ($literals as $literal) {
++            $array = eval("return $literal;");
++            $phpCallable = count($array) === 2 && ($array[0] ?? null) === 'DateTimeImmutable' && ($array[1] ?? null) === 'createFromFormat';
++            $violations = self::scan(self::D, self::php(self::D, "\$o->run($literal);"));
++            $scanCallable = (bool) array_filter($violations, static fn (string $v): bool => str_contains($v, ': F10 (f): callable reference to the method `createFromFormat`'));
++            $this->assertSame($phpCallable, $scanCallable, ($phpCallable ? 'not detected: PHP calls ' : 'PHP does not call ') . "$literal; reported: " . json_encode($violations, JSON_UNESCAPED_SLASHES));
++        }
++    }
++
+     // ------------------------------------------------------------------ L1 … L8
+ 
+     public function test_L1_every_consumer_allowlist_entry_is_published(): void
+@@ -735,6 +852,132 @@ final class CommunicationDependencyScanTest extends TestCase
+         $this->assertSame($before, sprintf('%.2f', 1234.5), 'the original locale is restored');
+     }
+ 
++    /**
++     * L9 (plan §34.2, §34.8 R2412-3 as amended by §34.9 R2413-1, R2413-3): the pinned hit set — every method (inherited
++     * included) of a class or interface of the F8-approved extensions with (i) a parameter typed `callable` or `Closure`,
++     * (ii) a parameter named `class` or ending in `Class` whose type admits string, (iii) the name `unserialize`,
++     * `__unserialize` or `__wakeup`. Generated by Reflection on PHP 8.5.11 (every Exception/Error class declares
++     * `__wakeup`: accepted, R2413-3). A new PHP version that adds a hit fails L9, naming it.
++     */
++    private const L9_PINNED_HITS = [
++        'ArgumentCountError::__wakeup (iii)', 'ArithmeticError::__wakeup (iii)', 'ArrayIterator::__unserialize (iii)',
++        'ArrayIterator::uasort (i)', 'ArrayIterator::uksort (i)', 'ArrayIterator::unserialize (iii)',
++        'ArrayObject::__construct (ii)', 'ArrayObject::__unserialize (iii)', 'ArrayObject::setIteratorClass (ii)',
++        'ArrayObject::uasort (i)', 'ArrayObject::uksort (i)', 'ArrayObject::unserialize (iii)',
++        'AssertionError::__wakeup (iii)', 'BadFunctionCallException::__wakeup (iii)', 'BadMethodCallException::__wakeup (iii)',
++        'CallbackFilterIterator::__construct (i)', 'ClosedGeneratorException::__wakeup (iii)', 'Closure::bind (i)',
++        'Closure::fromCallable (i)', 'CompileError::__wakeup (iii)', 'DateError::__wakeup (iii)',
++        'DateException::__wakeup (iii)', 'DateInterval::__unserialize (iii)', 'DateInterval::__wakeup (iii)',
++        'DateInvalidOperationException::__wakeup (iii)', 'DateInvalidTimeZoneException::__wakeup (iii)', 'DateMalformedIntervalStringException::__wakeup (iii)',
++        'DateMalformedPeriodStringException::__wakeup (iii)', 'DateMalformedStringException::__wakeup (iii)', 'DateObjectError::__wakeup (iii)',
++        'DatePeriod::__unserialize (iii)', 'DatePeriod::__wakeup (iii)', 'DateRangeError::__wakeup (iii)',
++        'DateTime::__unserialize (iii)', 'DateTime::__wakeup (iii)', 'DateTimeImmutable::__unserialize (iii)',
++        'DateTimeImmutable::__wakeup (iii)', 'DateTimeInterface::__unserialize (iii)', 'DateTimeInterface::__wakeup (iii)',
++        'DateTimeZone::__unserialize (iii)', 'DateTimeZone::__wakeup (iii)', 'DirectoryIterator::getFileInfo (ii)',
++        'DirectoryIterator::getPathInfo (ii)', 'DirectoryIterator::setFileClass (ii)', 'DirectoryIterator::setInfoClass (ii)',
++        'DivisionByZeroError::__wakeup (iii)', 'DomainException::__wakeup (iii)', 'Error::__wakeup (iii)',
++        'ErrorException::__wakeup (iii)', 'Exception::__wakeup (iii)', 'Fiber::__construct (i)',
++        'FiberError::__wakeup (iii)', 'FilesystemIterator::getFileInfo (ii)', 'FilesystemIterator::getPathInfo (ii)',
++        'FilesystemIterator::setFileClass (ii)', 'FilesystemIterator::setInfoClass (ii)', 'GlobIterator::getFileInfo (ii)',
++        'GlobIterator::getPathInfo (ii)', 'GlobIterator::setFileClass (ii)', 'GlobIterator::setInfoClass (ii)',
++        'InvalidArgumentException::__wakeup (iii)', 'IteratorIterator::__construct (ii)', 'JsonException::__wakeup (iii)',
++        'LengthException::__wakeup (iii)', 'LogicException::__wakeup (iii)', 'OutOfBoundsException::__wakeup (iii)',
++        'OutOfRangeException::__wakeup (iii)', 'OverflowException::__wakeup (iii)', 'ParseError::__wakeup (iii)',
++        'RangeException::__wakeup (iii)', 'RecursiveArrayIterator::__unserialize (iii)', 'RecursiveArrayIterator::uasort (i)',
++        'RecursiveArrayIterator::uksort (i)', 'RecursiveArrayIterator::unserialize (iii)', 'RecursiveCallbackFilterIterator::__construct (i)',
++        'RecursiveDirectoryIterator::getFileInfo (ii)', 'RecursiveDirectoryIterator::getPathInfo (ii)', 'RecursiveDirectoryIterator::setFileClass (ii)',
++        'RecursiveDirectoryIterator::setInfoClass (ii)', 'RequestParseBodyException::__wakeup (iii)', 'RuntimeException::__wakeup (iii)',
++        'Serializable::unserialize (iii)', 'SplDoublyLinkedList::__unserialize (iii)', 'SplDoublyLinkedList::unserialize (iii)',
++        'SplFileInfo::getFileInfo (ii)', 'SplFileInfo::getPathInfo (ii)', 'SplFileInfo::setFileClass (ii)',
++        'SplFileInfo::setInfoClass (ii)', 'SplFileObject::getFileInfo (ii)', 'SplFileObject::getPathInfo (ii)',
++        'SplFileObject::setFileClass (ii)', 'SplFileObject::setInfoClass (ii)', 'SplFixedArray::__unserialize (iii)',
++        'SplFixedArray::__wakeup (iii)', 'SplHeap::__unserialize (iii)', 'SplMaxHeap::__unserialize (iii)',
++        'SplMinHeap::__unserialize (iii)', 'SplObjectStorage::__unserialize (iii)', 'SplObjectStorage::unserialize (iii)',
++        'SplPriorityQueue::__unserialize (iii)', 'SplQueue::__unserialize (iii)', 'SplQueue::unserialize (iii)',
++        'SplStack::__unserialize (iii)', 'SplStack::unserialize (iii)', 'SplTempFileObject::getFileInfo (ii)',
++        'SplTempFileObject::getPathInfo (ii)', 'SplTempFileObject::setFileClass (ii)', 'SplTempFileObject::setInfoClass (ii)',
++        'TypeError::__wakeup (iii)', 'UnderflowException::__wakeup (iii)', 'UnexpectedValueException::__wakeup (iii)',
++        'UnhandledMatchError::__wakeup (iii)', 'ValueError::__wakeup (iii)',
++    ];
++
++    /**
++     * L9: the inventory of internal routes to a callable or a runtime class name cannot drift. Hits are computed by
++     * Reflection and compared with the pinned set; each hit must be COVERED — computed by running the scan itself on a
++     * probe, so a removed coverage entry fails naming the method: the class (or an ancestor/interface) is refused by
++     * F10 (d), or a call by the method's name is refused (F10 (j), or F10 (b)/(d)'s refused names), or it is the
++     * F10 (h′) constructor. Stated limit: untyped callbacks and class names are not seen by Reflection.
++     */
++    public function test_L9_internal_callable_and_class_name_routes_are_covered(): void
++    {
++        $hits = [];
++        foreach (array_merge(get_declared_classes(), get_declared_interfaces()) as $name) {
++            $class = new \ReflectionClass($name);
++            if (!$class->isInternal() || !in_array($class->getExtensionName(), CommunicationDependencyScan::APPROVED_EXTENSIONS, true)) {
++                continue;
++            }
++            foreach ($class->getMethods() as $method) {
++                foreach ($method->getParameters() as $p) {
++                    $type = strtolower((string) $p->getType());
++                    if (str_contains($type, 'callable') || str_contains($type, 'closure')) {
++                        $hits[$class->getName() . '::' . $method->getName() . ' (i)'] = [$class, $method, $p];
++                    }
++                    if (CommunicationDependencyScan::isClassNameParameter($p)) {
++                        $hits[$class->getName() . '::' . $method->getName() . ' (ii)'] = [$class, $method, $p];
++                    }
++                }
++                if (in_array(strtolower($method->getName()), ['unserialize', '__unserialize', '__wakeup'], true)) {
++                    $hits[$class->getName() . '::' . $method->getName() . ' (iii)'] = [$class, $method, null];
++                }
++            }
++        }
++        $computed = array_keys($hits);
++        $new = array_values(array_diff($computed, self::L9_PINNED_HITS));
++        $gone = array_values(array_diff(self::L9_PINNED_HITS, $computed));
++        $this->assertSame([], $new, 'not detected: L9 hits not in the pinned set (a new route; cover it and pin it): ' . implode(', ', $new));
++        $this->assertSame([], $gone, 'L9 pinned hits no longer present in this PHP: ' . implode(', ', $gone));
++
++        $uncovered = [];
++        foreach ($hits as $hit => [$class, $method, $parameter]) {
++            if (!$this->l9Covered($class, $method, $parameter, str_ends_with($hit, ' (ii)'))) {
++                $uncovered[] = $hit;
++            }
++        }
++        $this->assertSame([], $uncovered, 'not detected: L9 hits not covered by F10 (d), (j)/(f) or (h′): ' . implode(', ', $uncovered));
++    }
++
++    private function l9Covered(\ReflectionClass $class, \ReflectionMethod $method, ?\ReflectionParameter $parameter, bool $classNameHit): bool
++    {
++        $d = self::D;
++        $l = strtolower($class->getName());
++        if (self::reported(self::scan($d, self::php($d, "\$r = \\{$class->getName()}::class;")), "F10 (d): class `$l`")) {
++            return true;
++        }
++        $name = $method->getName();
++        if (self::reportedPattern(self::scan($d, self::php($d, "\$r = \$x->$name();")), '/: F10 \([bdj]\): a call named `' . preg_quote($name, '/') . '`/')) {
++            return true;
++        }
++        if ($classNameHit && $name === '__construct' && $parameter !== null) {
++            $args = implode(', ', array_merge(array_fill(0, $parameter->getPosition(), '$a'), ["'X\\\\Y'"]));
++            if (self::reported(self::scan($d, self::php($d, "\$r = new \\{$class->getName()}($args);")), 'F10 (h′)')) {
++                return true;
++            }
++        }
++
++        return false;
++    }
++
++    /** @param list<string> $violations */
++    private static function reported(array $violations, string $rule): bool
++    {
++        return array_filter($violations, static fn (string $v): bool => str_contains($v, ': ' . $rule)) !== [];
++    }
++
++    /** @param list<string> $violations */
++    private static function reportedPattern(array $violations, string $pattern): bool
++    {
++        return array_filter($violations, static fn (string $v): bool => preg_match($pattern, $v) === 1) !== [];
++    }
++
+     /** @return list<string> */
+     private static function published(): array
+     {
+diff --git a/tests/Architecture/Support/CommunicationDependencyScan.php b/tests/Architecture/Support/CommunicationDependencyScan.php
+index 79a5f280a..4763f2e4b 100644
+--- a/tests/Architecture/Support/CommunicationDependencyScan.php
++++ b/tests/Architecture/Support/CommunicationDependencyScan.php
+@@ -121,15 +121,29 @@ final class CommunicationDependencyScan
+     /** F10 (c): the time-zone-dependent date functions (refused by absence; reported under (c)). */
+     private const TIME_ZONE_FUNCTIONS = ['date', 'mktime', 'strtotime', 'getdate', 'localtime', 'idate'];
+ 
+-    /** F10 (d): classes refused although their extension is admitted. */
++    /** F10 (d): classes refused although their extension is admitted — and, by ancestry, their subclasses (C1aR-2). */
+     private const REFUSED_CLASSES = [
+         'splfileobject', 'splfileinfo', 'spltempfileobject', 'directoryiterator', 'filesystemiterator',
+         'recursivedirectoryiterator', 'globiterator', 'directory', 'callbackfilteriterator',
+         'recursivecallbackfilteriterator', 'arrayobject', 'arrayiterator',
++        // C1aR-2 (Q-C1-14 (a), D-554): runs a callable it was given
++        'fiber',
++        // R2412-1 (Q-C1-18 (a), D-554): legacy unserialize() autoloads a class named in data and runs its __wakeup
++        'spldoublylinkedlist', 'splobjectstorage',
+     ];
+ 
+-    /** F10 (b), (d), (f): method names refused in any call and in any callable reference. */
+-    private const REFUSED_METHODS = ['createfromformat' => 'F10 (b)', 'fromcallable' => 'F10 (d)'];
++    /**
++     * F10 (b), (d), (f), (j): method names refused in any call — instance, nullsafe or static, whatever the receiver — and
++     * in any callable reference. F10 (j) (C1aR-2, Q-C1-14 (a), D-554) refuses calling a method by these names even when it
++     * is the Domain's own method: an intentional restriction of the guard, not a PHP requirement. Declaring one is allowed.
++     */
++    private const REFUSED_METHODS = [
++        'createfromformat' => 'F10 (b)', 'fromcallable' => 'F10 (d)',
++        '__invoke' => 'F10 (j)', 'call' => 'F10 (j)', 'bind' => 'F10 (j)', 'bindto' => 'F10 (j)', 'uasort' => 'F10 (j)',
++        'uksort' => 'F10 (j)',
++        // R2412-1 (Q-C1-18 (a), D-554): serialisation entry points
++        'unserialize' => 'F10 (j)', '__unserialize' => 'F10 (j)', '__wakeup' => 'F10 (j)',
++    ];
+ 
+     /** F10 (f): allowlisted functions whose permission depends on their arguments — never callables (FC1-1). */
+     private const ARGUMENT_DEPENDENT = [
+@@ -439,6 +453,56 @@ final class CommunicationDependencyScan
+             && !$node->isFirstClassCallable()) {
+             $this->callArguments($node->getArgs());
+         }
++        if ($node instanceof Expr\New_ && $node->class instanceof Name && !$node->class->isSpecialClassName()) {
++            $this->classNameArguments($node->class->toString(), $node->getArgs());
++        }
++    }
++
++    /**
++     * F10 (h′) (R2412-2; Q-C1-18 (a), D-554): the argument of an internal constructor's parameter named `class` or ending in
++     * `Class` whose type admits string (found by Reflection; today `IteratorIterator::__construct`'s `?string $class`
++     * outside already-refused classes) is allowed only when absent or an allowed `X::class` — a runtime class name would be
++     * autoloaded. A string, a variable, a named or a spread argument there is a violation.
++     *
++     * @param array<Node\Arg> $args
++     */
++    private function classNameArguments(string $class, array $args): void
++    {
++        if (!self::classLikeLoaded($class)) {
++            return;
++        }
++        $reflection = new \ReflectionClass($class);
++        $constructor = $reflection->getConstructor();
++        if (!$reflection->isInternal() || $constructor === null) {
++            return;
++        }
++        foreach ($constructor->getParameters() as $p) {
++            if (!self::isClassNameParameter($p)) {
++                continue;
++            }
++            $named = array_filter($args, static fn (Node\Arg $a): bool => $a->name !== null && $a->name->toString() === $p->getName());
++            [$state, $value] = self::argument($args, $p->getPosition(), "\0positional only");
++            if ($named !== [] || $state === 'spread' || $state === 'value' && !($value instanceof Expr && self::isClassConstant($value))) {
++                $this->found[] = "F10 (h′): the class-name argument `\${$p->getName()}` of `{$reflection->getName()}::__construct` must be absent or an allowed X::class (a runtime class name is autoloaded)";
++            }
++        }
++    }
++
++    /** F10 (h′), L9 (ii): a parameter named `class` or ending in `Class` whose type admits string (plain, nullable or union). */
++    public static function isClassNameParameter(\ReflectionParameter $p): bool
++    {
++        if ($p->getName() !== 'class' && !str_ends_with($p->getName(), 'Class')) {
++            return false;
++        }
++        $type = $p->getType();
++        $types = $type instanceof \ReflectionUnionType ? $type->getTypes() : ($type === null ? [] : [$type]);
++        foreach ($types as $t) {
++            if ($t instanceof \ReflectionNamedType && in_array($t->getName(), ['string', 'mixed'], true)) {
++                return true;
++            }
++        }
++
++        return $type === null;   // untyped admits a string
+     }
+ 
+     private function leave(Node $node): void
+@@ -550,8 +614,30 @@ final class CommunicationDependencyScan
+         if (in_array($l, self::DATE_CLASSES, true)) {
+             return "F10 (b): date class `$l` (no date class in the Domain; Q-C1-11 (a))";
+         }
+-        if (in_array($l, self::REFUSED_CLASSES, true)) {
+-            return "F10 (d): class `$l` is refused in the Domain";
++        $refused = self::refusedAncestor($l);
++        if ($refused !== null) {
++            return "F10 (d): class `$l` is refused in the Domain" . ($refused === $l ? '' : " (its ancestor or interface `$refused`; C1aR-2)");
++        }
++
++        return null;
++    }
++
++    /**
++     * F10 (d) by ancestry (C1aR-2, D-554): the class itself, or the first of its ancestors and interfaces, that is refused.
++     * Only for an already-loaded class; class_parents/class_implements never autoload here.
++     */
++    private static function refusedAncestor(string $l): ?string
++    {
++        $chain = [$l];
++        if (self::classLikeLoaded($l)) {
++            foreach ([...(class_parents($l, false) ?: []), ...(class_implements($l, false) ?: [])] as $ancestor) {
++                $chain[] = strtolower($ancestor);
++            }
++        }
++        foreach ($chain as $class) {
++            if (in_array($class, self::REFUSED_CLASSES, true)) {
++                return $class;
++            }
+         }
+ 
+         return null;
+@@ -725,8 +811,68 @@ final class CommunicationDependencyScan
+                 $this->found[] = "F10 (g): a spread at or before the callable position #$position of `$g`";
+             } elseif ($state === 'value' && !$this->staticCallable($value)) {
+                 $this->found[] = "F10 (g): the callable argument #$position of `$g` must be a closure, an arrow function, a first-class callable or a literal";
++            } elseif ($state === 'value') {
++                $this->callablePositionClassPart($value, $position, $g);
++            }
++        }
++    }
++
++    /**
++     * C1aR-3 (§34.3, R2412-4 (a)–(c); Q-C1-15 (a), D-554): in a callable position the class part of a callable array or
++     * `'X::m'` string must be `$this`, `self::class`, `static::class`, `parent::class`, an allowed `X::class` (X itself is
++     * classified like any name) or a string the namespace classification allows (classVerdict, not class existence).
++     * Every other shape — another variable, a property fetch, a `new`, a call result, an alias-like or unresolvable
++     * string — is refused. Outside callable positions F11 (6) is unchanged.
++     */
++    private function callablePositionClassPart(Expr $value, int $position, string $g): void
++    {
++        $must = "in the callable position #$position of `$g` must be \$this, self::class, static::class, parent::class, an allowed X::class or a string naming an allowed class";
++        if ($value instanceof Scalar\String_ && self::isCallableString($value->value)) {
++            $verdict = $this->classVerdict(self::lower(explode('::', ltrim($value->value, '\\'), 2)[0]));
++            if ($verdict !== null) {
++                $this->found[] = "C1aR-3: the class part of the callable `{$value->value}` $must — $verdict";
+             }
++
++            return;
++        }
++        if (!$value instanceof Expr\Array_) {
++            return;
++        }
++        $items = self::callableItems($value);
++        if (!is_array($items)) {
++            return;
++        }
++        $first = $items[0];
++        if ($first instanceof Expr\Variable && $first->name === 'this' || self::isClassConstant($first)) {
++            return;
+         }
++        if ($first instanceof Scalar\String_) {
++            $verdict = $this->classVerdict(self::lower($first->value));
++            if ($verdict !== null) {
++                $this->found[] = "C1aR-3: the class part of the callable array ['{$first->value}', …] $must — $verdict";
++            }
++
++            return;
++        }
++        $this->found[] = 'C1aR-3: the class part of the callable array [' . self::shape($first) . ", …] $must";
++    }
++
++    /** `X::class`, `self::class`, `static::class`, `parent::class` with a written class name. */
++    private static function isClassConstant(Expr $e): bool
++    {
++        return $e instanceof Expr\ClassConstFetch && $e->class instanceof Name
++            && $e->name instanceof Node\Identifier && $e->name->toLowerString() === 'class';
++    }
++
++    private static function shape(Expr $e): string
++    {
++        return $e instanceof Expr\Variable && is_string($e->name) ? '$' . $e->name : $e->getType();
++    }
++
++    /** R2412-4 (e): the method part of a callable literal is a plain identifier. */
++    private static function isIdentifier(string $s): bool
++    {
++        return preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $s) === 1;
+     }
+ 
+     /** F10 (g): what may stand in a callable position. */
+@@ -773,6 +919,7 @@ final class CommunicationDependencyScan
+                     $this->functionReference($literal, null, 'string callable');
+                 }
+             } elseif ($value instanceof Expr\Array_) {
++                $this->callableShapedData($value);
+                 $items = self::callableItems($value);
+                 if ($items === false) {
+                     $this->found[] = 'F7: dynamic invocation (a callable-shaped array with a computed key)';
+@@ -804,19 +951,15 @@ final class CommunicationDependencyScan
+                 return null;
+             }
+             $hasString = $hasString || $item->value instanceof Scalar\String_;
+-            $key = $item->key;
+-            if ($key === null) {
+-                $index = $next;
+-            } elseif ($key instanceof Scalar\Int_) {
+-                $index = $key->value;
+-            } elseif ($key instanceof Scalar\String_ && ctype_digit($key->value) && ($key->value === '0' || $key->value[0] !== '0')) {
+-                $index = (int) $key->value;
+-            } elseif ($key instanceof Scalar\String_) {
+-                return null;   // a non-integer string key: PHP does not call it; data
+-            } else {
+-                $computed = true;
++            $key = $item->key === null ? $next : self::normalisedKey($item->key);
++            if ($key === false) {
++                $computed = true;   // a constant expression or any other computed key (F7; R2413-2)
+                 continue;
+             }
++            if (is_string($key)) {
++                return null;   // a non-integer string key: PHP does not call it; data
++            }
++            $index = $key;
+             $byIndex[$index] = $item->value;
+             $next = max($next, $index + 1);
+         }
+@@ -827,25 +970,156 @@ final class CommunicationDependencyScan
+         return isset($byIndex[0], $byIndex[1]) ? [$byIndex[0], $byIndex[1]] : null;
+     }
+ 
+-    /** F11 (3): a 2-element array literal in a call-argument position. */
++    /**
++     * PHP's normalisation of a literal array key (R2412-5, R2413-2): int literals; decimal-integer strings → int;
++     * `true`/`false` → 1/0; float literals → truncated int; `null` → "". False: a computed key (a constant expression, a
++     * variable, any other expression) — not normalised; it stays F7 where it matters.
++     */
++    private static function normalisedKey(Expr $key): int|string|false
++    {
++        if ($key instanceof Scalar\Int_) {
++            return $key->value;
++        }
++        if ($key instanceof Scalar\String_) {
++            $v = $key->value;
++            if (preg_match('/^(0|-?[1-9][0-9]*)$/', $v) === 1 && (string) (int) $v === $v) {
++                return (int) $v;
++            }
++
++            return $v;
++        }
++        if ($key instanceof Scalar\Float_) {
++            return is_finite($key->value) ? (int) $key->value : false;
++        }
++        if ($key instanceof Expr\ConstFetch) {
++            return match (strtolower(ltrim($key->name->toString(), '\\'))) {
++                'true' => 1,
++                'false' => 0,
++                'null' => '',
++                default => false,
++            };
++        }
++
++        return false;
++    }
++
++    /**
++     * C1aR2-1 (§34.4, R2412-5; Q-C1-16 (a), D-554): a call-argument array literal containing a class-like string item —
++     * contains `\`, names a loaded class-like, starts with `App\`, or is alias-like (a capitalised identifier without a
++     * backslash, e.g. `'DB'`) — and a duplicate key after PHP's normalisation, a spread item, or an interpolated or
++     * concatenated string item. Defence in depth: PHP can still call such an array, and the scan cannot read it as a
++     * 2-element literal. Stated limit: only array literals written as call arguments are seen.
++     */
++    private function callableShapedData(Expr\Array_ $array): void
++    {
++        $classLike = false;
++        $spread = false;
++        $built = false;
++        $duplicate = null;
++        $keys = [];
++        $next = 0;
++        $seenInt = false;
++        $known = true;   // implicit keys are known until a computed key or a spread
++        $pending = [$array];
++        $top = true;
++        while ($pending !== []) {
++            $current = array_shift($pending);
++            foreach ($current->items as $item) {
++                if ($item === null) {
++                    continue;
++                }
++                $value = $item->value;
++                if ($value instanceof Scalar\String_ && (self::classLike($value->value) || preg_match('/^[A-Z][A-Za-z0-9_]*$/', $value->value) === 1)) {
++                    $classLike = true;
++                }
++                if (!$top) {
++                    continue;   // a spread array literal contributes its class-like items only
++                }
++                if ($item->unpack) {
++                    $spread = true;
++                    $known = false;
++                    if ($value instanceof Expr\Array_) {
++                        $pending[] = $value;
++                    }
++                    continue;
++                }
++                if ($value instanceof Scalar\InterpolatedString || $value instanceof Expr\BinaryOp\Concat) {
++                    $built = true;
++                }
++                if ($item->key === null) {
++                    if (!$known) {
++                        continue;
++                    }
++                    $key = $next;
++                } else {
++                    $key = self::normalisedKey($item->key);
++                    if ($key === false) {
++                        $known = false;
++                        continue;
++                    }
++                }
++                if (isset($keys[$key]) && $duplicate === null) {
++                    $duplicate = (string) $key;
++                }
++                $keys[$key] = true;
++                if (is_int($key)) {
++                    $next = $seenInt ? max($next, $key + 1) : $key + 1;   // PHP >= 8.3, also for negative keys
++                    $seenInt = true;
++                }
++            }
++            $top = false;
++        }
++        if (!$classLike) {
++            return;
++        }
++        $what = 'C1aR2-1: a call-argument array with a class-like string item and';
++        if ($duplicate !== null) {
++            $this->found[] = "$what a duplicate key `$duplicate` (after PHP's key normalisation; PHP may still call it)";
++        }
++        if ($spread) {
++            $this->found[] = "$what a spread item";
++        }
++        if ($built) {
++            $this->found[] = "$what an interpolated or concatenated string item";
++        }
++    }
++
++    /**
++     * F11 (3): a 2-element array literal in a call-argument position. The refused names (F10 (f), (j)) are checked for
++     * every first-element shape, in plain arguments as in callable positions (R2412-4 (d)); the method part must be a plain
++     * identifier when the first element is an object or class expression or a class-like string (R2412-4 (e)).
++     */
+     private function callableArray(Expr $first, Expr $second): void
+     {
+         $method = $second instanceof Scalar\String_ ? $second->value : null;
+-        $classRef = $first instanceof Expr\ClassConstFetch && $first->class instanceof Name
+-            && $first->name instanceof Node\Identifier && $first->name->toLowerString() === 'class';
++        $classRef = self::isClassConstant($first);
+         $this_ = $first instanceof Expr\Variable && $first->name === 'this';
+-        if ($classRef || $this_) {
+-            // the class part X::class is classified as a name like any other; $this, self, static are allowed
+-            if ($method === null) {
++        if ($method === null) {
++            if ($classRef || $this_) {
+                 $this->found[] = 'F7: dynamic invocation (a callable array with a computed method name)';
+-            } else {
+-                $this->refusedMethodReference($method);
+             }
+-        } elseif ($first instanceof Scalar\String_ && $method !== null) {
++
++            return;
++        }
++        if ($first instanceof Scalar\String_) {
+             $this->callableClassPart($first->value, $method, 'F11 (3)', "['{$first->value}', '$method']");
+-        } elseif ($first instanceof Expr\Variable && $method !== null) {
++            $objectOrClass = self::classLike($first->value);
++        } else {
++            // the class part X::class is classified as a name like any other; $this, self, static, parent are allowed
+             $this->refusedMethodReference($method);
++            $objectOrClass = !$first instanceof Scalar && !$first instanceof Expr\Array_ && !$first instanceof Expr\ConstFetch;
+         }
++        if ($objectOrClass && !self::isIdentifier($method)) {
++            $this->found[] = "C1aR-3: the method part `$method` of a callable array must be a plain identifier (R2412-4 (e))";
++        }
++    }
++
++    /** F11 (6): a string looks like a class when it contains `\`, names a loaded class-like, or starts with `App\`. */
++    private static function classLike(string $s): bool
++    {
++        $l = self::lower($s);
++
++        return str_contains($l, '\\') || self::classLikeLoaded($l) || str_starts_with($l, 'app\\');
+     }
+ 
+     /** F11 (3), (4): the class part of a callable literal, when it looks like a class. */
+@@ -853,7 +1127,7 @@ final class CommunicationDependencyScan
+     {
+         $this->refusedMethodReference($method);   // F10 (f), whatever the class part looks like (C1aR-5)
+         $l = self::lower($class);
+-        if (!str_contains($l, '\\') && !self::classLikeLoaded($l) && !str_starts_with($l, 'app\\')) {
++        if (!self::classLike($class)) {
+             return;   // F11 (6): plain data
+         }
+         $verdict = $this->classVerdict($l);
+@@ -864,8 +1138,11 @@ final class CommunicationDependencyScan
+ 
+     private function refusedMethodReference(string $method): void
+     {
+-        if (isset(self::REFUSED_METHODS[strtolower($method)])) {
+-            $this->found[] = "F10 (f): callable reference to the method `$method` (" . self::REFUSED_METHODS[strtolower($method)] . ')';
++        $rule = self::REFUSED_METHODS[strtolower($method)] ?? null;
++        if ($rule === 'F10 (j)') {
++            $this->found[] = "F10 (j): callable reference to the method `$method`";
++        } elseif ($rule !== null) {
++            $this->found[] = "F10 (f): callable reference to the method `$method` ($rule)";
+         }
+     }
+ 

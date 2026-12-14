@@ -1,0 +1,187 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 755 (  8%)
+............................................................... 126 / 755 ( 16%)
+............................................................... 189 / 755 ( 25%)
+............................................................... 252 / 755 ( 33%)
+....................................FFFFFFFFF.....F...F........ 315 / 755 ( 41%)
+............................................................... 378 / 755 ( 50%)
+............................................................... 441 / 755 ( 58%)
+............................................................... 504 / 755 ( 66%)
+............................................................... 567 / 755 ( 75%)
+............................................................... 630 / 755 ( 83%)
+............................................................... 693 / 755 ( 91%)
+..........................FFFFF..................F.FF.........  755 / 755 (100%)
+
+Time: 00:00.370, Memory: 18.00 MB
+
+There were 19 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-1 final class P extends \IteratorIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-2 extends \IteratorIterator with parent::__construct($i, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-3 new class($i, $c) extends \IteratorIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `class@anonymo...rator`')
+not detected: expected `F10 (k): class `class@anonymous` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-4 extends \FilterIterator calling \IteratorIterator::__construct($i, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `filteriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-5 use IteratorIterator as It; extends It" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-6 final class P extends \LimitIterator {}" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `limititerator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-9 final class P extends \iteratoriterator {} (lower case)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...{\n}\n', 'F10 (k): class `app\contexts\...rator`')
+not detected: expected `F10 (k): class `app\contexts\communication\domain\newsletter\p` extends `iteratoriterator``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-7 \IteratorIterator::__construct($i, $c) in a trait" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (k′): a static call `iter...ct(…)`')
+not detected: expected `F10 (k′): a static call `iteratoriterator::__construct(…)``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-8 \IteratorIterator::__construct($i, $c) in a closure" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...\n};\n', 'F10 (k′): a static call `iter...ct(…)`')
+not detected: expected `F10 (k′): a static call `iteratoriterator::__construct(…)``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-8 $o->run(['DB', 'Other::m'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n', 'C1aR-3: the method part `Other::m`')
+not detected: expected `C1aR-3: the method part `Other::m``; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-7 $o->run(['db', ...$m]) (lower-case alias)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...m]);\n', 'C1aR2-1: a call-argument arra...d item')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item`; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+12) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-1 implode(' ', [$this->first, 'von Neumann'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR-3: the method part `von Neumann` of a callable array must be a plain identifier (R2412-4 (e))',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+13) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-2 in_array($x, [$a, 'n/a'], true)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ue);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR-3: the method part `n/a` of a callable array must be a plain identifier (R2412-4 (e))',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+14) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-1 $o->run(['Draft', ...$more])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e]);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and a spread item',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+15) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-2 $o->run(['Issue', "sent {$n}"])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types..."]);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+16) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-8 $o->run([0 => 'x', 0 => 'Draft', 1 => 'select'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and a duplicate key `0` (after PHP's key normalisation; PHP may still call it)',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+17) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6_a_composer_classmap_key_is_resolvable
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item` for I2-6; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:820
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:808
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:819
+
+18) Tests\Architecture\CommunicationDependencyScanTest::test_I2_12_non_literal_config_aliases_fail_closed
+not detected: expected `I2: config/app.php aliases is not a literal array` for I2-12; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and a spread item"]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:838
+
+19) Tests\Architecture\CommunicationDependencyScanTest::test_K_P_s_k_is_pinned_and_every_member_is_refused_as_a_parent
+not detected: F10 (k) does not refuse extending: appenditerator, cachingiterator, filteriterator, infiniteiterator, iteratoriterator, limititerator, norewinditerator, parentiterator, recursivecachingiterator, recursivefilteriterator, recursiveregexiterator, regexiterator
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'appenditerator',
++    1 => 'cachingiterator',
++    2 => 'filteriterator',
++    3 => 'infiniteiterator',
++    4 => 'iteratoriterator',
++    5 => 'limititerator',
++    6 => 'norewinditerator',
++    7 => 'parentiterator',
++    8 => 'recursivecachingiterator',
++    9 => 'recursivefilteriterator',
++    10 => 'recursiveregexiterator',
++    11 => 'regexiterator',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+FAILURES!
+Tests: 755, Assertions: 1521, Failures: 19.

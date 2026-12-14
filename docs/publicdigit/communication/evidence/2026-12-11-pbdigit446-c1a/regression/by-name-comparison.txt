@@ -1,0 +1,29 @@
+baseline (e7eff1cae, before any edit): 631 tests {'pass': 558, 'error': 72, 'skipped': 1}
+after (final C-1a working tree): 1263 tests {'pass': 1190, 'error': 72, 'skipped': 1}
+missing after (in baseline, not after): 0
+new tests: 632 (non-pass among them: 0)
+pass -> non-pass: 0
+non-pass -> pass: 0
+any status change: 0
+
+== missing
+
+== pass -> non-pass
+
+== new non-pass
+
+== status changes
+
+== new tests by class
+632	Tests\Architecture\CommunicationDependencyScanTest
+
+== BoundedContextMap* tests after
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_every_context_folder_is_mapped_or_pending_with_its_open_decision
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_a_new_unmapped_context_folder_is_reported
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_a_pending_folder_that_is_now_mapped_is_a_stale_exception
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_a_pending_folder_that_no_longer_exists_is_a_stale_exception
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_a_pending_entry_without_its_open_decision_is_reported
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_a_code_path_to_a_missing_directory_is_reported
+pass	Tests\Architecture\BoundedContextMapCompletenessTest::test_a_null_code_path_and_a_path_outside_app_contexts_are_accepted
+
+== Communication* tests after: {'pass': 705}

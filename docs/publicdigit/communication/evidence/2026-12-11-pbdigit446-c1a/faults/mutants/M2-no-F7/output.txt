@@ -1,0 +1,113 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 632 (  9%)
+.........FFFFF..FFFFFFFF............................F.......... 126 / 632 ( 19%)
+......................................F........................ 189 / 632 ( 29%)
+............................................................... 252 / 632 ( 39%)
+............................................................... 315 / 632 ( 49%)
+............................................................... 378 / 632 ( 59%)
+............................................................... 441 / 632 ( 69%)
+............................................................... 504 / 632 ( 79%)
+............................................................... 567 / 632 ( 89%)
+............................................................... 630 / 632 ( 99%)
+..                                                              632 / 632 (100%)
+
+Time: 00:00.279, Memory: 14.00 MB
+
+There were 15 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N13 $fn()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...n();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N13 call_user_func($name)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...me);\n', 'F7')
+not detected: expected `F7`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `call_user_func` is not on the Domain allowlist (Appendix A)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N13 new $class()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...s();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N13 $obj->$method()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...d();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N13 $class::$method()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...d();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 string literal invoked" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...x');\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 property invoked" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 array element invoked" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...]();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 array callable invoked" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...]();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 immediately invoked arrow function" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...)();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+11) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 computed method name" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}();\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+12) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 expression class constant" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...NST;\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+13) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N18 aliased call_user_func" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...x');\n', 'F7')
+not detected: expected `F7`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (a): function `call_user_func` is not on the Domain allowlist (Appendix A)"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+14) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "F-N25 [$this, $name]" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F7')
+not detected: expected `F7`; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (g): the callable argument #0 of `array_map` must be a closure, an arrow function, a first-class callable or a literal"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+15) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-7 $f = strlen; $f()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...x');\n', 'F7')
+not detected: expected `F7`; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+FAILURES!
+Tests: 632, Assertions: 1376, Failures: 15.
+exit status: 1

@@ -1,0 +1,20 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 11:50:19.525860206 +0100
++++ <scratch>/faults/F1-no-ancestry-walk/CommunicationDependencyScan.php	2026-12-12 12:00:21.748001386 +0100
+@@ -214,7 +214,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -629,7 +629,7 @@
+     private static function refusedAncestor(string $l): ?string
+     {
+         $chain = [$l];
+-        if (self::classLikeLoaded($l)) {
++        if (false && self::classLikeLoaded($l)) {
+             foreach ([...(class_parents($l, false) ?: []), ...(class_implements($l, false) ?: [])] as $ancestor) {
+                 $chain[] = strtolower($ancestor);
+             }

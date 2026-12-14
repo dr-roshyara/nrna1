@@ -1,0 +1,20 @@
+== vs this slice's baseline (followup-g/baseline/architecture.xml, HEAD 825ad2dba)
+command: python3 -I compare.py baseline/architecture.xml regression/architecture.xml
+baseline: 1386 tests {'pass': 1313, 'error': 72, 'skipped': 1}
+after:    1426 tests {'pass': 1353, 'error': 72, 'skipped': 1}
+missing after: 0
+new tests: 40 (non-pass among them: 0)
+status changes: 0
+errors identical by name: True; fe_sendauth in every error: True
+
+== missing
+
+
+== status changes
+
+
+== new non-pass
+
+
+== new tests by class
+40	Tests\Architecture\CommunicationDependencyScanTest

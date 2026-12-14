@@ -1,0 +1,20 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 15:32:48.111055172 +0100
++++ <scratch>/faults/FK-1-direct-iteratoriterator-only/CommunicationDependencyScan.php	2026-12-12 15:33:03.154281873 +0100
+@@ -215,7 +215,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -457,7 +457,7 @@
+         if ($node instanceof Expr\New_ && $node->class instanceof Name && !$node->class->isSpecialClassName()) {
+             $this->classNameArguments($node->class->toString(), $node->getArgs());
+         }
+-        if ($node instanceof Stmt\Class_ && $node->extends !== null && $this->inClassNameConstructorFamily(self::lower($node->extends->toString()))) {
++        if ($node instanceof Stmt\Class_ && $node->extends !== null && self::lower($node->extends->toString()) === 'iteratoriterator') {
+             $declared = $node->namespacedName === null ? 'class@anonymous' : self::lower($node->namespacedName->toString());
+             $this->found[] = "F10 (k): class `$declared` extends `" . self::lower($node->extends->toString())
+                 . '`, an internal class whose constructor takes a class name (a runtime class name would be autoloaded)';

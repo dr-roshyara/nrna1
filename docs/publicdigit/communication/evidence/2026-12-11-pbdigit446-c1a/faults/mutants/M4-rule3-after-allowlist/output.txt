@@ -1,0 +1,29 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+......F........................................................  63 / 632 (  9%)
+............................................................... 126 / 632 ( 19%)
+............................................................... 189 / 632 ( 29%)
+............................................................... 252 / 632 ( 39%)
+............................................................... 315 / 632 ( 49%)
+............................................................... 378 / 632 ( 59%)
+............................................................... 441 / 632 ( 69%)
+............................................................... 504 / 632 ( 79%)
+............................................................... 567 / 632 ( 89%)
+............................................................... 630 / 632 ( 99%)
+..                                                              632 / 632 (100%)
+
+Time: 00:00.247, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "N10 published Membership type, allowlisted (inventory overrides)" ('app/Contexts/Communication/In...re.php', '<?php\n\ndeclare(strict_types...nAt;\n', 'rule 3: prohibited: `app\cont...ownat`', ['App\Contexts\Membership\Appli...nownAt'])
+not detected: expected `rule 3: prohibited: `app\contexts\membership\application\organisational\coverageknownat``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:393
+
+FAILURES!
+Tests: 632, Assertions: 1376, Failures: 1.
+exit status: 1

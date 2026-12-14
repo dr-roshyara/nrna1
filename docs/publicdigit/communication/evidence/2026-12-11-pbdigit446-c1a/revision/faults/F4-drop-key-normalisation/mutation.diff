@@ -1,0 +1,24 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-12 11:50:19.525860206 +0100
++++ <scratch>/faults/F4-drop-key-normalisation/CommunicationDependencyScan.php	2026-12-12 12:00:21.752811741 +0100
+@@ -214,7 +214,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -988,10 +988,10 @@
+ 
+             return $v;
+         }
+-        if ($key instanceof Scalar\Float_) {
++        if (false && $key instanceof Scalar\Float_) {
+             return is_finite($key->value) ? (int) $key->value : false;
+         }
+-        if ($key instanceof Expr\ConstFetch) {
++        if (false && $key instanceof Expr\ConstFetch) {
+             return match (strtolower(ltrim($key->name->toString(), '\\'))) {
+                 'true' => 1,
+                 'false' => 0,

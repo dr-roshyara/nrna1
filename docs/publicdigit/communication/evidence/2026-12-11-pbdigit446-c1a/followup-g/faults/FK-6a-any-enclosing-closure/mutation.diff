@@ -1,0 +1,21 @@
+--- <worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-13 11:53:19.906419741 +0100
++++ <scratch>/faults/FK-6a-any-enclosing-closure/CommunicationDependencyScan.php	2026-12-13 11:54:02.889256261 +0100
+@@ -225,7 +225,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<worktree>';   // HARNESS: the scratch copy lives outside the repository
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -487,7 +487,8 @@
+         }
+         // F10 (k″) (plan §35.16; D-557 … D-559): in a runtime-bound position the class `parent`/`self`/`static` names is not
+         // known to the scan, so F1 fails closed whatever the target
+-        $bound = end($this->functionLikes) ?: null;
++        $closures = array_filter($this->functionLikes, static fn (?string $p): bool => $p === 'inside a closure' || $p === 'inside an arrow function');
++        $bound = $closures !== [] ? end($closures) : (end($this->functionLikes) ?: null);
+         if ($bound !== null && $node instanceof Expr\StaticCall && $node->class instanceof Name && $node->class->isSpecialClassName()
+             && $node->name instanceof Node\Identifier && $node->name->toLowerString() === '__construct') {
+             $this->kDoublePrime($node->class->toLowerString() . '::__construct(…)', $bound);

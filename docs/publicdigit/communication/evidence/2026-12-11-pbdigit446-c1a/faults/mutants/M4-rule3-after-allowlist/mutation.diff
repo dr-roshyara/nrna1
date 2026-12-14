@@ -1,0 +1,21 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-11 19:08:21.987855999 +0100
++++ M4-rule3-after-allowlist/CommunicationDependencyScan.php	2026-12-11 19:13:00.893048613 +0100
+@@ -200,7 +200,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -489,6 +489,9 @@
+     /** Order (C1P2-2): rule 3 → layer direction and Domain purity → rules 1, 2, 4, 5, 6. */
+     private function classVerdict(string $l): ?string
+     {
++        if ($this->layer === self::INFRASTRUCTURE && isset($this->allowlist[$l], $this->published[$l])) {
++            return null;
++        }
+         if (self::prohibited($l)) {
+             return "rule 3: prohibited: `$l` (the inventory overrides publication; D-210, D-354, D-331)";
+         }

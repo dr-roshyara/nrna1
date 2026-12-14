@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Architecture\CommunicationBoundaryTest" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" tests="73" assertions="146" errors="0" failures="70" skipped="0" time="0.020208">
+    <testcase name="test_the_communication_context_exists_so_the_guard_is_never_vacuous" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="167" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.003426"/>
+    <testcase name="test_no_communication_file_references_membership_the_login_address_or_the_legacy_newsletter" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="173" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="1" time="0.000069"/>
+    <testcase name="test_only_communication_infrastructure_imports_another_context" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="182" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="1" time="0.000059"/>
+    <testsuite name="Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case" tests="67" assertions="134" errors="0" failures="67" skipped="0" time="0.014472">
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;Membership import&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.005978">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "Membership import"
+not detected: expected `rule 3: prohibited: `app\contexts\membership\domain\organisational\member`` for Membership import (C-0: a Membership type); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;Membership FQCN in a string&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000148">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "Membership FQCN in a string"
+not detected: expected `rule 3: prohibited: `app\contexts\membership\application\organisational\coverageknownat`` for Membership FQCN in a string (C-0: a Membership type); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy Member model&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000133">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy Member model"
+not detected: expected `rule 3: prohibited: `app\models\member`` for legacy Member model (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;User model (login address)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000131">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "User model (login address)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for User model (login address) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy newsletter model&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000128">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy newsletter model"
+not detected: expected `rule 3: prohibited: `app\models\organisationnewsletter`` for legacy newsletter model (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy newsletter service&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000126">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy newsletter service"
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice`` for legacy newsletter service (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;ledger table&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000126">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "ledger table"
+not detected: expected `§5.4: ledger table` for ledger table (C-0: a membership ledger table); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;members table, query builder&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000125">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "members table, query builder"
+not detected: expected `§5.4: table, quoted` for members table, query builder (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;users table, query builder&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000131">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "users table, query builder"
+not detected: expected `§5.4: table, quoted` for users table, query builder (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy recipients table&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy recipients table"
+not detected: expected `§5.4: table, quoted` for legacy recipients table (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;members table, raw SQL&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000125">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "members table, raw SQL"
+not detected: expected `§5.4: table, in SQL` for members table, raw SQL (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;users table, raw SQL join&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000131">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "users table, raw SQL join"
+not detected: expected `§5.4: table, in SQL` for users table, raw SQL join (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;grouped Membership import (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000148">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped Membership import (C0R-1)"
+not detected: expected `rule 3: prohibited: `app\contexts\membership\domain\x`` for grouped Membership import (C0R-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;grouped import of any context (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000130">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped import of any context (C0R-1)"
+not detected: expected `rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat`` for grouped import of any context (C0R-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;namespace alias of the contexts root (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000137">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "namespace alias of the contexts root (C0R-1)"
+not detected: expected `rule 4: another context: `app\contexts\governance\x`` for namespace alias of the contexts root (C0R-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;namespace import of a context (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000129">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "namespace import of a context (C0R-1)"
+not detected: expected `rule 4: another context: `app\contexts\organisation`` for namespace import of a context (C0R-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;namespace alias of a context (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "namespace alias of a context (C0R-1)"
+not detected: expected `rule 4: another context: `app\contexts\organisation`` for namespace alias of a context (C0R-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;another context's Domain (C0R-6)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "another context's Domain (C0R-6)"
+not detected: expected `rule 4: another context: `app\contexts\organisation\domain\person\personrecord`` for another context's Domain (C0R-6) (C-0: another context's Domain or Infrastructure); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;another context's Infrastructure (C0R-6)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000126">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "another context's Infrastructure (C0R-6)"
+not detected: expected `rule 4: another context: `app\contexts\governance\infrastructure\x`` for another context's Infrastructure (C0R-6) (C-0: another context's Domain or Infrastructure); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy freeze class (C0R-9)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy freeze class (C0R-9)"
+not detected: expected `rule 3: prohibited: `app\services\legacynewsletterfreeze`` for legacy freeze class (C0R-9) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy job (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000119">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy job (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob`` for legacy job (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy dispatch job (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000126">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy dispatch job (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\jobs\dispatchnewsletterbatchjob`` for legacy dispatch job (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy mailable (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000120">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy mailable (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\mail\organisationnewslettermail`` for legacy mailable (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy event (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000120">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy event (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\events\newsletter\newsletteremailsent`` for legacy event (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy listener (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000119">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy listener (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\listeners\newsletter\updatenewslettercounters`` for legacy listener (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy controller (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000121">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy controller (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\http\controllers\membership\organisationnewslettercontroller`` for legacy controller (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy unsubscribe controller (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy unsubscribe controller (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller`` for legacy unsubscribe controller (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy exception (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000121">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy exception (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\exceptions\invalidnewsletterstateexception`` for legacy exception (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;legacy recipient model (C0R-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000128">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "legacy recipient model (C0R-2)"
+not detected: expected `rule 3: prohibited: `app\models\newsletterrecipient`` for legacy recipient model (C0R-2) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;ElectionMembership model (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "ElectionMembership model (C0R-4)"
+not detected: expected `rule 3: prohibited: `app\models\electionmembership`` for ElectionMembership model (C0R-4) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;MembershipFee model (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "MembershipFee model (C0R-4)"
+not detected: expected `rule 3: prohibited: `app\models\membershipfee`` for MembershipFee model (C0R-4) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;MemberImportJob model (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "MemberImportJob model (C0R-4)"
+not detected: expected `rule 3: prohibited: `app\models\memberimportjob`` for MemberImportJob model (C0R-4) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;CommitteeMemberProjection model (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "CommitteeMemberProjection model (C0R-4)"
+not detected: expected `rule 3: prohibited: `app\models\committeememberprojection`` for CommitteeMemberProjection model (C0R-4) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;OrganisationUser model (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "OrganisationUser model (C0R-4)"
+not detected: expected `rule 3: prohibited: `app\models\organisationuser`` for OrganisationUser model (C0R-4) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;UserOrganisationRole model (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "UserOrganisationRole model (C0R-4)"
+not detected: expected `rule 3: prohibited: `app\models\userorganisationrole`` for UserOrganisationRole model (C0R-4) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;User ::class (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "User ::class (C0R-1)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for User ::class (C0R-1) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;users with an alias (C0R-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "users with an alias (C0R-3)"
+not detected: expected `§5.4: table, quoted` for users with an alias (C0R-3) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;schema-qualified users in SQL (C0R-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000128">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "schema-qualified users in SQL (C0R-3)"
+not detected: expected `§5.4: table, in SQL` for schema-qualified users in SQL (C0R-3) (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;schema-qualified members, quoted (C0R-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000123">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "schema-qualified members, quoted (C0R-3)"
+not detected: expected `§5.4: table, quoted` for schema-qualified members, quoted (C0R-3) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;Eloquent $table = members (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000141">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "Eloquent $table = members (C0R-1)"
+not detected: expected `§5.4: table, quoted` for Eloquent $table = members (C0R-1) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;Schema::table members (C0R-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "Schema::table members (C0R-1)"
+not detected: expected `§5.4: table, quoted` for Schema::table members (C0R-1) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;election_memberships (C0R-9)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000121">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "election_memberships (C0R-9)"
+not detected: expected `§5.4: table, quoted` for election_memberships (C0R-9) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;backtick-quoted users (C0R-9)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "backtick-quoted users (C0R-9)"
+not detected: expected `§5.4: table, quoted` for backtick-quoted users (C0R-9) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;INTO members (C0R-9)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "INTO members (C0R-9)"
+not detected: expected `§5.4: table, in SQL` for INTO members (C0R-9) (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;UPDATE users (C0R-9)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000125">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "UPDATE users (C0R-9)"
+not detected: expected `§5.4: table, in SQL` for UPDATE users (C0R-9) (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;TABLE organisation_newsletters (C0R-9)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000123">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "TABLE organisation_newsletters (C0R-9)"
+not detected: expected `§5.4: table, in SQL` for TABLE organisation_newsletters (C0R-9) (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;membership_fees table (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "membership_fees table (C0R-4)"
+not detected: expected `§5.4: table, quoted` for membership_fees table (C0R-4) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;member_directories table (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "member_directories table (C0R-4)"
+not detected: expected `§5.4: table, in SQL` for member_directories table (C0R-4) (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;organisation_users table (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "organisation_users table (C0R-4)"
+not detected: expected `§5.4: table, quoted` for organisation_users table (C0R-4) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;user_organisation_roles table (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000123">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "user_organisation_roles table (C0R-4)"
+not detected: expected `§5.4: table, quoted` for user_organisation_roles table (C0R-4) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;committee_member_projection table (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000123">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "committee_member_projection table (C0R-4)"
+not detected: expected `§5.4: table, quoted` for committee_member_projection table (C0R-4) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;newsletter_audit_logs table (C0R-4)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000122">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "newsletter_audit_logs table (C0R-4)"
+not detected: expected `§5.4: table, quoted` for newsletter_audit_logs table (C0R-4) (C-0: a forbidden table, quoted); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;prose that reads like SQL fails closed (C0R-5)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "prose that reads like SQL fails closed (C0R-5)"
+not detected: expected `§5.4: table, in SQL` for prose that reads like SQL fails closed (C0R-5) (C-0: a forbidden table, in SQL); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;grouped model import (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000123">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped model import (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for grouped model import (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;grouped model import, leading slash (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000125">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped model import, leading slash (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for grouped model import, leading slash (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;aliased models namespace (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000128">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "aliased models namespace (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for aliased models namespace (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;models namespace import (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "models namespace import (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for models namespace import (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;grouped legacy job import (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000123">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped legacy job import (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob`` for grouped legacy job import (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;grouped legacy service import (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000124">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "grouped legacy service import (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\services\newsletterservice`` for grouped legacy service import (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;deeper namespace import (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000132">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "deeper namespace import (C0bR-1)"
+not detected: expected `rule 3: prohibited: `app\http\controllers\newsletterunsubscribecontroller`` for deeper namespace import (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;aliased deeper namespace (C0bR-1)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000149">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "aliased deeper namespace (C0bR-1)"
+not detected: expected `rule 5: default deny: `app\http\controllers`` for aliased deeper namespace (C0bR-1) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;nested grouped import below a context (C0bR-2)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000205">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "nested grouped import below a context (C0bR-2)"
+not detected: expected `rule 4: another context: `app\contexts\organisation\domain\person\personrecord`` for nested grouped import below a context (C0bR-2) (C-0: a grouped or aliased import); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;lower-case Membership (C0bR-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000185">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case Membership (C0bR-3)"
+not detected: expected `rule 3: prohibited: `app\contexts\membership\application\x`` for lower-case Membership (C0bR-3) (C-0: a Membership type); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;lower-case Domain layer (C0bR-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000138">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case Domain layer (C0bR-3)"
+not detected: expected `rule 4: another context: `app\contexts\organisation\domain\x`` for lower-case Domain layer (C0bR-3) (C-0: another context's Domain or Infrastructure); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;lower-case models (C0bR-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000129">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case models (C0bR-3)"
+not detected: expected `rule 3: prohibited: `app\models\user`` for lower-case models (C0bR-3) (C-0: a membership or login-address model); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;lower-case root (C0bR-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case root (C0bR-3)"
+not detected: expected `rule 3: prohibited: `app\contexts\membership\x`` for lower-case root (C0bR-3) (C-0: a Membership type); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+      <testcase name="test_each_rule_detects_its_planted_case with data set &quot;lower-case legacy job (C0bR-3)&quot;" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="274" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="2" time="0.000127">
+        <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_each_rule_detects_its_planted_case with data set "lower-case legacy job (C0bR-3)"
+not detected: expected `rule 3: prohibited: `app\jobs\sendnewsletterbatchjob`` for lower-case legacy job (C0bR-3) (C-0: a legacy newsletter class); reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:278</failure>
+      </testcase>
+    </testsuite>
+    <testcase name="test_allowed_sources_are_not_flagged" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="281" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="1" time="0.001838">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Architecture\CommunicationBoundaryTest::test_allowed_sources_are_not_flagged
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &amp;0 [
+-    0 =&gt; 'app/Contexts/Communication/Infrastructure/Allowed.php: rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat` (not in Communication's consumer allowlist)',
+-]
++Array &amp;0 []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:285</failure>
+    </testcase>
+    <testcase name="test_the_adapter_only_rule_detects_another_context_and_allows_shared" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="297" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="1" time="0.000120">
+      <failure type="PHPUnit\Framework\AssertionFailedError">Tests\Architecture\CommunicationBoundaryTest::test_the_adapter_only_rule_detects_another_context_and_allows_shared
+not detected: expected `rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat` (outside Communication Infrastructure)` for &lt;?php
+use App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt;
+; reported: []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:146
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:307</failure>
+    </testcase>
+    <testcase name="test_allowed_context_references_are_not_flagged_by_the_layer_or_import_rules" file="{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php" line="312" class="Tests\Architecture\CommunicationBoundaryTest" classname="Tests.Architecture.CommunicationBoundaryTest" assertions="6" time="0.000222">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Architecture\CommunicationBoundaryTest::test_allowed_context_references_are_not_flagged_by_the_layer_or_import_rules
+&lt;?php
+use App\Contexts\Organisation\Application\Published\PersonContactQuery;
+
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &amp;0 [
+-    0 =&gt; 'app/Contexts/Communication/Infrastructure/Allowed.php: rule 4: another context: `app\contexts\organisation\application\published\personcontactquery` (not in Communication's consumer allowlist)',
+-]
++Array &amp;0 []
+
+{c1a-worktree}/tests/Architecture/CommunicationBoundaryTest.php:330</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

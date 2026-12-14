@@ -1,0 +1,48 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FF                                                                  2 / 2 (100%)
+
+Time: 00:00.036, Memory: 14.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\CommunicationBoundaryTest::test_no_communication_file_references_membership_the_login_address_or_the_legacy_newsletter
+Communication receives standing only through Organisation (D-210), never the login address (D-354) and never the legacy newsletter (D-331); default deny (C-1a)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Application/PlantedFaultApplication.php: §5.1: layer: only Communication Infrastructure may name Communication Infrastructure (`app\contexts\communication\infrastructure\mailer`)',
++    1 => 'app/Contexts/Communication/Application/PlantedFaultApplication.php: rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat` (outside Communication Infrastructure)',
++    2 => 'app/Contexts/Communication/Domain/Newsletter/PlantedFaultDomain.php: §5.1: Domain purity: `carbon\carbon` is unresolvable (no PHP internal class, interface, trait or enum of that name; nothing is autoloaded)',
++    3 => 'app/Contexts/Communication/Domain/Newsletter/PlantedFaultDomain.php: F10 (a): function `time` is not on the Domain allowlist (Appendix A)',
++    4 => 'app/Contexts/Communication/Infrastructure/PlantedFaultInfrastructure.php: rule 3: prohibited: `app\models\user` (the inventory overrides publication; D-210, D-354, D-331)',
++    5 => 'app/Contexts/Communication/Infrastructure/PlantedFaultInfrastructure.php: F4 (3): `current_organisation_id` is an application function (app/Helpers/tenant.php; the legacy application layer)',
++    6 => 'app/Contexts/Communication/Infrastructure/planted_fault.sql: §5.4: table, in SQL',
++    7 => 'app/Contexts/Communication/PLANTED-FAULT.md: §5.4: inventory name in text: `app\models\user`',
++    8 => 'app/Contexts/Communication/PLANTED-FAULT.md: §5.4: table, in SQL',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationBoundaryTest.php:175
+
+2) Tests\Architecture\CommunicationBoundaryTest::test_only_communication_infrastructure_imports_another_context
+only Communication Infrastructure adapters may name another context's published, allowlisted contract (plan §4.2; C-1a §5.3 rule 4)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Application/PlantedFaultApplication.php: §5.1: layer: only Communication Infrastructure may name Communication Infrastructure (`app\contexts\communication\infrastructure\mailer`)',
++    1 => 'app/Contexts/Communication/Application/PlantedFaultApplication.php: rule 4: another context: `app\contexts\organisation\application\published\membersofscopeasat` (outside Communication Infrastructure)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationBoundaryTest.php:189
+
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 2.
+exit status: 1

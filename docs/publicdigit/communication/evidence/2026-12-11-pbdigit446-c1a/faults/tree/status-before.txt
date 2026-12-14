@@ -1,0 +1,3 @@
+ M tests/Architecture/CommunicationBoundaryTest.php
+?? tests/Architecture/CommunicationDependencyScanTest.php
+?? tests/Architecture/Support/CommunicationDependencyScan.php

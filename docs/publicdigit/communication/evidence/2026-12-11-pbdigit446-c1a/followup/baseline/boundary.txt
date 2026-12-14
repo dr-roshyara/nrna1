@@ -1,0 +1,18 @@
+label: baseline boundary test
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/CommunicationBoundaryTest.php
+date: 2026-12-12T14:22:56Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................................................................. 65 / 73 ( 89%)
+........                                                          73 / 73 (100%)
+
+Time: 00:00.058, Memory: 16.00 MB
+
+OK (73 tests, 154 assertions)
+
+exit status: 0
+== failing/erroring tests:

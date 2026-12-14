@@ -1,0 +1,5 @@
+regression run on: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/ (committed afterwards as the code commit)
+git diff --numstat (tests):
+486	0	tests/Architecture/CommunicationDependencyScanTest.php
+91	2	tests/Architecture/Support/CommunicationDependencyScan.php
+removed lines in the scan test: 0

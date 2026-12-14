@@ -1,0 +1,101 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:49:36Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 710 (  8%)
+............................................................... 126 / 710 ( 17%)
+............................................................... 189 / 710 ( 26%)
+............................................................... 252 / 710 ( 35%)
+......................FFFFFFFFFF............................... 315 / 710 ( 44%)
+............................................................... 378 / 710 ( 53%)
+............................................................... 441 / 710 ( 62%)
+............................................................... 504 / 710 ( 70%)
+............................................................... 567 / 710 ( 79%)
+............................................................... 630 / 710 ( 88%)
+............................................................... 693 / 710 ( 97%)
+.................                                               710 / 710 (100%)
+
+Time: 00:00.280, Memory: 14.00 MB
+
+There were 10 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 new \SplDoublyLinkedList()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...t();\n', 'F10 (d): class `spldoublylinkedlist`')
+not detected: expected `F10 (d): class `spldoublylinkedlist``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 new \SplObjectStorage()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'F10 (d): class `splobjectstorage`')
+not detected: expected `F10 (d): class `splobjectstorage``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 new \SplQueue() (ancestor SplDoublyLinkedList)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'F10 (d): class `splqueue`')
+not detected: expected `F10 (d): class `splqueue``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 \SplStack::class (ancestor SplDoublyLinkedList)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'F10 (d): class `splstack`')
+not detected: expected `F10 (d): class `splstack``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 $x->unserialize($d), untyped" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$d);\n', 'F10 (j): a call named `unserialize`')
+not detected: expected `F10 (j): a call named `unserialize``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 $x->__wakeup()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...p();\n', 'F10 (j): a call named `__wakeup`')
+not detected: expected `F10 (j): a call named `__wakeup``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 $x->__unserialize($a)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$a);\n', 'F10 (j): a call named `__unserialize`')
+not detected: expected `F10 (j): a call named `__unserialize``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 the reviewer's probe p7 (unserialize on a SplDoublyLinkedList)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): a call named `unserialize`')
+not detected: expected `F10 (j): a call named `unserialize``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 [$x, 'unserialize'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (j): callable reference t...alize`')
+not detected: expected `F10 (j): callable reference to the method `unserialize``; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR-3: the class part of the callable array [$x, …] in the callable position #0 of `array_map` must be $this, self::class, static::class, parent::class, an allowed X::class or a string naming an allowed class"]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 'SplObjectStorage::unserialize' as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e');\n', 'F10 (j): callable reference t...alize`')
+not detected: expected `F10 (j): callable reference to the method `unserialize``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:483
+
+FAILURES!
+Tests: 710, Assertions: 1468, Failures: 10.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 new \SplDoublyLinkedList()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...t();\n', 'F10 (d): class `spldoublylinkedlist`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 new \SplObjectStorage()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'F10 (d): class `splobjectstorage`')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 new \SplQueue() (ancestor SplDoublyLinkedList)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e();\n', 'F10 (d): class `splqueue`')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 \SplStack::class (ancestor SplDoublyLinkedList)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ass;\n', 'F10 (d): class `splstack`')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 $x->unserialize($d), untyped" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$d);\n', 'F10 (j): a call named `unserialize`')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 $x->__wakeup()" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...p();\n', 'F10 (j): a call named `__wakeup`')
+  7) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 $x->__unserialize($a)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$a);\n', 'F10 (j): a call named `__unserialize`')
+  8) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 the reviewer's probe p7 (unserialize on a SplDoublyLinkedList)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (j): a call named `unserialize`')
+  9) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 [$x, 'unserialize'] in a callable position" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...xs);\n', 'F10 (j): callable reference t...alize`')
+  10) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-16 'SplObjectStorage::unserialize' as a plain argument" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e');\n', 'F10 (j): callable reference t...alize`')

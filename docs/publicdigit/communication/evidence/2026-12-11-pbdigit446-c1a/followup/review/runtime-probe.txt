@@ -1,0 +1,11 @@
+start
+direct ok
+AUTOLOAD asked for: Direct\Name2
+LogicException: Class to downcast to not found or not base class or does not implement Traversable
+AUTOLOAD asked for: Trait\Runtime\Name
+LogicException: Class to downcast to not found or not base class or does not implement Traversable
+AUTOLOAD asked for: Closure\Runtime\Name
+LogicException: Class to downcast to not found or not base class or does not implement Traversable
+end
+AUTOLOAD asked for: Arrow\Runtime\Name
+LogicException

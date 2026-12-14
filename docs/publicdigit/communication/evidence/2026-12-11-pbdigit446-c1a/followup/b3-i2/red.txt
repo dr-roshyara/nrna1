@@ -1,0 +1,82 @@
+label: B3 I2 narrowed RED (tests only; scan as after B2)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /I2-[0-9]|I2_6|I2_12/ tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:28:12Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...F...FFFF.F                                                     13 / 13 (100%)
+
+Time: 00:00.055, Memory: 18.00 MB
+
+There were 6 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-7 $o->run(['db', ...$m]) (lower-case alias)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...m]);\n', 'C1aR2-1: a call-argument arra...d item')
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item`; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:522
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-1 $o->run(['Draft', ...$more])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e]);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and a spread item',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-2 $o->run(['Issue', "sent {$n}"])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types..."]);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-8 $o->run([0 => 'x', 0 => 'Draft', 1 => 'select'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and a duplicate key `0` (after PHP's key normalisation; PHP may still call it)',
++]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:600
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6_a_composer_classmap_key_is_resolvable
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item` for I2-6; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:820
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:808
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:819
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_I2_12_non_literal_config_aliases_fail_closed
+not detected: expected `I2: config/app.php aliases is not a literal array` for I2-12; reported: ["app/Contexts/Communication/Domain/Newsletter/Fixture.php: C1aR2-1: a call-argument array with a class-like string item and a spread item"]
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:838
+
+FAILURES!
+Tests: 13, Assertions: 17, Failures: 6.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-7 $o->run(['db', ...$m]) (lower-case alias)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...m]);\n', 'C1aR2-1: a call-argument arra...d item')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-1 $o->run(['Draft', ...$more])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...e]);\n')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-2 $o->run(['Issue', "sent {$n}"])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types..."]);\n')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-8 $o->run([0 => 'x', 0 => 'Draft', 1 => 'select'])" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...']);\n')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6_a_composer_classmap_key_is_resolvable
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_I2_12_non_literal_config_aliases_fail_closed

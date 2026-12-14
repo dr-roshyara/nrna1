@@ -1,0 +1,40 @@
+base-verdicts: C-1a-f rows scanned by the base scan 163d1779b (scratch copy; HARNESS: repositoryRoot() only)
+command: php base-verdicts.php <scratch>/base/CommunicationDependencyScan.php <worktree> rows.php
+
+scan: the base copy
+K-1                               allowed (0)
+K-2                               allowed (0)
+K-3                               allowed (0)
+K-4                               allowed (0)
+K-5                               allowed (0)
+K-6                               allowed (0)
+K-7                               allowed (0)
+K-8                               allowed (0)
+K-9                               allowed (0)
+KC-1                              allowed (0)
+KC-2                              allowed (0)
+KC-3                              allowed (0)
+KC-4                              allowed (0)
+KC-5 parent::__construct non-S_k  allowed (0)
+KC-6 Base::__construct            allowed (0)
+I1-1                              refused: C1aR-3: the method part `von Neumann` of a callable array must be a plain identifier (R2412-4 (e))
+I1-2                              refused: C1aR-3: the method part `n/a` of a callable array must be a plain identifier (R2412-4 (e))
+I1-3                              refused: C1aR-3: the method part `parent::m` of a callable array must be a plain identifier (R2412-4 (e))
+I1-4                              refused: C1aR-3: the method part `Other\X::m` of a callable array must be a plain identifier (R2412-4 (e))
+I1-5                              refused: C1aR-3: the method part `parent::m` of a callable array must be a plain identifier (R2412-4 (e))
+I1-6                              refused: C1aR-3: the method part `von Neumann` of a callable array must be a plain identifier (R2412-4 (e))
+I1-7                              refused: F10 (j): callable reference to the method `call`
+I1-8                              allowed (0)
+I2-1                              refused: C1aR2-1: a call-argument array with a class-like string item and a spread item
+I2-2                              refused: C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item
+I2-3                              refused: C1aR2-1: a call-argument array with a class-like string item and a spread item
+I2-4                              refused: C1aR2-1: a call-argument array with a class-like string item and an interpolated or concatenated string item
+I2-5                              refused: C1aR2-1: a call-argument array with a class-like string item and a spread item
+I2-6                              allowed (0)
+I2-6P                             refused: C1aR2-1: a call-argument array with a class-like string item and a spread item
+I2-7                              allowed (0)
+I2-8                              refused: C1aR2-1: a call-argument array with a class-like string item and a duplicate key `0` (after PHP's key normalisation; PHP may still call it)
+I2-9                              refused: C1aR2-1: a call-argument array with a class-like string item and a duplicate key `0` (after PHP's key normalisation; PHP may still call it)
+I2-10                             refused: C1aR2-1: a call-argument array with a class-like string item and a spread item
+I2-11                             refused: C1aR2-1: a call-argument array with a class-like string item and a spread item
+exit status: 0

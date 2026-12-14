@@ -1,0 +1,17 @@
+label: controls K″C-1 … 12, 14 on the unchanged scan (825ad2dba)
+base: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter test_F10_k_double_prime_control_is_allowed tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-13T10:51:52Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.............                                                     13 / 13 (100%)
+
+Time: 00:00.064, Memory: 18.00 MB
+
+OK (13 tests, 13 assertions)
+
+exit status: 0
+== failing/erroring tests:

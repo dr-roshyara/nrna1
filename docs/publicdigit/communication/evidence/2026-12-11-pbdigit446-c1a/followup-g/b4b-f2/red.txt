@@ -1,0 +1,98 @@
+label: B4b RED: F2 everywhere (K-20, K-21, K-27, K-29, K-30, K-32) on the scan after B4a GREEN
+base: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /test_F10_k_double_prime_refuses.*"K-(2[017]|29|30|32) / tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-13T10:52:45Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFF                                                              6 / 6 (100%)
+
+Time: 00:00.057, Memory: 18.00 MB
+
+There were 6 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-20 trait method: $this->__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): ->__construct(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-21 closure: $this?->__construct($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): ->__construct(…) inside a closure — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-27 trait method: $f = $this->__construct(...)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): ->__construct(…) inside a trait method — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-29 class method: $it->__construct($a, $c) (object $it)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): ->__construct(…) in the Domain — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+5) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-30 class method: $it->__construct($a, $c) (\IteratorIterator $it)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): ->__construct(…) in the Domain — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+6) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-32 class method: $f = $it->__construct(...)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Communication/Domain/Newsletter/Fixture.php: F10 (k″): ->__construct(…) in the Domain — the class it names is bound at runtime (a runtime class name could be autoloaded)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:898
+
+FAILURES!
+Tests: 6, Assertions: 6, Failures: 6.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-20 trait method: $this->__construct($i, $c)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-21 closure: $this?->__construct($i, $c)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-27 trait method: $f = $this->__construct(...)" ('trait T\n{\n    public functi...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-29 class method: $it->__construct($a, $c) (object $it)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+  5) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-30 class method: $it->__construct($a, $c) (\IteratorIterator $it)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')
+  6) Tests\Architecture\CommunicationDependencyScanTest::test_F10_k_double_prime_refuses_with_its_exact_message with data set "K-32 class method: $f = $it->__construct(...)" ('final class P\n{\n    public ...  }\n}', 'F10 (k″): ->__construct(…) in...oaded)')

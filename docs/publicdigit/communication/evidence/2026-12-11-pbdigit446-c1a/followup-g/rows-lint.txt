@@ -1,0 +1,46 @@
+rows-lint: php -l on every C-1a-g row source (Domain body inside the test's namespace header)
+command: php dump-rows.php <worktree> <scratch> rows.php
+php: 8.5.11
+
+K-10 trait method: parent::__construct($i, $c)                                                       php -l exit 0: No syntax errors detected in <row source>
+K-11 trait method: self::__construct($i, $c)                                                         php -l exit 0: No syntax errors detected in <row source>
+K-12 trait method: static::__construct($i, $c)                                                       php -l exit 0: No syntax errors detected in <row source>
+K-13 closure in a parentless class: parent::__construct($i, $c)                                      php -l exit 0: No syntax errors detected in <row source>
+K-14 arrow function in a class extending its own Domain Base: parent::__construct($i, $c)            php -l exit 0: No syntax errors detected in <row source>
+K-15 closure: self::__construct($i, $c)                                                              php -l exit 0: No syntax errors detected in <row source>
+K-16 closure: $f = parent::__construct(...) (first-class callable)                                   php -l exit 0: No syntax errors detected in <row source>
+K-17 static closure: parent::__construct($i, $c) (fail closed)                                       php -l exit 0: No syntax errors detected in <row source>
+K-18 trait method: PARENT::__CONSTRUCT($i, $c) (case)                                                php -l exit 0: No syntax errors detected in <row source>
+K-19 trait property hook: parent::__construct($this->i, $v)                                          php -l exit 0: No syntax errors detected in <row source>
+K-28 trait promoted-parameter set hook: parent::__construct(new \EmptyIterator(), $v)                php -l exit 0: No syntax errors detected in <row source>
+K-20 trait method: $this->__construct($i, $c)                                                        php -l exit 0: No syntax errors detected in <row source>
+K-21 closure: $this?->__construct($i, $c)                                                            php -l exit 0: No syntax errors detected in <row source>
+K-27 trait method: $f = $this->__construct(...)                                                      php -l exit 0: No syntax errors detected in <row source>
+K-29 class method: $it->__construct($a, $c) (object $it)                                             php -l exit 0: No syntax errors detected in <row source>
+K-30 class method: $it->__construct($a, $c) (\IteratorIterator $it)                                  php -l exit 0: No syntax errors detected in <row source>
+K-32 class method: $f = $it->__construct(...)                                                        php -l exit 0: No syntax errors detected in <row source>
+K-22 trait method: return new parent($i, $c)                                                         php -l exit 0: No syntax errors detected in <row source>
+K-23 arrow function: fn () => new self($i, $c)                                                       php -l exit 0: No syntax errors detected in <row source>
+K-24 static closure: return new static($i, $c) (the proven route)                                    php -l exit 0: No syntax errors detected in <row source>
+K-35 trait method parameter default: new parent(new Agg(), 'X')                                      php -l exit 0: No syntax errors detected in <row source>
+K-25 trait method: array_map([$this, '__construct'], [$i], [$c])                                     php -l exit 0: No syntax errors detected in <row source>
+K-26 closure: array_map([parent::class, '__construct'], [$i], [$c])                                  php -l exit 0: No syntax errors detected in <row source>
+K-31 class method: return [$it, '__construct']                                                       php -l exit 0: No syntax errors detected in <row source>
+K-33 class method: array_map([1 => '__construct', 0 => $this], $xs) (reversed keys)                  php -l exit 0: No syntax errors detected in <row source>
+K-34 class method: return [$it, '__CONSTRUCT'] (case)                                                php -l exit 0: No syntax errors detected in <row source>
+K-36 class method: return [$k => $it, 1 => '__construct'] (computed key; fail closed)                php -l exit 0: No syntax errors detected in <row source>
+K″C-1 class constructor: parent::__construct($m) (extends \InvalidArgumentException)               php -l exit 0: No syntax errors detected in <row source>
+K″C-2 closure containing an anonymous class whose constructor calls parent::__construct($x)        php -l exit 0: No syntax errors detected in <row source>
+K″C-3 trait method: \Exception::__construct($m) (named, not S_k)                                   php -l exit 0: No syntax errors detected in <row source>
+K″C-4 trait method: parent::describe() (not a constructor)                                         php -l exit 0: No syntax errors detected in <row source>
+K″C-5 closure: new \LimitIterator($it, 0, 5) and $this->m($it)                                     php -l exit 0: No syntax errors detected in <row source>
+K″C-6 final class static factory: return new self($v)                                              php -l exit 0: No syntax errors detected in <row source>
+K″C-7 final class property hook: $this->v = is_string($v) ? new Code($v) : $v                      php -l exit 0: No syntax errors detected in <row source>
+K″C-8 trait method containing an anonymous class whose constructor calls parent::__construct($x)   php -l exit 0: No syntax errors detected in <row source>
+K″C-9 closure: array_map(fn ($r) => new Recipient($r), $rows) (named class)                        php -l exit 0: No syntax errors detected in <row source>
+K″C-10 closure: array_map([$this, 'apply'], $xs)                                                   php -l exit 0: No syntax errors detected in <row source>
+K″C-11 arrow function in a static factory: array_map(fn ($v) => self::of($v), $vs) (the workaround) php -l exit 0: No syntax errors detected in <row source>
+K″C-12 static factory: array_map(self::of(...), $vs)                                               php -l exit 0: No syntax errors detected in <row source>
+K″C-14 property hook of an anonymous class inside a trait method: parent::__construct($v)          php -l exit 0: No syntax errors detected in <row source>
+
+40 row sources, 40 pass php -l

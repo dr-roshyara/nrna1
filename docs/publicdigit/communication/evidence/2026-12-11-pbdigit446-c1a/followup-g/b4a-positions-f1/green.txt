@@ -1,0 +1,17 @@
+label: B4a GREEN: positions + F1 (K-10 … K-19, K-28)
+base: 825ad2dbabfd34b963b1e2ce947d049863964cc2 + uncommitted C-1a-g changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter /test_F10_k_double_prime_refuses.*"K-(1[0-9]|28) / tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-13T10:52:40Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...........                                                       11 / 11 (100%)
+
+Time: 00:00.051, Memory: 18.00 MB
+
+OK (11 tests, 11 assertions)
+
+exit status: 0
+== failing/erroring tests:

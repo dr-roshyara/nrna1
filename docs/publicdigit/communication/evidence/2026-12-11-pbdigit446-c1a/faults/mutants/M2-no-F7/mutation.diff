@@ -1,0 +1,60 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-11 19:08:21.987855999 +0100
++++ M2-no-F7/CommunicationDependencyScan.php	2026-12-11 19:13:00.892636306 +0100
+@@ -200,7 +200,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -409,17 +409,17 @@
+ 
+         // ---- Domain only: F7, F10 (b) (d) (e), F9/F11 on call arguments
+         if ($node instanceof Expr\New_ && !$node->class instanceof Name && !$node->class instanceof Stmt\Class_) {
+-            $this->found[] = 'F7: dynamic invocation (new with a computed class)';
++            $dropped[] = 'F7: dynamic invocation (new with a computed class)';
+         } elseif (($node instanceof Expr\StaticCall || $node instanceof Expr\StaticPropertyFetch || $node instanceof Expr\ClassConstFetch) && !$node->class instanceof Name) {
+-            $this->found[] = 'F7: dynamic invocation (a computed class)';
++            $dropped[] = 'F7: dynamic invocation (a computed class)';
+         }
+         if (($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall || $node instanceof Expr\StaticCall
+                 || $node instanceof Expr\PropertyFetch || $node instanceof Expr\NullsafePropertyFetch || $node instanceof Expr\ClassConstFetch)
+             && !$node->name instanceof Node\Identifier) {
+-            $this->found[] = 'F7: dynamic invocation (a computed member name)';
++            $dropped[] = 'F7: dynamic invocation (a computed member name)';
+         }
+         if ($node instanceof Expr\StaticPropertyFetch && !$node->name instanceof Node\VarLikeIdentifier) {
+-            $this->found[] = 'F7: dynamic invocation (a computed member name)';
++            $dropped[] = 'F7: dynamic invocation (a computed member name)';
+         }
+         if (($node instanceof Expr\MethodCall || $node instanceof Expr\NullsafeMethodCall || $node instanceof Expr\StaticCall)
+             && $node->name instanceof Node\Identifier && isset(self::REFUSED_METHODS[$node->name->toLowerString()])) {
+@@ -561,7 +561,7 @@
+         $domain = $this->layer === self::DOMAIN;
+         if (!$call->name instanceof Name) {
+             if ($domain) {
+-                $this->found[] = 'F7: dynamic invocation (an expression is called)';
++                $dropped[] = 'F7: dynamic invocation (an expression is called)';
+                 if (!$call->isFirstClassCallable()) {
+                     $this->callArguments($call->getArgs());
+                 }
+@@ -576,7 +576,7 @@
+             $this->found[] = 'F1 (iii): a call to define (Communication declares no constants)';
+         }
+         if ($domain && in_array($lower, self::CALL_USER_FUNCS, true)) {
+-            $this->found[] = "F7: dynamic invocation ($lower)";
++            $dropped[] = "F7: dynamic invocation ($lower)";
+         }
+         $candidate = $name instanceof Name\FullyQualified ? null : $name->getAttribute('namespacedName')?->toString();
+         $this->functionReference($name->toString(), $candidate, $call->isFirstClassCallable() ? 'first-class callable' : 'call', $call);
+@@ -785,7 +785,7 @@
+         if ($classRef || $this_) {
+             // the class part X::class is classified as a name like any other; $this, self, static are allowed
+             if ($method === null) {
+-                $this->found[] = 'F7: dynamic invocation (a callable array with a computed method name)';
++                $dropped[] = 'F7: dynamic invocation (a callable array with a computed method name)';
+             } else {
+                 $this->refusedMethodReference($method);
+             }

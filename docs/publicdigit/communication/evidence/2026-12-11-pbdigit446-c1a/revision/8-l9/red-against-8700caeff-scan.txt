@@ -1,0 +1,100 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r test file; scan = 8700caeff copy (base-scan/, harness: repositoryRoot + isClassNameParameter)
+command: php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/8-l9/base-scan/bootstrap.php --do-not-cache-result --filter test_L9 tests/Architecture/CommunicationDependencyScanTest.php
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.073, Memory: 16.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_L9_internal_callable_and_class_name_routes_are_covered
+not detected: L9 hits not covered by F10 (d), (j)/(f) or (h′): Exception::__wakeup (iii), ErrorException::__wakeup (iii), Error::__wakeup (iii), CompileError::__wakeup (iii), ParseError::__wakeup (iii), TypeError::__wakeup (iii), ArgumentCountError::__wakeup (iii), ValueError::__wakeup (iii), ArithmeticError::__wakeup (iii), DivisionByZeroError::__wakeup (iii), UnhandledMatchError::__wakeup (iii), RequestParseBodyException::__wakeup (iii), Closure::bind (i), ClosedGeneratorException::__wakeup (iii), Fiber::__construct (i), FiberError::__wakeup (iii), DateTime::__unserialize (iii), DateTime::__wakeup (iii), DateTimeImmutable::__unserialize (iii), DateTimeImmutable::__wakeup (iii), DateTimeZone::__unserialize (iii), DateTimeZone::__wakeup (iii), DateInterval::__unserialize (iii), DateInterval::__wakeup (iii), DatePeriod::__unserialize (iii), DatePeriod::__wakeup (iii), DateError::__wakeup (iii), DateObjectError::__wakeup (iii), DateRangeError::__wakeup (iii), DateException::__wakeup (iii), DateInvalidTimeZoneException::__wakeup (iii), DateInvalidOperationException::__wakeup (iii), DateMalformedStringException::__wakeup (iii), DateMalformedIntervalStringException::__wakeup (iii), DateMalformedPeriodStringException::__wakeup (iii), JsonException::__wakeup (iii), LogicException::__wakeup (iii), BadFunctionCallException::__wakeup (iii), BadMethodCallException::__wakeup (iii), DomainException::__wakeup (iii), InvalidArgumentException::__wakeup (iii), LengthException::__wakeup (iii), OutOfRangeException::__wakeup (iii), RuntimeException::__wakeup (iii), OutOfBoundsException::__wakeup (iii), OverflowException::__wakeup (iii), RangeException::__wakeup (iii), UnderflowException::__wakeup (iii), UnexpectedValueException::__wakeup (iii), IteratorIterator::__construct (ii), RecursiveArrayIterator::uasort (i), RecursiveArrayIterator::uksort (i), RecursiveArrayIterator::unserialize (iii), RecursiveArrayIterator::__unserialize (iii), SplDoublyLinkedList::unserialize (iii), SplDoublyLinkedList::__unserialize (iii), SplQueue::unserialize (iii), SplQueue::__unserialize (iii), SplStack::unserialize (iii), SplStack::__unserialize (iii), SplHeap::__unserialize (iii), SplMinHeap::__unserialize (iii), SplMaxHeap::__unserialize (iii), SplPriorityQueue::__unserialize (iii), SplFixedArray::__wakeup (iii), SplFixedArray::__unserialize (iii), SplObjectStorage::unserialize (iii), SplObjectStorage::__unserialize (iii), AssertionError::__wakeup (iii), Serializable::unserialize (iii), DateTimeInterface::__wakeup (iii), DateTimeInterface::__unserialize (iii)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'Exception::__wakeup (iii)',
++    1 => 'ErrorException::__wakeup (iii)',
++    2 => 'Error::__wakeup (iii)',
++    3 => 'CompileError::__wakeup (iii)',
++    4 => 'ParseError::__wakeup (iii)',
++    5 => 'TypeError::__wakeup (iii)',
++    6 => 'ArgumentCountError::__wakeup (iii)',
++    7 => 'ValueError::__wakeup (iii)',
++    8 => 'ArithmeticError::__wakeup (iii)',
++    9 => 'DivisionByZeroError::__wakeup (iii)',
++    10 => 'UnhandledMatchError::__wakeup (iii)',
++    11 => 'RequestParseBodyException::__wakeup (iii)',
++    12 => 'Closure::bind (i)',
++    13 => 'ClosedGeneratorException::__wakeup (iii)',
++    14 => 'Fiber::__construct (i)',
++    15 => 'FiberError::__wakeup (iii)',
++    16 => 'DateTime::__unserialize (iii)',
++    17 => 'DateTime::__wakeup (iii)',
++    18 => 'DateTimeImmutable::__unserialize (iii)',
++    19 => 'DateTimeImmutable::__wakeup (iii)',
++    20 => 'DateTimeZone::__unserialize (iii)',
++    21 => 'DateTimeZone::__wakeup (iii)',
++    22 => 'DateInterval::__unserialize (iii)',
++    23 => 'DateInterval::__wakeup (iii)',
++    24 => 'DatePeriod::__unserialize (iii)',
++    25 => 'DatePeriod::__wakeup (iii)',
++    26 => 'DateError::__wakeup (iii)',
++    27 => 'DateObjectError::__wakeup (iii)',
++    28 => 'DateRangeError::__wakeup (iii)',
++    29 => 'DateException::__wakeup (iii)',
++    30 => 'DateInvalidTimeZoneException::__wakeup (iii)',
++    31 => 'DateInvalidOperationException::__wakeup (iii)',
++    32 => 'DateMalformedStringException::__wakeup (iii)',
++    33 => 'DateMalformedIntervalStringException::__wakeup (iii)',
++    34 => 'DateMalformedPeriodStringException::__wakeup (iii)',
++    35 => 'JsonException::__wakeup (iii)',
++    36 => 'LogicException::__wakeup (iii)',
++    37 => 'BadFunctionCallException::__wakeup (iii)',
++    38 => 'BadMethodCallException::__wakeup (iii)',
++    39 => 'DomainException::__wakeup (iii)',
++    40 => 'InvalidArgumentException::__wakeup (iii)',
++    41 => 'LengthException::__wakeup (iii)',
++    42 => 'OutOfRangeException::__wakeup (iii)',
++    43 => 'RuntimeException::__wakeup (iii)',
++    44 => 'OutOfBoundsException::__wakeup (iii)',
++    45 => 'OverflowException::__wakeup (iii)',
++    46 => 'RangeException::__wakeup (iii)',
++    47 => 'UnderflowException::__wakeup (iii)',
++    48 => 'UnexpectedValueException::__wakeup (iii)',
++    49 => 'IteratorIterator::__construct (ii)',
++    50 => 'RecursiveArrayIterator::uasort (i)',
++    51 => 'RecursiveArrayIterator::uksort (i)',
++    52 => 'RecursiveArrayIterator::unserialize (iii)',
++    53 => 'RecursiveArrayIterator::__unserialize (iii)',
++    54 => 'SplDoublyLinkedList::unserialize (iii)',
++    55 => 'SplDoublyLinkedList::__unserialize (iii)',
++    56 => 'SplQueue::unserialize (iii)',
++    57 => 'SplQueue::__unserialize (iii)',
++    58 => 'SplStack::unserialize (iii)',
++    59 => 'SplStack::__unserialize (iii)',
++    60 => 'SplHeap::__unserialize (iii)',
++    61 => 'SplMinHeap::__unserialize (iii)',
++    62 => 'SplMaxHeap::__unserialize (iii)',
++    63 => 'SplPriorityQueue::__unserialize (iii)',
++    64 => 'SplFixedArray::__wakeup (iii)',
++    65 => 'SplFixedArray::__unserialize (iii)',
++    66 => 'SplObjectStorage::unserialize (iii)',
++    67 => 'SplObjectStorage::__unserialize (iii)',
++    68 => 'AssertionError::__wakeup (iii)',
++    69 => 'Serializable::unserialize (iii)',
++    70 => 'DateTimeInterface::__wakeup (iii)',
++    71 => 'DateTimeInterface::__unserialize (iii)',
++]
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:945
+
+FAILURES!
+Tests: 1, Assertions: 3, Failures: 1.
+exit status: 1

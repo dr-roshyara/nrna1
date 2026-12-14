@@ -1,0 +1,80 @@
+== vs this slice's baseline (followup/baseline/architecture.xml, HEAD 163d1779b)
+baseline: 1347 tests {'pass': 1274, 'error': 72, 'skipped': 1}
+after:    1386 tests {'pass': 1313, 'error': 72, 'skipped': 1}
+missing after: 0
+new tests: 39 (non-pass among them: 0)
+status changes: 0
+errors identical by name: True; fe_sendauth in every error: True
+
+== missing
+
+
+== status changes
+
+
+== new non-pass
+
+
+== new tests by class
+39	Tests\Architecture\CommunicationDependencyScanTest
+
+== vs the C-1a-r run (revision/architecture.xml)
+baseline: 1347 tests {'pass': 1274, 'error': 72, 'skipped': 1}
+after:    1386 tests {'pass': 1313, 'error': 72, 'skipped': 1}
+missing after: 0
+new tests: 39 (non-pass among them: 0)
+status changes: 0
+errors identical by name: True; fe_sendauth in every error: True
+
+== missing
+
+
+== status changes
+
+
+== new non-pass
+
+
+== new tests by class
+39	Tests\Architecture\CommunicationDependencyScanTest
+
+== the 39 new tests by name (all pass)
+Tests\Architecture\CommunicationDependencyScanTest::test_I2_12_non_literal_config_aliases_fail_closed
+Tests\Architecture\CommunicationDependencyScanTest::test_I2_6P_a_capitalised_composer_classmap_key_stays_refused
+Tests\Architecture\CommunicationDependencyScanTest::test_I2_6_a_composer_classmap_key_is_resolvable
+Tests\Architecture\CommunicationDependencyScanTest::test_K_P_s_k_is_pinned_and_every_member_is_refused_as_a_parent
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-3 $o->run([$this, 'parent::m'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-4 $o->run([$this, 'Other\X::m'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-5 $o->run([1 => 'parent::m', 0 => $this])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-6 array_map([$this, 'von Neumann'], $xs) (callable position)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-7 $o->run([$this, 'call'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I1-8 $o->run(['DB', 'Other::m'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-10 $o->run(['GeoLocation', ...$m]) (config/app.php alias only)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-11 $o->run(['Vite', ...$m]) (defaultAliases() only)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-3 $o->run(['DB', ...$more])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-4 $o->run(['DB', "{$n}"])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-5 $o->run(['Excel', ...$m]) (installed.json alias)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-7 $o->run(['db', ...$m]) (lower-case alias)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "I2-9 $o->run([0 => 'x', 0 => 'DB', 1 => 'select'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-1 final class P extends \IteratorIterator {}"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-2 extends \IteratorIterator with parent::__construct($i, $c)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-3 new class($i, $c) extends \IteratorIterator {}"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-4 extends \FilterIterator calling \IteratorIterator::__construct($i, $c)"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-5 use IteratorIterator as It; extends It"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-6 final class P extends \LimitIterator {}"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-7 \IteratorIterator::__construct($i, $c) in a trait"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-8 \IteratorIterator::__construct($i, $c) in a closure"
+Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "K-9 final class P extends \iteratoriterator {} (lower case)"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-1 implode(' ', [$this->first, 'von Neumann'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I1-2 in_array($x, [$a, 'n/a'], true)"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-1 $o->run(['Draft', ...$more])"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-2 $o->run(['Issue', "sent {$n}"])"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "I2-8 $o->run([0 => 'x', 0 => 'Draft', 1 => 'select'])"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "KC-1 new \IteratorIterator($it)"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "KC-2 new \LimitIterator($it, 0, 5)"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "KC-3 final class P extends Base {} (own Domain class)"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "KC-4 final class P implements \IteratorAggregate"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "K′C-1 parent::__construct($m) to a non-S_k internal parent"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "K′C-2 Base::__construct() and parent::__construct() of an own Domain class"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "K′C-3 \Exception::__construct($m) in a trait"
+Tests\Architecture\CommunicationDependencyScanTest::test_positive_case_is_allowed with data set "K′C-4 new of S_k members in a closure"

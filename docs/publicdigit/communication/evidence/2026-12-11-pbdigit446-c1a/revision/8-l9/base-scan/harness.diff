@@ -1,0 +1,30 @@
+diff --git a/dev/fd/63 b/CommunicationDependencyScan.php
+index 0000000..1cc743d 100644
+--- a/dev/fd/63
++++ b/CommunicationDependencyScan.php
+@@ -200,7 +200,24 @@ final class CommunicationDependencyScan
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';   // HARNESS: scratch copy lives outside the repository
++    }
++
++    /** HARNESS: copied verbatim from the C-1a-r scan (the type predicate L9 (ii) consumes); not scan logic of 8700caeff. */
++    public static function isClassNameParameter(\ReflectionParameter $p): bool
++    {
++        if ($p->getName() !== 'class' && !str_ends_with($p->getName(), 'Class')) {
++            return false;
++        }
++        $type = $p->getType();
++        $types = $type instanceof \ReflectionUnionType ? $type->getTypes() : ($type === null ? [] : [$type]);
++        foreach ($types as $t) {
++            if ($t instanceof \ReflectionNamedType && in_array($t->getName(), ['string', 'mixed'], true)) {
++                return true;
++            }
++        }
++
++        return $type === null;   // untyped admits a string
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */

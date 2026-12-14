@@ -1,0 +1,59 @@
+HEAD: 8700caefffc94db933c47fb3fa50d3d3e47fd833 + uncommitted C-1a-r changes
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --do-not-cache-result tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T10:50:01Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <c1a-worktree>/phpunit.xml
+
+...............................................................  63 / 715 (  8%)
+............................................................... 126 / 715 ( 17%)
+............................................................... 189 / 715 ( 26%)
+............................................................... 252 / 715 ( 35%)
+................................FFFF........................... 315 / 715 ( 44%)
+............................................................... 378 / 715 ( 52%)
+............................................................... 441 / 715 ( 61%)
+............................................................... 504 / 715 ( 70%)
+............................................................... 567 / 715 ( 79%)
+............................................................... 630 / 715 ( 88%)
+............................................................... 693 / 715 ( 96%)
+......................                                          715 / 715 (100%)
+
+Time: 00:00.293, Memory: 14.00 MB
+
+There were 4 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator($this, 'X\Y')" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (h′): the class-name argu...truct`')
+not detected: expected `F10 (h′): the class-name argument `$class` of `IteratorIterator::__construct``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator($this, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (h′): the class-name argu...truct`')
+not detected: expected `F10 (h′): the class-name argument `$class` of `IteratorIterator::__construct``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator(...$a)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$a);\n', 'F10 (h′): the class-name argu...truct`')
+not detected: expected `F10 (h′): the class-name argument `$class` of `IteratorIterator::__construct``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator($it, class: Issue::class) (named)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ss);\n', 'F10 (h′): the class-name argu...truct`')
+not detected: expected `F10 (h′): the class-name argument `$class` of `IteratorIterator::__construct``; reported: []
+
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<c1a-worktree>/tests/Architecture/CommunicationDependencyScanTest.php:489
+
+FAILURES!
+Tests: 715, Assertions: 1473, Failures: 4.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator($this, 'X\Y')" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (h′): the class-name argu...truct`')
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator($this, $c)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...}\n}\n', 'F10 (h′): the class-name argu...truct`')
+  3) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator(...$a)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...$a);\n', 'F10 (h′): the class-name argu...truct`')
+  4) Tests\Architecture\CommunicationDependencyScanTest::test_negative_case_is_flagged_with_its_rule with data set "CE-17 new \IteratorIterator($it, class: Issue::class) (named)" ('app/Contexts/Communication/Do...re.php', '<?php\n\ndeclare(strict_types...ss);\n', 'F10 (h′): the class-name argu...truct`')

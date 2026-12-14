@@ -1,0 +1,49 @@
+label: planted fault FA-2-drop-findfile (scratch copy loaded before the autoloader)
+base: 163d1779bbee575e20dc620a0c183bc1028e2d2b + uncommitted C-1a-f changes to tests/
+command (in the worktree): php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap <scratch>/faults/FA-2-drop-findfile/bootstrap.php tests/Architecture/CommunicationDependencyScanTest.php
+date: 2026-12-12T14:33:10Z
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 755 (  8%)
+............................................................... 126 / 755 ( 16%)
+............................................................... 189 / 755 ( 25%)
+............................................................... 252 / 755 ( 33%)
+............................................................... 315 / 755 ( 41%)
+............................................................... 378 / 755 ( 50%)
+............................................................... 441 / 755 ( 58%)
+............................................................... 504 / 755 ( 66%)
+............................................................... 567 / 755 ( 75%)
+............................................................... 630 / 755 ( 83%)
+............................................................... 693 / 755 ( 91%)
+.................................................FF...........  755 / 755 (100%)
+
+Time: 00:00.348, Memory: 18.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6_a_composer_classmap_key_is_resolvable
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item` for I2-6; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:820
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:808
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:819
+
+2) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6P_a_capitalised_composer_classmap_key_stays_refused
+not detected: expected `C1aR2-1: a call-argument array with a class-like string item and a spread item` for I2-6P; reported: []
+
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:135
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:827
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:808
+<worktree>/tests/Architecture/CommunicationDependencyScanTest.php:826
+
+FAILURES!
+Tests: 755, Assertions: 1519, Failures: 2.
+
+exit status: 1
+== failing/erroring tests:
+  1) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6_a_composer_classmap_key_is_resolvable
+  2) Tests\Architecture\CommunicationDependencyScanTest::test_I2_6P_a_capitalised_composer_classmap_key_stays_refused

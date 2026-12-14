@@ -1,0 +1,20 @@
+--- <c1a-worktree>/tests/Architecture/Support/CommunicationDependencyScan.php	2026-12-11 19:08:21.987855999 +0100
++++ M6-prefix-without-separator/CommunicationDependencyScan.php	2026-12-11 19:13:00.893474071 +0100
+@@ -200,7 +200,7 @@
+ 
+     public static function repositoryRoot(): string
+     {
+-        return dirname(__DIR__, 3);
++        return '<c1a-worktree>';
+     }
+ 
+     /** @return list<string> every violation in every file under ROOT, sorted by path */
+@@ -963,7 +963,7 @@
+     {
+         $real = realpath($dir);
+ 
+-        return $real === false ? null : $real . DIRECTORY_SEPARATOR;
++        return $real === false ? null : $real;
+     }
+ 
+     private static function relative(string $file, string $dir, string $label): string
