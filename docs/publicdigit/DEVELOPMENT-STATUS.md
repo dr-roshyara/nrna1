@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `85fca1de5` (2026-12-14): docs(governance): D-611 - RV-20261214-07 run 2 counts, verbatim provenance, baseline freeze, deliberate apply (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2180 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 99 (count only) |
+| HEAD | `964a9d6fd` (2026-12-14): docs(review): RV-20261214-03 report (MEM-07 part 1 Rev 2.3) filed byte-exact - REVISE AND RESUBMIT |
+| Commits | 2181 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 100 (count only) |
 | Next free decision number | D-612 |
 | Backlog items | 305: open 229 · done 74 · other 2 |
 <!-- AUTO-STATUS:END -->
@@ -403,6 +403,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-12-14 (PDGE): D-612.**
+  - Review reports go to the Principal and PDGE at the same time; PDGE files them unchanged (this amends D-608 (5)).
+  - **P-1 resolved:** a fresh, read-only pd-reviewer subagent that did not author the subject, and that declares any earlier part, counts as PD-Reviewer. This covers today's reviews.
+  - RV-20261214-09 draft amended on the principal reviewer's advice. PDGE disagreed with "directly to the Principal" as conflicting with D-608 (5), and put it to the Principal.
 
 - **2026-12-14 (PDGE): RV-20261214-03** (the re-review of MEM-07 part 1 Rev 2.3, PD-Architect) filed byte-exact on the Principal's instruction ("…record the RV-20261214-03 report from that saved file? yes", relayed): `…-RV-20261214-03-mem07-part1-rev2-3-review-report.md`, sha256 `2bd8ca88…f3c9`.
   - **Verdict: REVISE AND RESUBMIT.**
