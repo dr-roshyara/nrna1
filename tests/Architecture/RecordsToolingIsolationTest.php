@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Architecture;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -208,6 +209,70 @@ final class RecordsToolingIsolationTest extends TestCase
         $this->assertNotSame([], self::shellToolingViolations("php artisan list\n"));
         $this->assertNotSame([], self::shellToolingViolations("cat app/Models/User.php\n"));
         $this->assertSame([], self::shellToolingViolations("# php artisan is never run here\nphp .claude/scripts/x.php 2>&1\n"));
+    }
+
+    /**
+     * RV-20261214-18 F-01, D-656 (1): a process that reads a literal product path is a read of product content.
+     *
+     * @return array<string, array{0: string}>
+     */
+    public static function processReads(): array
+    {
+        return [
+            'shell_exec cat' => ["<?php\n\$x = shell_exec('cat app/Models/User.php');\n"],
+            'exec head' => ["<?php\nexec('head -5 config/app.php', \$out);\n"],
+            'system grep' => ["<?php\nsystem('grep -rn Vote routes/');\n"],
+            'passthru tail' => ["<?php\npassthru('tail database/seeders/DatabaseSeeder.php');\n"],
+            'proc_open cat' => ["<?php\n\$p = proc_open('cat app/Models/User.php', [], \$pipes);\n"],
+            'popen cat' => ["<?php\n\$h = popen('cat app/Models/User.php', 'r');\n"],
+            'backticks cat' => ["<?php\n\$x = `cat app/Models/User.php`;\n"],
+            'literals joined' => ["<?php\n\$x = shell_exec('cat ' . 'app/Models/User.php');\n"],
+            'git show' => ["<?php\n\$x = shell_exec('git show HEAD:app/Models/User.php');\n"],
+            'git show through a wrapper' => ["<?php\n\$x = \$git('show HEAD:app/Models/User.php');\n"],
+            'git grep' => ["<?php\n\$x = shell_exec('git grep -n Vote -- app/');\n"],
+            'git log -p' => ["<?php\n\$x = shell_exec('git log -p -- config/');\n"],
+            'git diff with content' => ["<?php\n\$x = shell_exec('git diff HEAD -- app/');\n"],
+        ];
+    }
+
+    #[DataProvider('processReads')]
+    public function test_ac19_refuses_a_process_that_reads_a_literal_product_path(string $php): void
+    {
+        $this->assertNotSame([], self::phpToolingViolations($php));
+    }
+
+    /**
+     * Git queries that return path names, never content, stay allowed (the tooling relies on them).
+     *
+     * @return array<string, array{0: string}>
+     */
+    public static function pathNameQueries(): array
+    {
+        return [
+            'git status' => ["<?php\n\$x = shell_exec('git status --porcelain -- app/ config/');\n"],
+            'git log names' => ["<?php\n\$x = shell_exec('git log --since=midnight --name-only --format= -- app/ routes/');\n"],
+            'git ls-files' => ["<?php\n\$x = shell_exec('git ls-files -- database/');\n"],
+            'git diff names' => ["<?php\n\$x = shell_exec('git diff --name-only HEAD -- app/');\n"],
+            'git -C root status' => ["<?php\n\$x = shell_exec('git -C ' . escapeshellarg(\$root) . ' status --porcelain -- app/');\n"],
+            'roots as data' => ["<?php\nconst ROOTS = ['app/', 'routes/', 'config/'];\n"],
+            'a message' => ["<?php\necho 'show the change in app/ to the reviewer';\n"],
+        ];
+    }
+
+    #[DataProvider('pathNameQueries')]
+    public function test_ac19_allows_git_path_name_queries(string $php): void
+    {
+        $this->assertSame([], self::phpToolingViolations($php));
+    }
+
+    public function test_ac19_refuses_a_shell_line_that_reads_a_literal_product_path(): void
+    {
+        foreach (["git show HEAD:app/Models/User.php\n", "grep -rn Vote app/\n", "x=\$(sed -n 1p config/app.php)\n", "git log -p -- routes/\n"] as $line) {
+            $this->assertNotSame([], self::shellToolingViolations($line), $line);
+        }
+        foreach (["git status --porcelain -- app/ config/\n", "git log --name-only --format= -- app/\n"] as $line) {
+            $this->assertSame([], self::shellToolingViolations($line), $line);
+        }
     }
 
     // ---------------------------------------------------------------- scanners (pure: content in, findings out)
