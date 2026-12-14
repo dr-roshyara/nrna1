@@ -3940,4 +3940,11 @@ Each question is recorded as put to the Principal (PDGE's AskUserQuestion, 2026-
 | D-632 (7d) | **D-624 (4):** the last sentence's instruction has no recorded location. It is PDGE's account, not a recorded ruling. |
 | D-632 (7e) | **D-630:** "with one disclosed scope amendment" is PDGE's note. **It was not authorised** (D-632 (6)). |
 
-**Next free: D-633.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.403 Decision D-633 (the main merge follows PBDIGIT-456 and slice 455-1)
+**Provenance:** the Principal's direct words in the PDGE session, 2026-12-14, in reply to PDGE's question whether D-631's "finish the automation" means the whole automation, or the save-hook fix plus the first records slice (455-1).
+
+| # | Statement (verbatim) | Effect |
+|---|---|---|
+| D-633 | "main merge after 456 and 455-1" | **Principal-stated (D-633), refining D-631 (1):** step 2 of D-631 (`election-flow-updated` into `main`) follows the **acceptance** of PBDIGIT-456 and of slice 455-1. Slices 455-2 … 455-7 do not gate it. Nothing is merged, uploaded or authorised by this decision; the R11 questions still come first. |
+
+**Next free: D-634.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `43431ed17` (2026-12-14): docs(governance): D-632 - RV-20261214-13 referrals ruled; PDGE effect wordings corrected by new rows; PBDIGIT-456 story notes (D-632 (8)); temporary explicit-path commit rule in .claude/CLAUDE.md (D-632 (5)) (PBDIGIT-455, PBDIGIT-456) |
-| Commits | 2290 ahead of `origin/election-flow-updated` |
+| HEAD | `7eb506faf` (2026-12-14): docs(governance): protocol Rev 11 - RV-20261214-13 R13-01, R13-02 (S1 wording), R13-06, R13-07; D-632 (1)-(3); checks RED 21 -> GREEN (PBDIGIT-455, PBDIGIT-456) |
+| Commits | 2291 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 100 (count only) |
 | Next free decision number | D-633 |
 | Backlog items | 308: open 232 · done 74 · other 2 |
@@ -403,6 +403,7 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+- **2026-12-14 (PDGE): D-633.** The main merge follows the acceptance of PBDIGIT-456 and slice 455-1. Slices 455-2 … 455-7 do not gate it.
 - **2026-12-14 (PDGE): RV-20261214-13 filed; D-632; protocol Rev 11.**
   - The report was filed byte-exact (`42c0f450b`, `e0607787…1372`): S1, S2 and S3 are each **ACCEPT WITH FINDINGS**, with 5 MODERATE and 7 MINOR findings.
   - The eight referrals were ruled in **D-632**. PDGE's five over-reaching effect wordings were corrected by new rows. The PBDIGIT-456 story is annotated. A temporary rule, commit only named files, is at the top of `.claude/CLAUDE.md`.
