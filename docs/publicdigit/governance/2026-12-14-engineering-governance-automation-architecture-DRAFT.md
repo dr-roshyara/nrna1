@@ -125,7 +125,12 @@ flowchart LR
 *PD-Architect's diagram; the input's diagrams are not reconstructed (see the INPUT file's fidelity note).*
 
 ### 3.2a Diagram verification (Rev 1.1; the principal reviewer's finding 3)
-- **Not rendered.** Installing a Mermaid renderer (`@mermaid-js/mermaid-cli`) into a scratch folder was refused by this session's permission check. No renderer is installed in the repository or on the machine, and none was obtained another way. **Syntax and layout are therefore unverified by a renderer.** Rendering remains open (for example, in the Principal's viewer or an authorised renderer).
+- **Rendered (annotation, 2026-12-14, after the Principal ran the install command in this session).**
+  - Renderer: `@mermaid-js/mermaid-cli` 11.17.1, installed in a scratch folder only, with the local Chrome.
+  - All three diagrams rendered with **no error** (exit 0 each), and the images were inspected.
+  - Every arrow direction and every crossed (forbidden) marker appears as listed in the closure report.
+  - **One cosmetic point:** in the responsibility map, the lines from the decision register and the start records into "Check" pass behind the "Designs and reviews" box. Read closely, Designs has no arrow to Check. Layout only; no edge is wrong.
+  - *Earlier in the same session, the install had been refused by the permission check and was not worked around.*
 - **What was checked instead:** every edge of every diagram, listed by a small script (`edges.py`, which parses the Mermaid source; it is not a renderer) and read one by one. The edge list and the verdict on each edge are in the closure report.
 - **Corrections from that check:**
   - *Map:* the PD-Architect → Backlog edge contradicted DA-7. Designs are now their own record, and the backlog **cites** them.

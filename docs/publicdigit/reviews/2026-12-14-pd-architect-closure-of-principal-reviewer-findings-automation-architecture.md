@@ -156,6 +156,14 @@ Listed in the commit that carries this report, and sent to PDGE.
   6. Does Rev 1.1 change anything beyond what its revision note claims?
 - **Route:** for PDGE and the Principal. Re-pinning Amendment 1 (DB-1) is theirs.
 
+## Addendum (2026-12-14): rendering done
+- **The Principal ran the install command** in this session.
+- `@mermaid-js/mermaid-cli` **11.17.1**, installed in the scratch folder only, rendered all three diagrams with the local Chrome. **No errors** (exit 0 each).
+- **Inspected:** the rendered arrows and crossed markers match §2.2's edge list one for one. The STOP → "the Principal decides" loop, the "findings" branch and the forbidden dependencies are all legible.
+- **Cosmetic only:** in the map, two lines into "Check" pass behind the "Designs and reviews" box. Layout only; no edge is wrong.
+- **Finding 3 is closed.**
+- The images were not committed: the Mermaid source in the DRAFT is canonical, and any viewer renders it.
+
 ## Appendix A · The acceptance checks (written before the edits)
 Usage: `python3 -I check_f.py <DRAFT> <pointer> <this report>`.
 
